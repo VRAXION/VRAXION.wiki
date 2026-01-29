@@ -18,6 +18,13 @@ The project is built around a practical target:
 
 > In a stable loop, structure emerges. We work where that structure first appears.
 
+## At a glance
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion-at-a-glance.svg" width="900" alt="VRAXION at a glance: recurrent circuitry, auto-annealing, telemetry">
+</p>
+
+
 ---
 
 ## What VRAXION Is

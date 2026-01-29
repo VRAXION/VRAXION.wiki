@@ -22,7 +22,7 @@ The project is built around a practical target:
 ## At a glance
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion-at-a-glance.svg" width="900" alt="VRAXION at a glance: recurrent circuitry, auto-annealing, telemetry">
+  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion_at_a_glance.svg" width="80%" alt="VRAXION Logo">
 </p>
 
 

@@ -7,7 +7,7 @@
 VRAXION is a research program focused on recurrent neural systems and training methods that favor **repeatable internal mechanisms** over one-off outputs.
 
 <p align="center">
-  <img src="https://github.com/Kenessy/VRAXION/blob/main/docs/assets/Vraxion_wiki_01_Logo.png" width="50%"/>
+  <img src="https://github.com/Kenessy/VRAXION/blob/main/docs/assets/Vraxion_wiki_01_Logo.png" width="61.8%"/>
 </p>
 
 The project is built around a practical target:

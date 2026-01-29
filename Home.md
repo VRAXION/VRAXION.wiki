@@ -22,7 +22,7 @@ The project is built around a practical target:
 ## At a glance
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion_at_a_glance.svg" width="100%" alt="VRAXION Logo">
+  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion_glance_stacked.svg" width="100%" alt="VRAXION Logo">
 </p>
 
 

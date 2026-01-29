@@ -1,11 +1,12 @@
-# VRAXION
+# VRAXION™
 ### The Corrective Experiment.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion-hero.svg" width="600" alt="VRAXION Logo">
+  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion-hero.svg" width="619" alt="VRAXION Logo">
 </p>
 
-> **System Status:** Phase 6.5 (Golden Refactor)  
+> **System Status:** Phase 6.5 (Golden Refactor)
+> **Vraxion™** name is under the process of trademark
 > **License:** [PolyForm Noncommercial 1.0.0](../blob/main/LICENSE)
 
 VRAXION is a research program focused on recurrent neural systems and training methods that favor **repeatable internal mechanisms** over one-off outputs.
@@ -90,3 +91,14 @@ These chapters define the structure of the wiki. Several pages are placeholders 
 - Use **Issues** for bugs, reproducible failures, and concrete tasks.
 - Use **Discussions** for design notes, research questions, and open problems.
 - If you reference results, include configuration, seed, and a minimal reproduction path.
+
+---
+<br>
+
+<p align="center">
+  <small>
+    VRAXION™ and the VRAXION logo are trademarks of <strong>DANIEL KENESSY</strong>.<br>
+    The "Circular Manifold" architecture, "Absolute Hallway" logic, "Pilot-Pulse" conjecture, "Theory of Thought", "Phi-Hysteresis", "C-19 activation function", and all other claims on this wiki are explicitly claimed as prior art.<br>
+    © 2026. All rights reserved.
+  </small>
+</p>

@@ -2,7 +2,7 @@
 ### The Corrective Experiment.
 
 <p align="center">
-  <img src="docs/assets/vraxion-hero.svg" alt="VRAXION header mark and wordmark" width="900">
+  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion-hero.svg" width="600" alt="VRAXION Logo">
 </p>
 
 > **System Status:** Phase 6.5 (Golden Refactor)  
@@ -10,9 +10,6 @@
 
 VRAXION is a research program focused on recurrent neural systems and training methods that favor **repeatable internal mechanisms** over one-off outputs.
 
-<p align="center">
-  <img src="https://github.com/Kenessy/VRAXION/blob/main/docs/assets/Vraxion_wiki_01_Logo.png" width="61.8%"/>
-</p>
 
 The project is built around a practical target:
 - Learn reasoning as **stable circuitry** that can be rerun with consistent results

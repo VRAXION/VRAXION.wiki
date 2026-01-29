@@ -2,8 +2,9 @@
 ### The Corrective Experiment.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion-hero.svg" width="619" alt="VRAXION Logo">
+  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion_logo.svg" width="80%" alt="VRAXION Logo">
 </p>
+
 
 > **System Status:** Phase 6.5 (Golden Refactor) |
 > **License:** [PolyForm Noncommercial 1.0.0](../blob/main/LICENSE)

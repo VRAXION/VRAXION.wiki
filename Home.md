@@ -22,7 +22,7 @@ The project is built around a practical target:
 ## At a glance
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion_glance_stacked.svg" width="100%" alt="VRAXION Logo">
+  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/At_a_glance.svg" width="100%" alt="VRAXION Logo">
 </p>
 
 
@@ -58,6 +58,10 @@ We refer to the intuition as **orbit and drag**:
 1. Reach a working solution (high orbit)
 2. Introduce controlled pressure to reduce excess degrees of freedom (drag)
 3. Allow the network to settle into a lower-energy configuration that still meets accuracy targets
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/auto_annealing.svg" width="100%" alt="VRAXION Logo">
+</p>
 
 The goal is not compression as a headline metric. The goal is fewer, cleaner circuits that remain stable.
 

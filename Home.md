@@ -2,17 +2,16 @@
 ### The Corrective Experiment.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion_logo.svg" width="80%" alt="VRAXION Logo">
+  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion_logo.svg" width="80%" alt="VRAXION logo">
 </p>
 
-
-> **System Status:** Phase 6.5 (Golden Refactor) |
-> **License:** [PolyForm Noncommercial 1.0.0](../blob/main/LICENSE)
+> **System Status:** Phase 2 (Golden Refactor)  
+> **Roadmap Milestone:** 03 / Stabilization (Refactor)  
+> **License:** [PolyForm Noncommercial 1.0.0](https://github.com/Kenessy/VRAXION/blob/main/LICENSE)
 
 VRAXION is a research program focused on recurrent neural systems and training methods that favor **repeatable internal mechanisms** over one-off outputs.
 
-
-The project is built around a practical target:
+The project is built around three practical targets:
 - Learn reasoning as **stable circuitry** that can be rerun with consistent results
 - Reduce redundant computation after learning to keep inference cost predictable
 - Instrument the system so failures are observable, not mysterious
@@ -22,9 +21,8 @@ The project is built around a practical target:
 ## At a glance
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/At_a_glance.svg" width="100%" alt="VRAXION Logo">
+  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/At_a_glance.svg" width="100%" alt="VRAXION at a glance animated overview">
 </p>
-
 
 ---
 
@@ -32,7 +30,7 @@ The project is built around a practical target:
 
 VRAXION explores architectures that treat recurrence as a first-class capability. The goal is to form decision loops that converge reliably, then preserve that behavior under pressure (noise, resets, longer contexts, and harder inputs).
 
-This work is not a claim that current architectures are useless. It is a bet that a different set of constraints will produce different strengths:
+This is not an argument that current architectures are useless. It is a bet that a different set of constraints will produce different strengths:
 - Stability under iteration
 - Clearer internal organization
 - Lower wasted motion at inference time
@@ -60,22 +58,22 @@ We refer to the intuition as **orbit and drag**:
 3. Allow the network to settle into a lower-energy configuration that still meets accuracy targets
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/auto_annealing.svg" width="100%" alt="VRAXION Logo">
+  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/auto_annealing.svg" width="100%" alt="Auto-Annealing: precision orbits animated diagram">
 </p>
 
 The goal is not compression as a headline metric. The goal is fewer, cleaner circuits that remain stable.
 
 ---
 
-## Current Status: Phase 6.5 (Golden Refactor)
+## Current Status: Phase 2 (Golden Refactor)
 
 This phase is about reliability, throughput, and maintainability.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion_phases.svg" width="100%" alt="VRAXION phases roadmap">
+  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion_phases.svg" width="100%" alt="VRAXION engineering milestones roadmap (animated)">
 </p>
 
-- The prototype performed well on targeted tests, but showed volatility and performance issues on broader workloads.
+- Earlier prototypes performed well on targeted tests, but showed volatility and performance issues on broader workloads.
 - Current work strengthens the Phi-Hysteresis stability layers and reduces the Ghost Block failure mode.
 - Expect breaking changes. The codebase is not a turnkey package yet.
 

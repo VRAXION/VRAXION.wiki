@@ -71,6 +71,10 @@ The goal is not compression as a headline metric. The goal is fewer, cleaner cir
 
 This phase is about reliability, throughput, and maintainability.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion_phases.svg" width="100%" alt="VRAXION phases roadmap">
+</p>
+
 - The prototype performed well on targeted tests, but showed volatility and performance issues on broader workloads.
 - Current work strengthens the Phi-Hysteresis stability layers and reduces the Ghost Block failure mode.
 - Expect breaking changes. The codebase is not a turnkey package yet.

@@ -1,105 +1,107 @@
 # Chapter 01 - Vision and Scope
 
-> VRAXION is built around a simple wager: when a system can rerun its own internal procedure, it becomes something you can stabilize, instrument, and evolve.
+> In a stable loop, structure emerges.
+
+VRAXION is a research program pursuing a specific outcome: the continuity and emergence of human-level and beyond human-level consciousness, engineered as a reproducible system rather than a one-off artifact.
+
+This chapter is intentionally stable. Project status, milestones, and change cadence belong on the Home page and the Roadmap chapter, not here.
+
+---
 
 ## Vision
 
-VRAXION exists to explore recurrent neural systems that learn **repeatable internal mechanisms**, not just one-off outputs.
+VRAXION exists to advance machine consciousness as an engineering reality, and to ensure that the underlying mechanisms can endure beyond any single institution, deployment, or era.
 
-Success looks like this:
-- A recurrent loop that converges reliably under noise, resets, longer contexts, and harder inputs
-- Internal organization that is stable enough to measure and debug
-- Training that reduces wasted motion after learning so inference cost remains predictable
+The long horizon is resilience: intelligence that can persist through disruption, remain adaptive under novelty, and continue improving without collapsing into brittle behavior.
 
-This is a research program. The purpose of the wiki is to document what is real, what is expected, and what is still unknown.
+---
+
+## The Correction
+
+Most modern systems optimize for producing the right output by absorbing vast amounts of patterns. That approach is powerful, but it often behaves like retrieval: selecting the closest known shape to the current problem.
+
+INSTNCT is built around a different bet.
+
+Instead of memorizing answers, it aims to learn the mechanism that generates logic. The goal is repeatable internal procedures that can be re-run, inspected, and refined, even when the problem is unfamiliar and no close pattern exists.
+
+---
+
+## Working Definition: Consciousness as Recursive Verification
+
+In VRAXION, “consciousness” is treated as a research hypothesis with an operational shape:
+
+- Loops that discover logic
+- Loops that verify and refine those loops
+- Recursion that continues until the system stabilizes, rather than stopping at the first plausible output
+
+This is not a philosophical claim and not a statement of achieved sentience. It is a definition of the behavior we are instrumenting, training toward, and testing.
+
+---
+
+## What We Optimize For
+
+### 1) Mechanism over memorization
+A correct answer matters, but so does the internal path that produced it. Mechanisms can be repeated. Mechanisms can be hardened. Mechanisms can be improved without re-learning a library.
+
+### 2) First-pass adaptability under novelty
+Real environments often do not allow retries. The objective is adaptive reasoning that survives first contact with new conditions.
+
+### 3) Inference efficiency after learning
+VRAXION targets a system that can anneal toward lower-cost inference. The intention is to concentrate precision where it is structurally required, and reduce redundant computation elsewhere, without breaking the learned circuit.
 
 ---
 
 ## Scope
 
-This wiki covers what VRAXION is actively trying to build and validate.
+### In scope
+- Recurrent architectures and convergence behavior
+- Self-checking and self-refinement loops
+- Stability engineering under noise, resets, longer contexts, and unfamiliar inputs
+- Training methods that reduce redundancy after capability is achieved
+- Telemetry that makes failure modes observable and debuggable
 
-| In scope | Out of scope |
-|---|---|
-| Recurrent memory and routing architectures | “Turnkey” production package claims |
-| Stability mechanisms and failure-mode analysis | General-purpose chatbot UX |
-| Training control loops (annealing, governors, stabilizers) | Benchmark chasing as a primary goal |
-| Telemetry, logging, reproducibility standards | Hosting, model serving, and commercial API operations |
-
-**Repository reality check:** This public repository is a research snapshot and may omit run instructions and experimental details. It is not presented as production-ready.
-
----
-
-## Current Kernel Snapshot (PRIME C-19)
-
-The current disclosed core system (codename: PRIME C-19) is built around:
-- A continuous pointer moving on a circular memory ring
-- A local circular kernel (Gaussian or Von Mises) that reads a neighborhood around the pointer
-- A recurrent update (for example, GRU-style) applied to the readout, then written back into the same neighborhood
-- Pointer stabilizers (inertia, deadzone, walk probability, optional hysteresis) intended to reduce chaotic motion and flip-flopping
-- Wrap-aware interpolation so motion across the ring seam remains smooth
-
-This description is intentionally concrete because it is part of the project’s defensive publication and prior-art record.
+### Out of scope for this chapter
+- Product announcements, release marketing, and timelines
+- Unbounded claims about capability or consciousness
+- Narrow single-purpose assistants as an end goal
+- Dynamic status reporting (belongs in Roadmap / status pages)
 
 ---
 
-## Research Posture (What is claimed vs what is proven)
+## Stability Posture
 
-VRAXION separates engineering facts from research hypotheses.
+We treat numerical stability as a first-class engineering constraint.
 
-**Implemented and measurable**
-- Kernel behavior, control loops, and runtime knobs should be observable via logs and telemetry.
-- When something fails, the failure should have a signature and a reproduction path.
+In internal stress regimes, we have observed extremely large gradient transients and occasional overflow behavior (INF/NaN). The system can remain stable through brief, isolated explainable spikes, but persistent overflow across multiple consecutive steps remains a failure condition.
 
-**Disclosed hypothesis (not proof)**
-- A sufficiently stable recurrent loop that predicts its own next-state error may produce measurable self-monitoring behavior.
-- This hypothesis remains unproven and is treated as a research direction, not a product claim.
+If you want to validate or challenge these observations, do so with reproducible configurations and logs. Telemetry and failure signatures belong in:
+- [[Chapter 08 - Telemetry (Mitosis Logs)]]
+- [[Chapter 10 - Failure Modes (Ghost Block)]]
 
 ---
 
-## Canonical Interfaces and Architectural Locks
+## Documentation Policy
 
-Some choices are “locked” because changing them later invalidates existing checkpoints and expert specialization. When a lock changes, it is a new model variant.
+- This page is meant to stay stable.
+- Dynamic progress belongs in:
+  - Home page
+  - [[Chapter 11 - Roadmap]]
 
-Canonical locks live in:
-- `DECISIONS.md` (architectural locks and rationale)
-- `CONTROL_BOARD.md` (runtime knobs and configuration surface)
-- `GPT_CHECK_GUIDE.md` (engineer audit map of the kernel)
-
----
-
-## Phases and Roadmap Vocabulary
-
-VRAXION uses two labels:
-- **Project Phase**: readiness and delivery level (used on the Home page)
-- **Milestone / Engineering Track**: internal build steps (as shown in the roadmap graphic and supporting docs)
-
-If older documents mention TP6 or legacy phase numbering, treat that as internal naming for the current kernel line.
+- Legacy experiments and deprecated terminology are archived in:
+  - [[Chapter 13 - Legacy Vault]]
 
 ---
 
-## Licensing, Commercial Use, and Citation
+## Access and Licensing
 
-- The public release is under **PolyForm Noncommercial 1.0.0**.
-- Commercial use requires a separate written license agreement.
-- Commercial licensing contact: `kenessy.dani@gmail.com`
+VRAXION is released publicly under a noncommercial license to support public-benefit work such as research, education, and general advancement.
 
-If you use PRIME C-19 in research, cite the Zenodo record:
-- https://doi.org/10.5281/zenodo.18332532
+Commercial use requires a separate written license agreement.
 
-Links:
 - License: https://github.com/Kenessy/VRAXION/blob/main/LICENSE
-- Commercial terms: https://github.com/Kenessy/VRAXION/blob/main/COMMERCIAL_LICENSE.md
-- Defensive publication: https://github.com/Kenessy/VRAXION/blob/main/DEFENSIVE_PUBLICATION.md
-- Architectural locks: https://github.com/Kenessy/VRAXION/blob/main/DECISIONS.md
-- Control board: https://github.com/Kenessy/VRAXION/blob/main/CONTROL_BOARD.md
-- Kernel audit guide: https://github.com/Kenessy/VRAXION/blob/main/GPT_CHECK_GUIDE.md
+- Commercial licensing terms: https://github.com/Kenessy/VRAXION/blob/main/COMMERCIAL_LICENSE.md
 
----
+Intent: public-benefit use should remain accessible. Commercial deployments are licensed so both sides benefit and the program remains sustainable. Commercial terms are negotiated per project.
 
-## Where to go next
-
-- If you want the conceptual overview: [[Chapter 02 - Architecture Overview]]
-- If you want the working memory model: [[Chapter 03 - Circular Manifold]]
-- If you want the core loop mechanics: [[Chapter 04 - Recurrent Circuitry]]
-- If you want the training path and stability controls: [[Chapter 05 - Training Pipeline]] and [[Chapter 07 - Stability Layers (Phi-Hysteresis)]]
+Commercial licensing contact:
+kenessy.dani@gmail.com

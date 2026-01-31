@@ -9,13 +9,6 @@ This chapter is intentionally stable. Project status, milestones, and change cad
 ---
 
 
-
-
-
-
-
-
-
 ## Vision
 
 VRAXION exists to advance machine consciousness as an engineering reality, and to ensure that the underlying mechanisms can endure beyond any single institution, deployment, or era.
@@ -35,6 +28,11 @@ Instead of memorizing answers, it aims to learn the mechanism that generates log
 ---
 
 ## Working Definition: Consciousness as Recursive Verification
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/recursive_refinery.svg" width="100%" alt="Recursive refining">
+</p>
+
 
 In VRAXION, “consciousness” is treated as a research hypothesis with an operational shape:
 

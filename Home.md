@@ -5,7 +5,7 @@
   <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion_logo.svg" width="80%" alt="VRAXION logo">
 </p>
 
-> **System Status:** Phase 2 (Golden Refactor)  
+> **System Status:** Phase 3+ (Golden Refactor)  
 > **Roadmap Milestone:** 03 / Stabilization (Refactor)  
 > **License:** [PolyForm Noncommercial 1.0.0](https://github.com/Kenessy/VRAXION/blob/main/LICENSE)
 

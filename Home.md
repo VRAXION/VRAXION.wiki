@@ -18,6 +18,13 @@ The project is built around three practical targets:
 
 > In a stable loop, structure emerges. We work where that structure first appears.
 
+## Tracking
+
+- Roadmap (public): https://github.com/users/Kenessy/projects/4
+- Releases: https://github.com/Kenessy/VRAXION/releases
+- Versioning: [[Versioning]]
+- Release Notes: [[Release Notes]]
+
 ## At a glance
 
 <p align="center">

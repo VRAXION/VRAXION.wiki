@@ -2,123 +2,141 @@
 ### The Corrective Experiment.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion_logo.svg" width="80%" alt="VRAXION logo">
+  <img
+    src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion_logo.svg"
+    alt="VRAXION logo (SVG)"
+    width="680"
+  />
 </p>
 
-> **System Status:** Phase 3+ (Golden Refactor)  
-> **Roadmap Milestone:** 03 / Stabilization (Refactor)  
+> **Engineering status:** Milestone **03 / Stabilization (Golden Refactor)**  
+> **Current version (MAJOR.MINOR.BUILD):** **2.10.574**  
 > **License:** [PolyForm Noncommercial 1.0.0](https://github.com/Kenessy/VRAXION/blob/main/LICENSE)
 
-VRAXION is a research program focused on recurrent neural systems and training methods that favor **repeatable internal mechanisms** over one-off outputs.
+> **SVG note:** Some browsers (notably Firefox) may fail to render SVGs on GitHub. If an image appears blank, open it directly in a new tab using the “Open SVG” links under each diagram.
 
-The project is built around three practical targets:
-- Learn reasoning as **stable circuitry** that can be rerun with consistent results
-- Reduce redundant computation after learning to keep inference cost predictable
-- Instrument the system so failures are observable, not mysterious
+## Quick links
 
-> In a stable loop, structure emerges. We work where that structure first appears.
+- **Repository (code + issues):** https://github.com/Kenessy/VRAXION
+- **GitHub Pages (public landing):** https://kenessy.github.io/VRAXION/
+- **Releases (public proof of shipped work):** https://github.com/Kenessy/VRAXION/releases
+- **Roadmap (public project board):** https://github.com/users/Kenessy/projects/4
+- **Discussions (design + research questions):** https://github.com/Kenessy/VRAXION/discussions
+- **Issues (bugs + reproducible failures + concrete tasks):** https://github.com/Kenessy/VRAXION/issues
 
-## Tracking
+## What VRAXION is
 
-- Roadmap (public): https://github.com/users/Kenessy/projects/4
-- Releases: https://github.com/Kenessy/VRAXION/releases
-- Versioning: [[Versioning]]
-- Release Notes: [[Release Notes]]
+VRAXION is a research and engineering program exploring **recurrent neural systems** and training methods that prioritize:
+- **repeatable internal mechanisms** (not one-off outputs),
+- **stability under iteration** (loops that converge reliably),
+- **instrumentation-first engineering** (failures should be observable, not mysterious).
+
+The practical target is to build decision loops that can be rerun with consistent behavior, then make those loops cheaper to execute without destroying the mechanism.
+
+> **Rigor boundary:** This wiki distinguishes **hypotheses** from **measured behavior**. Treat claims as *hypothesis* unless backed by telemetry, reproducible configs, and documented evaluation.
 
 ## At a glance
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/At_a_glance.svg" width="100%" alt="VRAXION at a glance animated overview">
+  <img
+    src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/At_a_glance.svg"
+    alt="VRAXION at-a-glance diagram (SVG)"
+    width="980"
+  />
 </p>
 
----
+**Open SVG:** https://github.com/Kenessy/VRAXION/blob/main/docs/assets/At_a_glance.svg
 
-## What VRAXION Is
+Text summary (if the SVG fails to render):
+- **Recursive latent refinement:** iterate internal state/embeddings via feedback, so “depth” accumulates in a stable internal loop.
+- **Topological entropy reduction:** apply pressure that encourages deterministic logic paths (reduce noise / redundancy while preserving capability).
+- **Opacity risk management:** silent reasoning increases audit risk, so telemetry and statistical signatures are treated as first-class engineering concerns.
 
-VRAXION explores architectures that treat recurrence as a first-class capability. The goal is to form decision loops that converge reliably, then preserve that behavior under pressure (noise, resets, longer contexts, and harder inputs).
+## Core thesis: loops as logic
 
-This is not an argument that current architectures are useless. It is a bet that a different set of constraints will produce different strengths:
-- Stability under iteration
-- Clearer internal organization
-- Lower wasted motion at inference time
-
----
-
-## Core Thesis: Loops as Logic
-
-Transformer-based systems excel at retrieval and interpolation. VRAXION investigates a complementary path: explicit recurrent circuitry that can represent a computation as a looped procedure.
+Transformer systems excel at retrieval and interpolation. VRAXION focuses on a complementary constraint: **explicit recurrent circuitry** where a computation is represented as a looped procedure.
 
 In this framing:
-- Accuracy is necessary, but not sufficient
-- The mechanism matters, because mechanisms can be repeated
-- A useful loop is one that converges to the same answer for the same reasons
+- Accuracy is necessary, but not sufficient.
+- The mechanism matters because mechanisms can be repeated.
+- A useful loop converges to the same answer *for the same reasons* under controlled perturbations (noise, resets, longer contexts, harder inputs).
 
----
+## Auto-Annealing: accuracy, then order
 
-## Auto-Annealing: Accuracy, Then Order
+VRAXION uses conventional gradient training to reach functional accuracy, then continues with a second phase intended to reduce redundancy while keeping performance intact.
 
-VRAXION reaches accuracy with conventional gradient training, then continues with a second phase intended to reduce redundancy while keeping performance intact.
-
-We refer to the intuition as **orbit and drag**:
+We use the intuition of **orbit and drag**:
 1. Reach a working solution (high orbit)
-2. Introduce controlled pressure to reduce excess degrees of freedom (drag)
-3. Allow the network to settle into a lower-energy configuration that still meets accuracy targets
+2. Apply controlled pressure to remove excess degrees of freedom (drag)
+3. Settle into a lower-cost configuration that still meets accuracy targets
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/auto_annealing.svg" width="100%" alt="Auto-Annealing: precision orbits animated diagram">
+  <img
+    src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/auto_annealing.svg"
+    alt="Auto-Annealing diagram (SVG)"
+    width="980"
+  />
 </p>
 
-The goal is not compression as a headline metric. The goal is fewer, cleaner circuits that remain stable.
+**Open SVG:** https://github.com/Kenessy/VRAXION/blob/main/docs/assets/auto_annealing.svg
 
----
+## Current engineering milestone
 
-## Current Status: Phase 2 (Golden Refactor)
-
-This phase is about reliability, throughput, and maintainability.
+This phase is about **reliability, throughput, and maintainability**. Expect breaking changes: the codebase is not a turnkey package yet.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion_phases.svg" width="100%" alt="VRAXION engineering milestones roadmap (animated)">
+  <img
+    src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/vraxion_phases.svg"
+    alt="VRAXION engineering milestones (SVG)"
+    width="980"
+  />
 </p>
 
-- Earlier prototypes performed well on targeted tests, but showed volatility and performance issues on broader workloads.
-- Current work strengthens the Phi-Hysteresis stability layers and reduces the Ghost Block failure mode.
-- Expect breaking changes. The codebase is not a turnkey package yet.
+**Open SVG:** https://github.com/Kenessy/VRAXION/blob/main/docs/assets/vraxion_phases.svg
 
----
+Planned milestones include (high-level):
+- **INSTINCT** (beta productization of stable inference layers)
+- **SCALE** (hardware optimization, latency reduction)
+- **SWARM** (multi-agent protocol / distributed reasoning)
+See **Chapter 11 – Roadmap** for detail.
 
-## Wiki Chapters
+## Wiki chapters
 
-These chapters define the structure of the wiki. Several pages are placeholders and will be filled in as the refactor stabilizes.
+These chapters define the structure of the wiki. Some pages may be placeholders while the refactor stabilizes.
 
-1. [[Chapter 01 - Vision and Scope]]
-2. [[Chapter 02 - Architecture Overview]]
-3. [[Chapter 03 - Circular Manifold]]
-4. [[Chapter 04 - Recurrent Circuitry]]
-5. [[Chapter 05 - Training Pipeline]]
-6. [[Chapter 06 - Auto-Annealing]]
-7. [[Chapter 07 - Stability Layers (Phi-Hysteresis)]]
-8. [[Chapter 08 - Telemetry (Mitosis Logs)]]
-9. [[Chapter 09 - Evaluation (TEI)]]
-10. [[Chapter 10 - Failure Modes (Ghost Block)]]
-11. [[Chapter 11 - Roadmap]]
-12. [[Chapter 12 - Glossary]]
-13. [[Chapter 13 - Legacy Vault]]
+1. [Chapter 01 – Vision and Scope](https://github.com/Kenessy/VRAXION/wiki/Chapter-01---Vision-and-Scope)
+2. [Chapter 02 – Architecture Overview](https://github.com/Kenessy/VRAXION/wiki/Chapter-02---Architecture-Overview)
+3. [Chapter 03 – Circular Manifold](https://github.com/Kenessy/VRAXION/wiki/Chapter-03---Circular-Manifold)
+4. [Chapter 04 – Recurrent Circuitry](https://github.com/Kenessy/VRAXION/wiki/Chapter-04---Recurrent-Circuitry)
+5. [Chapter 05 – Training Pipeline](https://github.com/Kenessy/VRAXION/wiki/Chapter-05---Training-Pipeline)
+6. [Chapter 06 – Auto-Annealing](https://github.com/Kenessy/VRAXION/wiki/Chapter-06---Auto-Annealing)
+7. [Chapter 07 – Stability Layers (Phi-Hysteresis)](https://github.com/Kenessy/VRAXION/wiki/Chapter-07---Stability-Layers-(Phi-Hysteresis))
+8. [Chapter 08 – Telemetry (Mitosis Logs)](https://github.com/Kenessy/VRAXION/wiki/Chapter-08---Telemetry-(Mitosis-Logs))
+9. [Chapter 09 – Evaluation (TEI)](https://github.com/Kenessy/VRAXION/wiki/Chapter-09---Evaluation-(TEI))
+10. [Chapter 10 – Failure Modes (Ghost Block)](https://github.com/Kenessy/VRAXION/wiki/Chapter-10---Failure-Modes-(Ghost-Block))
+11. [Chapter 11 – Roadmap](https://github.com/Kenessy/VRAXION/wiki/Chapter-11---Roadmap)
+12. [Chapter 12 – Glossary](https://github.com/Kenessy/VRAXION/wiki/Chapter-12---Glossary)
+13. [Chapter 13 – Legacy Vault](https://github.com/Kenessy/VRAXION/wiki/Chapter-13---Legacy-Vault)
 
----
+### Start here (recommended reading order)
 
-## Engagement
+- New reader: Chapters 01 → 02 → 05 → 09 → 10 → 11
+- Engineering focus: Chapters 05 → 08 → 09 → 10
+- Research focus: Chapters 02 → 03 → 04 → 06 → 07 → 09
+
+## Engagement and contribution norms
 
 - Use **Issues** for bugs, reproducible failures, and concrete tasks.
 - Use **Discussions** for design notes, research questions, and open problems.
-- If you reference results, include configuration, seed, and a minimal reproduction path.
+- When you reference results, include:
+  - configuration + seed,
+  - hardware/software environment,
+  - and a minimal reproduction path.
 
----
-<br>
+## Legal and IP
 
-<p align="center">
-  <small>
-    VRAXION™ and the VRAXION logo are trademarks of <strong>DANIEL KENESSY</strong>.<br>
-    The "Circular Manifold" architecture, "Absolute Hallway" logic, "Pilot-Pulse" conjecture, "Theory of Thought", "Phi-Hysteresis", "C-19 activation function", and all other claims on this wiki are explicitly claimed as prior art.<br>
-    © 2026. All rights reserved.
-  </small>
-</p>
+VRAXION™ and the VRAXION logo are trademarks of Daniel Kenessy.
+
+This wiki may contain terms and mechanism names used as project identifiers (e.g., “Circular Manifold”, “Phi-Hysteresis”, “Ghost Block”). Where the project asserts prior-art claims, those statements are intended as documentation of authorship/sequence, not as a substitute for external review or publication.
+
+© 2026. All rights reserved.

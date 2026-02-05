@@ -12,7 +12,13 @@ Curated work bundles are tracked as "Public Update" issues:
 
 - Public Update: 2.11 (GPU capacity baseline + stability contract)
   - Issue: https://github.com/Kenessy/VRAXION/issues/8
-  - Key PRs: https://github.com/Kenessy/VRAXION/pull/6
+  - Key PRs:
+    - https://github.com/Kenessy/VRAXION/pull/6   (objective + stability contract)
+    - https://github.com/Kenessy/VRAXION/pull/10  (env lock + env dump tool)
+    - https://github.com/Kenessy/VRAXION/pull/11  (workload schema + IDs + OD1 templates)
+    - https://github.com/Kenessy/VRAXION/pull/16  (probe harness)
+    - https://github.com/Kenessy/VRAXION/pull/20  (nightmode supervisor watchdog)
+    - https://github.com/Kenessy/VRAXION/pull/21  (VRAM budget breakdown doc)
 
 ## Published
 

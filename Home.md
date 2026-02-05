@@ -22,7 +22,7 @@ VRAXION uses **MAJOR.MINOR.BUILD** as a cadence tracker:
 - **MINOR** increments only for curated public updates (BUILD unchanged).
 - **MAJOR** increments only for lifetime milestones.
 
-**Current tracker (from `VERSION.json`): 2.10.575**  
+**Current tracker (from `VERSION.json`): 2.10.577**  
 https://github.com/Kenessy/VRAXION/blob/main/VERSION.json
 
 ## Repo structure

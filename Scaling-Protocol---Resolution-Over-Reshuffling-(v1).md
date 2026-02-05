@@ -105,7 +105,13 @@ If Level 0/1 fail:
 <details>
 <summary>A) Stable routing under growth (minimal disruption)</summary>
 
-Goal: When membership changes, only a small fraction of keys move.
+Goal: When membership changes, only a small fraction of keys move ("minimal disruption").
+
+Core metric (finite keyspace):
+- Let `route(key, nodes)` map keys to nodes.
+- Key-move fraction for adding one node:
+  - `move_frac = mean_k 1[ route(k, nodes_old) != route(k, nodes_new) ]`
+  - For a bounded address space, this can be measured exactly over `L` addresses.
 
 - Consistent hashing (original caching motivation):
   - Karger et al. (ACM): https://dl.acm.org/doi/10.1145/258533.258660
@@ -117,7 +123,16 @@ Goal: When membership changes, only a small fraction of keys move.
 - Hierarchical placement (optional inspiration for failure domains):
   - CRUSH (Ceph): https://ceph.io/assets/pdfs/weil-crush-sc06.pdf
 
-Implementation note: pick one routing primitive and measure "key-move fraction" under N changes.
+Practical mapping notes (informal, not binding):
+- Consistent hashing: good when you want a stable "ring" with virtual nodes/weights. More moving parts; good generality.
+- HRW hashing: simplest "minimal disruption" rule for arbitrary node sets; naive lookup is O(N) per key.
+- Jump hash: O(1) for integer bucket counts; great when your membership is "buckets 0..N-1" (less flexible than general sets).
+- CRUSH: deterministic hierarchical placement; useful if you later need failure domains/weights.
+
+Implementation note: pick one primitive, then measure:
+- key-move fraction under membership changes
+- load imbalance (max share / entropy)
+- lookup cost (per-key compute)
 
 </details>
 
@@ -137,6 +152,10 @@ Signed vs unsigned (rule of thumb):
 - Signed hashing is useful when you need collision bias to cancel (unbiased inner products / sketch estimates).
 - Unsigned accumulation is useful when you want consensus-like "only add" semantics.
 
+Common failure mode to measure:
+- Over-collision: too many contributors per bucket -> interference increases; downstream becomes unstable.
+- The fix is NOT widening everything by default; first try multi-resolution refinement (next section).
+
 </details>
 
 <details>
@@ -152,6 +171,20 @@ Goal: refine a congested sketch without widening the global interface.
 Design constraint:
 - Depth MUST remain small and deterministic (2-3 levels), or you recreate unbounded compute.
 
+Minimal "zoom" pattern (conceptual):
+1) Level 0 sketch: write all contributors into M buckets.
+2) Select a deterministic subset `S` (the "region"):
+   - Option 1: S is keyed by the query (hash(query) selects a slice).
+   - Option 2: S is keyed by the state pointer (ptr_int selects a slice).
+   - Option 3: S is top-energy buckets, but the selection MUST be deterministic for the same input.
+3) Resketch only that subset into another fixed-width sketch of the same size.
+4) Repeat for 2-3 levels max.
+
+What to measure:
+- collision pressure (bucket occupancy / dominance)
+- quality proxy (task metric or retrieval proxy)
+- cost (extra passes per step; bounded)
+
 </details>
 
 <details>
@@ -163,4 +196,3 @@ The general principle: use stable pointers and journals before rescans.
 - SQLite WAL mode (append-only journal for recoverable state): https://www.sqlite.org/wal.html
 
 </details>
-

@@ -9,16 +9,28 @@ The theme is simple: **contracts before runs**, and **auditability before scale*
 ## At a glance
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/gpu_ch1_pipeline.svg" width="100%" alt="GPU Chapter #1 pipeline (ChanWidth=1 / OD1 first)">
+  <img
+    src="https://github.com/Kenessy/VRAXION/blob/main/docs/assets/gpu_ch1_pipeline.svg?raw=1"
+    width="100%"
+    alt="GPU Chapter #1 pipeline (ChanWidth=1 / OD1 first)"
+  >
 </p>
+
+Open SVG: https://github.com/Kenessy/VRAXION/blob/main/docs/assets/gpu_ch1_pipeline.svg
 
 ---
 
 ## Tracking surfaces (Cache → RAM → HDD)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/cache_ram_hdd.svg" width="100%" alt="Tracking surfaces: Linear cache → Private Archive mirror → Public curated outputs">
+  <img
+    src="https://github.com/Kenessy/VRAXION/blob/main/docs/assets/cache_ram_hdd.svg?raw=1"
+    width="100%"
+    alt="Tracking surfaces: Linear cache → Private Archive mirror → Public curated outputs"
+  >
 </p>
+
+Open SVG: https://github.com/Kenessy/VRAXION/blob/main/docs/assets/cache_ram_hdd.svg
 
 Policy notes:
 - Linear is the high-velocity workspace (tickets may be deleted manually when Done).

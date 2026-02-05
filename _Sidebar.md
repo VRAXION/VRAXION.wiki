@@ -19,6 +19,7 @@
 - [[Hypotheses]]
 - [[Research-Intake---VRA-43-Deep-Web-Research-2026-02-05|Research Intake - VRA-43 Deep Web Research (2026-02-05)]]
 - [[Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05|Research Intake - Swarm Scaling Deep Research (2026-02-05)]]
+- [[Research-Intake---Swarm-Bus-Postmortem-2026-02-05|Research Intake - Swarm/Bus Postmortem (2026-02-05)]]
 
 ## Public Surfaces
 

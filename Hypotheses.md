@@ -51,6 +51,13 @@ Key references:
 Research intake:
 [[Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05|Research Intake - Swarm Scaling Deep Research (2026-02-05)]]
 
+Related intake:
+[[Research-Intake---Swarm-Bus-Postmortem-2026-02-05|Research Intake - Swarm/Bus Postmortem (2026-02-05)]]
+
+Clarifications:
+- Phi is a reasonable controller constant (hysteresis / anti-resonance), but not an addressing law.
+- Signed hashing is useful for unbiased sketching; unsigned hashing is better when you want "consensus accumulation" semantics.
+
 Key references:
 - Chord (consistent hashing): https://pdos.csail.mit.edu/papers/chord:sigcomm01/chord_sigcomm.pdf
 - Rendezvous (HRW) hashing: https://en.wikipedia.org/wiki/Rendezvous_hashing

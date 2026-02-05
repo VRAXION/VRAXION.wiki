@@ -81,7 +81,7 @@ Plain language:
 **Multi-resolution / recursive hashing (the user's "zoom" idea):**
 - Level 0: build a base sketch/bus over all nodes.
 - Level 1+: select a deterministic subset/region of the sketch (e.g., highest-energy
-+  buckets, or a fixed slice keyed by the query), and resketch/rehash into another
+  buckets, or a fixed slice keyed by the query), and resketch/rehash into another
   bus of the same size to "zoom" and refine.
 - Repeat for a small fixed depth. This gives multiple resolutions without changing
   the base bus size.
@@ -104,3 +104,7 @@ Prototype status:
 - Rendezvous (HRW) hashing (overview): https://en.wikipedia.org/wiki/Rendezvous_hashing
 - Deep Sets (permutation-invariant set functions): https://arxiv.org/abs/1703.06114
 - CommNet (multi-agent communication via shared vector): https://arxiv.org/abs/1605.07736
+
+## Related
+
+- [[Research-Intake---Swarm-Bus-Postmortem-2026-02-05|Research Intake - Swarm/Bus Postmortem (2026-02-05)]]

@@ -11,6 +11,7 @@ A research + engineering track focused on **recurrent mechanisms**, **stability-
 - **Roadmap (public board):** https://github.com/users/Kenessy/projects/4
 - **Releases (public proof of shipped work):** https://github.com/Kenessy/VRAXION/releases
 - **Wiki index (all pages):** https://github.com/Kenessy/VRAXION/wiki/_pages
+- **Hypotheses (triage + probe status):** [[Hypotheses]]
 - **License (PolyForm Noncommercial 1.0.0):** https://github.com/Kenessy/VRAXION/blob/main/LICENSE
 
 ## Project status and version cadence

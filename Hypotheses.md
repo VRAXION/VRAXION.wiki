@@ -1,0 +1,37 @@
+# Hypotheses
+
+This page tracks hypotheses and their current status. Treat everything here as
+**hypothesis** unless backed by reproducible configs + artifacts.
+
+Legend (internal shorthand):
+- **Maturity:** M0 (captured) → M4 (production-stable)
+- **Evidence:** E0 (speculation) → E5 (widely replicated)
+
+## Active / Near-horizon
+
+### VRA-43 — Memory Stability via Deterministic Consistency + Noise Anneal
+
+**Verdict:** PARTIAL KEEP (geometry parked).
+
+**Keep (E1 probes):**
+- **Deterministic 2-view consistency** (output-level first; avoid EMA teachers at E1).
+- **Deterministic noise anneal** (step-scheduled gradient noise or early-dropout schedule).
+
+**Park (inspiration only for now):**
+- RiemannInfer-style geometry/path planning (inference-time, multi-stage, heavy).
+- Curvature-triggered sharpness gating (speculative control loop).
+- Anchor/prototype atlas (risk of assignment/routing instability).
+
+**Next actions:** define + run two kill-fast A/B probes (E1), then promote only on
+replicated wins (E2+).
+
+Research intake: [[Research Intake - VRA 43 Deep Web Research 2026 02 05]]
+
+Key references:
+- RiemannInfer (Scientific Reports, 2026-01-29): https://www.nature.com/articles/s41598-026-37328-x
+- Mean Teacher: https://arxiv.org/abs/1703.01780
+- FixMatch: https://arxiv.org/abs/2001.07685
+- Virtual Adversarial Training (VAT): https://arxiv.org/abs/1507.00677
+- Gradient noise: https://arxiv.org/abs/1511.06807
+- Dropout: https://jmlr.org/papers/v15/srivastava14a.html
+

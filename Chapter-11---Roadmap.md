@@ -24,3 +24,4 @@ Public proof is:
 - Wiki home: [[Home]]
 - Versioning: [[Versioning]]
 - Release Notes: [[Release Notes]]
+- GPU Chapter #1: [[GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)|GPU Chapter 01: Capacity Guardrails (ChanWidth=1)]]

@@ -7,6 +7,10 @@ Legend (internal shorthand):
 - **Maturity:** M0 (captured) → M4 (production-stable)
 - **Evidence:** E0 (speculation) → E5 (widely replicated)
 
+Protocol anchors (read before proposing new scaling ideas):
+- [[Wiki-Policy---Wiki-Is-Canonical-(v1)|Wiki Policy (Wiki is canonical)]]
+- [[Scaling-Protocol---Resolution-Over-Reshuffling-(v1)|Scaling Protocol (Resolution over Reshuffling)]]
+
 ## Active / Near-horizon
 
 ### VRA-43 — Memory Stability via Deterministic Consistency + Noise Anneal
@@ -39,6 +43,8 @@ Key references:
 ### Swarm Scaling Invariants - Stable Routing + Sketch Bus Compression
 
 **Verdict:** CAPTURED (needs E1 probes).
+
+Protocol: [[Scaling-Protocol---Resolution-Over-Reshuffling-(v1)|Scaling Protocol (v1)]]
 
 **Keep (candidate probes):**
 - **Stable routing under growth:** membership changes should only move a small fraction

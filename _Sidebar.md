@@ -9,17 +9,18 @@
 - [[Release Notes]]
 - [[Versioning]]
 
-3) **How do I reproduce a run? (evidence-first)**
-- GPU objective + stability contract (v1):
-  https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/docs/gpu/objective_contract_v1.md
-- Golden Draft (tools + harnesses):
-  https://github.com/Kenessy/VRAXION/tree/main/Golden%20Draft
+3) **Protocols (how we operate + scale)**
+- [[Wiki-Policy---Wiki-Is-Canonical-(v1)|Wiki Policy (Wiki is canonical)]]
+- [[Scaling-Protocol---Resolution-Over-Reshuffling-(v1)|Scaling Protocol (Resolution over Reshuffling)]]
 
-4) **What are the active hypotheses?**
+4) **Active hypotheses (what we're testing next)**
 - [[Hypotheses]]
-- [[Research-Intake---VRA-43-Deep-Web-Research-2026-02-05|Research Intake - VRA-43 Deep Web Research (2026-02-05)]]
-- [[Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05|Research Intake - Swarm Scaling Deep Research (2026-02-05)]]
+- [[Research-Intake---VRA-43-Deep-Web-Research-2026-02-05|Research Intake - VRA-43 (2026-02-05)]]
+- [[Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05|Research Intake - Swarm Scaling (2026-02-05)]]
 - [[Research-Intake---Swarm-Bus-Postmortem-2026-02-05|Research Intake - Swarm/Bus Postmortem (2026-02-05)]]
+
+5) **GPU Chapter 1 (capacity guardrails, reproducibility, OD1 first)**
+- [[GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)|GPU Chapter 01 - Capacity Guardrails (ChanWidth=1)]]
 
 ## Public Surfaces
 

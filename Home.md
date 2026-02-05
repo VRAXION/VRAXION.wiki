@@ -11,6 +11,8 @@ A research + engineering track focused on **recurrent mechanisms**, **stability-
 - **Roadmap (public board):** https://github.com/users/Kenessy/projects/4
 - **Releases (public proof of shipped work):** https://github.com/Kenessy/VRAXION/releases
 - **Wiki index (all pages):** https://github.com/Kenessy/VRAXION/wiki/_pages
+- **Wiki policy (canonical docs):** [[Wiki-Policy---Wiki-Is-Canonical-(v1)|Wiki Policy (Wiki is canonical)]]
+- **Scaling protocol (canonical rules):** [[Scaling-Protocol---Resolution-Over-Reshuffling-(v1)|Scaling Protocol (Resolution over Reshuffling)]]
 - **Hypotheses (triage + probe status):** [[Hypotheses]]
 - **GPU Chapter #1 (capacity guardrails):** [[GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)|GPU Chapter 01: Capacity Guardrails (ChanWidth=1)]]
 - **License (PolyForm Noncommercial 1.0.0):** https://github.com/Kenessy/VRAXION/blob/main/LICENSE
@@ -24,7 +26,7 @@ VRAXION uses **MAJOR.MINOR.BUILD** as a cadence tracker:
 - **MAJOR** increments only for lifetime milestones.
 
 **Current tracker (from `VERSION.json`): 2.10.577**  
-https://github.com/Kenessy/VRAXION/blob/main/VERSION.json
+Implementation reference (optional): https://github.com/Kenessy/VRAXION/blob/main/VERSION.json
 
 ## Repo structure
 
@@ -35,6 +37,10 @@ This repository has two curated targets:
 
 If you want to *run or reproduce experiments*, start in **Golden Draft/** and follow the repo README:
 https://github.com/Kenessy/VRAXION/blob/main/README.md
+
+Wiki-first note:
+- The Wiki is intended to be self-contained for narrative/protocols/onboarding.
+- Repo docs are implementation artifacts (useful, but not required to understand VRAXION).
 
 ## Diagrams: SVG rendering note
 
@@ -91,14 +97,21 @@ For the current roadmap, see: https://github.com/users/Kenessy/projects/4
 
 If you want to evaluate VRAXION seriously (engineer/researcher lens), start here:
 
-**GPU Objective + Stability/Metrics Contract v1**  
+**GPU Objective + Stability/Metrics Contract v1 (mirrored summary)**  
+
+- Primary objective: `throughput_samples_per_s = (measure_steps * batch_size) / measure_wall_time_s`
+- Hard FAIL gates: OOM/CUDA errors, NaN/Inf, step-time explosion, heartbeat stall, VRAM guard.
+- Required artifacts: `run_cmd.txt`, `env.json`, `metrics.json`, `summary.md` (optional `metrics.csv`).
+
+See the canonical Chapter 1 page for the full mirrored rules:
+- [[GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)|GPU Chapter 01 - Capacity Guardrails (ChanWidth=1)]]
+
+<details>
+<summary>Implementation reference (optional): objective_contract_v1.md</summary>
+
 https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/docs/gpu/objective_contract_v1.md
 
-It defines:
-- the objective metric used for ranking,
-- stability fail-gates (OOM/NaN/stalls/step-time explosion),
-- required artifacts (`env.json`, `metrics.json`, `summary.md`, etc.),
-- minimum schemas for reproducibility.
+</details>
 
 ## How to engage
 

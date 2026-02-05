@@ -4,9 +4,13 @@ This page consolidates the current **GPU Chapter #1** engineering work: reproduc
 
 The theme is simple: **contracts before runs**, and **auditability before scale**.
 
+Policy anchor (canonical): [[Wiki-Policy---Wiki-Is-Canonical-(v1)|Wiki Policy (Wiki is canonical)]]
+
 ---
 
 ## At a glance
+
+This diagram is optional (visual aid). The rest of this page is self-contained.
 
 <p align="center">
   <img
@@ -16,11 +20,13 @@ The theme is simple: **contracts before runs**, and **auditability before scale*
   >
 </p>
 
-Open SVG: https://github.com/Kenessy/VRAXION/blob/main/docs/assets/gpu_ch1_pipeline.svg
+Open SVG (optional): https://github.com/Kenessy/VRAXION/blob/main/docs/assets/gpu_ch1_pipeline.svg
 
 ---
 
 ## Tracking surfaces (Cache → RAM → HDD)
+
+This diagram is optional (visual aid). The policy is described below.
 
 <p align="center">
   <img
@@ -30,7 +36,7 @@ Open SVG: https://github.com/Kenessy/VRAXION/blob/main/docs/assets/gpu_ch1_pipel
   >
 </p>
 
-Open SVG: https://github.com/Kenessy/VRAXION/blob/main/docs/assets/cache_ram_hdd.svg
+Open SVG (optional): https://github.com/Kenessy/VRAXION/blob/main/docs/assets/cache_ram_hdd.svg
 
 Policy notes:
 - Linear is the high-velocity workspace (tickets may be deleted manually when Done).
@@ -52,26 +58,106 @@ Policy notes:
 
 ---
 
-## Core artifacts (repo paths)
+## Core contracts (mirrored inline)
 
-### Docs
-- Env lock: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/docs/gpu/env_lock_v1.md
-- Objective contract: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/docs/gpu/objective_contract_v1.md
-- Workload schema: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/docs/gpu/workload_schema_v1.md
-- VRAM breakdown: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/docs/gpu/vram_breakdown_v1.md
+These are the minimum rules required to interpret any OD1 / ChanWidth=1 capacity runs.
 
-### Tools
-- Probe harness: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/tools/gpu_capacity_probe.py
-- Workload ID tool: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/tools/workload_id.py
+<details>
+<summary>Objective + stability contract (v1): what we optimize, what counts as FAIL</summary>
+
+Primary objective (rankable scalar):
+- `throughput_samples_per_s = (measure_steps * batch_size) / measure_wall_time_s`
+
+Derived (optional):
+- `throughput_tokens_per_s = throughput_samples_per_s * seq_len`
+
+Hard FAIL gates (any triggers FAIL):
+1) OOM / CUDA errors
+2) NaN/Inf in tracked metrics
+3) Step-time explosion: `p95_step_time_s > 2.5 * median_step_time_s`
+4) Heartbeat stall: no progress for `max(60s, 10 * median_step_time_s)` after warmup
+5) VRAM guard: `peak_vram_reserved_bytes > 0.92 * total_vram_bytes` (default ratio 0.92)
+
+Required artifacts per run:
+- `run_cmd.txt`, `env.json`, `metrics.json`, `summary.md` (and optional `metrics.csv` matching JSON keys)
+
+</details>
+
+<details>
+<summary>Environment lock (v1): run-surface decision + stall-risk checklist</summary>
+
+Run surface (v1 decision):
+- Windows native (WDDM)
+- Policy: changing run surface requires a new env_lock version + re-baseline.
+
+Stall-risk checklist (what to rule out before blaming "the model"):
+- WDDM/TDR: long kernels can hang/reset drivers. Mitigate by keeping per-step latency low.
+- VRAM oversubscription/paging: step times explode, machine feels frozen. Mitigate by respecting VRAM guard and reducing footprint.
+- Logging/sync traps: `.item()`, frequent prints, per-step synchronize can kill throughput and cause stalls.
+- Thermal/background contention: clocks drop; close heavy background apps.
+
+</details>
+
+<details>
+<summary>Workload schema (v1): why seq_len vs synth_len exists + workload_id</summary>
+
+Purpose:
+- Prevent silent knob drift across runs by defining strict AntSpec + ColonySpec inputs.
+
+Key distinction:
+- `synth_len` = actual synthetic input length generated (affects VRAM/compute).
+- `seq_len` = accounting length used for throughput tokens/sec (may differ intentionally).
+
+Stable `workload_id` (concept):
+- Canonicalize JSON (strict keys/types; drop notes/name)
+- Serialize with sorted keys + ASCII
+- Hash (SHA-256) and prefix (e.g. `wl_v1_<12 hex>`)
+
+</details>
+
+<details>
+<summary>VRAM breakdown (v1): dominant term + what knobs matter</summary>
+
+Dominant empirical dynamic term (OD1 / out_dim=1):
+- `ring_buf_bytes = B * synth_len * ring_len * slot_dim * bytes_per_elem(precision)`
+
+Measurement semantics:
+- `allocated` is cleaner for fitting slopes; `reserved` is the guardrail metric.
+- `overhead = reserved - allocated` captures allocator caching/fragmentation.
+
+Dominant knobs (largest impact first):
+1) `batch_size`
+2) `synth_len`
+3) `ring_len`
+4) `slot_dim`
+5) `precision` bytes/elem
+
+WDDM caveat:
+- paging/overcommit can create long stalls and make datapoints unsuitable for fitting.
+
+</details>
+
+<details>
+<summary>Implementation references (optional evidence links)</summary>
+
+Repo docs (implementation artifacts; not required to read this page):
+- env_lock_v1: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/docs/gpu/env_lock_v1.md
+- objective_contract_v1: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/docs/gpu/objective_contract_v1.md
+- workload_schema_v1: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/docs/gpu/workload_schema_v1.md
+- vram_breakdown_v1: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/docs/gpu/vram_breakdown_v1.md
+
+Repo tools:
+- probe harness: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/tools/gpu_capacity_probe.py
+- workload_id: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/tools/workload_id.py
+
+</details>
 
 ---
 
-## Quick commands (from repo root)
+## Quick commands (from repo root, safe)
 
 - Compute an OD1 workload ID:
   - `cd "Golden Draft" && python tools/workload_id.py workloads/od1_real_v1.json --json`
-- See probe contract reference:
-  - `cd "Golden Draft" && python tools/gpu_capacity_probe_stub.py --help`
 - Run a single probe (example):
   - `python "Golden Draft/tools/gpu_capacity_probe.py" --help`
 

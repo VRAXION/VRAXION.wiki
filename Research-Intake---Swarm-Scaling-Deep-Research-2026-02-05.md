@@ -4,15 +4,21 @@ This page is a condensed, decision-oriented intake of an incoming deep research 
 about scaling VRAXION from a "choir" of experts into a "swarm" that can grow/shrink
 without role reshuffles, and can communicate cheaply without excluding most nodes.
 
-## Inputs / Integrity
+Policy/protocol anchors:
+- [[Wiki-Policy---Wiki-Is-Canonical-(v1)|Wiki Policy (Wiki is canonical)]]
+- [[Scaling-Protocol---Resolution-Over-Reshuffling-(v1)|Scaling Protocol (Resolution over Reshuffling)]]
+
+<details>
+<summary>Inputs / Integrity (optional evidence)</summary>
 
 - Incoming report file: `deep-research-report (5).md`
   - Source sha256: `CEC62AC1C40AD59D33B3C2B429B5C2D5D13AA0D569489B79562F1A4950609956`
-- Repo import (verbatim + metadata header): `Golden Draft/docs/research/deep_research_swarm_scaling_2026-02-05.md`
+- Repo archival import (verbatim + metadata header):
   - PR: https://github.com/Kenessy/VRAXION/pull/28
 
-Note: the imported report preserves its original citation markers verbatim; some
-markers may not be portable outside the agent/tooling context.
+Note: some citation markers in the original report were tool-specific and are not portable.
+
+</details>
 
 ## Executive Summary (What Survives Triage)
 
@@ -21,16 +27,26 @@ markers may not be portable outside the agent/tooling context.
 VRAXION already contains key ingredients for "swarm scaling":
 
 - **Stable routing keyspace via ring addresses** and a decoupling layer:
-  - `AbsoluteHallway` defines `router_map` as an explicit "address -> expert" mapping.
-  - Link: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Code/vraxion/instnct/absolute_hallway.py
+  - `router_map` is an explicit "address -> expert" mapping (anchor semantics under growth).
 - **Participation telemetry** (entropy / max-share / active experts) that can act as
   an operational definition of "minimum influence".
 - **Offline growth/shrink primitives** that preserve identity invariants:
-  - Mitosis (expert split): https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/vraxion_mitosis_split.py
-  - Prune/merge (highest-id-only): https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/tools/vraxion_prune_merge.py
-  - Modularize checkpoint (meta + lifecycle): https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/tools/modularize_checkpoint.py
+  - mitosis split (clone capacity locally),
+  - prune/merge (shrink with stable IDs),
+  - modularize checkpoint (metadata + lifecycle).
 - **Fast/slow governor mechanism** (Schmitt-trigger style) already exists:
-  - `BrainstemMixer`: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Code/vraxion/brainstem.py
+  - fast/slow governor (hysteresis) can be used as a controller constant.
+
+<details>
+<summary>Implementation references (optional evidence links)</summary>
+
+- `router_map` definition (AbsoluteHallway): https://github.com/Kenessy/VRAXION/blob/main/Golden%20Code/vraxion/instnct/absolute_hallway.py
+- Mitosis split tool: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/vraxion_mitosis_split.py
+- Prune/merge tool: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/tools/vraxion_prune_merge.py
+- Modularize checkpoint tool: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/tools/modularize_checkpoint.py
+- Brainstem/governor: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Code/vraxion/brainstem.py
+
+</details>
 
 So the gap is not "invent everything", it is: **define invariants + communication
 protocols that remain stable as the swarm grows**.
@@ -100,10 +116,15 @@ Prototype status:
 
 ## Prior Art (External)
 
+- Consistent hashing (original caching motivation): https://dl.acm.org/doi/10.1145/258533.258660
 - Chord (consistent hashing in DHTs): https://pdos.csail.mit.edu/papers/chord:sigcomm01/chord_sigcomm.pdf
-- Rendezvous (HRW) hashing (overview): https://en.wikipedia.org/wiki/Rendezvous_hashing
+- Rendezvous / HRW hashing (authoritative landing page): https://www.microsoft.com/en-us/research/publication/using-name-based-mappings-increase-hit-rates/
+- Jump consistent hash (fast membership mapping): https://arxiv.org/abs/1406.2294
+- CRUSH (hierarchical placement, optional inspiration): https://ceph.io/assets/pdfs/weil-crush-sc06.pdf
 - Deep Sets (permutation-invariant set functions): https://arxiv.org/abs/1703.06114
 - CommNet (multi-agent communication via shared vector): https://arxiv.org/abs/1605.07736
+- Count-Min sketch (fixed-width sketching): https://dimacs.rutgers.edu/~graham/pubs/html/CormodeMuthukrishnan04CMJalg.html
+- Feature hashing (hashing trick): https://arxiv.org/abs/0902.2206
 
 ## Related
 

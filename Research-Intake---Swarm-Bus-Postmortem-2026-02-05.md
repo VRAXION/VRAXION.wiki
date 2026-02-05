@@ -3,13 +3,20 @@
 This page ingests a postmortem/synthesis memo that distilled the SWARM + hash/sketch-bus
 brainstorming into a small set of invariants and kill-fast probe ideas.
 
-## Inputs / Integrity
+Policy/protocol anchors:
+- [[Wiki-Policy---Wiki-Is-Canonical-(v1)|Wiki Policy (Wiki is canonical)]]
+- [[Scaling-Protocol---Resolution-Over-Reshuffling-(v1)|Scaling Protocol (Resolution over Reshuffling)]]
 
-- Source file: `S:\AGENT B FOLDER FOR INCOMING DATA\deep-research-report (6).md`
+<details>
+<summary>Inputs / Integrity (optional evidence)</summary>
+
+- Source file: `deep-research-report (6).md`
 - Source sha256: `257426DADD2B4AD6424FEF4B80C6C86CBAE0D6C39C7CCB3D9EEC5E20F2E995C4`
 - Repo archival import (verbatim + metadata):
   - `Golden Draft/docs/research/deep_research_swarm_bus_postmortem_2026-02-05.md`
   - PR: https://github.com/Kenessy/VRAXION/pull/29
+
+</details>
 
 ## What's the idea? (plain English)
 
@@ -59,8 +66,13 @@ Prototype status:
 
 ## Links / Prior Art
 
+- Consistent hashing (original caching motivation): https://dl.acm.org/doi/10.1145/258533.258660
 - Chord (consistent hashing in DHTs): https://pdos.csail.mit.edu/papers/chord:sigcomm01/chord_sigcomm.pdf
-- Rendezvous (HRW) hashing: https://en.wikipedia.org/wiki/Rendezvous_hashing
+- Rendezvous / HRW hashing (authoritative landing page): https://www.microsoft.com/en-us/research/publication/using-name-based-mappings-increase-hit-rates/
+- Jump consistent hash: https://arxiv.org/abs/1406.2294
+- CRUSH (hierarchical placement, optional inspiration): https://ceph.io/assets/pdfs/weil-crush-sc06.pdf
+- Count-Min sketch: https://dimacs.rutgers.edu/~graham/pubs/html/CormodeMuthukrishnan04CMJalg.html
+- Feature hashing: https://arxiv.org/abs/0902.2206
 - Deep Sets (perm-invariant set functions): https://arxiv.org/abs/1703.06114
 
 Related intake:

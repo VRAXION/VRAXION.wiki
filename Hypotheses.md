@@ -25,7 +25,8 @@ Legend (internal shorthand):
 **Next actions:** define + run two kill-fast A/B probes (E1), then promote only on
 replicated wins (E2+).
 
-Research intake: [[Research Intake - VRA 43 Deep Web Research 2026 02 05]]
+Research intake:
+[[Research-Intake---VRA-43-Deep-Web-Research-2026-02-05|Research Intake - VRA-43 Deep Web Research (2026-02-05)]]
 
 Key references:
 - RiemannInfer (Scientific Reports, 2026-01-29): https://www.nature.com/articles/s41598-026-37328-x
@@ -34,4 +35,3 @@ Key references:
 - Virtual Adversarial Training (VAT): https://arxiv.org/abs/1507.00677
 - Gradient noise: https://arxiv.org/abs/1511.06807
 - Dropout: https://jmlr.org/papers/v15/srivastava14a.html
-

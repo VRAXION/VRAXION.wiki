@@ -8,8 +8,8 @@ Legend (internal shorthand):
 - **Evidence:** E0 (speculation) → E5 (widely replicated)
 
 Protocol anchors (read before proposing new scaling ideas):
-- [[Wiki-Policy---Wiki-Is-Canonical-(v1)|Wiki Policy (Wiki is canonical)]]
-- [[Scaling-Protocol---Resolution-Over-Reshuffling-(v1)|Scaling Protocol (Resolution over Reshuffling)]]
+- [Wiki Policy (Wiki is canonical)](Wiki-Policy---Wiki-Is-Canonical-(v1))
+- [Scaling Protocol (Resolution over Reshuffling)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 
 ## Active / Near-horizon
 
@@ -30,7 +30,7 @@ Protocol anchors (read before proposing new scaling ideas):
 replicated wins (E2+).
 
 Research intake:
-[[Research-Intake---VRA-43-Deep-Web-Research-2026-02-05|Research Intake - VRA-43 Deep Web Research (2026-02-05)]]
+[Research Intake - VRA-43 Deep Web Research (2026-02-05)](Research-Intake---VRA-43-Deep-Web-Research-2026-02-05)
 
 Key references:
 - RiemannInfer (Scientific Reports, 2026-01-29): https://www.nature.com/articles/s41598-026-37328-x
@@ -44,7 +44,7 @@ Key references:
 
 **Verdict:** CAPTURED (needs E1 probes).
 
-Protocol: [[Scaling-Protocol---Resolution-Over-Reshuffling-(v1)|Scaling Protocol (v1)]]
+Protocol: [Scaling Protocol (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 
 **Keep (candidate probes):**
 - **Stable routing under growth:** membership changes should only move a small fraction
@@ -55,10 +55,10 @@ Protocol: [[Scaling-Protocol---Resolution-Over-Reshuffling-(v1)|Scaling Protocol
   a deterministic subset for 2-3 refinement levels.
 
 Research intake:
-[[Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05|Research Intake - Swarm Scaling Deep Research (2026-02-05)]]
+[Research Intake - Swarm Scaling Deep Research (2026-02-05)](Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05)
 
 Related intake:
-[[Research-Intake---Swarm-Bus-Postmortem-2026-02-05|Research Intake - Swarm/Bus Postmortem (2026-02-05)]]
+[Research Intake - Swarm/Bus Postmortem (2026-02-05)](Research-Intake---Swarm-Bus-Postmortem-2026-02-05)
 
 Clarifications:
 - Phi is a reasonable controller constant (hysteresis / anti-resonance), but not an addressing law.

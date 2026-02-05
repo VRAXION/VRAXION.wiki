@@ -4,8 +4,8 @@ This page ingests a postmortem/synthesis memo that distilled the SWARM + hash/sk
 brainstorming into a small set of invariants and kill-fast probe ideas.
 
 Policy/protocol anchors:
-- [[Wiki-Policy---Wiki-Is-Canonical-(v1)|Wiki Policy (Wiki is canonical)]]
-- [[Scaling-Protocol---Resolution-Over-Reshuffling-(v1)|Scaling Protocol (Resolution over Reshuffling)]]
+- [Wiki Policy (Wiki is canonical)](Wiki-Policy---Wiki-Is-Canonical-(v1))
+- [Scaling Protocol (Resolution over Reshuffling)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 
 <details>
 <summary>Inputs / Integrity (optional evidence)</summary>
@@ -76,4 +76,4 @@ Prototype status:
 - Deep Sets (perm-invariant set functions): https://arxiv.org/abs/1703.06114
 
 Related intake:
-- [[Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05|Research Intake - Swarm Scaling Deep Research (2026-02-05)]]
+- [Research Intake - Swarm Scaling Deep Research (2026-02-05)](Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05)

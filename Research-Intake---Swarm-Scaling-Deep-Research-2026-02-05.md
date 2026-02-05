@@ -5,8 +5,8 @@ about scaling VRAXION from a "choir" of experts into a "swarm" that can grow/shr
 without role reshuffles, and can communicate cheaply without excluding most nodes.
 
 Policy/protocol anchors:
-- [[Wiki-Policy---Wiki-Is-Canonical-(v1)|Wiki Policy (Wiki is canonical)]]
-- [[Scaling-Protocol---Resolution-Over-Reshuffling-(v1)|Scaling Protocol (Resolution over Reshuffling)]]
+- [Wiki Policy (Wiki is canonical)](Wiki-Policy---Wiki-Is-Canonical-(v1))
+- [Scaling Protocol (Resolution over Reshuffling)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 
 <details>
 <summary>Inputs / Integrity (optional evidence)</summary>
@@ -128,4 +128,4 @@ Prototype status:
 
 ## Related
 
-- [[Research-Intake---Swarm-Bus-Postmortem-2026-02-05|Research Intake - Swarm/Bus Postmortem (2026-02-05)]]
+- [Research Intake - Swarm/Bus Postmortem (2026-02-05)](Research-Intake---Swarm-Bus-Postmortem-2026-02-05)

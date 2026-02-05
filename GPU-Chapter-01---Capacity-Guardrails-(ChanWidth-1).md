@@ -4,7 +4,7 @@ This page consolidates the current **GPU Chapter #1** engineering work: reproduc
 
 The theme is simple: **contracts before runs**, and **auditability before scale**.
 
-Policy anchor (canonical): [[Wiki-Policy---Wiki-Is-Canonical-(v1)|Wiki Policy (Wiki is canonical)]]
+Policy anchor (canonical): [Wiki Policy (Wiki is canonical)](Wiki-Policy---Wiki-Is-Canonical-(v1))
 
 ---
 

@@ -19,7 +19,7 @@ Curated work bundles are tracked as "Public Update" issues:
     - https://github.com/Kenessy/VRAXION/pull/16  (probe harness)
     - https://github.com/Kenessy/VRAXION/pull/20  (nightmode supervisor watchdog)
     - https://github.com/Kenessy/VRAXION/pull/21  (VRAM budget breakdown doc)
-  - Engineering notes: [[GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)|GPU Chapter 01: Capacity Guardrails (ChanWidth=1)]]
+  - Engineering notes: [GPU Chapter 01: Capacity Guardrails (ChanWidth=1)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1))
 
 - Cadence anchor (pre-release):
   - https://github.com/Kenessy/VRAXION/releases/tag/v2.10.576

@@ -11,10 +11,10 @@ A research + engineering track focused on **recurrent mechanisms**, **stability-
 - **Roadmap (public board):** https://github.com/users/Kenessy/projects/4
 - **Releases (public proof of shipped work):** https://github.com/Kenessy/VRAXION/releases
 - **Wiki index (all pages):** https://github.com/Kenessy/VRAXION/wiki/_pages
-- **Wiki policy (canonical docs):** [[Wiki-Policy---Wiki-Is-Canonical-(v1)|Wiki Policy (Wiki is canonical)]]
-- **Scaling protocol (canonical rules):** [[Scaling-Protocol---Resolution-Over-Reshuffling-(v1)|Scaling Protocol (Resolution over Reshuffling)]]
+- **Wiki policy (canonical docs):** [Wiki Policy (Wiki is canonical)](Wiki-Policy---Wiki-Is-Canonical-(v1))
+- **Scaling protocol (canonical rules):** [Scaling Protocol (Resolution over Reshuffling)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 - **Hypotheses (triage + probe status):** [[Hypotheses]]
-- **GPU Chapter #1 (capacity guardrails):** [[GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)|GPU Chapter 01: Capacity Guardrails (ChanWidth=1)]]
+- **GPU Chapter #1 (capacity guardrails):** [GPU Chapter 01: Capacity Guardrails (ChanWidth=1)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1))
 - **License (PolyForm Noncommercial 1.0.0):** https://github.com/Kenessy/VRAXION/blob/main/LICENSE
 
 ## Project status and version cadence
@@ -104,7 +104,7 @@ If you want to evaluate VRAXION seriously (engineer/researcher lens), start here
 - Required artifacts: `run_cmd.txt`, `env.json`, `metrics.json`, `summary.md` (optional `metrics.csv`).
 
 See the canonical Chapter 1 page for the full mirrored rules:
-- [[GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)|GPU Chapter 01 - Capacity Guardrails (ChanWidth=1)]]
+- [GPU Chapter 01 - Capacity Guardrails (ChanWidth=1)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1))
 
 <details>
 <summary>Implementation reference (optional): objective_contract_v1.md</summary>

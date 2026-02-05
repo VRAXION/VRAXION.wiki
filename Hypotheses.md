@@ -35,3 +35,23 @@ Key references:
 - Virtual Adversarial Training (VAT): https://arxiv.org/abs/1507.00677
 - Gradient noise: https://arxiv.org/abs/1511.06807
 - Dropout: https://jmlr.org/papers/v15/srivastava14a.html
+
+### Swarm Scaling Invariants - Stable Routing + Sketch Bus Compression
+
+**Verdict:** CAPTURED (needs E1 probes).
+
+**Keep (candidate probes):**
+- **Stable routing under growth:** membership changes should only move a small fraction
+  of routing keys (consistent hashing / HRW-style invariance).
+- **Sketch bus compression:** allow "most nodes participate" cheaply by hashing node
+  messages into a fixed-size bus; tune bucket count to trade off interference vs cost.
+- **Multi-resolution / recursive hashing ("zoom")**: build a base sketch, then resketch
+  a deterministic subset for 2-3 refinement levels.
+
+Research intake:
+[[Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05|Research Intake - Swarm Scaling Deep Research (2026-02-05)]]
+
+Key references:
+- Chord (consistent hashing): https://pdos.csail.mit.edu/papers/chord:sigcomm01/chord_sigcomm.pdf
+- Rendezvous (HRW) hashing: https://en.wikipedia.org/wiki/Rendezvous_hashing
+- Deep Sets (perm-invariant global summaries): https://arxiv.org/abs/1703.06114

@@ -175,3 +175,31 @@ The next steps in the Chapter #1 pipeline are:
 Public bundle tracker:
 - Public Update 2.11: https://github.com/Kenessy/VRAXION/issues/8
 
+---
+
+## VRA-35 pass-2 verification
+
+<details>
+<summary>Strict portability hardening results (2026-02-06)</summary>
+
+- Hardening PR: https://github.com/VRAXION/VRAXION/pull/37
+- Merge commit: `bad4333bf2d4d2bab1abee3e81a293e6d739394a`
+- Scope: strict runtime VRAM requirement in batch picker + explicit mismatch override warnings.
+- Probe harness unchanged: `Golden Draft/tools/gpu_capacity_probe.py` (no edits in PR #37).
+
+Verification commands:
+- `python -m unittest discover -s "Golden Draft/tests" -v`
+- `python -m compileall "Golden Code" "Golden Draft"`
+- `python "Golden Draft/tools/gpu_capacity_pick_batch.py" --ant "Golden Draft/workloads/od1_real_v1.json" --colony "Golden Draft/workloads/od1_real_v1.json" --model "Golden Draft/tools/capacity_model_v1.json"`
+- `python "Golden Draft/tools/gpu_capacity_pick_batch.py" --ant "Golden Draft/workloads/od1_real_v1.json" --colony "Golden Draft/workloads/od1_real_v1.json" --model "Golden Draft/tools/capacity_model_v1.json" --total-vram-bytes 17170956288`
+- `python "Golden Draft/tools/gpu_capacity_pick_batch.py" --ant "Golden Draft/workloads/od1_real_v1.json" --colony "Golden Draft/workloads/od1_real_v1.json" --model "Golden Draft/tools/capacity_model_v1.json" --total-vram-bytes 1000000`
+- `python "Golden Draft/tools/gpu_capacity_pick_batch.py" --ant "Golden Draft/workloads/od1_real_v1.json" --colony "Golden Draft/workloads/od1_real_v1.json" --model "Golden Draft/tools/capacity_model_v1.json" --total-vram-bytes 1000000 --allow-gpu-mismatch`
+
+Observed behavior:
+- Missing runtime VRAM: fails fast with explicit error.
+- Runtime mismatch without override: fails fast.
+- Runtime mismatch with `--allow-gpu-mismatch`: proceeds and prints warnings.
+- Full test suite: 136 tests passing after merge.
+
+</details>
+

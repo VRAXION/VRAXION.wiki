@@ -27,7 +27,7 @@
 - Pages: https://vraxion.github.io/VRAXION/
 - Repo: https://github.com/VRAXION/VRAXION
 - Wiki index: https://github.com/VRAXION/VRAXION/wiki/_pages
-- Roadmap (Project): https://github.com/users/Kenessy/projects/4
+- Roadmap (Project): https://github.com/orgs/VRAXION/projects/4
 - Public Update issues: https://github.com/VRAXION/VRAXION/issues?q=label%3Apublic-update
 - Releases: https://github.com/VRAXION/VRAXION/releases
 

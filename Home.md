@@ -248,7 +248,7 @@ Note:
 - Pages (landing): https://vraxion.github.io/VRAXION/
 - Repo: https://github.com/VRAXION/VRAXION
 - Wiki index (all pages): https://github.com/VRAXION/VRAXION/wiki/_pages
-- Roadmap (board): https://github.com/users/Kenessy/projects/4
+- Roadmap (board): https://github.com/orgs/VRAXION/projects/4
 - Releases: https://github.com/VRAXION/VRAXION/releases
 - Issues: https://github.com/VRAXION/VRAXION/issues
 - Discussions: https://github.com/VRAXION/VRAXION/discussions

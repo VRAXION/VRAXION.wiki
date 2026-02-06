@@ -2,6 +2,8 @@
 
 ![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![POLICY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/policy.svg) ![PROTOCOL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/protocol.svg)
 
+**Stage:** Theory
+
 This page is a **written rule** for all agents/contributors working on VRAXION.
 
 ## Canonical Rule (Non-Negotiable)
@@ -43,6 +45,38 @@ This content is optional to read on first pass.
 Enforcement:
 - Home contains the sentinel `HOME_LOCKED_V2`.
 - CI enforces the sentinel + required headings to prevent accidental drift.
+
+## Consolidation Line (Theory → Workbench → Hypotheses)
+
+VRAXION maintains a 3-stage consolidation pipeline so the wiki can grow without becoming a status feed.
+
+Definitions:
+- **Theory:** consolidated, evergreen doctrine (self-contained; rarely edited).
+- **Workbench:** mid-ground consolidation (drafts being promoted into theory; explicit open questions + next actions).
+- **Hypotheses:** wild ideas + intakes (non-evidence by default; tagged with M/E).
+
+Rules:
+- Theory pages MUST avoid “current/active/latest” phrasing, dates-as-truth, and TODO blocks in the main flow.
+- Workbench pages MUST include “Open questions” and “Next actions” (and link to Roadmap/Issues for execution).
+- Hypotheses pages MUST include an epistemic boundary and should use M/E tagging where useful.
+
+Promotion rule (how something becomes Theory):
+- It must be self-contained (readable without repo links).
+- It must define key terms (or link to [[Chapter 12 - Glossary]]).
+- It must state its evidence posture (objective + gates + artifacts), even if it delegates to a baseline.
+- It must address common confusions/failure modes.
+
+Status/progress belongs in:
+- [[Chapter 11 - Roadmap]]
+- [[Release Notes]]
+- [[Hypotheses]]
+
+Canonical map:
+- [[Wiki Consolidation - Theory Workbench Hypotheses (v1)]]
+
+Optional internal shorthand (avoid bureaucracy):
+- **Maturity:** M0 (captured) → M4 (production-stable)
+- **Evidence:** E0 (speculation) → E5 (widely replicated)
 
 ## Agent Update Rule (Workflow)
 

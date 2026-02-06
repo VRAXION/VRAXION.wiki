@@ -1,0 +1,46 @@
+# Workbench - Consolidation Queue (v1)
+
+![DRAFT](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/draft.svg) ![NOTE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/note.svg) ![STATUS](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/status.svg)
+
+**Stage:** Workbench
+
+This page is the mid-ground: items under consolidation into Theory. The wiki is not the ticket system, so detailed work lives in Roadmap/Issues; this page stays short and points to the right surfaces.
+
+## What survives triage
+
+The workbench holds:
+- drafts being promoted into stable doctrine (Theory),
+- missing doctrine tiles identified by the Roadmap gap analysis,
+- “needs verification” items that require artifacts before promotion.
+
+Canonical stage system:
+- [[Wiki Consolidation - Theory Workbench Hypotheses (v1)]]
+
+## Open questions
+
+- Which hypotheses/intakes have enough structure to become a Workbench page (test plan + artifacts)?
+- Which Theory pages need a “double-explained” pass (common confusions + failure signatures)?
+- Which evidence contracts need to be mirrored inline (to keep the wiki self-contained)?
+
+## Next actions (links to Issues/Project)
+
+Authoritative tracking surfaces:
+- Roadmap (board): https://github.com/orgs/VRAXION/projects/4
+- Issues: https://github.com/VRAXION/VRAXION/issues
+- Public Update issues: https://github.com/VRAXION/VRAXION/issues?q=label%3Apublic-update
+
+Recommended workflow:
+1) Open an issue or Roadmap card for the consolidation item.
+2) Implement/verify with artifacts (as required by the relevant contract).
+3) Promote content into Theory and leave provenance behind.
+
+## Promotion checklist (to become Theory)
+
+A Workbench page is ready to promote into Theory when it has:
+
+- A clear TLDR + definitions
+- A measurement/evidence posture (objective + gates + artifacts)
+- A failure/diagnostic section
+- No TODO blocks in the main flow
+- External links only as optional evidence (prefer collapsed)
+

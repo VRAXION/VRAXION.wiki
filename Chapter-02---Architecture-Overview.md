@@ -2,6 +2,8 @@
 
 ![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![SPEC](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/spec.svg) ![RESEARCH](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/research.svg) ![ENGINEERING](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/engineering.svg)
 
+**Stage:** Theory
+
 This page is a stable **architecture overview**. It defines the core objects, the hard laws, and the lifecycle posture VRAXION is built around.
 
 ## TLDR (what VRAXION is)
@@ -123,4 +125,3 @@ In VRAXION terms:
 - [[Chapter 03 - Static Keyspace and router_map]] (how stable semantics are anchored)
 - [[Chapter 09 - Evaluation (Measurement Doctrine)]] (how to measure scaling without confounds)
 - [[Chapter 12 - Glossary]] (quick definitions and cross-links)
-

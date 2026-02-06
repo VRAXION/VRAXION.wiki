@@ -2,6 +2,8 @@
 
 ![LEGACY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/legacy.svg) ![DEPRECATED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/deprecated.svg)
 
+**Stage:** Theory
+
 This chapter is the pressure-release valve for the Wiki: it preserves historical experiments, deprecated terminology, and superseded protocols **without** letting them pollute the canonical narrative.
 
 The goal is not to “hide” old work — it is to keep the active surface clean and decision-complete.

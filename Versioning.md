@@ -1,5 +1,9 @@
 # Versioning
 
+![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![GUIDE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/guide.svg) ![NOTE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/note.svg)
+
+**Stage:** Theory
+
 VRAXION uses a three-part version: `MAJOR.MINOR.BUILD`.
 
 Source of truth (repo root):

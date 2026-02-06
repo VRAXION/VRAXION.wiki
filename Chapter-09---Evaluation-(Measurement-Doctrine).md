@@ -2,6 +2,8 @@
 
 ![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![PROTOCOL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/protocol.svg) ![EVIDENCE REQUIRED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/evidence_required.svg) ![TELEMETRY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/telemetry.svg) ![FAIL GATES](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/fail_gates.svg)
 
+**Stage:** Theory
+
 This page defines measurement doctrine so “bigger” doesn’t become “confounded”.
 
 ## Non-optional: pick a budget mode
@@ -65,4 +67,3 @@ For any other evaluation, the same pattern applies:
 before running.
 
 </details>
-

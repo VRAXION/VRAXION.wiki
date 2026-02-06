@@ -2,6 +2,8 @@
 
 ![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![PROTOCOL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/protocol.svg) ![SCALING](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/scaling.svg)
 
+**Stage:** Theory
+
 This page codifies a **normative protocol** for how VRAXION should scale and how agents should recover state deterministically.
 
 **Style rule:** Use MUST/SHOULD/MUST NOT. Avoid "story" summaries when a pointer/artifact can be queried.

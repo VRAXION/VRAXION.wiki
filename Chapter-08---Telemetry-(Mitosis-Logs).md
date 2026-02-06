@@ -1,5 +1,9 @@
 # Chapter 08 - Telemetry (Mitosis Logs)
 
+![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![TELEMETRY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/telemetry.svg) ![EVIDENCE REQUIRED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/evidence_required.svg)
+
+**Stage:** Theory
+
 Telemetry is how VRAXION turns “it worked” into **evidence**. A run is only meaningful if it leaves behind artifacts that let others reproduce it, audit it, and diagnose failures.
 
 This page is a narrative anchor. Concrete “what counts as PASS/FAIL” gates live in the GPU Chapter pages.
@@ -39,9 +43,8 @@ These mirror the canonical contract in:
 
 ---
 
-## TODO (near-horizon upgrades)
+## Next (if proposing upgrades)
 
-- Define a stable “RunDB” schema shared by all tools (single format, same keys).
-- Add an artifact signature (hash of cmd + env + workload) to prevent silent drift.
-- Provide a one-command “render report” output (human-readable + machine-parseable).
-
+If you have a telemetry upgrade idea, capture it in the workbench and track execution via Roadmap/Issues:
+- [[Workbench - Consolidation Queue (v1)]]
+- [[Chapter 11 - Roadmap]]

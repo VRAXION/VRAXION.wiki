@@ -2,6 +2,8 @@
 
 ![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![SPEC](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/spec.svg) ![SCALING](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/scaling.svg) ![EVIDENCE REQUIRED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/evidence_required.svg)
 
+**Stage:** Theory
+
 This page consolidates VRAXION’s **stable semantics doctrine**: the coordinate system is discrete, the mapping is explicit, and growth/shrink is checkpoint-time only (v0/v1).
 
 ## Repo-truth: static keyspace
@@ -129,4 +131,3 @@ Canonical VRAXION protocol:
 - [Scaling Protocol (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 
 </details>
-

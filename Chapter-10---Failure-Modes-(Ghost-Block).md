@@ -1,5 +1,9 @@
 # Chapter 10 - Failure Modes (Ghost Block)
 
+![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![FAIL GATES](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/fail_gates.svg) ![TELEMETRY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/telemetry.svg)
+
+**Stage:** Theory
+
 This page collects failure signatures that invalidate a run and the minimum response discipline: **capture artifacts, label the failure, and only then iterate.**
 
 “Ghost Block” is shorthand for the class of failures where a run *looks* like it is still alive (or silently stopped) but is no longer producing valid progress.
@@ -48,9 +52,7 @@ Canonical definition (v1) is mirrored in:
 
 ---
 
-## TODO (what belongs here over time)
+## Next (if expanding the taxonomy)
 
-- A compact “failure taxonomy” table with signatures + mitigations.
-- A standard “triage checklist” used before escalating a failure to a deeper hypothesis.
-- Links to known root-cause writeups (postmortems) when they exist.
-
+If you want to add a compact taxonomy table or a standard triage checklist, track it via the workbench:
+- [[Workbench - Consolidation Queue (v1)]]

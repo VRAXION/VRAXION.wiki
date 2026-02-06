@@ -2,6 +2,8 @@
 
 ![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![GUIDE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/guide.svg) ![NOTE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/note.svg)
 
+**Stage:** Theory
+
 Short definitions for terms used across the wiki. Each definition points to the canonical page where the term is used.
 
 ## Terms (alphabetical)
@@ -65,4 +67,3 @@ How much and how unevenly workload hits the address space (hot arcs, collisions,
 
 **Utilization ceiling**  
 Even if `N << L`, scaling `N` fails if routing collapses to a small subset (imbalance). See [[Chapter 03 - Static Keyspace and router_map]].
-

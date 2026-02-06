@@ -2,6 +2,8 @@
 
 ![RESEARCH](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/research.svg) ![NOTE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/note.svg) ![DRAFT](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/draft.svg)
 
+**Stage:** Hypotheses
+
 This page is a condensed, decision-oriented intake of an incoming deep research report
 about scaling VRAXION from a "choir" of experts into a "swarm" that can grow/shrink
 without role reshuffles, and can communicate cheaply without excluding most nodes.

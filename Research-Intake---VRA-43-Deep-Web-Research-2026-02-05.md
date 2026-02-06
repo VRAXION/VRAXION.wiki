@@ -2,6 +2,8 @@
 
 ![RESEARCH](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/research.svg) ![NOTE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/note.svg) ![DRAFT](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/draft.svg)
 
+**Stage:** Hypotheses
+
 This page is a cleaned intake of an internal deep web research report for
 **VRA-43 (Memory Stability)**.
 

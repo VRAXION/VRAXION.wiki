@@ -1,29 +1,26 @@
-## Start Here
+## Theory (consolidated)
 
 - [[Home]]
 - [[Chapter 01 - Vision and Scope]]
-
-## Core chapters (stable doctrine)
-
 - [[Chapter 02 - Architecture Overview]]
 - [[Chapter 03 - Static Keyspace and router_map]]
-- [[Chapter 09 - Evaluation (Measurement Doctrine)]]
-- [[Chapter 12 - Glossary]]
-
-## Protocols (how we operate + scale)
-
-- [Wiki Policy (Wiki is canonical)](Wiki-Policy---Wiki-Is-Canonical-(v1))
-- [Scaling Protocol (Resolution over Reshuffling)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
-- [[Versioning]]
-- [[Provenance - Citation - Zenodo and IP SOP (v1)]]
-
-## Engineering (reproduce + guardrails)
-
+- [Scaling Protocol (Resolution over Reshuffling) (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 - [GPU Chapter 01 - Capacity Guardrails (ChanWidth=1)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1))
 - [[Chapter 08 - Telemetry (Mitosis Logs)]]
+- [[Chapter 09 - Evaluation (Measurement Doctrine)]]
 - [[Chapter 10 - Failure Modes (Ghost Block)]]
+- [[Chapter 12 - Glossary]]
+- [[Versioning]]
+- [[Provenance - Citation - Zenodo and IP SOP (v1)]]
+- [Wiki Policy (Wiki is canonical)](Wiki-Policy---Wiki-Is-Canonical-(v1))
+- [[Chapter 13 - Legacy Vault]]
 
-## Research (what we’re testing next)
+## Workbench (consolidating)
+
+- [[Workbench - Consolidation Queue (v1)]]
+- [[Wiki Templates - Theory Workbench Hypotheses (v1)]]
+
+## Hypotheses (wild)
 
 - [[Hypotheses]]
 - [Research Intake - VRA-43 (2026-02-05)](Research-Intake---VRA-43-Deep-Web-Research-2026-02-05)
@@ -35,9 +32,9 @@
 - [[Chapter 11 - Roadmap]]
 - [[Release Notes]]
 
-## Meta
+## Consolidation map
 
-- [[Chapter 13 - Legacy Vault]]
+- [[Wiki Consolidation - Theory Workbench Hypotheses (v1)]]
 
 ## Public Surfaces
 

@@ -2,6 +2,8 @@
 
 ![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![POLICY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/policy.svg) ![GUIDE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/guide.svg)
 
+**Stage:** Theory
+
 This page defines a lightweight SOP for **citation, archival provenance, and disclosure posture**.
 
 ## TLDR (what readers should do)
@@ -62,4 +64,3 @@ Pick one posture before publishing new core mechanism details:
 - **Trade-secret-first:** keep details private and rely on secrecy/controls.
 
 If you are unsure, treat “publish now” as choosing defensive publication by default.
-

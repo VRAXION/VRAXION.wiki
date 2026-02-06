@@ -2,6 +2,8 @@
 
 ![ENGINEERING](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/engineering.svg) ![GPU](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/gpu.svg) ![EVIDENCE REQUIRED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/evidence_required.svg) ![FAIL GATES](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/fail_gates.svg) ![TELEMETRY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/telemetry.svg)
 
+**Stage:** Theory
+
 This page consolidates the current **GPU Chapter #1** engineering work: reproducible, guardrailed GPU measurement **before** broad sweeps.
 
 The theme is simple: **contracts before runs**, and **auditability before scale**.

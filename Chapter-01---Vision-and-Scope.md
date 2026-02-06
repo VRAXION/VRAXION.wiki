@@ -1,5 +1,9 @@
 # Chapter 01 - Vision and Scope
 
+![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![RESEARCH](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/research.svg) ![SPEC](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/spec.svg)
+
+**Stage:** Theory
+
 > In a stable loop, structure emerges.
 
 VRAXION is a research program pursuing a specific outcome: the continuity and emergence of human-level and beyond human-level consciousness, engineered as a reproducible system rather than a one-off artifact.

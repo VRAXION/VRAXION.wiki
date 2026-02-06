@@ -53,6 +53,67 @@ Condensed meaning:
 
 </details>
 
+## Mechanism: recursive verification (Recursive refinery)
+
+**Use this for:** explaining the “loop before emission” idea as a concrete operational target (not a sentience claim).
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/recursive_refinery.svg" alt="Recursive refinery" width="1000" />
+</p>
+
+<details>
+<summary>Fallback (if the SVG doesn’t render)</summary>
+
+Raw SVG:  
+https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/recursive_refinery.svg
+
+Condensed meaning:
+- The system runs a loop: propose → verify → refine → stop only on stability criteria.
+- “Thought” is treated as a hypothesis about looped reasoning, not a capability claim.
+
+</details>
+
+## Auto-annealing (precision orbits)
+
+**Use this for:** explaining the training philosophy: reach a stable baseline, then apply controlled pressure without violating fail gates.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/auto_annealing.svg" alt="Auto-annealing (precision orbits)" width="1000" />
+</p>
+
+<details>
+<summary>Fallback (if the SVG doesn’t render)</summary>
+
+Raw SVG:  
+https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/auto_annealing.svg
+
+Condensed meaning:
+- Start with a stable configuration.
+- Increase pressure in controlled rungs.
+- Keep only changes that pass objective + stability gates and are reproducible.
+
+</details>
+
+## Milestone map (Engineering phases)
+
+**Use this for:** interpreting the project as a directional phase map. Current status lives in [[Chapter 11 - Roadmap]] / [[Release Notes]].
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/vraxion_phases.svg" alt="VRAXION engineering phases (directional map)" width="1000" />
+</p>
+
+<details>
+<summary>Fallback (if the SVG doesn’t render)</summary>
+
+Raw SVG:  
+https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/vraxion_phases.svg
+
+Condensed meaning:
+- A directional map of phases; it is not a live status display.
+- Use the roadmap board + releases for what is actually current.
+
+</details>
+
 ## Evidence contract (how we prove progress)
 
 Primary baseline scalar:

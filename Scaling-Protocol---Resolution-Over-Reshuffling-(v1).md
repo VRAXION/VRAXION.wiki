@@ -1,6 +1,6 @@
 # Scaling Protocol --- Resolution Over Reshuffling (v1)
 
-![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/canonical.svg) ![PROTOCOL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/protocol.svg) ![SCALING](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/scaling.svg)
+![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![PROTOCOL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/protocol.svg) ![SCALING](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/scaling.svg)
 
 This page codifies a **normative protocol** for how VRAXION should scale and how agents should recover state deterministically.
 

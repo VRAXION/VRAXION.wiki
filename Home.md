@@ -2,7 +2,7 @@
 
 # VRAXION Wiki
 
-[![LOCKED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/locked.svg)](Wiki-Policy---Wiki-Is-Canonical-(v1)) [![WIKI](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/wiki.svg)](https://github.com/VRAXION/VRAXION/wiki/_pages) [![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/canonical.svg)](Wiki-Policy---Wiki-Is-Canonical-(v1)) [![EVIDENCE REQUIRED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/evidence_required.svg)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1))
+[![LOCKED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/locked.svg)](Wiki-Policy---Wiki-Is-Canonical-(v1)) [![WIKI](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/wiki.svg)](https://github.com/VRAXION/VRAXION/wiki/_pages) [![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg)](Wiki-Policy---Wiki-Is-Canonical-(v1)) [![EVIDENCE REQUIRED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/evidence_required.svg)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1))
 
 This page is intentionally stable; status/progress lives in [[Chapter 11 - Roadmap]] / [[Release Notes]] / [[Hypotheses]].
 

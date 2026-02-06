@@ -1,6 +1,6 @@
 # GPU Chapter 01 — Capacity Guardrails (ChanWidth=1 / OD1 First)
 
-![ENGINEERING](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/engineering.svg) ![GPU](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/gpu.svg) ![EVIDENCE REQUIRED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/evidence_required.svg) ![FAIL GATES](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/fail_gates.svg) ![TELEMETRY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/telemetry.svg)
+![ENGINEERING](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/engineering.svg) ![GPU](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/gpu.svg) ![EVIDENCE REQUIRED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/evidence_required.svg) ![FAIL GATES](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/fail_gates.svg) ![TELEMETRY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/telemetry.svg)
 
 This page consolidates the current **GPU Chapter #1** engineering work: reproducible, guardrailed GPU measurement **before** broad sweeps.
 

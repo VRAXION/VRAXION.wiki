@@ -1,6 +1,6 @@
 # Chapter 11 - Roadmap
 
-![ROADMAP](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/roadmap.svg) ![STATUS](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/status.svg)
+![ROADMAP](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/roadmap.svg) ![STATUS](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/status.svg)
 
 ## Public tracking (clean + consolidated)
 

@@ -7,7 +7,11 @@
 **Stage:** Theory  
 This page is intentionally stable; dynamic status lives in [[Chapter 11 - Roadmap]] / [[Release Notes]] / [[Hypotheses]].
 
+Use this page as a front door: read the TLDR, then the two contracts, skim the diagrams, and jump via the Reader map. Everything on this page is meant to stay true even as work continues elsewhere.
+
 ## TLDR
+
+VRAXION treats “progress” as something you can reproduce: a run has an objective, hard fail gates, and artifacts you can inspect later. The core scaling idea is **resolution over reshuffling**—grow capacity locally without breaking what coordinates mean.
 
 - VRAXION is a research + engineering program focused on repeatable internal mechanisms, not one-shot outputs.
 - The scaling rule is **resolution over reshuffling**: keep semantics stable and grow capacity locally.

@@ -1,5 +1,7 @@
 # Research Intake - Swarm/Bus Postmortem (2026-02-05)
 
+![RESEARCH](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/research.svg) ![NOTE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/note.svg) ![DRAFT](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/draft.svg)
+
 This page ingests a postmortem/synthesis memo that distilled the SWARM + hash/sketch-bus
 brainstorming into a small set of invariants and kill-fast probe ideas.
 
@@ -18,7 +20,7 @@ Policy/protocol anchors:
 
 </details>
 
-## What's the idea? (plain English)
+## What survives triage (plain English)
 
 The memo converges on three invariants for a growing swarm:
 

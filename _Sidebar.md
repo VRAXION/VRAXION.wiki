@@ -1,26 +1,43 @@
-## Start Here (New Reader)
+## Start Here
 
-1) **What is VRAXION?**
 - [[Home]]
 - [[Chapter 01 - Vision and Scope]]
 
-2) **How do we track progress?**
-- [[Chapter 11 - Roadmap]]
-- [[Release Notes]]
-- [[Versioning]]
+## Core chapters (stable doctrine)
 
-3) **Protocols (how we operate + scale)**
+- [[Chapter 02 - Architecture Overview]]
+- [[Chapter 03 - Static Keyspace and router_map]]
+- [[Chapter 09 - Evaluation (Measurement Doctrine)]]
+- [[Chapter 12 - Glossary]]
+
+## Protocols (how we operate + scale)
+
 - [Wiki Policy (Wiki is canonical)](Wiki-Policy---Wiki-Is-Canonical-(v1))
 - [Scaling Protocol (Resolution over Reshuffling)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
+- [[Versioning]]
+- [[Provenance - Citation - Zenodo and IP SOP (v1)]]
 
-4) **Active hypotheses (what we're testing next)**
+## Engineering (reproduce + guardrails)
+
+- [GPU Chapter 01 - Capacity Guardrails (ChanWidth=1)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1))
+- [[Chapter 08 - Telemetry (Mitosis Logs)]]
+- [[Chapter 10 - Failure Modes (Ghost Block)]]
+
+## Research (what we’re testing next)
+
 - [[Hypotheses]]
 - [Research Intake - VRA-43 (2026-02-05)](Research-Intake---VRA-43-Deep-Web-Research-2026-02-05)
 - [Research Intake - Swarm Scaling (2026-02-05)](Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05)
 - [Research Intake - Swarm/Bus Postmortem (2026-02-05)](Research-Intake---Swarm-Bus-Postmortem-2026-02-05)
 
-5) **GPU Chapter 1 (capacity guardrails, reproducibility, OD1 first)**
-- [GPU Chapter 01 - Capacity Guardrails (ChanWidth=1)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1))
+## Progress surfaces (dynamic)
+
+- [[Chapter 11 - Roadmap]]
+- [[Release Notes]]
+
+## Meta
+
+- [[Chapter 13 - Legacy Vault]]
 
 ## Public Surfaces
 

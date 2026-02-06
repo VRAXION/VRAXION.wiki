@@ -13,9 +13,23 @@ Protocol anchors (read before proposing new scaling ideas):
 - [Wiki Policy (Wiki is canonical)](Wiki-Policy---Wiki-Is-Canonical-(v1))
 - [Scaling Protocol (Resolution over Reshuffling)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 
+## How to tag hypotheses (labels)
+
+Use small labels to make scanning and triage easier.
+
+Convention:
+- Start each hypothesis with: `HYPOTHESIS` + `M*` + `E*`
+- Add workflow labels only when useful: `IN PROGRESS` / `PARKED` / `BLOCKED`
+
+Example (inline):
+
+<img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/hypothesis.svg" alt="HYPOTHESIS" height="18" /> <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/m0.svg" alt="M0" height="18" /> <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/e0.svg" alt="E0" height="18" /> <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/in_progress.svg" alt="IN PROGRESS" height="18" />
+
 ## Active / Near-horizon
 
 ### VRA-43 — Memory Stability via Deterministic Consistency + Noise Anneal
+
+<img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/hypothesis.svg" alt="HYPOTHESIS" height="18" /> <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/m0.svg" alt="M0" height="18" /> <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/e0.svg" alt="E0" height="18" /> <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/in_progress.svg" alt="IN PROGRESS" height="18" />
 
 **Verdict:** PARTIAL KEEP (geometry parked).
 
@@ -43,6 +57,8 @@ Key references:
 - Dropout: https://jmlr.org/papers/v15/srivastava14a.html
 
 ### Swarm Scaling Invariants - Stable Routing + Sketch Bus Compression
+
+<img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/hypothesis.svg" alt="HYPOTHESIS" height="18" /> <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/m0.svg" alt="M0" height="18" /> <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/e0.svg" alt="E0" height="18" />
 
 **Verdict:** CAPTURED (needs E1 probes).
 

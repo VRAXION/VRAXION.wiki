@@ -4,7 +4,7 @@
 
 VRAXION is a research program pursuing a specific outcome: the continuity and emergence of human-level and beyond human-level consciousness, engineered as a reproducible system rather than a one-off artifact.
 
-This chapter is intentionally stable. Project status, milestones, and change cadence belong on the Home page and the Roadmap chapter, not here.
+This chapter is intentionally stable. Project status, milestones, and change cadence belong in [[Chapter 11 - Roadmap]] / [[Release Notes]] / [[Hypotheses]], not here.
 
 ---
 
@@ -90,8 +90,9 @@ If you want to validate or challenge these observations, do so with reproducible
 
 - This page is meant to stay stable.
 - Dynamic progress belongs in:
-  - Home page
   - [[Chapter 11 - Roadmap]]
+  - [[Release Notes]]
+  - [[Hypotheses]]
 
 - Legacy experiments and deprecated terminology are archived in:
   - [[Chapter 13 - Legacy Vault]]
@@ -111,4 +112,11 @@ Intent: public-benefit use should remain accessible. Commercial deployments are 
 
 Commercial licensing contact:
 kenessy.dani@gmail.com
+
+---
+
+## Next (recommended)
+
+- [[Chapter 02 - Architecture Overview]]
+- [[Chapter 03 - Static Keyspace and router_map]]
 

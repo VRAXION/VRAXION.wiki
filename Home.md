@@ -202,9 +202,21 @@ Note:
 
 - [[Home]]
 - [[Chapter 01 - Vision and Scope]]
+- [[Chapter 02 - Architecture Overview]]
+- [[Chapter 03 - Static Keyspace and router_map]]
 - [[Chapter 11 - Roadmap]]
 - [[Release Notes]]
 - [[Hypotheses]]
+
+</details>
+
+<details>
+<summary>Core chapters (stable doctrine)</summary>
+
+- [[Chapter 02 - Architecture Overview]]
+- [[Chapter 03 - Static Keyspace and router_map]]
+- [[Chapter 09 - Evaluation (Measurement Doctrine)]]
+- [[Chapter 12 - Glossary]]
 
 </details>
 
@@ -214,6 +226,7 @@ Note:
 - [Wiki Policy (Wiki is canonical)](Wiki-Policy---Wiki-Is-Canonical-(v1))
 - [Scaling Protocol (Resolution over Reshuffling) (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 - [[Versioning]]
+- [[Provenance - Citation - Zenodo and IP SOP (v1)]]
 
 </details>
 
@@ -240,6 +253,8 @@ Note:
 <summary>Meta</summary>
 
 - [[Versioning]]
+- [[Chapter 12 - Glossary]]
+- [[Provenance - Citation - Zenodo and IP SOP (v1)]]
 - [[Chapter 13 - Legacy Vault]]
 
 </details>

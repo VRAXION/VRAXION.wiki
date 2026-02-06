@@ -1,5 +1,7 @@
 # Research Intake - VRA-43 Deep Web Research (2026-02-05)
 
+![RESEARCH](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/research.svg) ![NOTE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/note.svg) ![DRAFT](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/draft.svg)
+
 This page is a cleaned intake of an internal deep web research report for
 **VRA-43 (Memory Stability)**.
 
@@ -9,7 +11,7 @@ This page is a cleaned intake of an internal deep web research report for
 - SHA256: `FA77FCFF2E43AD20EAE1154BB60FF0069279DD9071666E1875900F58CAE39514`
 - Imported: 2026-02-05
 
-## Executive summary (decision log)
+## What survives triage (decision log)
 
 **Verdict: PARTIAL KEEP.**
 

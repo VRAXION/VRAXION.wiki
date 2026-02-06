@@ -89,6 +89,8 @@ Short meaning:
 **Objective scalar (rankable):**
 - `throughput_samples_per_s = (measure_steps * batch_size) / measure_wall_time_s`
 
+This objective is the **Chapter 1 GPU capacity baseline**; other evaluations must define their own objective + gates + artifacts.
+
 **Hard FAIL gates (any triggers FAIL):**
 - OOM / CUDA errors
 - NaN/Inf in tracked metrics

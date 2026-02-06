@@ -40,6 +40,13 @@ VRAXION treats “progress” as something you can reproduce: a run has an objec
 
 **Use this for:** onboarding and proposal sanity checks.
 
+VRAXION is easiest to evaluate as a contract between three things:
+1) a **repeatable internal loop** (mechanism),  
+2) **bounded coordination** (compression/structure), and  
+3) **telemetry + artifacts** (so claims are checkable).
+
+If a proposal improves one pillar but weakens another (for example, “it’s faster but we can’t explain regressions”), it’s usually a bad trade unless the evidence contract is explicitly updated.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/At_a_glance.svg" alt="VRAXION at a glance" width="1000" />
 </p>
@@ -61,6 +68,8 @@ Condensed meaning:
 
 **Use this for:** explaining the “loop before emission” idea as a concrete operational target (not a sentience claim).
 
+The claim this diagram illustrates is simple: VRAXION aims to produce answers via **looped refinement** rather than one-pass generation. “Better” means the loop converges more reliably under pressure (noise, longer contexts, resets), and we can show it via artifacts.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/recursive_refinery.svg" alt="Recursive refinery" width="1000" />
 </p>
@@ -80,6 +89,8 @@ Condensed meaning:
 ## Auto-annealing (precision orbits)
 
 **Use this for:** explaining the training philosophy: reach a stable baseline, then apply controlled pressure without violating fail gates.
+
+The diagram is an illustration of the workflow: first get a configuration that is stable and reproducible, then reduce redundancy / cost **in rungs**, keeping only changes that still pass the objective + hard fail gates. The point is to avoid “mysterious wins” that can’t be rerun or explain why they work.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/auto_annealing.svg" alt="Auto-annealing (precision orbits)" width="1000" />
@@ -101,6 +112,8 @@ Condensed meaning:
 ## Milestone map (Engineering phases)
 
 **Use this for:** interpreting the project as a directional phase map. Current status lives in [[Chapter 11 - Roadmap]] / [[Release Notes]].
+
+This is a **directional** map of what has to exist for the system to be credible (contracts, telemetry discipline, guardrails, evaluation, publishing). It is intentionally not a live dashboard; status belongs in Roadmap/Releases so the homepage stays timeless.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/vraxion_phases.svg" alt="VRAXION engineering phases (directional map)" width="1000" />

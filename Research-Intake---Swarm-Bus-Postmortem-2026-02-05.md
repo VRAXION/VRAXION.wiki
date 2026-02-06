@@ -14,7 +14,7 @@ Policy/protocol anchors:
 - Source sha256: `257426DADD2B4AD6424FEF4B80C6C86CBAE0D6C39C7CCB3D9EEC5E20F2E995C4`
 - Repo archival import (verbatim + metadata):
   - `Golden Draft/docs/research/deep_research_swarm_bus_postmortem_2026-02-05.md`
-  - PR: https://github.com/Kenessy/VRAXION/pull/29
+  - PR: https://github.com/VRAXION/VRAXION/pull/29
 
 </details>
 
@@ -62,7 +62,7 @@ VRAXION already contains primitives that match the invariant-first approach:
 
 Prototype status:
 - A first CPU probe for sketch-bus tradeoffs exists: `Golden Draft/tools/sketch_bus_probe.py`
-  - PR: https://github.com/Kenessy/VRAXION/pull/27
+  - PR: https://github.com/VRAXION/VRAXION/pull/27
 
 ## Links / Prior Art
 
@@ -77,3 +77,4 @@ Prototype status:
 
 Related intake:
 - [Research Intake - Swarm Scaling Deep Research (2026-02-05)](Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05)
+

@@ -14,7 +14,7 @@ Policy/protocol anchors:
 - Incoming report file: `deep-research-report (5).md`
   - Source sha256: `CEC62AC1C40AD59D33B3C2B429B5C2D5D13AA0D569489B79562F1A4950609956`
 - Repo archival import (verbatim + metadata header):
-  - PR: https://github.com/Kenessy/VRAXION/pull/28
+  - PR: https://github.com/VRAXION/VRAXION/pull/28
 
 Note: some citation markers in the original report were tool-specific and are not portable.
 
@@ -40,11 +40,11 @@ VRAXION already contains key ingredients for "swarm scaling":
 <details>
 <summary>Implementation references (optional evidence links)</summary>
 
-- `router_map` definition (AbsoluteHallway): https://github.com/Kenessy/VRAXION/blob/main/Golden%20Code/vraxion/instnct/absolute_hallway.py
-- Mitosis split tool: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/vraxion_mitosis_split.py
-- Prune/merge tool: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/tools/vraxion_prune_merge.py
-- Modularize checkpoint tool: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/tools/modularize_checkpoint.py
-- Brainstem/governor: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Code/vraxion/brainstem.py
+- `router_map` definition (AbsoluteHallway): https://github.com/VRAXION/VRAXION/blob/main/Golden%20Code/vraxion/instnct/absolute_hallway.py
+- Mitosis split tool: https://github.com/VRAXION/VRAXION/blob/main/Golden%20Draft/vraxion_mitosis_split.py
+- Prune/merge tool: https://github.com/VRAXION/VRAXION/blob/main/Golden%20Draft/tools/vraxion_prune_merge.py
+- Modularize checkpoint tool: https://github.com/VRAXION/VRAXION/blob/main/Golden%20Draft/tools/modularize_checkpoint.py
+- Brainstem/governor: https://github.com/VRAXION/VRAXION/blob/main/Golden%20Code/vraxion/brainstem.py
 
 </details>
 
@@ -104,7 +104,7 @@ Plain language:
 
 Prototype status:
 - A CPU-only probe exists as a first sanity check: `Golden Draft/tools/sketch_bus_probe.py`
-  - PR: https://github.com/Kenessy/VRAXION/pull/27
+  - PR: https://github.com/VRAXION/VRAXION/pull/27
 
 ## Recommended Next Steps (Ticket Seeds)
 
@@ -129,3 +129,4 @@ Prototype status:
 ## Related
 
 - [Research Intake - Swarm/Bus Postmortem (2026-02-05)](Research-Intake---Swarm-Bus-Postmortem-2026-02-05)
+

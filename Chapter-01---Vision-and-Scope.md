@@ -30,7 +30,7 @@ Instead of memorizing answers, it aims to learn the mechanism that generates log
 ## Working Definition: Consciousness as Recursive Verification
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kenessy/VRAXION/main/docs/assets/recursive_refinery.svg" width="100%" alt="Recursive refining">
+  <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/recursive_refinery.svg" width="100%" alt="Recursive refining">
 </p>
 
 
@@ -104,10 +104,11 @@ VRAXION is released publicly under a noncommercial license to support public-ben
 
 Commercial use requires a separate written license agreement.
 
-- License: https://github.com/Kenessy/VRAXION/blob/main/LICENSE
-- Commercial licensing terms: https://github.com/Kenessy/VRAXION/blob/main/COMMERCIAL_LICENSE.md
+- License: https://github.com/VRAXION/VRAXION/blob/main/LICENSE
+- Commercial licensing terms: https://github.com/VRAXION/VRAXION/blob/main/COMMERCIAL_LICENSE.md
 
 Intent: public-benefit use should remain accessible. Commercial deployments are licensed so both sides benefit and the program remains sustainable. Commercial terms are negotiated per project.
 
 Commercial licensing contact:
 kenessy.dani@gmail.com
+

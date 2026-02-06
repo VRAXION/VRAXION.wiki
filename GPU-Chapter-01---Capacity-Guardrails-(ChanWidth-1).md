@@ -14,13 +14,13 @@ This diagram is optional (visual aid). The rest of this page is self-contained.
 
 <p align="center">
   <img
-    src="https://github.com/Kenessy/VRAXION/blob/main/docs/assets/gpu_ch1_pipeline.svg?raw=1"
+    src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/gpu_ch1_pipeline.svg"
     width="100%"
     alt="GPU Chapter #1 pipeline (ChanWidth=1 / OD1 first)"
   >
 </p>
 
-Open SVG (optional): https://github.com/Kenessy/VRAXION/blob/main/docs/assets/gpu_ch1_pipeline.svg
+Open SVG (raw): https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/gpu_ch1_pipeline.svg
 
 ---
 
@@ -30,13 +30,13 @@ This diagram is optional (visual aid). The policy is described below.
 
 <p align="center">
   <img
-    src="https://github.com/Kenessy/VRAXION/blob/main/docs/assets/cache_ram_hdd.svg?raw=1"
+    src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/cache_ram_hdd.svg"
     width="100%"
     alt="Tracking surfaces: Linear cache → Private Archive mirror → Public curated outputs"
   >
 </p>
 
-Open SVG (optional): https://github.com/Kenessy/VRAXION/blob/main/docs/assets/cache_ram_hdd.svg
+Open SVG (raw): https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/cache_ram_hdd.svg
 
 Policy notes:
 - Linear is the high-velocity workspace (tickets may be deleted manually when Done).
@@ -48,13 +48,13 @@ Policy notes:
 ## What shipped (foundations)
 
 ### Contracts + reproducibility
-- **VRA-29**: env lock + run surface decision + env dump tool — PR: https://github.com/Kenessy/VRAXION/pull/10
-- **VRA-30**: objective + stability/metrics contract (doc-first) + probe stub — PR: https://github.com/Kenessy/VRAXION/pull/6
-- **VRA-31**: workload schema v1 + deterministic `workload_id` + OD1 templates — PR: https://github.com/Kenessy/VRAXION/pull/11
+- **VRA-29**: env lock + run surface decision + env dump tool — PR: https://github.com/VRAXION/VRAXION/pull/10
+- **VRA-30**: objective + stability/metrics contract (doc-first) + probe stub — PR: https://github.com/VRAXION/VRAXION/pull/6
+- **VRA-31**: workload schema v1 + deterministic `workload_id` + OD1 templates — PR: https://github.com/VRAXION/VRAXION/pull/11
 
 ### Measurement harness + VRAM accounting
-- **VRA-32**: GPU capacity probe harness (RunDB artifacts, step-time, throughput, VRAM peaks) — PR: https://github.com/Kenessy/VRAXION/pull/16
-- **VRA-34**: VRAM budget breakdown v1 (analytic terms + validated vs probe) — PR: https://github.com/Kenessy/VRAXION/pull/21
+- **VRA-32**: GPU capacity probe harness (RunDB artifacts, step-time, throughput, VRAM peaks) — PR: https://github.com/VRAXION/VRAXION/pull/16
+- **VRA-34**: VRAM budget breakdown v1 (analytic terms + validated vs probe) — PR: https://github.com/VRAXION/VRAXION/pull/21
 
 ---
 
@@ -141,14 +141,14 @@ WDDM caveat:
 <summary>Implementation references (optional evidence links)</summary>
 
 Repo docs (implementation artifacts; not required to read this page):
-- env_lock_v1: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/docs/gpu/env_lock_v1.md
-- objective_contract_v1: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/docs/gpu/objective_contract_v1.md
-- workload_schema_v1: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/docs/gpu/workload_schema_v1.md
-- vram_breakdown_v1: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/docs/gpu/vram_breakdown_v1.md
+- env_lock_v1: https://github.com/VRAXION/VRAXION/blob/main/Golden%20Draft/docs/gpu/env_lock_v1.md
+- objective_contract_v1: https://github.com/VRAXION/VRAXION/blob/main/Golden%20Draft/docs/gpu/objective_contract_v1.md
+- workload_schema_v1: https://github.com/VRAXION/VRAXION/blob/main/Golden%20Draft/docs/gpu/workload_schema_v1.md
+- vram_breakdown_v1: https://github.com/VRAXION/VRAXION/blob/main/Golden%20Draft/docs/gpu/vram_breakdown_v1.md
 
 Repo tools:
-- probe harness: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/tools/gpu_capacity_probe.py
-- workload_id: https://github.com/Kenessy/VRAXION/blob/main/Golden%20Draft/tools/workload_id.py
+- probe harness: https://github.com/VRAXION/VRAXION/blob/main/Golden%20Draft/tools/gpu_capacity_probe.py
+- workload_id: https://github.com/VRAXION/VRAXION/blob/main/Golden%20Draft/tools/workload_id.py
 
 </details>
 
@@ -173,7 +173,7 @@ The next steps in the Chapter #1 pipeline are:
 - **VRA-28**: epic limiter policy + capacity map consolidation
 
 Public bundle tracker:
-- Public Update 2.11: https://github.com/Kenessy/VRAXION/issues/8
+- Public Update 2.11: https://github.com/VRAXION/VRAXION/issues/8
 
 ---
 
@@ -202,4 +202,5 @@ Observed behavior:
 - Full test suite: 136 tests passing after merge.
 
 </details>
+
 

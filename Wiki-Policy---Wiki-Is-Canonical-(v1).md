@@ -27,6 +27,21 @@ This content is optional to read on first pass.
 
 </details>
 
+## Home Page Stability Rule (Locked)
+
+- The Wiki Home page is an intentionally stable “front door”.
+- Edit Home only for:
+  - changes to core narrative/definitions/contracts, or
+  - structural navigation changes that can’t be expressed elsewhere.
+- Status/progress belongs in:
+  - [[Chapter 11 - Roadmap]]
+  - [[Release Notes]]
+  - [[Hypotheses]]
+
+Enforcement:
+- Home contains the sentinel `HOME_LOCKED_V2`.
+- CI enforces the sentinel + required headings to prevent accidental drift.
+
 ## Agent Update Rule (Workflow)
 
 - When work completes (ticket/PR), agents SHOULD:

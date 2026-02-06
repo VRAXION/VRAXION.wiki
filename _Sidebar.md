@@ -23,8 +23,9 @@
 ## Hypotheses (wild)
 
 - [[Hypotheses]]
-- [Research Intake - VRA-43 (2026-02-05)](Research-Intake---VRA-43-Deep-Web-Research-2026-02-05)
-- [Research Intake - Swarm Scaling (2026-02-05)](Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05)
+- [[Theory of Thought]]
+- [Research Intake - VRA-43 Deep Web Research (2026-02-05)](Research-Intake---VRA-43-Deep-Web-Research-2026-02-05)
+- [Research Intake - Swarm Scaling Deep Research (2026-02-05)](Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05)
 - [Research Intake - Swarm/Bus Postmortem (2026-02-05)](Research-Intake---Swarm-Bus-Postmortem-2026-02-05)
 
 ## Progress surfaces (dynamic)
@@ -36,12 +37,10 @@
 
 - [[Wiki Consolidation - Theory Workbench Hypotheses (v1)]]
 
-## Public Surfaces
+## Public surfaces
 
 - Pages: https://vraxion.github.io/VRAXION/
 - Repo: https://github.com/VRAXION/VRAXION
 - Wiki index: https://github.com/VRAXION/VRAXION/wiki/_pages
-- Roadmap (Project): https://github.com/orgs/VRAXION/projects/4
-- Public Update issues: https://github.com/VRAXION/VRAXION/issues?q=label%3Apublic-update
+- Roadmap: https://github.com/orgs/VRAXION/projects/4
 - Releases: https://github.com/VRAXION/VRAXION/releases
-

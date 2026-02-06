@@ -2,111 +2,75 @@
 
 ![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![POLICY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/policy.svg) ![GUIDE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/guide.svg)
 
-**Stage:** Theory
-
-This page defines VRAXION’s documentation “consolidation line”: how content moves from wild ideas into stable doctrine without letting the wiki become a status feed.
+**Stage:** Theory  
+This is the control page for the consolidation line. It defines how pages move from exploratory to stable.
 
 ## TLDR
 
-- **Theory** pages are consolidated, self-contained doctrine (evergreen, rarely edited).
-- **Workbench** pages are mid-ground consolidation (drafts being promoted into theory).
-- **Hypotheses** pages are wild ideas and intakes (non-evidence by default; tagged with M/E).
+- **Theory:** consolidated, evergreen doctrine.
+- **Workbench:** draft consolidation queue with open questions and next actions.
+- **Hypotheses:** exploratory ideas and intakes; non-evidence by default.
 
-Status/progress lives in:
+Dynamic status surfaces:
 - [[Chapter 11 - Roadmap]]
 - [[Release Notes]]
-- [[Hypotheses]]
 
 ## The three stages (definitions)
 
-### Theory (consolidated)
+### Theory
+- Self-contained, stable definitions and contracts.
+- No status-feed phrasing in the main flow.
+- External links are optional evidence, usually collapsed.
 
-Theory pages:
-- are **self-contained** (external links only as optional evidence, usually collapsed),
-- avoid “current/active/latest” phrasing and dates-as-truth,
-- do not contain TODO blocks in the main flow,
-- define contracts, invariants, and measurement doctrine.
+### Workbench
+- Mid-stage consolidation area.
+- Must contain open questions + next actions.
+- May link to issues/roadmap for execution work.
 
-Common badges: `CANONICAL`, `SPEC` / `PROTOCOL`, `EVIDENCE REQUIRED`.
-
-### Workbench (consolidating)
-
-Workbench pages:
-- are drafts under consolidation into doctrine,
-- explicitly list **open questions** and **next actions**,
-- link out to Roadmap/Issues for task execution (the wiki is not the ticket system).
-
-Common badges: `DRAFT` / `WIP` (+ domain tags).
-
-### Hypotheses (wild)
-
-Hypotheses pages:
-- capture early ideas and research intakes,
-- must include an epistemic boundary (“treat as hypothesis unless backed by artifacts”),
-- should tag entries with M/E chips where useful.
-
-Common badges: `HYPOTHESIS` (plus M/E chips inline), `NOTE`, `DRAFT`.
+### Hypotheses
+- Early or uncertain ideas.
+- Must include explicit epistemic boundary.
+- Should use structured hypothesis records when promoted from raw intake.
 
 ## Promotion flow (how content moves)
 
-Promotion is how we “push the line forward” without rewriting history.
-
 ### Hypotheses → Workbench
-
-Promote when you have:
-- a test plan (what would falsify it),
-- expected artifacts (logs/metrics/configs),
-- a minimal measurement contract (objective + gates), even if it delegates to a baseline.
-
-Leave behind provenance:
-- Keep the original hypothesis/intake page.
-- Add a short note: “Promoted to: …” with a link to the workbench page.
+Requires:
+- test plan,
+- explicit falsifier,
+- minimum artifact contract,
+- tracking link.
 
 ### Workbench → Theory
-
-Promote when the content can be made:
-- stable and self-contained (definitions + invariants + failure modes),
-- readable without external links (repo links only optional evidence),
-- non-time-sensitive (no live status claims).
-
-Leave behind provenance:
-- Keep the workbench draft, but replace the top with “Promoted to: …” and collapse the rest.
+Requires:
+- stable definitions/invariants,
+- self-contained explanation,
+- confounds + failure modes documented,
+- no time-sensitive status phrasing.
 
 ### Theory → LOCKED (rare)
-
-LOCKED is reserved for “front door” pages where drift is dangerous (e.g., Home).
-Most Theory pages should remain editable, but evergreen.
+Only for front-door surfaces where drift is costly (e.g., `Home.md`).
 
 ## Promotion checklist
 
-Use this checklist before promoting content into Theory:
-
-1) **Self-contained:** a reader can understand it without leaving the wiki.
-2) **Definitions:** core terms are defined (or linked to [[Chapter 12 - Glossary]]).
-3) **Contracts:** measurement/evidence posture is explicit (objective + gates + artifacts).
-4) **Failure modes:** common confusions and failure signatures are addressed.
-5) **No drift hooks:** no dates/“current status” claims.
-6) **Navigation:** it links to the next stable page(s) and back to Home/Sidebar.
+1. Stage label is explicit.
+2. Page has a clear one-line purpose.
+3. Definitions and terms are anchored.
+4. Evidence posture is explicit.
+5. Failure/confound posture is explicit.
+6. Navigation links are present (forward + backward).
 
 ## Current map (this wiki today)
 
 | Stage | Pages |
 |---|---|
-| Theory | [[Home]]; [[Chapter 01 - Vision and Scope]]; [[Chapter 02 - Architecture Overview]]; [[Chapter 03 - Static Keyspace and router_map]]; [Scaling Protocol (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1)); [GPU Chapter 01](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)); [[Chapter 08 - Telemetry (Mitosis Logs)]]; [[Chapter 09 - Evaluation (Measurement Doctrine)]]; [[Chapter 10 - Failure Modes (Ghost Block)]]; [[Chapter 12 - Glossary]]; [[Versioning]]; [[Provenance - Citation - Zenodo and IP SOP (v1)]]; [Wiki Policy](Wiki-Policy---Wiki-Is-Canonical-(v1)); [[Chapter 13 - Legacy Vault]] |
+| Theory | [[Home]], [[Chapter 01 - Vision and Scope]], [[Chapter 02 - Architecture Overview]], [[Chapter 03 - Static Keyspace and router_map]], [Scaling Protocol (Resolution over Reshuffling) (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1)), [GPU Chapter 01 - Capacity Guardrails (ChanWidth=1)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)), [[Chapter 08 - Telemetry (Mitosis Logs)]], [[Chapter 09 - Evaluation (Measurement Doctrine)]], [[Chapter 10 - Failure Modes (Ghost Block)]], [[Chapter 12 - Glossary]], [[Versioning]], [[Provenance - Citation - Zenodo and IP SOP (v1)]], [Wiki Policy (Wiki is canonical)](Wiki-Policy---Wiki-Is-Canonical-(v1)), [[Chapter 13 - Legacy Vault]] |
 | Workbench | [[Workbench - Consolidation Queue (v1)]] |
-| Hypotheses | [[Hypotheses]]; [Research Intake - VRA-43 (2026-02-05)](Research-Intake---VRA-43-Deep-Web-Research-2026-02-05); [Research Intake - Swarm Scaling (2026-02-05)](Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05); [Research Intake - Swarm/Bus Postmortem (2026-02-05)](Research-Intake---Swarm-Bus-Postmortem-2026-02-05) |
-
-Progress surfaces (dynamic, not part of the consolidation line):
-- [[Chapter 11 - Roadmap]]
-- [[Release Notes]]
+| Hypotheses | [[Hypotheses]], [[Theory of Thought]], [Research Intake - VRA-43 Deep Web Research (2026-02-05)](Research-Intake---VRA-43-Deep-Web-Research-2026-02-05), [Research Intake - Swarm Scaling Deep Research (2026-02-05)](Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05), [Research Intake - Swarm/Bus Postmortem (2026-02-05)](Research-Intake---Swarm-Bus-Postmortem-2026-02-05) |
 
 ## Promotion queue (links to Roadmap/Issues)
 
-The authoritative queue is the Roadmap board and Issues list:
-- Roadmap (board): https://github.com/orgs/VRAXION/projects/4
+- Roadmap board: https://github.com/orgs/VRAXION/projects/4
 - Issues: https://github.com/VRAXION/VRAXION/issues
 - Public Update issues: https://github.com/VRAXION/VRAXION/issues?q=label%3Apublic-update
-
-Workbench landing page:
-- [[Workbench - Consolidation Queue (v1)]]
-
+- Workbench queue page: [[Workbench - Consolidation Queue (v1)]]

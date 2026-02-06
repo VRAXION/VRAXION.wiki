@@ -1,5 +1,7 @@
 # GPU Chapter 01 — Capacity Guardrails (ChanWidth=1 / OD1 First)
 
+![ENGINEERING](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/engineering.svg) ![GPU](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/gpu.svg) ![EVIDENCE REQUIRED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/evidence_required.svg) ![FAIL GATES](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/fail_gates.svg) ![TELEMETRY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/telemetry.svg)
+
 This page consolidates the current **GPU Chapter #1** engineering work: reproducible, guardrailed GPU measurement **before** broad sweeps.
 
 The theme is simple: **contracts before runs**, and **auditability before scale**.

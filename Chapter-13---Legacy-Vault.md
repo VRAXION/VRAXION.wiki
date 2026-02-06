@@ -1,5 +1,7 @@
 # Chapter 13 - Legacy Vault
 
+![LEGACY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/legacy.svg) ![DEPRECATED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/deprecated.svg)
+
 This chapter is the pressure-release valve for the Wiki: it preserves historical experiments, deprecated terminology, and superseded protocols **without** letting them pollute the canonical narrative.
 
 The goal is not to “hide” old work — it is to keep the active surface clean and decision-complete.
@@ -41,4 +43,3 @@ Do not place secrets (API keys, tokens, private credentials) in:
 - issues
 - PR descriptions
 - committed files
-

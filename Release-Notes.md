@@ -1,5 +1,7 @@
 # Release Notes
 
+![RELEASES](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/releases.svg) ![STATUS](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/status.svg)
+
 Official public releases are published on GitHub Releases:
 
 - https://github.com/VRAXION/VRAXION/releases

@@ -1,5 +1,7 @@
 # Scaling Protocol --- Resolution Over Reshuffling (v1)
 
+![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/canonical.svg) ![PROTOCOL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/protocol.svg) ![SCALING](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/scaling.svg)
+
 This page codifies a **normative protocol** for how VRAXION should scale and how agents should recover state deterministically.
 
 **Style rule:** Use MUST/SHOULD/MUST NOT. Avoid "story" summaries when a pointer/artifact can be queried.

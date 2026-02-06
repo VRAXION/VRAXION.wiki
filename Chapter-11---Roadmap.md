@@ -1,5 +1,7 @@
 # Chapter 11 - Roadmap
 
+![ROADMAP](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/roadmap.svg) ![STATUS](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/mono/status.svg)
+
 ## Public tracking (clean + consolidated)
 
 The public-facing tracking surface is intentionally curated:

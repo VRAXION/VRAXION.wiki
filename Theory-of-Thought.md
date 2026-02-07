@@ -70,6 +70,20 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 - **Tracking link:** [Research Intake - VRA-43 Deep Web Research (2026-02-05)](Research-Intake---VRA-43-Deep-Web-Research-2026-02-05)
 - **Status:** parked
 
+### TOT-H005 — Systems frontier and intelligence frontier diverge
+- **Prediction:** configs that maximize tokens/s at fixed VRAM are not reliably the best configs on quality metrics under the same declared budget.
+- **Falsifier:** top systems configs are consistently top quality configs across seeds under unchanged budgets and gates.
+- **Minimum artifacts:** matched (same budgets/gates) sweep packets + eval-suite reports + seed list + summary table with replication notes.
+- **Tracking link:** https://github.com/VRAXION/VRAXION/issues/70
+- **Status:** in progress
+
+### TOT-H006 — Under iso-VRAM, there is a repeatable ant-size Pareto band
+- **Prediction:** a stable Pareto region appears in (ant_body_cells, expert_heads, batch) when quality is measured with an eval ladder under iso-VRAM (not a single extreme).
+- **Falsifier:** no repeatable frontier after coarse + confirmation runs, or results collapse to noise across seeds.
+- **Minimum artifacts:** coarse sweep bundle + confirmation bundle (3-5 seeds) with unchanged budget mode, unchanged task configs, and full artifacts.
+- **Tracking link:** https://github.com/VRAXION/VRAXION/issues/74
+- **Status:** in progress
+
 ## Disconfirmed / parked hypotheses
 
 - Keep rejected hypotheses here with reason + evidence link (do not delete historical failures).

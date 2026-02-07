@@ -29,6 +29,14 @@ Authoritative tracking surfaces:
 - Issues: https://github.com/VRAXION/VRAXION/issues
 - Public Update issues: https://github.com/VRAXION/VRAXION/issues?q=label%3Apublic-update
 
+Current priority ticket pack (Eval/IQ ladder v0):
+- VRA-79: https://github.com/VRAXION/VRAXION/issues/69
+- VRA-80: https://github.com/VRAXION/VRAXION/issues/70
+- VRA-81: https://github.com/VRAXION/VRAXION/issues/71
+- VRA-82: https://github.com/VRAXION/VRAXION/issues/72
+- VRA-83: https://github.com/VRAXION/VRAXION/issues/73
+- VRA-84: https://github.com/VRAXION/VRAXION/issues/74
+
 Recommended workflow:
 1) Open an issue or Roadmap card for the consolidation item.
 2) Implement/verify with artifacts (as required by the relevant contract).
@@ -43,4 +51,3 @@ A Workbench page is ready to promote into Theory when it has:
 - A failure/diagnostic section
 - No TODO blocks in the main flow
 - External links only as optional evidence (prefer collapsed)
-

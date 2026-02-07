@@ -41,6 +41,10 @@ Treat evaluation as two curves, in order:
 2) **Quality curve (slow path):** only after systems stability is established, measure task quality under a fixed step budget.
    - Quality metrics MUST be accompanied by the same artifact contract and stability gates.
 
+Terminology rule (to prevent misreads):
+- A systems frontier (VRAM/speed/gates) is not an intelligence frontier.
+- A single synthetic task score can be a useful capability proxy, but it is not a general IQ claim.
+
 If a run is unstable (fails gates), it is not evidence of progress.
 
 ## Sweep protocol

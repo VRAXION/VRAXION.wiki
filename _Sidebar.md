@@ -31,6 +31,7 @@
 ## Progress surfaces (dynamic)
 
 - [[Chapter 11 - Roadmap]]
+- [Ant Ratio Frontier (VRA-78)](Ant-Ratio-Frontier-(VRA-78))
 - [[Release Notes]]
 
 ## Consolidation map

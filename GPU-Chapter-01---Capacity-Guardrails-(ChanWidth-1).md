@@ -87,6 +87,26 @@ Required artifacts per run:
 
 </details>
 
+---
+
+## Field evidence: VRA-78 ant_ratio sweep biomass (RTX 4070 Ti SUPER)
+
+These are observed peak VRAM **reserved** anchors from VRA-78 ant_ratio runs on RTX 4070 Ti SUPER
+(`vram_total_mb = 16376`), to sanity-check the guardrails against real sweep traffic.
+
+| Tier | ring_len | slot_dim | batch | peak_reserved_mb | ratio |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| small | 2048 | 256 | 27 | ~14168 | ~0.865 |
+| real | 8192 | 576 | 3 | ~14072 | ~0.859 |
+| stress | 16384 | 768 | 1 | ~12488 | ~0.763 |
+
+Interpretation:
+- The sweep is well under the default guardrail (`peak_reserved <= 0.92 * total_vram`).
+- Heads/expert count barely moves peak reserved in OD1; the dominant knobs remain batch/synth_len/ring_len/slot_dim.
+
+Outlier note (WDDM paging/overcommit regime):
+- One trace showed `peak_reserved_mb ~ 16718` with tiny `peak_alloc_mb ~ 25` (reserved > total).
+  Treat these points as "paging/driver accounting weirdness" and do not use them to fit slopes.
 <details>
 <summary>Environment lock (v1): run-surface decision + stall-risk checklist</summary>
 

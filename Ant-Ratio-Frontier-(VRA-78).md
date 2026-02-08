@@ -1,6 +1,6 @@
 # Ant Ratio Frontier (VRA-78)
 
-Last updated: 2026-02-07 UTC
+Last updated: 2026-02-08 UTC
 
 ## Live surfaces
 
@@ -41,7 +41,6 @@ Seed run tag: `20260207_082612-full_rankable`
 
 - Runtime artifacts and local run roots are intentionally not published.
 - Stress rows are retained even when floor-limited at batch 1.
-
 ---
 
 ## Biomass notes (GPU memory) vs brain mass (params)
@@ -120,3 +119,29 @@ farms (Fibonacci / uneven experts / golden split).
    - Optional: 1000 steps only for the most promising candidates (saturation check).
 3) Shrink the ant size knobs (slot_dim / ring_len) until it dies (flat-at-floor).
 4) The smallest alive point becomes the "atomic ant" baseline for the rest of VRA-78B.
+
+### Ant Atom Sweep v0 (pulse check evidence)
+
+Purpose: find the **Minimum Viable Ant (MVA)** by scanning tiny `ring_len/slot_dim` bodies at `batch=1 heads=1`,
+then doing a cheap train rung + postmortem CPU eval (high `eval_n` for confidence).
+
+Run tag: `20260208_003849` (agentB, `ant_atom_sweep_v0`)  
+Git rev: `41cdd07ee7c58a00ecb56dc623e3b56fbad34c83`
+
+#### Probe grid (batch=1, heads=1, OD1 small)
+
+- 30/30 stable (no OOM/NAN/INF)
+- `peak_reserved_ratio` range: 0.001588 to 0.018198
+- `throughput_tokens_per_s` range: 54.6 to 63.2
+
+#### Pulse check: `ring_len=64 slot_dim=16` (steps=40 rung)
+
+This is a pulse check only (not a winner declaration).
+
+| ring_len | slot_dim | heads | batch | steps | params | peak_reserved_ratio | tok/s | eval_n | val_range | eval_acc |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | 16 | 1 | 1 | 39 | 6805 | 0.001588 | 60.0 | 8192 | 256 | 0.004761 |
+
+Interpretation:
+- chance = `1/256 = 0.003906` (32 / 8192)
+- observed = `0.004761` (39 / 8192) = +7 hits vs chance (not significant yet)

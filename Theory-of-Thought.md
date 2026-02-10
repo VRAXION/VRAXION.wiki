@@ -90,15 +90,16 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 - **Falsifier:** model diverges (NaN, loss explosion, or gradient blow-up) at `update_scale=1.0` within 2000 steps on any standard task; or AGC-on consistently outperforms AGC-off on eval accuracy across 3+ seeds.
 - **Minimum artifacts:** `agc_live_probe.py` (probe script), `campaign_results.json` (Part C campaign), in-process eval output showing generalization, dataset fingerprint verification.
 - **Tracking link:** [[Hypotheses]]
-- **Status:** supported (E3 — single task, single seed, but clean methodology)
+- **Status:** supported (E3 — single task, single seed, but clean methodology). AGC OFF bug FIXED (2026-02-10).
 
-**Evidence summary (2026-02-09):**
+**Evidence summary (2026-02-09, updated 2026-02-10):**
 
 1. *Fullscale probe (2000 steps, `assoc_clean`, AGC off, `scale=1.0`):* loss decreased 86% from initial, no divergence, no NaN, gradients self-settled from 5.17→0.03 via Adam alone.
 2. *Clean eval (500 steps, current arch, in-process):* 64.8% accuracy on both training data and unseen data (vs 50% random chance). Dataset fingerprints verified different (`a1bf40bd` vs `bc51a15d`). Model generalizes, does not memorize.
-3. *AGC OFF bug discovered:* the `VRX_AGC_ENABLED=0` switch does not bypass AGC — warmup floor clamp still runs, locking `update_scale` at `scale_min` (default 0.01). This confounded all prior "AGC off" experiments (Part C campaign).
-4. *AGC warmup causes loss spikes:* Part C `clean_agc_on` showed loss trajectory 1.55→3.57→0.87→0.72 — the spike at step 100 coincides with warmup completion (scale jump from 0.109→1.0).
-5. *Asymmetric ratchet:* `scale_down=0.5` vs `scale_up=1.05` means one bad gradient step requires ~14 clean steps to recover. Over time, scale trends to floor.
+3. *AGC OFF bug discovered and FIXED (2026-02-10):* the `VRX_AGC_ENABLED=0` switch did not bypass AGC — warmup floor clamp still ran, locking `update_scale` at `scale_min` (default 0.01). This confounded all prior "AGC off" experiments (Part C campaign). **Fix:** warmup floor init, step-0 override, and floor clamp are now gated behind `params.enabled`. When disabled, only safety clamp `[scale_min, capval]` applies. Test: `test_disabled_agc_preserves_scale_during_warmup`.
+4. *Data pipeline seeding gap FIXED (2026-02-10):* `random.seed(SEED)` was missing from synthetic data paths (`get_seq_mnist_loader`, `build_synth_pair_loaders`), making assoc_clean/assoc_byte/assoc_mix non-deterministic. Now seeded. Test: `test_assoc_clean_deterministic_across_calls`.
+5. *AGC warmup causes loss spikes:* Part C `clean_agc_on` showed loss trajectory 1.55→3.57→0.87→0.72 — the spike at step 100 coincides with warmup completion (scale jump from 0.109→1.0).
+6. *Asymmetric ratchet:* `scale_down=0.5` vs `scale_up=1.05` means one bad gradient step requires ~14 clean steps to recover. Over time, scale trends to floor.
 
 **Open confounds:**
 - Tested on easy task only (2-class `assoc_clean`). Harder tasks (256-class `assoc_byte`) untested at full scale.
@@ -119,6 +120,7 @@ Promote to Theory only when claims are stable, self-contained, reproducible, and
 
 ## Change log (brief)
 
+- 2026-02-10: Updated TOT-H007 — AGC OFF bug FIXED, data pipeline seeding gap FIXED. Evidence items 3-4 added.
 - 2026-02-09: Added TOT-H007 (AGC unnecessary) with E3 evidence from fullscale probe + clean eval.
 - 2026-02-06: Consolidated into single structured page with `TOT-H###` record format.
 

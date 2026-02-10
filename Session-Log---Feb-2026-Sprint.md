@@ -62,9 +62,30 @@ All 34 sessions have been retired. This page is the canonical record of what was
 | **think_proj over GRU** | 63% param reduction, comparable or better generalization | Would require new architecture work to reverse |
 | **Log format standardized** | Dashboard parser compatibility, consistent telemetry | Format locked for dashboard compat |
 
+### Feb 10 (cont.) - Cog audit fixes
+
+**Cog audit scope:** Post-sprint audit identified 7 gaps in deterministic test coverage. Two highest-impact, lowest-effort fixes applied:
+
+#### AGC OFF warmup bug — FIXED
+
+- **Problem:** When `params.enabled=False`, the warmup floor calculation in `agc.py` (lines 79-99) ran unconditionally. The step-0 override (`scaval = flrval`) and final clamp (`_clamp(scaval, flrval, capval)`) forced the model's `update_scale` to the warmup floor value regardless of the disabled flag. At step 0, scale was forced to `warmup_init=0.001`; by full warmup, it was clamped to `scale_min=0.01`. This confounded all prior "AGC OFF" experiments.
+- **Root cause:** The `if params.enabled` guard only wrapped the scale-up/scale-down block, not the warmup floor init or clamp.
+- **Fix:** Restructured the logic so that when `params.enabled=False`: no step-0 override, no warmup floor ramp, only safety clamp to `[scale_min, capval]`. All existing behavior when `enabled=True` is preserved.
+- **Test evidence:** `test_disabled_agc_preserves_scale_during_warmup` — verifies scale=0.5 is preserved at step 0, mid-warmup (step 5), and post-warmup (step 10) when AGC is disabled.
+- **File:** `S:/AI/Golden Code/vraxion/instnct/agc.py`
+
+#### Data pipeline random seeding gap — FIXED
+
+- **Problem:** `get_seq_mnist_loader()` uses Python `random.shuffle()` and `random.randint()` at 12+ call sites for synthetic data generation (assoc_clean, assoc_byte, assoc_mix). Only `torch.manual_seed()` was called (in `build_synth_pair_loaders`), never `random.seed()`. Synthetic data was non-deterministic across runs with the same seed.
+- **Root cause:** Missing `random.seed(SEED)` call after reading the seed from config.
+- **Fix:** Added `random.seed(SEED)` in both `get_seq_mnist_loader()` and `build_synth_pair_loaders()` immediately after `SEED = int(cfg.seed)`.
+- **Test evidence:** `test_assoc_clean_deterministic_across_calls` — two calls with seed=42 produce identical x and y tensors.
+- **File:** `S:/AI/work/VRAXION_DEV/Golden Draft/tools/instnct_data.py`
+
 ## Open threads (carry forward)
 
-- [ ] **AGC OFF bug fix:** `agc.py` warmup floor clamp locks scale at 0.01. Needs code fix + verification probe
+- [x] ~~**AGC OFF bug fix:** `agc.py` warmup floor clamp locks scale at 0.01~~ — FIXED (cog audit, Feb 10)
+- [x] ~~**Data pipeline seeding gap:** `random.seed()` not called in synth data paths~~ — FIXED (cog audit, Feb 10)
 - [ ] **Harder task evaluation:** assoc_clean is solved at 64.8%. Need harder tasks to differentiate architectures
 - [ ] **Eval/IQ ladder:** VRA-79 through VRA-84 ticket pack for systematic evaluation framework
 - [ ] **Ant atom search:** Continue ant ratio frontier exploration for swarm optimization

@@ -42,6 +42,31 @@ Recommended workflow:
 2) Implement/verify with artifacts (as required by the relevant contract).
 3) Promote content into Theory and leave provenance behind.
 
+## Feb 2026 Sprint triage items
+
+Sourced from 34-session sprint (Feb 8-10, 2026). Full record: [Session Log - Feb 2026 Sprint](Session-Log---Feb-2026-Sprint)
+
+**Ready for immediate work:**
+
+- **AGC OFF bug fix** (`agc.py` warmup floor clamp)
+  - The warmup floor clamp locks AGC scale at 0.01 even when AGC is disabled
+  - Fix: remove or gate the floor clamp behind `agc_enabled` flag
+  - Verification: probe run with AGC OFF should show scale = 0.0 (not 0.01)
+
+- **Architecture migration chapter** (GRU -> think_proj)
+  - Document the param reduction (7,759 -> 2,820), rationale, and checkpoint incompatibility
+  - Candidate for Theory promotion once verified across multiple task types
+
+**Candidates for Workbench pages:**
+
+- **Swarm chapter** (Fibonacci halving + volume weighting)
+  - 107/107 tests, ant ratio frontier exploration, volume weighting fix
+  - Needs: consolidated measurement artifacts, failure mode analysis
+
+- **Dashboard protocol promotion**
+  - Currently enforced via CLAUDE.md; should become a Workbench page with formal spec
+  - Log format, launch sequence, parser contract, failure signatures
+
 ## Promotion checklist (to become Theory)
 
 A Workbench page is ready to promote into Theory when it has:

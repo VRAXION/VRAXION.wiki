@@ -26,6 +26,13 @@ Curated work bundles are tracked as "Public Update" issues:
 - Cadence anchor (pre-release):
   - https://github.com/VRAXION/VRAXION/releases/tag/v2.10.576
 
+- Cadence anchor (pre-release): v2.10.579
+  - 226 tests passing (107 Fibonacci swarm + core suite)
+  - 4 validation tests (AGC diagnostic probes)
+  - Platinum Code consolidation ~95%
+  - Architecture: think_proj (2,820 params), AGC default OFF
+  - Sprint record: [Session Log - Feb 2026 Sprint](Session-Log---Feb-2026-Sprint)
+
 ## Published
 
 - (add entries as releases ship)

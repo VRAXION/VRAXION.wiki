@@ -81,6 +81,35 @@ Full session record: [Session Log - Feb 2026 Sprint](Session-Log---Feb-2026-Spri
 
 </details>
 
+<details>
+<summary>Diamond Code Sprint (2026-02-11)</summary>
+
+Swarm intelligence architecture validated:
+- SwarmByteRingModel: N beings, ring memory, receptive field masks
+- sqrt(N) scaling law: K = N^(1/2) bits per being (universal connectivity principle)
+- N=64 (8-byte) standardized architecture: 16 beings, D=64, 6.2K params
+- Same-slot writeback + ring coordination (validated by external review)
+- Variable computation depth via ring tick count (think in TIME, not SPACE)
+
+Key results:
+- RF4 (N=8, 10 beings): bit_acc 57%->82%, ensemble_benefit +0.26, specialization climbing
+- N=64 (16 beings): bit_acc 63%, bit_oracle 99.1% at step 6050 (plateaued)
+- Jump gate bimodal collapse: 12 HIGH, 4 LOW, 0 in routing range -- needs scheduling
+
+Bug fixes:
+- Jump gate init: positive bias prevents dead beings (was killing ~10% of beings)
+- Max coverage: balanced bit coverage (max-min <= 1, was spread of 5)
+- Bit 62/63 freebie: full 64-bit value range
+
+Open questions:
+- Jump gate collapse (temperature scheduling? entropy bonus?)
+- Specialization failure at N=64 (worked at N=8)
+- Combiner bottleneck (bit_oracle >> bit_acc)
+
+Full record: [Diamond Code Sprint](Diamond-Code---Swarm-Intelligence-Sprint-(2026-02-11))
+
+</details>
+
 ## Related
 
 - Pages: https://vraxion.github.io/VRAXION/

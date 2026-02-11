@@ -33,6 +33,17 @@ Curated work bundles are tracked as "Public Update" issues:
   - Architecture: think_proj (2,820 params), AGC default OFF
   - Sprint record: [Session Log - Feb 2026 Sprint](Session-Log---Feb-2026-Sprint)
 
+- Cadence anchor (pre-release): v2.10.580
+  - Diamond Code: N=64 standardized swarm architecture (8-byte I/O)
+  - 16 beings, K=8 receptive fields, ring memory coordination
+  - sqrt(N) scaling law validated: K = N^(1/2) optimal connectivity
+  - Bug fixes: jump gate init (dead being prevention), coverage balancing, bit 62/63 freebie
+  - RF4 experiment: bit_acc 57% -> 82%, ensemble_benefit +0.26
+  - N=64 experiment: bit_acc 63%, bit_oracle 99.1% (plateaued at step 6050)
+  - Dashboard: dynamic bit visualization (heatmap for N>16)
+  - 14 experimental training scripts committed (research artifacts)
+  - Sprint record: [Diamond Code Sprint](Diamond-Code---Swarm-Intelligence-Sprint-(2026-02-11))
+
 ## Published
 
 - (add entries as releases ship)

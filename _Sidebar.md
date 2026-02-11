@@ -27,6 +27,7 @@
 - [Research Intake - VRA-43 Deep Web Research (2026-02-05)](Research-Intake---VRA-43-Deep-Web-Research-2026-02-05)
 - [Research Intake - Swarm Scaling Deep Research (2026-02-05)](Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05)
 - [Research Intake - Swarm/Bus Postmortem (2026-02-05)](Research-Intake---Swarm-Bus-Postmortem-2026-02-05)
+- [Diamond Code - Swarm Intelligence Sprint (2026-02-11)](Diamond-Code---Swarm-Intelligence-Sprint-(2026-02-11))
 - [Session Log - Feb 2026 Sprint](Session-Log---Feb-2026-Sprint)
 
 ## Progress surfaces (dynamic)

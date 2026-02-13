@@ -131,6 +131,44 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 
 **Architectural note:** This places the swarm in the Mamba/RWKV/State Space Model family (stateful, O(1) per tick) rather than the Transformer family (stateless, O(n^2) per tick).
 
+### TOT-H010 — LCX scratchpad is a load-bearing communication channel, not decorative memory
+
+- **Prediction:** Removing the LCX (8x8 grayscale shared scratchpad) causes measurable accuracy degradation (>5%) on multi-task benchmark vs LCX-enabled baseline at matched step budget. The LCX enables cross-being coordination through stigmergic read/write, not just individual memory.
+- **Falsifier:** LCX OFF achieves equal or better accuracy than LCX ON across 3+ seeds on multi-task benchmark (ECHO, OR, AND, XOR, ADD).
+- **Minimum artifacts:** Side-by-side 500-step runs (LCX ON vs OFF), matrix_history.jsonl, accuracy comparison table, LCX norm/accuracy correlation analysis.
+- **Tracking link:** [VRA-80](https://linear.app/vraxion/issue/VRA-80)
+- **Status:** Partially supported (E2) — LCX shows real learning signals (3/5 criteria met), but causation vs correlation not yet proven.
+
+**Evidence summary (2026-02-13):**
+
+1. *LCX v2 implementation:* Refactored from 3-channel RGB (24 cells) to 8x8 grayscale (64 cells). Gated write: `lcx = (1-gate)*lcx + gate*delta`, batch-averaged across beings.
+2. *500-step analysis:* LCX norm 1.65→3.41 (2.06x), cosine sim(step 0, step 499) = 0.107 (near-orthogonal = complete reorganization). 60/64 cells changed >0.1 (94%), 37 up / 24 down — bidirectional differentiation, not just inflation.
+3. *LCX norm tracks accuracy:* Pearson r=0.799 (norm vs bit_acc), r=-0.885 (norm vs loss). Strong correlation but direction unknown.
+4. *Late convergence:* Consecutive cosine 0.9999 in steps 400-499. LCX locks in by step ~200 then scales.
+5. *Effective rank maintained:* ~6.3/8 throughout training (uses most capacity, not collapsing to low-rank).
+6. *Oscillatory cells:* Sign persistence 0.389 (<0.5 = oscillation). Caused by batch=32 averaging diluting per-being proposals.
+7. *Batch averaging concern:* flowchart design has no batching. Distributed deployment IS batch=1. Batch=1 LCX dynamics untested (VRA-81).
+
+**Open tests:**
+- VRA-80: LCX ablation (existential — load-bearing or decorative?)
+- VRA-81: Batch=1 validation (does LCX behave differently without batch averaging?)
+- VRA-82: Node dropout resilience (does removing a being mid-training recover?)
+
+### TOT-H011 — Distributed swarm coordination requires only stigmergic scratchpad, not direct message passing
+
+- **Prediction:** A hierarchical LCX architecture (local scratchpad per cluster, federated weights globally) enables distributed multi-device swarm intelligence without direct being-to-being messaging. Nodes self-organize using 3 local rules: Probe (discover peers), Fill the gap (choose complementary mask), Retreat (graceful exit).
+- **Falsifier:** Simulated multi-cluster setup (3 clusters, 3 beings each, with simulated latency) fails to match single-cluster accuracy, or requires >3x communication bandwidth of LCX-only design.
+- **Minimum artifacts:** Multi-cluster simulation script, accuracy comparison, communication bandwidth measurement, self-organization convergence trace.
+- **Tracking link:** [VRA-83](https://linear.app/vraxion/issue/VRA-83)
+- **Status:** Hypothesis (E0) — architectural design only. Blocked by TOT-H010 (must prove LCX is load-bearing first).
+
+**Core architectural insight:**
+- LCX = working memory (local, ephemeral, per-cluster, updated every step)
+- Weights = knowledge (global, persistent, federated, updated every ~1000 steps)
+- You don't globalize working memory. You globalize knowledge.
+
+**Dependency chain:** TOT-H010 → VRA-81 (batch=1) → VRA-82 (dropout) → VRA-83 (distributed sim) → TOT-H011
+
 ## Disconfirmed / parked hypotheses
 
 - Keep rejected hypotheses here with reason + evidence link (do not delete historical failures).
@@ -143,6 +181,7 @@ Promote to Theory only when claims are stable, self-contained, reproducible, and
 
 ## Change log (brief)
 
+- 2026-02-13: Added TOT-H010 (LCX load-bearing communication) and TOT-H011 (distributed stigmergic architecture). LCX v2 (8x8 grayscale) implemented and analyzed. 8 new Linear tickets (VRA-79 through VRA-86).
 - 2026-02-11: Added TOT-H008 (sqrt(N) scaling law) and TOT-H009 (ring memory coordination) from Diamond Code sprint.
 - 2026-02-10: Updated TOT-H007 — AGC OFF bug FIXED, data pipeline seeding gap FIXED. Evidence items 3-4 added.
 - 2026-02-09: Added TOT-H007 (AGC unnecessary) with E3 evidence from fullscale probe + clean eval.

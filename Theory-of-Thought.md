@@ -139,7 +139,7 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 - **Tracking link:** [VRA-80](https://linear.app/vraxion/issue/VRA-80)
 - **Status:** Partially supported (E2) — LCX shows real learning signals (3/5 criteria met), but causation vs correlation not yet proven.
 
-**Evidence summary (2026-02-13):**
+**Evidence summary (2026-02-13, updated after 5120-step run):**
 
 1. *LCX v2 implementation:* Refactored from 3-channel RGB (24 cells) to 8x8 grayscale (64 cells). Gated write: `lcx = (1-gate)*lcx + gate*delta`, batch-averaged across beings.
 2. *500-step analysis:* LCX norm 1.65→3.41 (2.06x), cosine sim(step 0, step 499) = 0.107 (near-orthogonal = complete reorganization). 60/64 cells changed >0.1 (94%), 37 up / 24 down — bidirectional differentiation, not just inflation.
@@ -148,10 +148,21 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 5. *Effective rank maintained:* ~6.3/8 throughout training (uses most capacity, not collapsing to low-rank).
 6. *Oscillatory cells:* Sign persistence 0.389 (<0.5 = oscillation). Caused by batch=32 averaging diluting per-being proposals.
 7. *Batch averaging concern:* flowchart design has no batching. Distributed deployment IS batch=1. Batch=1 LCX dynamics untested (VRA-81).
+8. *5120-step extended run (batch=32, CPU):* Three-phase LCX lifecycle discovered:
+   - **Phase 1 — Exploration (0-500):** LCX norm inflates 1.70→3.40. Rapid learning (loss 0.73→0.27, bit_acc 53%→71%).
+   - **Phase 2 — Compression (500-2000):** LCX norm deflates 3.40→1.68, below starting value. Learning continues (bit_acc→77%).
+   - **Phase 3 — Plateau (2000-5120):** LCX norm stabilizes ~1.2-1.3. Accuracy oscillates 77-86%, peak 94.1% at step 4238.
+   - bit_oracle reached 1.000 (perfect) at step 3000. The information IS there — ceiling is in the combiner, not the beings.
+   - ensemble_benefit stable at +0.22 to +0.38 throughout plateau phase.
+   - byte_match peaked at 50% (step 5000). Getting all 8 bits right simultaneously remains hard.
+9. *Flowchart design divergences identified:*
+   - Flowchart specifies "always single batch" (batch=1). Current code uses batch=32.
+   - Flowchart specifies per-pixel concatenation (input[i]+lcx[i]). Current code uses flat concatenation [masked_bits, full_flat_lcx].
+   - VRA-81 (batch=1) will resolve the first divergence. Per-pixel concat is a deeper architectural question.
 
 **Open tests:**
 - VRA-80: LCX ablation (existential — load-bearing or decorative?)
-- VRA-81: Batch=1 validation (does LCX behave differently without batch averaging?)
+- VRA-81: Batch=1 validation (does LCX behave differently without batch averaging? Aligns with flowchart design.)
 - VRA-82: Node dropout resilience (does removing a being mid-training recover?)
 
 ### TOT-H011 — Distributed swarm coordination requires only stigmergic scratchpad, not direct message passing
@@ -181,6 +192,7 @@ Promote to Theory only when claims are stable, self-contained, reproducible, and
 
 ## Change log (brief)
 
+- 2026-02-13: Added TOT-H010 evidence item 8-9 (5120-step extended run results, flowchart design divergences). batch=1 run started for VRA-81.
 - 2026-02-13: Added TOT-H010 (LCX load-bearing communication) and TOT-H011 (distributed stigmergic architecture). LCX v2 (8x8 grayscale) implemented and analyzed. 8 new Linear tickets (VRA-79 through VRA-86).
 - 2026-02-11: Added TOT-H008 (sqrt(N) scaling law) and TOT-H009 (ring memory coordination) from Diamond Code sprint.
 - 2026-02-10: Updated TOT-H007 — AGC OFF bug FIXED, data pipeline seeding gap FIXED. Evidence items 3-4 added.

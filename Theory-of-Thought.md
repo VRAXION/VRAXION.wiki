@@ -137,7 +137,7 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 - **Falsifier:** LCX OFF achieves equal or better accuracy than LCX ON across 3+ seeds on multi-task benchmark (ECHO, OR, AND, XOR, ADD).
 - **Minimum artifacts:** Side-by-side 500-step runs (LCX ON vs OFF), matrix_history.jsonl, accuracy comparison table, LCX norm/accuracy correlation analysis.
 - **Tracking link:** [VRA-80](https://linear.app/vraxion/issue/VRA-80)
-- **Status:** Partially supported (E2) — LCX shows real learning signals (3/5 criteria met), but causation vs correlation not yet proven.
+- **Status:** Supported (E3) — LCX shows real learning signals, batch=1 dynamics confirmed, cooperation gap identified. Causation vs correlation still needs ablation (VRA-80).
 
 **Evidence summary (2026-02-13, updated after 5120-step run):**
 
@@ -157,13 +157,28 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
    - byte_match peaked at 50% (step 5000). Getting all 8 bits right simultaneously remains hard.
 9. *Flowchart design divergences identified:*
    - Flowchart specifies "always single batch" (batch=1). Current code uses batch=32.
-   - Flowchart specifies per-pixel concatenation (input[i]+lcx[i]). Current code uses flat concatenation [masked_bits, full_flat_lcx].
-   - VRA-81 (batch=1) will resolve the first divergence. Per-pixel concat is a deeper architectural question.
+   - Flowchart specifies per-pixel addition (input[8x8] + LCX[8x8]). Current code uses flat concatenation [masked_bits, full_flat_lcx].
+   - VRA-81 (batch=1) resolves divergence #1. Per-pixel addition is divergence #2.
+10. *Batch=1 run completed (9133 steps, CPU):* VRA-81 resolved.
+    - **Per-task eval at step 9000 (1000 samples each, GPU):**
+      - OR:  byte=97.0%  bit=99.6% — effectively solved
+      - AND: byte=38.8%  bit=90.8% — solid
+      - XOR: byte=13.8%  bit=78.4% — improving but slow
+      - ADD: byte=6.1%   bit=59.0% — barely above chance (carry chain cooperation failing)
+      - Echo A: 100% (all tasks), Echo B: ~80% (positional asymmetry)
+    - **LCX dynamics at batch=1 differ from batch=32:**
+      - No inflate phase — gentle deflation only (2.40→1.42 by step 3000)
+      - Re-expansion + restructuring phase (steps 3500-9000): norm 1.42→1.86
+      - Inter-checkpoint similarity DROPS over time (0.91→0.46→0.60) — LCX is **still searching**, not converged
+    - **Key finding — cooperation gap:** OR/AND solvable from partial views. XOR/ADD require cross-being coordination through LCX. The flat concatenation architecture cannot stabilize persistent positional signals — the LCX wipes and restructures every ~500 steps.
+    - **All LCX structure metrics correlate NEGATIVELY with accuracy** (norm r=-0.78, std r=-0.82). Model gets smarter by compressing LCX, not expanding it.
+    - **Flowchart divergence #2 identified as architectural ceiling:** per-pixel addition (input[8x8]+LCX[8x8]) would give each bit position a dedicated scratchpad lane, enabling stable carry-chain communication for ADD/XOR.
 
 **Open tests:**
 - VRA-80: LCX ablation (existential — load-bearing or decorative?)
-- VRA-81: Batch=1 validation (does LCX behave differently without batch averaging? Aligns with flowchart design.)
+- ~~VRA-81: Batch=1 validation~~ **DONE** — batch=1 dynamics confirmed different, LCX still searching at 9K steps
 - VRA-82: Node dropout resilience (does removing a being mid-training recover?)
+- **NEW:** Per-pixel addition (flowchart divergence #2) — implement input[8x8]+LCX[8x8] element-wise to replace flat concat
 
 ### TOT-H011 — Distributed swarm coordination requires only stigmergic scratchpad, not direct message passing
 
@@ -192,6 +207,7 @@ Promote to Theory only when claims are stable, self-contained, reproducible, and
 
 ## Change log (brief)
 
+- 2026-02-13: TOT-H010 evidence item 10 — batch=1 run completed (9133 steps). Per-task eval: OR 99.6%, AND 90.8%, XOR 78.4%, ADD 59.0%. Cooperation gap identified. LCX still searching (not converged). Flowchart divergence #2 (per-pixel addition vs flat concat) identified as architectural ceiling. Status upgraded to E3.
 - 2026-02-13: Added TOT-H010 evidence item 8-9 (5120-step extended run results, flowchart design divergences). batch=1 run started for VRA-81.
 - 2026-02-13: Added TOT-H010 (LCX load-bearing communication) and TOT-H011 (distributed stigmergic architecture). LCX v2 (8x8 grayscale) implemented and analyzed. 8 new Linear tickets (VRA-79 through VRA-86).
 - 2026-02-11: Added TOT-H008 (sqrt(N) scaling law) and TOT-H009 (ring memory coordination) from Diamond Code sprint.

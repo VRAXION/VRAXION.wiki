@@ -1,8 +1,8 @@
 # Session Log — Feb 14-16, 2026
 
-> **Version progression:** v2.10.580 → v3.0.000
-> **Branch:** nightly
-> **Key outcome:** Diamond Code v3 consolidation, LCX one-HD-level architecture decision, Grafana observability fixes
+> **Version progression:** v2.10.580 → v3.0.000 → v3.0.001
+> **Branch:** nightly → merged to main
+> **Key outcome:** Diamond Code v3 consolidation, LCX one-HD-level architecture decision, Grafana observability fixes, dashboard reorganization, Score Margin telemetry, tt=2 experiment
 
 ---
 
@@ -133,10 +133,74 @@
 
 ---
 
+## Feb 16 (late) — Dashboard Reorg, Score Margin & tt=2 Experiment
+
+### Dashboard Reorganization (v3.0.001)
+- **LTCM section**: Renamed from "L0 Memory", consolidated memory panels with promoted stats from old LCX Memory row
+- **Score Margin panel**: Full-size native timeseries chart showing routing quality (cosine similarity gap sK - sK+1)
+- **9 vestigial panels deleted**: Max Zoom Level, Zoom Gate, duplicate Slots/Think Ticks/Batch Size/LCX, broken Training State
+- **4 new row headers**: Beings & Swarm, Ant/Bit Intelligence, Data Tables (collapsed), Channel Analysis/Debug (collapsed)
+- **Duplicate L0 Heatmap removed**: Panel 110 was pointing to same URL as Value Norms (130), space given to Score Margin
+- Total: 66 panels (was 74), 31% shorter dashboard
+- Migration script: `tools/restructure_dashboard.py`
+
+### Score Margin Telemetry
+- New routing quality metric in `swarm_model.py`: cosine similarity gap between top-K winner (sK) and first loser (sK+1)
+- Streamed to InfluxDB as `L0_score_margin` and `L0_score_top1`
+- **Trajectory**: 0.013 → 0.151 over ~250 Beta steps (11x improvement)
+- **Interpretation**: Anti-correlated spikes (margin UP when top-1 DOWN) indicate input-dependent routing emerging
+- Margin/top-1 ratio climbed from 4.5% to 53% — routing is differentiating
+- This confirms Phase A (routing learning) is succeeding
+
+### tt=2 Experiment (steps 6387-6410) — INCONCLUSIVE
+- **Setup**: Changed controls.json think_ticks from 1 to 2, kept batch=10
+- **Immediate shock (step 6387)**: loss spiked 0.78 → 1.18, grad norms 4x (5.5 → 21)
+- **Gradient norms diverged**: 21 → 25 → 29 over 25 steps (not stabilizing)
+- **AGC response**: Clamped to 3.5% passthrough (was 18% at tt=1)
+- **Score Margin behavior**: Blue (top-1) jumped UP (second read matches own fresh write), green (margin) crashed 50% then slowly recovered
+- **Eval accuracy**: Unchanged at 50% — second memory pass added no generalization
+- **Step time**: Increased 50% (7s → 11s)
+- **L0 norm**: Rose 695K → 724K (extra writes pumping into memory)
+- **VRAM**: Safe — batch=10, tt=2 fits in 16 GB RTX 4070 Ti SUPER
+- **Decision**: Reverted to tt=1. Model hasn't learned Phase B (content integration) yet; adding complexity to routing doesn't help until content pathway works.
+
+### Training Plateau Analysis
+- Eval bit_acc stuck at 50% since step ~5865 (500+ steps)
+- Train loss oscillating 0.70-0.85 (tt=1), 0.92-1.08 (tt=2)
+- Two-phase learning identified:
+  - **Phase A (routing)**: WHERE to store/retrieve — progressing well (Score Margin climbing)
+  - **Phase B (content integration)**: WHAT to do with memories — not yet started
+  - This is the "address before content" pattern: routing network must stabilize before read/write values carry useful information
+
+### v3.0.001 Release
+- Committed: dashboard reorg, Score Margin telemetry, write heat fix, README update
+- Merged nightly → main (fast-forward + conflict resolution with remote main PRs #82, #83)
+- Tagged v3.0.001, pushed to GitHub
+- Release: https://github.com/VRAXION/VRAXION/releases/tag/v3.0.001
+- Cleaned: 5 stale stashes dropped, remote branches pruned, __pycache__ deleted
+
+---
+
+## Files Modified This Sprint
+
+| File | Changes |
+|------|---------|
+| `diamond-main.json` | ~25 query fixes + full reorganization (66 panels, 8 sections) |
+| `control_panel.py` | allow_reuse_address, improved _lcx_to_png (write-heat weighting + p5/p95) |
+| `test_swarm_config.py` | Max-pool downsample for write heat rank bins |
+| `swarm_model.py` | VRAM bug fixes + Score Margin telemetry (+31 lines) |
+| `influx_writer.py` | Score Margin fields (L0_score_margin, L0_score_top1) |
+| `live_controls.py` | Controls plumbing |
+| `README.md` | Rewritten for v3 architecture (was old RingMemoryModel) |
+| `tools/restructure_dashboard.py` | NEW — dashboard migration script |
+
+---
+
 ## Open Items After This Sprint
 
-- [ ] Training restart to pick up write heat max-pool fix
+- [ ] Break 50% eval plateau (Phase B content integration)
 - [ ] Wire `resize_lcx()` into controls.json for live slot expansion
 - [ ] Automatic plateau detection for stage advancement
 - [ ] num_bits expansion testing (8 → 62)
 - [ ] AMP/fp16 probe (potential ~2 GB VRAM savings)
+- [ ] Grafana: INPUT/OUTPUT visualization panels

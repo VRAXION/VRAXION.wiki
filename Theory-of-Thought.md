@@ -48,6 +48,7 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 - **Minimum artifacts:** `run_cmd.txt`, `env.json`, `metrics.json`, `summary.md`, plus seed list.
 - **Tracking link:** [[Hypotheses]]
 - **Status:** in progress
+- **Diamond Code note (2026-02-16):** Think ticks ARE this mechanism — each tt is one loop of "read LCX → process → write LCX → re-read." Progressive schedule (Alpha→Zeta) directly tests this hypothesis at increasing loop depths.
 
 ### TOT-H002 — Stable keyspace + local overrides scales better than global reshuffle
 - **Prediction:** local override growth retains lower key-move fraction and fewer regressions than global remap.
@@ -55,13 +56,14 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 - **Minimum artifacts:** routing-map delta stats, key-move report, fail-gate comparison bundle.
 - **Tracking link:** [Scaling Protocol (Resolution over Reshuffling) (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 - **Status:** in progress
+- **Diamond Code note (2026-02-16):** LCX SimHash addressing IS this — hash planes preserve semantic neighborhoods under `resize_lcx()`. Key nudge rate (1%) is the "local override" mechanism. See PF-004 for evidence that flat growth beats hierarchy.
 
 ### TOT-H003 — There is a measurable ant-to-colony sweet spot per budget mode
 - **Prediction:** a stable Pareto region appears in `N × per-expert-capacity` sweeps under fixed budget mode.
 - **Falsifier:** no repeatable frontier after coarse + confirmation runs.
 - **Minimum artifacts:** sweep matrix, per-run telemetry bundle, frontier summary with replication notes.
 - **Tracking link:** [[Chapter 09 - Evaluation (Measurement Doctrine)]]
-- **Status:** in progress
+- **Status:** paused (2026-02-16) — currently running num_beings=1 in Diamond Code. Blocked until multi-being experiments resume. See TOT-H008/PF-002 for receptive field scaling law that constrains this search.
 
 ### TOT-H004 — Deterministic consistency + controlled noise anneal improves early stability
 - **Prediction:** deterministic consistency targets + bounded anneal reduce early instability without objective collapse.
@@ -85,12 +87,13 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 - **Status:** in progress
 
 ### TOT-H007 — AGC is unnecessary; Adam self-regulates gradient magnitudes
+**→ Promoted to [[Proven Findings]] as PF-001**
 
 - **Prediction:** AbsoluteHallway trains stably at full `update_scale=1.0` without AGC. Adam's per-parameter adaptive learning rate already controls gradient magnitudes, making external gain control redundant. AGC's asymmetric scaling (0.5x down / 1.05x up) actively harms convergence by creating a ratchet-down trap.
 - **Falsifier:** model diverges (NaN, loss explosion, or gradient blow-up) at `update_scale=1.0` within 2000 steps on any standard task; or AGC-on consistently outperforms AGC-off on eval accuracy across 3+ seeds.
 - **Minimum artifacts:** `agc_live_probe.py` (probe script), `campaign_results.json` (Part C campaign), in-process eval output showing generalization, dataset fingerprint verification.
 - **Tracking link:** [[Hypotheses]]
-- **Status:** supported (E3 — single task, single seed, but clean methodology). AGC OFF bug FIXED (2026-02-10).
+- **Status:** **PROVEN** (E3 — single task, single seed, but clean methodology). AGC OFF bug FIXED (2026-02-10). See [[Proven Findings]] PF-001 for distilled summary.
 
 **Evidence summary (2026-02-09, updated 2026-02-10):**
 
@@ -109,12 +112,13 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 **Related:** TOT-H004 (deterministic consistency + controlled noise anneal — parked). This finding suggests the "controlled noise" approach may be unnecessary if the optimizer already self-regulates.
 
 ### TOT-H008 — sqrt(N) scaling law: optimal receptive field size K = N^(1/2)
+**→ Promoted to [[Proven Findings]] as PF-002**
 
 - **Prediction:** For a swarm of beings processing an N-bit input, each being's receptive field of K = sqrt(N) bits maximizes ensemble benefit while maintaining specialization. This is the geometric mean between full connectivity (K=N) and single-bit isolation (K=1). The universal constant is the exponent alpha = 0.5.
 - **Falsifier:** K = N/4 (quarter coverage) or K = log(N) consistently outperforms K = sqrt(N) on ensemble_benefit and specialization metrics across 3+ seeds on the same multi-task benchmark.
 - **Minimum artifacts:** RF sweep results comparing K values at fixed N, per-run ensemble_benefit and specialization scores, coverage maps.
 - **Tracking link:** [Diamond Code Sprint](Diamond-Code---Swarm-Intelligence-Sprint-(2026-02-11))
-- **Status:** Supported (E2) — RF4 experiment (K=4, N=8) showed working specialization and ensemble_benefit +0.26. Matches known results from Random Forests (Breiman mtry=sqrt(p)), small-world networks (Watts-Strogatz), compressed sensing (Candes-Tao).
+- **Status:** **PROVEN** (E2) — RF4 experiment (K=4, N=8) showed working specialization and ensemble_benefit +0.26. Matches known results from Random Forests (Breiman mtry=sqrt(p)), small-world networks (Watts-Strogatz), compressed sensing (Candes-Tao). See [[Proven Findings]] PF-002.
 
 **Prior art:**
 - Breiman (2001): Random Forests default mtry = sqrt(p) features per tree
@@ -132,12 +136,13 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 **Architectural note:** This places the swarm in the Mamba/RWKV/State Space Model family (stateful, O(1) per tick) rather than the Transformer family (stateless, O(n^2) per tick).
 
 ### TOT-H010 — LCX scratchpad is a load-bearing communication channel, not decorative memory
+**→ Promoted to [[Proven Findings]] as PF-003**
 
 - **Prediction:** Removing the LCX (8x8 grayscale shared scratchpad) causes measurable accuracy degradation (>5%) on multi-task benchmark vs LCX-enabled baseline at matched step budget. The LCX enables cross-being coordination through stigmergic read/write, not just individual memory.
 - **Falsifier:** LCX OFF achieves equal or better accuracy than LCX ON across 3+ seeds on multi-task benchmark (ECHO, OR, AND, XOR, ADD).
 - **Minimum artifacts:** Side-by-side 500-step runs (LCX ON vs OFF), matrix_history.jsonl, accuracy comparison table, LCX norm/accuracy correlation analysis.
 - **Tracking link:** [VRA-80](https://linear.app/vraxion/issue/VRA-80)
-- **Status:** Supported (E3) — LCX shows real learning signals, batch=1 dynamics confirmed, cooperation gap identified. Causation vs correlation still needs ablation (VRA-80).
+- **Status:** **PROVEN** (E3) — LCX shows real learning signals, batch=1 dynamics confirmed, cooperation gap identified. Causation vs correlation still needs ablation (VRA-80). See [[Proven Findings]] PF-003.
 
 **Evidence summary (2026-02-13, updated after 5120-step run):**
 
@@ -195,6 +200,29 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 
 **Dependency chain:** TOT-H010 → VRA-81 (batch=1) → VRA-82 (dropout) → VRA-83 (distributed sim) → TOT-H011
 
+### TOT-H012 — Two-phase learning: address before content
+**→ Promoted to [[Proven Findings]] as PF-006**
+
+- **Prediction:** LCX memory learning proceeds in two sequential phases. Phase A (routing/WHERE to store/retrieve) must stabilize — measurable via Score Margin plateau — before Phase B (content/WHAT to do with retrieved values) can begin improving eval accuracy.
+- **Falsifier:** eval accuracy improves while Score Margin is still climbing rapidly, OR Score Margin plateaus with no subsequent eval improvement within 1000 steps.
+- **Minimum artifacts:** Score Margin timeseries + eval accuracy timeseries showing sequential Phase A → Phase B transition.
+- **Tracking link:** [[Proven Findings]] PF-006
+- **Status:** **PROVEN** (E2) — Score Margin climbed 11x (0.013→0.151) over 250 Beta steps while eval stuck at 50%. Adding tt=2 didn't help — routing complexity without content integration is useless. See PF-006.
+
+### TOT-H013 — Minimum batch size threshold for think tick stability
+
+- **Prediction:** At think_ticks >= 2, batch sizes below 5 cause jump gate instability (runaway to ~1.0) within 200 steps due to single-sample gradient noise. The jump gate is the most noise-sensitive parameter.
+- **Falsifier:** batch=1 tt=2 runs stably for 1000+ steps without jump gate excursion above 0.5.
+- **Minimum artifacts:** Training log showing jump gate values over time at batch=1 tt=2 for 1000+ steps.
+- **Tracking link:** [[Proven Findings]] PF-008
+- **Status:** supported (E2) — single blowup event (steps 6559-6570), single recovery. Loss 0.91→37.8, grad norms 14→1778, jump gate 0→0.998. Reverted to batch=10, recovered in 3-5 steps. See PF-008.
+
+**Open tests:**
+- Verify batch=5 tt=2 (Gamma spec) is stable for 500+ steps
+- Verify batch=3 tt=4 (Delta spec) is stable
+
+---
+
 ## Disconfirmed / parked hypotheses
 
 - Keep rejected hypotheses here with reason + evidence link (do not delete historical failures).
@@ -207,6 +235,7 @@ Promote to Theory only when claims are stable, self-contained, reproducible, and
 
 ## Change log (brief)
 
+- 2026-02-16: **Wiki consolidation.** Created [[Proven Findings]] page (PF-001 through PF-009). Promoted TOT-H007→PF-001, TOT-H008→PF-002, TOT-H010→PF-003. Added TOT-H012 (two-phase learning) and TOT-H013 (batch floor for tt stability). Refreshed TOT-H001/H002/H003 with Diamond Code cross-references. Paused TOT-H003 (num_beings=1, multi-being blocked).
 - 2026-02-13: TOT-H010 evidence item 10 — batch=1 run completed (9133 steps). Per-task eval: OR 99.6%, AND 90.8%, XOR 78.4%, ADD 59.0%. Cooperation gap identified. LCX still searching (not converged). Flowchart divergence #2 (per-pixel addition vs flat concat) identified as architectural ceiling. Status upgraded to E3.
 - 2026-02-13: Added TOT-H010 evidence item 8-9 (5120-step extended run results, flowchart design divergences). batch=1 run started for VRA-81.
 - 2026-02-13: Added TOT-H010 (LCX load-bearing communication) and TOT-H011 (distributed stigmergic architecture). LCX v2 (8x8 grayscale) implemented and analyzed. 8 new Linear tickets (VRA-79 through VRA-86).

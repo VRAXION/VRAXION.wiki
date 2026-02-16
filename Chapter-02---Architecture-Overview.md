@@ -1,8 +1,10 @@
 # Chapter 02 - Architecture Overview
 
+> **Superseded (2026-02-16):** This page describes the pre-Diamond Code architecture (router_map, experts, mitosis). For the current architecture, see [[Diamond Code v3 Architecture]]. Retained for historical reference.
+
 ![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![SPEC](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/spec.svg) ![RESEARCH](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/research.svg) ![ENGINEERING](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/engineering.svg)
 
-**Stage:** Theory  
+**Stage:** Theory (legacy)  
 This page defines the stable architecture contract in one place.
 
 ## TLDR (what VRAXION is)

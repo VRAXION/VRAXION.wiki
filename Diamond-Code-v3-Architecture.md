@@ -1,8 +1,8 @@
 # Diamond Code v3 Architecture
 
-> **Version:** v3.0.000 (research/engineering release)
+> **Version:** v3.0.001 (research/engineering release)
 > **Date:** 2026-02-16
-> **Status:** Pre-verification — requires code knowledge to operate
+> **Status:** Active training — Beta stage, step ~6595
 
 ---
 
@@ -177,13 +177,25 @@ Real-time switchable via Grafana or controls.json:
 - **Dashboard:** `grafana/dashboards/diamond-main.json`
 - **Telemetry writer:** `influx_writer.py` (async, graceful degradation)
 
-**Panels include:**
-- Training overview (loss, accuracy, eval, bit oracle — 4 time series)
-- Stat panels (step, stage, loss, accuracy, eval acc, byte match, speed)
-- Ring health (coverage, ensemble benefit, clustering, gate entropy)
-- L0 Memory section (write heat 10×10, value norms, key norms as heatmaps)
-- Effort level + think ticks gauges
-- Training Controls (bidirectional Business Forms panel)
+**Dashboard:** 66 panels across 8 sections (reorganized v3.0.001):
+- **Training overview:** loss, accuracy, eval, bit oracle (4 time series)
+- **Stat panels:** step, stage, loss, accuracy, eval acc, byte match, speed
+- **Beings & Swarm:** coverage, ensemble benefit, clustering, gate entropy
+- **LTCM section:** Score Margin, Write Heat (10x10), Value Norms, Key Norms, Slot Dynamics
+- **Ant/Bit Intelligence:** per-bit accuracy breakdown
+- **Data Tables:** raw metrics (collapsed)
+- **Channel Analysis/Debug:** per-channel diagnostics (collapsed)
+- **Training Controls:** bidirectional Business Forms panel (effort tier, data weights, LR, AGC)
+
+### Score Margin (routing quality metric)
+
+Cosine similarity gap between top-K winner and first loser: `score_margin = cos_sim(query, slot_K) - cos_sim(query, slot_K+1)`.
+
+- Implemented in `swarm_model.py`, streamed to InfluxDB as `L0_score_margin` and `L0_score_top1`
+- Displayed in Grafana LTCM section as full-size native timeseries chart
+- **Trajectory:** 0.013 → 0.151 over ~250 Beta steps (11x improvement)
+- **Interpretation:** Higher margin = more confident slot selection. Anti-correlated spikes (margin UP when top-1 DOWN) = input-dependent routing emerging
+- Primary Phase A observable — see [[Proven Findings]] PF-006 and PF-009
 
 ### Live Control Panel
 
@@ -219,9 +231,10 @@ Shared config file read by training loop every step:
 
 ### .traindat Format
 
-Binary format for byte-level training data:
-- Header: magic bytes + metadata
-- Body: raw byte sequences
+Raw binary format for byte-level training data:
+- **No header, no encoding** — pure raw bytes
+- Each byte is expanded to 8 bits (LSB first), `num_bits/8` bytes per position
+- Input = bytes[0:seq_len], Target = bytes[1:seq_len+1] (shifted by bytes_per_pos)
 - Sidecar: `.meta.json` with tier, task, notes
 
 ### Data Mixing
@@ -287,6 +300,29 @@ Diamond Code/
 
 ---
 
+## Training Status (as of 2026-02-16)
+
+| Field | Value |
+|-------|-------|
+| Step | ~6595 |
+| Stage | Beta (tt=1, batch=10, lcx=ON) |
+| Data mix | echo256 (0.4), delay_echo256 (0.4), not256 (0.2) |
+| Train loss | ~0.89 |
+| Eval bit_acc | ~50% (plateau since step ~5865) |
+| Phase | A (routing) progressing, B (content) not yet started |
+| Score Margin | 0.151 (was 0.013 at Beta start) |
+| L0 norm | ~876K (draining after jump gate blowup recovery) |
+
+### Two-Phase Learning Pattern
+
+Memory learning follows "address before content" — see [[Proven Findings]] PF-006:
+1. **Phase A (routing/WHERE):** Model learns which slots to read/write. Observable: Score Margin climbing.
+2. **Phase B (content/WHAT):** Model learns to use retrieved content for prediction. Observable: eval accuracy climbing.
+
+Phase A must stabilize before Phase B begins. Current data mix (delay_echo256 at 40%) is designed to force Phase B by presenting tasks that **require** memory retrieval (64-byte gap exceeds seq_len=62).
+
+---
+
 ## Known Issues & Limitations
 
 1. **AGC OFF bug:** `agc.py` warmup floor clamp locks scale at 0.01 when disabled. Band clamp [0.5, 1.0] is the workaround.
@@ -299,6 +335,7 @@ Diamond Code/
 
 ## Related Wiki Pages
 
+- [[Proven Findings]] — Distilled evidence-backed findings (PF-001 through PF-009)
 - [[Theory-of-Thought]] — Hypothesis tracking (TOT-H### format)
 - [[Session-Log---Feb-2026-Sprint]] — 34 sessions (Feb 8-10, 2026)
-- [[Session-Log-Feb-14-16-2026]] — VRAM fixes, Grafana, LCX architecture
+- [[Session-Log-Feb-14-16-2026]] — VRAM fixes, Grafana, LCX architecture, Score Margin, training experiments

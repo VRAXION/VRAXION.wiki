@@ -1,8 +1,10 @@
 # Chapter 03 - Static Keyspace and router_map
 
+> **Superseded (2026-02-16):** The static keyspace / router_map system has been replaced by LCX hash-bucketed memory with SimHash routing. See [[Diamond Code v3 Architecture]]. Retained for historical reference.
+
 ![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![SPEC](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/spec.svg) ![SCALING](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/scaling.svg) ![EVIDENCE REQUIRED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/evidence_required.svg)
 
-**Stage:** Theory
+**Stage:** Theory (legacy)
 
 This page consolidates VRAXION’s **stable semantics doctrine**: the coordinate system is discrete, the mapping is explicit, and growth/shrink is checkpoint-time only (v0/v1).
 

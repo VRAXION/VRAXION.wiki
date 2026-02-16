@@ -1,12 +1,14 @@
 ## Theory (consolidated)
 
 - [[Home]]
+- [[Diamond Code v3 Architecture]]
+- [[Proven Findings]]
 - [[Chapter 01 - Vision and Scope]]
-- [[Chapter 02 - Architecture Overview]]
-- [[Chapter 03 - Static Keyspace and router_map]]
+- [[Chapter 02 - Architecture Overview]] (legacy)
+- [[Chapter 03 - Static Keyspace and router_map]] (legacy)
 - [Scaling Protocol (Resolution over Reshuffling) (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 - [GPU Chapter 01 - Capacity Guardrails (ChanWidth=1)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1))
-- [[Chapter 08 - Telemetry (Mitosis Logs)]]
+- [[Chapter 08 - Telemetry (Mitosis Logs)]] (legacy)
 - [[Chapter 09 - Evaluation (Measurement Doctrine)]]
 - [[Chapter 10 - Failure Modes (Ghost Block)]]
 - [[Chapter 12 - Glossary]]
@@ -22,13 +24,14 @@
 
 ## Hypotheses (wild)
 
-- [[Hypotheses]]
 - [[Theory of Thought]]
+- [[Hypotheses]]
 - [Research Intake - VRA-43 Deep Web Research (2026-02-05)](Research-Intake---VRA-43-Deep-Web-Research-2026-02-05)
 - [Research Intake - Swarm Scaling Deep Research (2026-02-05)](Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05)
 - [Research Intake - Swarm/Bus Postmortem (2026-02-05)](Research-Intake---Swarm-Bus-Postmortem-2026-02-05)
 - [Diamond Code - Swarm Intelligence Sprint (2026-02-11)](Diamond-Code---Swarm-Intelligence-Sprint-(2026-02-11))
 - [Session Log - Feb 2026 Sprint](Session-Log---Feb-2026-Sprint)
+- [Session Log - Feb 14-16, 2026](Session-Log-Feb-14-16-2026)
 
 ## Progress surfaces (dynamic)
 

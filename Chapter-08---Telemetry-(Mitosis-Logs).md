@@ -1,8 +1,10 @@
 # Chapter 08 - Telemetry (Mitosis Logs)
 
+> **Superseded (2026-02-16):** Telemetry is now Grafana + InfluxDB with real-time dashboards (66 panels, 8 sections). See the Observability section in [[Diamond Code v3 Architecture]]. Retained for historical reference.
+
 ![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![TELEMETRY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/telemetry.svg) ![EVIDENCE REQUIRED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/evidence_required.svg)
 
-**Stage:** Theory
+**Stage:** Theory (legacy)
 
 Telemetry is how VRAXION turns “it worked” into **evidence**. A run is only meaningful if it leaves behind artifacts that let others reproduce it, audit it, and diagnose failures.
 

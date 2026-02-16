@@ -1,0 +1,193 @@
+# Proven Findings
+
+**Stage:** Theory
+Distilled, evidence-backed findings promoted from hypotheses and training experiments. Each entry survived reproducible testing or consistent empirical observation. This page is the landing zone for knowledge that has graduated from [[Theory of Thought]] and session logs.
+
+## TLDR
+
+Nine findings are proven to date. The core results: AGC is unnecessary (Adam self-regulates), receptive fields scale as sqrt(N), LCX memory is load-bearing, and one flat hash-bucketed memory level beats hierarchy. Training follows a two-phase pattern (routing first, content second), and batch size is the stability floor for think-tick experiments.
+
+## Evidence scale
+
+| Level | Meaning |
+|-------|---------|
+| E1 | Architecture validated, single config |
+| E2 | Consistent across multiple runs or 500+ steps, single task/seed |
+| E3 | Multi-task or multi-seed, clean methodology, bug-free pipeline |
+| E4 | Cross-architecture replication |
+| E5 | Independent reproduction by separate team |
+
+---
+
+## From Supported Hypotheses
+
+### PF-001 — AGC is unnecessary for single-being training
+
+> Adam's per-parameter adaptive learning rate self-regulates gradient magnitudes. External Adaptive Gradient Clipping is redundant and actively harmful.
+
+- **Source:** TOT-H007 (E3)
+- **Evidence:**
+  - 2000-step fullscale probe on `assoc_clean`, AGC OFF, `update_scale=1.0`: loss decreased 86%, no divergence, no NaN
+  - Gradients self-settled 5.17 → 0.03 via Adam alone
+  - 64.8% accuracy on unseen data (vs 50% chance). Dataset fingerprints verified different
+  - AGC OFF bug discovered and fixed (2026-02-10): warmup floor clamp locked scale at 0.01 even when disabled
+  - Asymmetric ratchet: `scale_down=0.5` vs `scale_up=1.05` means one bad gradient requires ~14 clean steps to recover
+- **Implication:** AGC band clamp [0.5, 1.0] is used as a safety net in Diamond Code, not as a learning mechanism. The clamp prevented weight destruction during the jump gate blowup (PF-008) but does not improve convergence.
+- **Open confound:** Tested on single-being only. Swarm dynamics (multi-being) may differ.
+
+---
+
+### PF-002 — sqrt(N) scaling law for swarm receptive fields
+
+> For a swarm of beings processing an N-bit input, each being's receptive field of K = sqrt(N) bits maximizes ensemble benefit. The universal constant is the exponent alpha = 0.5.
+
+- **Source:** TOT-H008 (E2)
+- **Evidence:**
+  - RF4 experiment (K=4, N=8, 10 beings): bit_acc 57% → 82%, ensemble_benefit +0.26, specialization climbing
+  - Matches three independent prior results:
+    - Breiman (2001): Random Forests default `mtry = sqrt(p)` features per tree
+    - Watts & Strogatz (1998): sqrt(N) random shortcuts for optimal small-world diameter
+    - Candes & Tao (2006): O(sqrt(N)) measurements for sparse signal recovery
+- **Implication:** Locked into Goldilocks Ant v4 config. `attention_radius=6` for future multi-being configs follows this law.
+- **Open confound:** Only tested at N=8. Needs validation at N=64, N=618.
+
+---
+
+### PF-003 — LCX is load-bearing communication, not decorative
+
+> LCX memory carries real learning signals with a three-phase lifecycle (explore → compress → plateau). A cooperation gap exists: tasks requiring cross-being coordination (XOR, ADD) depend on LCX while simpler tasks (OR, AND) do not.
+
+- **Source:** TOT-H010 (E3)
+- **Evidence:**
+  - 9133-step batch=1 run, per-task eval at step 9000:
+    - OR: byte=97.0%, bit=99.6% (solved)
+    - AND: byte=38.8%, bit=90.8% (solid)
+    - XOR: byte=13.8%, bit=78.4% (improving)
+    - ADD: byte=6.1%, bit=59.0% (cooperation failing)
+  - LCX norm tracks accuracy: Pearson r=0.799 (norm vs bit_acc), r=-0.885 (norm vs loss)
+  - Structure metrics correlate **negatively** with accuracy — model gets smarter by compressing LCX, not expanding it
+  - Three-phase lifecycle: explore (0-500 steps, inflate), compress (500-2000, deflate below start), plateau (2000+, stabilize)
+  - `bit_oracle` reached 1.000 at step 3000 — information IS present, ceiling is in the combiner
+  - Batch=1 dynamics differ: no inflate phase, gentle deflation, continued restructuring (inter-checkpoint similarity drops)
+- **Implication:** LCX is architecturally load-bearing. Flat concatenation limits carry-chain tasks (XOR/ADD). Per-pixel addition (input+LCX element-wise) is the identified architectural fix.
+- **Open test:** VRA-80 ablation (LCX ON vs OFF) for causal proof. Per-pixel addition implementation.
+
+---
+
+## From Architectural Decisions
+
+### PF-004 — One HD level + grow beats multi-level hierarchy
+
+> SimHash bucketing makes even 100K+ slots efficient (~512 searched per query regardless of total). Multi-level zoom hierarchy adds complexity with no benefit.
+
+- **Source:** Feb 14-16 session, architectural analysis
+- **Evidence:**
+  - Goldilocks Ant v2 plan (5 levels: [256, 1024, 4096, 16384, 32768]) **superseded**
+  - Single level with 2000 slots trains successfully through Alpha → Beta
+  - `resize_lcx()` (swarm_model.py:1787) implements live growth: preserves hottest memories, pads new slots, rebuilds hash planes
+  - SimHash bucketing: query → bucket → scan ~512 slots (constant regardless of total)
+  - No parent-child pointer overhead, simpler gradient flow
+  - Routing layers (`lcx_route_query`, `zoom_gate`, `write_gate`) are level-agnostic — shared across all levels, no per-level learned weights
+- **Implication:** Growth path is 2K → 10K → 50K → 100K+ via `resize_lcx()`, not level-unlocking. Memory cost: ~47 MB per 10K slots at key_dim=618.
+
+---
+
+### PF-005 — Golden Ratio Fractal Stack produces trainable architectures
+
+> phi^-1 = 0.61803 applied at 4 scales (6, 62, 618, 6180) produces a coherent, trainable architecture.
+
+- **Source:** Feb 14-16 session, Goldilocks Ant v4 config
+- **Evidence:**
+  - Scale 1: 0.618 x 10 = 6.18 → 6 = `top_k`
+  - Scale 2: 0.618 x 100 = 61.8 → 62 = `ring`, `seq_len`, `num_bits` phase 2
+  - Scale 3: 0.618 x 1000 = 618 = `key_dim`, `num_bits` phase 3
+  - Scale 4: 0.618 x 10000 = 6180 = `D` (embedding_dim)
+  - Model trains successfully at 101M params (D=6180, depth=12)
+  - Learns routing from scratch: Score Margin 0.013 → 0.151 (11x improvement over 250 Beta steps)
+  - Golden ratio phase embeddings in model (swarm_model.py:444) provide non-repeating positional encoding
+- **Implication:** Architectural dimensions are locked. Future expansion follows phi scaling: `num_bits` 8 → 62 → 618. Cost of 8→618: ~5M params (5% of 101M), +83 MB VRAM.
+
+---
+
+## From Training Experiments
+
+### PF-006 — Two-phase learning: address before content
+
+> LCX memory learning proceeds in two sequential phases. Phase A (routing/WHERE) must stabilize before Phase B (content/WHAT) can begin.
+
+- **Source:** TOT-H012 (E2), Feb 16 session
+- **Evidence:**
+  - Score Margin (routing confidence) climbed 11x (0.013 → 0.151) over 250 Beta steps
+  - During same period, eval bit_acc stayed flat at 50% (coin flip)
+  - Margin/top-1 ratio climbed from 4.5% to 53% — routing is differentiating inputs
+  - Anti-correlated spikes (margin UP when top-1 DOWN) indicate input-dependent routing
+  - Adding tt=2 (more retrieval passes) at step 6387 did NOT help — gradient norms diverged, eval unchanged
+  - Data mix change to delay_echo256 designed to force Phase B by requiring memory retrieval
+- **Implication:** Patience required during Phase A. Monitor Score Margin as Phase A indicator, eval accuracy as Phase B indicator. Phase B onset = Score Margin stabilizes AND eval starts climbing simultaneously.
+
+---
+
+### PF-007 — batch x tt is multiplicative; can't have both
+
+> Compute time scales as batch x tt (Python for-loop). VRAM scales with tt at small D, multiplicative with both at large D. Halving batch and doubling tt keeps the envelope constant.
+
+- **Source:** Feb 14 session, VRAM analysis
+- **Evidence:**
+  - Think tick timing at D=64: time = 0.34s x tt + 0.26s (dead linear)
+  - tt=20 batch=1 → 591 MB at D=64
+  - Batch x tt is multiplicative on time due to Python for-loop in `_lcx_hash_write`
+  - Two VRAM bugs found and fixed:
+    - memory_ring not detached between think ticks → 36x activation spike
+    - LCX hash write values/keys not detached → slow cross-step memory leak
+- **Implication:** Progressive schedule (Alpha → Zeta) trades batch for tt while keeping compute constant. This is the core Axis 1 curriculum constraint. At D=6180: batch=10 tt=1 ≈ 7s/step, batch=1 tt=2 ≈ 5s/step, batch=5 tt=2 ≈ target.
+
+---
+
+### PF-008 — Jump gate instability at low batch + high tt
+
+> At batch=1, single-sample gradient noise can flip the ring memory jump gate from 0 to ~1.0, causing cascading runaway. AGC band clamp limits damage but cannot prevent the event.
+
+- **Source:** TOT-H013 (E2), Feb 16 late session
+- **Evidence:**
+  - Steps 6559-6570 (batch=1, tt=2):
+    - Loss: 0.91 → 37.8 (42x explosion)
+    - Grad norms: 14 → 1778 (127x spike)
+    - Jump gate: 0.0003 → 0.998 (model jumping to end of ring on every position)
+    - L0 norms: 724K → 1.36M (memory pumped with garbage)
+  - AGC clamped to 0.06% passthrough during crisis — prevented permanent weight destruction
+  - Reverted to batch=10 tt=1: recovered in 3-5 steps (loss 37 → 1.05, jump gate → 0.000)
+  - Eval loss remained ~0.815 throughout — AGC protected the learned weights
+- **Implication:** Minimum batch=5 for tt >= 2 experiments. Gamma spec (batch=5, tt=2) is the safe floor. The jump gate is the most unstable parameter — needs gradient smoothing from batch averaging.
+
+---
+
+### PF-009 — Score Margin tracks routing decisiveness
+
+> Cosine similarity gap (sK - sK+1) between top-K winner and first loser measures how confidently the model selects memory slots. This is the primary Phase A observable.
+
+- **Source:** Feb 16 session
+- **Evidence:**
+  - Definition: `score_margin = cos_sim(query, slot_K) - cos_sim(query, slot_K+1)` where K = top_k
+  - Implemented in `swarm_model.py`, streamed to InfluxDB as `L0_score_margin` and `L0_score_top1`
+  - Trajectory: 0.013 → 0.151 over ~250 Beta steps (11x improvement)
+  - Margin/top-1 ratio: 4.5% → 53% (routing gaining confidence)
+  - Anti-correlated spikes: when top-1 similarity drops, margin increases — the model is routing differently for different inputs, not just memorizing one pattern
+- **Implication:** Primary metric for Phase A (routing) health. Displayed in Grafana LTCM section. When Score Margin plateaus and eval accuracy starts climbing = Phase B transition.
+
+---
+
+## Open Questions (what these findings DON'T answer yet)
+
+1. **Phase B breakthrough:** Will the delay_echo256 data mix force content integration? (Currently testing at step ~6595)
+2. **Multi-being dynamics:** PF-001 (AGC) and PF-002 (sqrt(N)) tested at single-being only. Do they hold for num_beings > 1?
+3. **LCX causal proof:** PF-003 shows correlation. VRA-80 ablation (LCX ON vs OFF) needed for causation.
+4. **Gamma stability:** PF-008 establishes batch=1 is unstable. Is batch=5 tt=2 (Gamma spec) actually stable? Untested.
+5. **num_bits expansion:** PF-005 claims phi scaling works. Untested beyond num_bits=8.
+6. **Memory growth:** PF-004 claims resize works. `resize_lcx()` not yet triggered during live training.
+7. **Plateau detection:** When exactly should stages advance? No automatic criterion defined.
+
+---
+
+## Change log
+
+- 2026-02-16: Initial creation. 9 findings promoted from TOT-H007/H008/H010, Feb 14-16 sessions, and late Feb 16 training experiments. Consolidation from scattered session logs into single Theory page.

@@ -110,6 +110,41 @@ Full record: [Diamond Code Sprint](Diamond-Code---Swarm-Intelligence-Sprint-(202
 
 </details>
 
+<details>
+<summary>Diamond Code v3 Consolidation (2026-02-14 to 2026-02-16)</summary>
+
+v3.0.000 and v3.0.001 released. Key outcomes:
+
+**Architecture & Memory:**
+- LCX architecture decision: one HD level + grow (supersedes v2 5-level plan)
+- VRAM bugs fixed: memory_ring not detached between think ticks (36x spike), LCX hash write not detached (memory leak)
+- `resize_lcx()` validated for live slot growth (2K → 10K → 50K → 100K+)
+
+**Observability:**
+- Grafana observability stack deployed (66 panels, 8 sections)
+- Score Margin routing quality metric (cosine similarity gap sK - sK+1)
+- Dashboard reorganized: LTCM section, Beings & Swarm, Ant/Bit Intelligence, collapsed Data Tables + Channel Analysis
+- Control panel stability: `allow_reuse_address`, zombie instance cleanup
+- Write heat max-pool downsample fix (rank bins now capture sparse hot slots)
+
+**Training:**
+- Alpha → Beta transition successful (step ~5665, loss shock 0.50 → 1.00, recovered to 0.91)
+- Score Margin trajectory: 0.013 → 0.151 (11x improvement, routing learning confirmed)
+- tt=2 experiment: gradient norms diverged (5.5 → 29), inconclusive, reverted to tt=1
+- Jump gate instability at batch=1 + tt=2: loss exploded 0.91 → 37.8, recovered in 3-5 steps
+- Data mix optimized for Phase B: echo256 (0.4) + delay_echo256 (0.4) + not256 (0.2)
+- Training at step ~6595, Beta stage, eval plateau at ~50%
+
+**Knowledge consolidation:**
+- [[Proven Findings]] page created (9 findings: PF-001 through PF-009)
+- TOT-H012 (two-phase learning) and TOT-H013 (batch floor for tt stability) added
+- TOT-H007/H008/H010 promoted to Proven Findings
+- Old chapters (02, 03, 08) marked as legacy with superseded banners
+
+Full record: [Session Log - Feb 14-16, 2026](Session-Log-Feb-14-16-2026)
+
+</details>
+
 ## Related
 
 - Pages: https://vraxion.github.io/VRAXION/

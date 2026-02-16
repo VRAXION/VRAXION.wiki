@@ -52,10 +52,9 @@ Sourced from 34-session sprint (Feb 8-10, 2026). Full record: [Session Log - Feb
   - The warmup floor clamp locks AGC scale at 0.01 even when AGC is disabled
   - Fix: remove or gate the floor clamp behind `agc_enabled` flag
   - Verification: probe run with AGC OFF should show scale = 0.0 (not 0.01)
+  - Status: still open in Diamond Code (band clamp [0.5, 1.0] workaround in place)
 
-- **Architecture migration chapter** (GRU -> think_proj)
-  - Document the param reduction (7,759 -> 2,820), rationale, and checkpoint incompatibility
-  - Candidate for Theory promotion once verified across multiple task types
+- ~~**Architecture migration chapter** (GRU -> think_proj)~~ — Superseded by [[Diamond Code v3 Architecture]]
 
 **Candidates for Workbench pages:**
 
@@ -66,6 +65,26 @@ Sourced from 34-session sprint (Feb 8-10, 2026). Full record: [Session Log - Feb
 - **Dashboard protocol promotion**
   - Currently enforced via CLAUDE.md; should become a Workbench page with formal spec
   - Log format, launch sequence, parser contract, failure signatures
+
+## Feb 14-16 Sprint triage items
+
+Sourced from Diamond Code v3 consolidation sprint. Full record: [Session Log - Feb 14-16, 2026](Session-Log-Feb-14-16-2026)
+
+**Promoted to Theory (done):**
+
+- ~~Score Margin telemetry~~ → [[Proven Findings]] PF-009
+- ~~LCX architecture decision (one level + grow)~~ → [[Proven Findings]] PF-004
+- ~~Phase A/B learning pattern~~ → [[Proven Findings]] PF-006
+- ~~Jump gate instability~~ → [[Proven Findings]] PF-008
+- ~~batch x tt multiplicative scaling~~ → [[Proven Findings]] PF-007
+
+**Still open:**
+
+- **Wire `resize_lcx()` into controls.json** for live slot expansion from Grafana
+- **Automatic plateau detection** for stage advancement (Alpha → Beta → Gamma...)
+- **num_bits expansion testing** (8 → 62) — Phase B must work first
+- **AMP/fp16 probe** for ~2 GB VRAM savings
+- **Grafana INPUT/OUTPUT visualization panels**
 
 ## Promotion checklist (to become Theory)
 

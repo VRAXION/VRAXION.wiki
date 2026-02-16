@@ -196,6 +196,42 @@
 
 ---
 
+## Feb 16 (late night) — Data Mix Experiment & Jump Gate Blowup
+
+### Data Mix Optimization for Phase B
+- **Analysis**: echo256 doesn't need LCX memory (just copy current input). delay_echo256 REQUIRES LCX because the 64-byte gap (4 filler blocks x 16 bytes) exceeds seq_len (62). The model cannot see the echo source in its attention window — it MUST use memory.
+- **New mix**: echo256 (0.4) + delay_echo256 (0.4) + not256 (0.2)
+- **Rationale**: 40% memory-required + 40% memory-optional + 20% pure-brain = balanced Phase B pressure
+
+### batch=1 Experiment (steps ~6500-6545)
+- 3x faster steps (2.3-3.6s vs 7s at batch=10)
+- Coverage jumped to 48.4% (higher than batch=10)
+- Noisy but stable: grad norms ~12 (steady)
+- **Step 6545 hit 100% bit_acc** (all 8 bits correct) — first perfect score on new data mix
+- Cluster of 75% hits around same step range
+
+### batch=1 + tt=2 Experiment (steps ~6545-6570) — BLOWUP
+- Initially promising: eval loss hit 0.795 (lowest seen)
+- **Jump gate catastrophe (steps 6559-6570)**:
+  - Loss: 0.91 → 37.8 (42x explosion)
+  - Grad norms: 14 → 1778 (127x spike)
+  - Jump gate: 0.0003 → 0.998 (model jumping to ring end on every position)
+  - L0 norms: 724K → 1.36M (memory pumped with garbage)
+- **Root cause**: Single-sample gradient noise at batch=1 pushed jump gate into positive feedback loop
+- **AGC saved the weights**: Band clamp limited to 0.06% passthrough, prevented permanent weight destruction
+- **Recovery**: Reverted to batch=10 tt=1, model recovered in 3-5 steps (loss 37 → 1.05, jump gate → 0.000)
+- Eval loss remained ~0.815 throughout — learned weights intact
+- **Finding**: Minimum batch=5 for tt >= 2 experiments. See [[Proven Findings]] PF-008
+
+### Post-Recovery Training (steps 6575-6595)
+- Loss trending down: 1.048 → 0.877 (steady recovery)
+- L0 norm draining: 918K → 876K (memory garbage washing out)
+- Heat slots consolidated from 13 to 9
+- Grad norms halved: 15.8 → 7.3 (AGC passthrough rising 6% → 14%)
+- Training stable and continuing
+
+---
+
 ## Open Items After This Sprint
 
 - [ ] Break 50% eval plateau (Phase B content integration)

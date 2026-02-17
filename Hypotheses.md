@@ -42,9 +42,9 @@ Example:
 
 ## Intake links (raw exploration)
 
-- [Research Intake - VRA-43 Deep Web Research (2026-02-05)](Research-Intake---VRA-43-Deep-Web-Research-2026-02-05)
-- [Research Intake - Swarm Scaling Deep Research (2026-02-05)](Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05)
-- [Research Intake - Swarm/Bus Postmortem (2026-02-05)](Research-Intake---Swarm-Bus-Postmortem-2026-02-05)
+- [Research Intake - VRA-43 Deep Web Research (2026-02-05)](Research-Intake---VRA-43-Deep-Web-Research-2026-02-05) — memory stability probes (partially relevant to dreaming phase)
+
+Archived intakes (swarm scaling, superseded by single-being Diamond Code v3): see [[Legacy Vault]].
 
 ## Promotion rule
 

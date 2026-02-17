@@ -4,7 +4,7 @@
 
 **Target end state:** HOME + 5 hub pages + Glossary + Legacy Vault = ~8-9 total pages.
 
-**Current:** 30 pages (24 active + 6 archived stubs, down from 34). Waves 1–2 complete.
+**Current:** 30 pages (21 active + 9 archived stubs, down from 34). Waves 1–2 complete, Wave 3 partial.
 
 ---
 
@@ -106,8 +106,8 @@ HOME
 **Cleaned up (Wave 1):**
 | Page | Status | Notes |
 |------|--------|-------|
-| Chapter-12---Glossary.md | CLEANED | 12 obsolete terms removed, 4 updated for LCX, 4 new v3 terms added |
-| Chapter-13---Legacy-Vault.md | CLEANED | Archive table added with Ch02/Ch03 entries |
+| Glossary.md (was Chapter-12---Glossary.md) | CLEANED + RENAMED | 12 obsolete terms removed, 4 updated for LCX, 4 new v3 terms added. Renamed to match `[[Glossary]]` link target. |
+| Legacy-Vault.md (was Chapter-13---Legacy-Vault.md) | CLEANED + RENAMED | Archive table added with Ch02/Ch03 entries. Renamed to match `[[Legacy Vault]]` link target. |
 
 **Merged into Engineering (Wave 2 — done):**
 | Page | Status | Merged Into |
@@ -117,14 +117,18 @@ HOME
 | ~~Chapter-10---Failure-Modes-(Ghost-Block).md~~ | MERGED | [[Engineering]] §3 (Failure Modes). FAIL gates deduplicated, TODO removed |
 | ~~Chapter-08---Telemetry-(Mitosis-Logs).md~~ | MERGED | [[Engineering]] §4 (Telemetry Principles). System details discarded |
 
-**Needs distillation (Wave 3 — Evidence):**
+**Archived (Wave 3 partial — superseded by single-being Diamond Code v3):**
+| Page | Status | Archived To |
+|------|--------|-------------|
+| Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05.md | ARCHIVED | [[Legacy Vault]]. Invariants → Scaling Protocol |
+| Research-Intake---Swarm-Bus-Postmortem-2026-02-05.md | ARCHIVED | [[Legacy Vault]]. Invariants → Scaling Protocol |
+| Diamond-Code---Swarm-Intelligence-Sprint-(2026-02-11).md | ARCHIVED | [[Legacy Vault]]. sqrt(N) finding → PF-003 |
+
+**Still active (Wave 3 — Evidence):**
 | Page | Lines | Folds Into | Blocker | Notes |
 |------|-------|-----------|---------|-------|
-| Research-Intake---VRA-43-Deep-Web-Research-2026-02-05.md | ~50 | Evidence | Extract key findings → Proven Findings | Raw research dump |
-| Research-Intake---Swarm-Scaling-Deep-Research-2026-02-05.md | ~50 | Evidence | Extract key findings → Proven Findings | Raw research dump |
-| Research-Intake---Swarm-Bus-Postmortem-2026-02-05.md | ~50 | Evidence | Extract key findings → Proven Findings | Raw research dump |
-| Diamond-Code---Swarm-Intelligence-Sprint-(2026-02-11).md | ~100 | Evidence | Extract findings, some already in PF | Sprint record |
-| Ant-Ratio-Frontier-(VRA-78).md | ~100 | Evidence | Check if findings promoted to PF | Specific experiment |
+| Research-Intake---VRA-43-Deep-Web-Research-2026-02-05.md | ~96 | Evidence | Partially relevant (dreaming phase adjacent) | Keep until H014-H016 resolve |
+| Ant-Ratio-Frontier-(VRA-78).md | ~147 | Evidence | Live data tracker with public URLs | Keep as reference |
 
 **Needs hypothesis resolution (Wave 3):**
 | Page | Lines | Folds Into | Blocker | Notes |
@@ -180,4 +184,5 @@ HOME
 | 2026-02-17 | **Wave 1 complete:** Governance hub created (5 leaves merged), Glossary cleaned (12 obsolete terms removed, 4 v3 terms added), Ch02/Ch03 archived (content extracted to Architecture hub), Legacy Vault updated, _Sidebar/_Footer restructured | Governance.md (new), Wiki Policy (deleted), Versioning (deleted), Provenance (deleted), Wiki Templates (deleted), Wiki Consolidation (deleted), Ch02 (archived stub), Ch03 (archived stub), Glossary (cleaned), Legacy Vault (updated), Diamond Code v3 (expanded), _Sidebar (restructured), _Footer (simplified) | 34 → 29 |
 | 2026-02-17 | **Adversarial audit + fix sweep:** Fixed 10+ broken links to deleted Wave 1 pages across 8 files (Home, Governance, GPU Ch01, Roadmap, Ch01 Vision, 2 Research Intakes, Workbench). Updated Diamond Code v3 Architecture (v3.1→v3.2, added Dreaming Phase Axis 4, refreshed Known Issues). Updated Proven Findings open questions (dreaming hypotheses, bottleneck validation). Expanded Glossary definitions (bottleneck projection, routing collapse, added C19 activation). Updated Governance wiki structure map (29 pages). Fixed Ch08 badge (CANONICAL→LEGACY). Updated Home Reader Map (archived/deleted targets → current hubs). | Home.md, Governance.md, GPU-Ch01, Ch11-Roadmap, Ch01-Vision, 2× Research Intakes, Workbench, Diamond-Code-v3, Proven-Findings, Glossary, Ch08-Telemetry, Wiki-Graph | 29 (no change) |
 | 2026-02-17 | **Wave 2 complete:** Engineering hub created (4 leaves merged). GPU Ch01, Ch09, Ch10, Ch08 archived as stubs. FAIL gates consolidated into single canonical table. Ch10 TODO removed. Ch08 legacy system details discarded, principles extracted. Golden Draft tool refs + VRA-35 verification cut from GPU Ch01. 22 cross-references updated across 10 files (Home, Sidebar, Footer, Glossary, ToT, Ch01, Release Notes, Governance, Roadmap, Wiki-Graph). 4 Legacy Vault entries added. Terminology + Limitations sections added for peer review readiness. | Engineering.md (new), GPU-Ch01 (archived stub), Ch09 (archived stub), Ch10 (archived stub), Ch08 (archived stub), Home.md, _Sidebar.md, _Footer.md, Glossary, Theory-of-Thought, Ch01 Vision, Release-Notes, Governance, Roadmap, Legacy Vault, Wiki-Graph | 29 → 30 (24 active + 6 stubs) |
+| 2026-02-17 | **Wave 3 partial + critical fixes:** Renamed Glossary.md and Legacy-Vault.md (was Chapter-12/13 prefix — fixed broken `[[Glossary]]` and `[[Legacy Vault]]` links). Archived 3 superseded pages (2× swarm research intakes, 1× pre-v3 sprint record) as stubs pointing to Legacy Vault. Updated Hypotheses.md intake links. Updated cross-refs in Roadmap, Release Notes. 3 new Legacy Vault entries added. | Glossary.md (renamed), Legacy-Vault.md (renamed), 3× Research/Sprint pages (archived stubs), Hypotheses.md, Legacy-Vault.md, Ch11-Roadmap, Release-Notes, Wiki-Graph | 30 (21 active + 9 stubs) |
 | | | | Target: ~9 |

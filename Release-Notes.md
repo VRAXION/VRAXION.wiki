@@ -42,7 +42,7 @@ Curated work bundles are tracked as "Public Update" issues:
   - N=64 experiment: bit_acc 63%, bit_oracle 99.1% (plateaued at step 6050)
   - Dashboard: dynamic bit visualization (heatmap for N>16)
   - 14 experimental training scripts committed (research artifacts)
-  - Sprint record: [Diamond Code Sprint](Diamond-Code---Swarm-Intelligence-Sprint-(2026-02-11))
+  - Sprint record: [Diamond Code Sprint](Diamond-Code---Swarm-Intelligence-Sprint-(2026-02-11)) (archived)
 
 ## Published
 

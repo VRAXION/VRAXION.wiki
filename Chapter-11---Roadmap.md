@@ -106,7 +106,7 @@ Open questions:
 - Specialization failure at N=64 (worked at N=8)
 - Combiner bottleneck (bit_oracle >> bit_acc)
 
-Full record: [Diamond Code Sprint](Diamond-Code---Swarm-Intelligence-Sprint-(2026-02-11))
+Full record: [Diamond Code Sprint](Diamond-Code---Swarm-Intelligence-Sprint-(2026-02-11)) (archived — findings extracted to PF-003)
 
 </details>
 

@@ -174,11 +174,28 @@ Nine findings are proven to date. The core results: AGC is unnecessary (Adam sel
   - Anti-correlated spikes: when top-1 similarity drops, margin increases — the model is routing differently for different inputs, not just memorizing one pattern
 - **Implication:** Primary metric for Phase A (routing) health. Displayed in Grafana LTCM section. When Score Margin plateaus and eval accuracy starts climbing = Phase B transition.
 
+### PF-010 — Binary encoding has a 50% accuracy ceiling
+
+> Binary bit encoding (1 byte → 8 binary bits) limits eval accuracy to 50% (random chance for per-bit prediction). Confirmed over 1000+ steps with routing learning verified.
+
+- **Source:** Feb 17 harvest analysis, steps 5865-6970
+- **Evidence level:** E3 (single architecture, prolonged plateau with controlled confounds)
+- **Evidence:**
+  - Eval bit_acc locked at 49-52% for 1000+ steps (step 5865 → 6970)
+  - Eval loss locked at 0.812-0.816 (no movement)
+  - Simultaneous routing improvement: Score Margin 0.02 → 0.14 (7x), confirming the model IS learning — just not content
+  - Zoom gate 0.1-1.7% (memory pathway near-closed despite routing improvement)
+  - Hot slots rising 14 → 29 (memory diversifying but content unused)
+  - Controlled: batch varied 10→16, data mix stable, AGC healthy (22% passthrough)
+- **Mechanism:** Each position carries only 1 byte of data (8 binary bits). The model routes to correct memory slots (Phase A) but 1 byte of context is insufficient to learn content patterns (Phase B). The 50% floor is the binary random baseline per bit.
+- **Resolution:** Gray code scalar encoding (v3.1.000) — each channel carries 1 full byte as a scalar in (0, 1). 8x data density per sample. Random baseline drops from 50% to 0.39%.
+- **Implication:** Data density per position is a fundamental constraint on learning. Model architecture and routing can be perfect, but if each position carries too little information, content integration cannot begin.
+
 ---
 
 ## Open Questions (what these findings DON'T answer yet)
 
-1. **Phase B breakthrough:** Will the delay_echo256 data mix force content integration? (Currently testing at step ~6595)
+1. **Gray code learning:** Will 8x data density enable Phase B breakthrough? (Fresh training pending, v3.1.000)
 2. **Multi-being dynamics:** PF-001 (AGC) and PF-002 (sqrt(N)) tested at single-being only. Do they hold for num_beings > 1?
 3. **LCX causal proof:** PF-003 shows correlation. VRA-80 ablation (LCX ON vs OFF) needed for causation.
 4. **Gamma stability:** PF-008 establishes batch=1 is unstable. Is batch=5 tt=2 (Gamma spec) actually stable? Untested.
@@ -190,4 +207,5 @@ Nine findings are proven to date. The core results: AGC is unnecessary (Adam sel
 
 ## Change log
 
+- 2026-02-17: Added PF-010 (binary encoding ceiling). Updated open questions — Phase B question now references Gray code.
 - 2026-02-16: Initial creation. 9 findings promoted from TOT-H007/H008/H010, Feb 14-16 sessions, and late Feb 16 training experiments. Consolidation from scattered session logs into single Theory page.

@@ -145,6 +145,34 @@ Full record: [Session Log - Feb 14-16, 2026](Session-Log-Feb-14-16-2026)
 
 </details>
 
+<details>
+<summary>Gray Code Encoding Switch (2026-02-17)</summary>
+
+v3.1.000 — Gray code scalar byte encoding. Key outcomes:
+
+**Binary run harvest (steps 6425-6970):**
+- Eval bit_acc flat at 50% for 1000+ steps (confirmed plateau since step 5865)
+- Score Margin 0.02 → 0.14 (routing learning confirmed, 7x improvement)
+- Zoom gate 0.1-1.7% (memory pathway near-closed)
+- Diagnosis: Phase A (routing) working, Phase B (content) blocked by binary encoding ceiling
+- PF-010 added: binary encoding has 50% accuracy ceiling
+
+**Gray code encoding (implemented, fresh start pending):**
+- Each channel carries 1 full byte as Gray-coded scalar in (0, 1)
+- 8x data density per sample (8 bytes/position, was 1)
+- Random baseline drops from 50% to 0.39%
+- Model architecture UNCHANGED — same [B, 62, 8] tensor shape
+- Loss function UNCHANGED — BCE with soft labels
+- traindat_loader.py rewritten, all accuracy metrics updated
+- Old checkpoint archived, fresh start from step 0
+
+**Sequential dataset cycling:**
+- Code ready (traindat_loader.py + live_controls.py), activates on restart
+
+Full record: [Session Log - Feb 14-17, 2026](Session-Log-Feb-14-16-2026)
+
+</details>
+
 ## Related
 
 - Pages: https://vraxion.github.io/VRAXION/

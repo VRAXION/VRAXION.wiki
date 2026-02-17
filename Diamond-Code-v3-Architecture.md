@@ -1,8 +1,8 @@
 # Diamond Code v3 Architecture
 
-> **Version:** v3.0.001 (research/engineering release)
-> **Date:** 2026-02-16
-> **Status:** Active training — Beta stage, step ~6595
+> **Version:** v3.1.000 (Gray code encoding)
+> **Date:** 2026-02-17
+> **Status:** Paused — switching to Gray code encoding, fresh start pending
 
 ---
 
@@ -14,7 +14,7 @@ Diamond Code v3 is the exploration/research codebase for the VRAXION SwarmByteRi
 - **101M parameters** (D=6180, depth=12, ring=62)
 - **2,000 memory slots** (expandable to 100K+ via `resize_lcx()`)
 - **6 effort tiers** (Alpha → Zeta, trading batch size for think depth)
-- **8-bit sensory input** (expandable to 62 → 618 bits on plateau)
+- **8-channel Gray code input** (each channel = 1 byte scalar, 8x data density)
 
 ---
 
@@ -233,9 +233,24 @@ Shared config file read by training loop every step:
 
 Raw binary format for byte-level training data:
 - **No header, no encoding** — pure raw bytes
-- Each byte is expanded to 8 bits (LSB first), `num_bits/8` bytes per position
-- Input = bytes[0:seq_len], Target = bytes[1:seq_len+1] (shifted by bytes_per_pos)
 - Sidecar: `.meta.json` with tier, task, notes
+
+### Gray Code Scalar Encoding (v3.1.000)
+
+Each byte from the corpus is mapped to a scalar in (0, 1) via Gray code ordering:
+
+```
+scalar = (GRAY_POSITION[byte_value] + 0.5) / 256.0
+```
+
+- Adjacent byte values in Gray code order differ by exactly 1 bit → nearby scalars
+- Range: (0.00195, 0.998) — avoids exact 0/1 for BCE compatibility
+- Each position reads `num_bits` consecutive bytes (8 bytes per position)
+- Input = chunk[0:seq_len], Target = chunk[1:seq_len+1] (shifted by 8 bytes)
+- Decode: `byte_value = GRAY_ENCODE[round(scalar * 256 - 0.5)]`
+- **8x data density** vs binary encoding (same tensor shape [B, 62, 8])
+
+Previously (v3.0.x): each byte was expanded to 8 binary bits. This limited the model to 1 byte of context per position, causing a 50% eval accuracy ceiling (see [[Proven Findings]] PF-010).
 
 ### Data Mixing
 
@@ -300,18 +315,31 @@ Diamond Code/
 
 ---
 
-## Training Status (as of 2026-02-16)
+## Training Status (as of 2026-02-17)
+
+### Binary Encoding Run (completed, archived)
 
 | Field | Value |
 |-------|-------|
-| Step | ~6595 |
-| Stage | Beta (tt=1, batch=10, lcx=ON) |
+| Steps | 0 → 6970 (archived as `checkpoint_binary_v1_step6970.pt`) |
+| Stage | Beta (tt=1, batch=10-16, lcx=ON) |
 | Data mix | echo256 (0.4), delay_echo256 (0.4), not256 (0.2) |
-| Train loss | ~0.89 |
-| Eval bit_acc | ~50% (plateau since step ~5865) |
-| Phase | A (routing) progressing, B (content) not yet started |
-| Score Margin | 0.151 (was 0.013 at Beta start) |
-| L0 norm | ~876K (draining after jump gate blowup recovery) |
+| Eval loss | 0.812-0.816 (locked) |
+| Eval bit_acc | 50% (plateau since step ~5865, 1000+ steps) |
+| Score Margin | 0.02 → 0.14 (7x routing improvement) |
+| Zoom gate | 0.1-1.7% (memory pathway near-closed) |
+| Diagnosis | Phase A routing learned, Phase B blocked by binary encoding ceiling |
+
+### Gray Code Encoding (v3.1.000 — pending fresh start)
+
+| Field | Value |
+|-------|-------|
+| Encoding | Gray code scalar: 1 byte → 1 scalar in (0, 1) |
+| Data density | 8 bytes/position (was 1) — 8x increase |
+| Random baseline | 0.39% (was 50%) |
+| Loss function | BCE with soft labels (unchanged) |
+| Model | Unchanged (same [B, 62, 8] tensor, same architecture) |
+| Checkpoint | Fresh start from step 0, Alpha stage |
 
 ### Two-Phase Learning Pattern
 
@@ -319,7 +347,7 @@ Memory learning follows "address before content" — see [[Proven Findings]] PF-
 1. **Phase A (routing/WHERE):** Model learns which slots to read/write. Observable: Score Margin climbing.
 2. **Phase B (content/WHAT):** Model learns to use retrieved content for prediction. Observable: eval accuracy climbing.
 
-Phase A must stabilize before Phase B begins. Current data mix (delay_echo256 at 40%) is designed to force Phase B by presenting tasks that **require** memory retrieval (64-byte gap exceeds seq_len=62).
+Phase A must stabilize before Phase B begins. With Gray code encoding, each position now carries 8x more data, which should enable Phase B content integration.
 
 ---
 

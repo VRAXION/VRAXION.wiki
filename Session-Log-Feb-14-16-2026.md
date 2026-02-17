@@ -232,11 +232,62 @@
 
 ---
 
+## Feb 17 — Binary Run Harvest & Gray Code Encoding
+
+### Binary Encoding Run — Final Harvest (steps 6425-6970)
+
+Training continued from post-recovery state. 545 steps over ~2h20m at Beta (tt=1, batch=10-16, lcx=ON).
+
+**Final metrics:**
+
+| Metric | Value | Trend |
+|--------|-------|-------|
+| Eval loss | 0.812-0.816 | FLAT (locked) |
+| Eval bit_acc | 49-52% | FLAT (coin flip) |
+| Zoom gate | 0.1-1.7% | Near zero |
+| Score margin | 0.02 → 0.14 | 7x improvement |
+| L0 norm | 735K → 636K | Declining |
+| Hot slots | 14 → 29 / 2000 | Rising (1.4%) |
+| AGC passthrough | 7% → 22% | Rising (healthy) |
+
+**Key event:** Gradient explosion at step ~6573 (agc_norm=439, loss=5.14). AGC band clamp contained it, model recovered in <5 min.
+
+**Diagnosis:** Phase A (routing) progressing — score margin climbed 7x, confirming the model is learning to differentiate between memory slots. Phase B (content integration) NOT started — eval accuracy stuck at 50% (binary random chance) for 1000+ steps since step ~5865. The model routes to slots but cannot extract useful content.
+
+**Conclusion:** Binary bit encoding is the bottleneck. Each position contains only 1 byte of data (8 binary bits). The model sees too little context per sample to learn content patterns. Promoted to [[Proven Findings]] PF-010.
+
+### Gray Code Scalar Byte Encoding — Implementation
+
+Switched from binary (1 byte → 8 binary bits) to Gray code scalar (1 byte → 1 scalar in (0,1), 8 bytes per position).
+
+**Design decisions:**
+- **Encoding:** Gray code `scalar = (GRAY_POSITION[byte] + 0.5) / 256` — adjacent bytes differ by 1 bit → nearby scalars
+- **Loss:** Keep BCE (`binary_cross_entropy_with_logits`) — works with soft labels, aux loss balance preserved
+- **Model:** NO CHANGES — same nn.Linear(8, D) input, nn.Linear(D, 8) output
+- **Data stride:** 8 bytes/position (was 1) → 8x data density per sample
+- **Accuracy:** Decode via `round(sigmoid(output) * 256 - 0.5)` → byte comparison. Random baseline: 0.39% (was 50%)
+
+**Files changed:**
+- `traindat_loader.py` — Gray code lookup tables (GRAY_ENCODE, GRAY_POSITION, GRAY_SCALAR), rewritten `generate_batch_from_bytes()`
+- `test_swarm_config.py` — `_output_to_bytes()` / `_target_to_bytes()` decode helpers, all 7 accuracy functions rewritten, frame sidecar updated, multitask path guarded
+- `run_goldilocks.bat` — `--resume` commented out for fresh start
+
+**Verification:** All 256 Gray code roundtrips pass. Adjacent codes differ by exactly 1 bit. Batch shapes [B, 62, 8] with values in (0.002, 0.998). Perfect predictions → 100% accuracy, random → 0%.
+
+**Checkpoint:** `checkpoint_latest.pt` archived as `checkpoint_binary_v1_step6970.pt`. Fresh training from step 0 (Alpha/INFANT).
+
+### Sequential Dataset Cycling — Ready
+
+Code implemented in previous session (traindat_loader.py + live_controls.py). Activated via `data_sequential: true` in controls.json. Cycles through active datasets for N steps each. Will activate on restart.
+
+---
+
 ## Open Items After This Sprint
 
-- [ ] Break 50% eval plateau (Phase B content integration)
+- [x] Break 50% eval plateau → diagnosed as binary encoding bottleneck, Gray code implemented
 - [ ] Wire `resize_lcx()` into controls.json for live slot expansion
 - [ ] Automatic plateau detection for stage advancement
 - [ ] num_bits expansion testing (8 → 62)
 - [ ] AMP/fp16 probe (potential ~2 GB VRAM savings)
 - [ ] Grafana: INPUT/OUTPUT visualization panels
+- [ ] Start fresh Gray code training and validate learning

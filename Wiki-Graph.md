@@ -8,6 +8,24 @@
 
 ---
 
+## Consolidation Map
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/wiki_consolidation_graph.svg" alt="VRAXION Wiki — Consolidation Graph" width="1600" />
+</p>
+
+<details>
+<summary>Fallback (if the SVG doesn't render)</summary>
+
+Raw SVG:
+https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/wiki_consolidation_graph.svg
+
+See the Target Tree and Current Page Status tables below for the same information in text form.
+
+</details>
+
+---
+
 ## Target Tree
 
 ```

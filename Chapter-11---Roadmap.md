@@ -177,7 +177,7 @@ Full record: [Session Log - Feb 14-17, 2026](Session-Log-Feb-14-16-2026)
 
 - Pages: https://vraxion.github.io/VRAXION/
 - Wiki home: [[Home]]
-- Versioning: [[Versioning]]
+- Versioning: [[Governance]]
 - Release Notes: [[Release Notes]]
 - GPU Chapter #1: [GPU Chapter 01: Capacity Guardrails (ChanWidth=1)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1))
 

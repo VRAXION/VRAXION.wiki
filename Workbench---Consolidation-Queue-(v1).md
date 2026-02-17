@@ -14,7 +14,7 @@ The workbench holds:
 - “needs verification” items that require artifacts before promotion.
 
 Canonical stage system:
-- [[Wiki Consolidation - Theory Workbench Hypotheses (v1)]]
+- [[Governance]] (consolidation pipeline section)
 
 ## Open questions
 

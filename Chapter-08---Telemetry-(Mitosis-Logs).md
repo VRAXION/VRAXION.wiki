@@ -2,7 +2,7 @@
 
 > **Superseded (2026-02-16):** Telemetry is now Grafana + InfluxDB with real-time dashboards (66 panels, 8 sections). See the Observability section in [[Diamond Code v3 Architecture]]. Retained for historical reference.
 
-![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![TELEMETRY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/telemetry.svg) ![EVIDENCE REQUIRED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/evidence_required.svg)
+![LEGACY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/legacy.svg) ![TELEMETRY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/telemetry.svg)
 
 **Stage:** Theory (legacy)
 

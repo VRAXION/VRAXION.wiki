@@ -121,6 +121,6 @@ kenessy.dani@gmail.com
 
 ## Next (recommended)
 
-- [[Chapter 02 - Architecture Overview]]
-- [[Chapter 03 - Static Keyspace and router_map]]
+- [[Diamond Code v3 Architecture]]
+- [Scaling Protocol (Resolution over Reshuffling) (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 

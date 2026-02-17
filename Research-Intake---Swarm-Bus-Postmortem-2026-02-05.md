@@ -8,7 +8,7 @@ This page ingests a postmortem/synthesis memo that distilled the SWARM + hash/sk
 brainstorming into a small set of invariants and kill-fast probe ideas.
 
 Policy/protocol anchors:
-- [Wiki Policy (Wiki is canonical)](Wiki-Policy---Wiki-Is-Canonical-(v1))
+- [[Governance]]
 - [Scaling Protocol (Resolution over Reshuffling)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 
 <details>

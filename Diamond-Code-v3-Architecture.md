@@ -1,8 +1,8 @@
 # Diamond Code v3 Architecture
 
-> **Version:** v3.1.000 (Gray code encoding)
+> **Version:** v3.2.000 (all 10 bottleneck levers locked, C19 activation, dreaming phase)
 > **Date:** 2026-02-17
-> **Status:** Paused — switching to Gray code encoding, fresh start pending
+> **Status:** Training — fresh start with Gray code encoding + LCX bottleneck projection + C19 activation
 
 ---
 
@@ -150,6 +150,22 @@ Via `resize_lcx()` on plateau. Independent of Axes 1 and 2:
 - Start: 2,000 slots
 - Grow: 10K → 50K → 100K+ as needed
 - VRAM cost: ~47 MB per 10K slots at key_dim=618
+
+### Axis 4: Dreaming Cycles (v3.2.000)
+
+Biological sleep/wake cycle mapped to training. Between waking training steps, the model runs dream events that reorganize memory without the noise of new data.
+
+| Mode | Biological analogue | Gradient | LR | tt | Purpose |
+|------|-------------------|----------|----|----|---------|
+| Consolidation | Slow-wave sleep (SWS) | OFF (no_grad) | — | 2 | LCX memory reorganization, slot access patterns stabilize |
+| Rehearsal | REM sleep | ON | scaled (0.1x) | 2 | Content integration via replayed memory, gradients flow through bottleneck |
+
+- Dream frequency and depth controlled live via `controls.json` (no restart needed)
+- Consolidation is zero-risk (no gradient, no weight changes)
+- Rehearsal carries gradient risk — deployed only after consolidation is characterized
+- First dream event at step 160: loss stable, zoom gate 6x higher in dreams vs waking, LCX norm grows +108/step
+- Overhead: ~35s per dream cycle (3 steps at tt=2) on top of ~11s waking step
+- Hypotheses: TOT-H014 (consolidation accelerates routing), TOT-H015 (rehearsal accelerates content), TOT-H016 (progressive dream maturation)
 
 ---
 
@@ -330,7 +346,7 @@ Diamond Code/
 | Zoom gate | 0.1-1.7% (memory pathway near-closed) |
 | Diagnosis | Phase A routing learned, Phase B blocked by binary encoding ceiling |
 
-### Gray Code Encoding (v3.1.000 — pending fresh start)
+### Gray Code + Bottleneck + C19 Run (v3.2.000 — active)
 
 | Field | Value |
 |-------|-------|
@@ -338,8 +354,12 @@ Diamond Code/
 | Data density | 8 bytes/position (was 1) — 8x increase |
 | Random baseline | 0.39% (was 50%) |
 | Loss function | BCE with soft labels (unchanged) |
-| Model | Unchanged (same [B, 62, 8] tensor, same architecture) |
-| Checkpoint | Fresh start from step 0, Alpha stage |
+| Activation | C19 (periodic parabolic wave) — replaced GELU at all 6 sites |
+| LCX bottleneck | `Lin(D→618) → C19 → Lin(618→618) → C19 → Lin(618→D) × zoom_gate` at both input + think-tick |
+| BN init | Orthogonal, no LayerNorm, no residual, zoom_gate init=0.0 |
+| BN params | ~8.4M (2% of model) |
+| Dreaming | Consolidation mode active (freq=10, steps=3, tt=2) |
+| Checkpoint | Fresh start from step 0, Beta stage |
 
 ### Two-Phase Learning Pattern
 
@@ -351,13 +371,14 @@ Phase A must stabilize before Phase B begins. With Gray code encoding, each posi
 
 ---
 
-## Known Issues & Limitations
+## Known Issues & Open Questions
 
-1. **AGC OFF bug:** `agc.py` warmup floor clamp locks scale at 0.01 when disabled. Band clamp [0.5, 1.0] is the workaround.
-2. **Write heat display:** Needs training restart to pick up max-pool downsample fix (currently shows zeros in Grafana).
-3. **Single level only:** Current run has lcx_num_levels=1. Multi-level is architecturally supported but not configured.
+1. **AGC OFF bug:** `agc.py` warmup floor clamp locks scale at 0.01 when disabled. Band clamp [0.5, 1.0] workaround in place. Not blocking (AGC band-clamped in current run).
+2. **Dreaming efficacy:** Consolidation dreaming launched (step 160+) but not yet characterized. Does it accelerate Score Margin? (TOT-H014) Rehearsal dreaming not yet tested (TOT-H015).
+3. **Bottleneck GPU validation:** Design proven on mini-model (D=128, +13.3% bit_acc at tt=1). Full model (D=6180) training is in progress — production validation pending.
 4. **No automatic plateau detection:** Stage advancement is manual (via Grafana controls).
 5. **num_bits expansion:** Not yet tested beyond phase A (8-bit).
+6. **Memory growth:** `resize_lcx()` not yet triggered during live training.
 
 ---
 
@@ -383,7 +404,8 @@ These principles predate Diamond Code but remain active in the LCX architecture:
 
 ## Related Wiki Pages
 
-- [[Proven Findings]] — Distilled evidence-backed findings (PF-001 through PF-009)
-- [[Theory-of-Thought]] — Hypothesis tracking (TOT-H### format)
+- [[Proven Findings]] — Distilled evidence-backed findings (PF-001 through PF-010)
+- [[Theory-of-Thought]] — Hypothesis tracking (TOT-H### format, includes H014-H016 dreaming hypotheses)
 - [[Session-Log---Feb-2026-Sprint]] — 34 sessions (Feb 8-10, 2026)
 - [[Session-Log-Feb-14-16-2026]] — VRAM fixes, Grafana, LCX architecture, Score Margin, training experiments
+- [[Session-Log-Feb-17-2026]] — LCX bottleneck probes, C19 swap, GPU validation, all 10 levers locked, dreaming phase

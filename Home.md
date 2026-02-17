@@ -2,7 +2,7 @@
 
 # VRAXION Wiki
 
-[![LOCKED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/locked.svg)](Wiki-Policy---Wiki-Is-Canonical-(v1)) [![WIKI](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/wiki.svg)](https://github.com/VRAXION/VRAXION/wiki/_pages) [![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg)](Wiki-Policy---Wiki-Is-Canonical-(v1)) [![EVIDENCE REQUIRED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/evidence_required.svg)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1))
+[![LOCKED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/locked.svg)](Governance) [![WIKI](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/wiki.svg)](https://github.com/VRAXION/VRAXION/wiki/_pages) [![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg)](Governance) [![EVIDENCE REQUIRED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/evidence_required.svg)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1))
 
 **Stage:** Theory  
 This page is intentionally stable; dynamic status lives in [[Chapter 11 - Roadmap]] / [[Release Notes]] / [[Hypotheses]].
@@ -32,9 +32,9 @@ VRAXION treats “progress” as something you can reproduce: a run has an objec
 
 | Reader | Start here | Outcome |
 |---|---|---|
-| New reader | [[Chapter 01 - Vision and Scope]] → [[Chapter 02 - Architecture Overview]] | Understand what VRAXION is and what invariants are non-negotiable. |
-| Engineer (reproduce) | [GPU Chapter 01 - Capacity Guardrails (ChanWidth=1)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)) → [[Chapter 08 - Telemetry (Mitosis Logs)]] → [[Chapter 10 - Failure Modes (Ghost Block)]] | Run reproducible capacity/evaluation with hard fail gates. |
-| Contributor | [Wiki Policy (Wiki is canonical)](Wiki-Policy---Wiki-Is-Canonical-(v1)) → [[Wiki Consolidation - Theory Workbench Hypotheses (v1)]] | Add/update content without creating drift or sprawl. |
+| New reader | [[Chapter 01 - Vision and Scope]] → [[Diamond Code v3 Architecture]] | Understand what VRAXION is and what invariants are non-negotiable. |
+| Engineer (reproduce) | [GPU Chapter 01 - Capacity Guardrails (ChanWidth=1)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)) → [[Diamond Code v3 Architecture]] → [[Chapter 10 - Failure Modes (Ghost Block)]] | Run reproducible capacity/evaluation with hard fail gates. |
+| Contributor | [[Governance]] → [[Wiki Graph]] | Add/update content without creating drift or sprawl. |
 
 ## Core pillars (At a glance)
 
@@ -181,7 +181,7 @@ Clusters:
 - **Core Theory** (cyan): Vision & Scope, Diamond Code v3, Glossary
 - **Evidence Pipeline** (green): Hypotheses → Theory of Thought → Proven Findings
 - **Engineering** (amber): GPU Guardrails, Evaluation, Failure Modes, Telemetry
-- **Governance** (magenta): [[Governance]] hub (Wiki Policy, Versioning, Provenance/IP, Consolidation Pipeline, Templates)
+- **Governance** (magenta): [[Governance]] hub (consolidates: policy, versioning, provenance/IP, consolidation pipeline, templates)
 - **Dynamic Surfaces** (gold): Roadmap, Release Notes, Session Logs
 - **Workbench** (gray): Consolidation Queue, Ant Ratio Frontier
 - **Legacy** (dim): Ch02, Ch03 (archived) — see [[Legacy Vault]]

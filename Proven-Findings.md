@@ -195,17 +195,20 @@ Nine findings are proven to date. The core results: AGC is unnecessary (Adam sel
 
 ## Open Questions (what these findings DON'T answer yet)
 
-1. **Gray code learning:** Will 8x data density enable Phase B breakthrough? (Fresh training pending, v3.1.000)
-2. **Multi-being dynamics:** PF-001 (AGC) and PF-002 (sqrt(N)) tested at single-being only. Do they hold for num_beings > 1?
-3. **LCX causal proof:** PF-003 shows correlation. VRA-80 ablation (LCX ON vs OFF) needed for causation.
-4. **Gamma stability:** PF-008 establishes batch=1 is unstable. Is batch=5 tt=2 (Gamma spec) actually stable? Untested.
-5. **num_bits expansion:** PF-005 claims phi scaling works. Untested beyond num_bits=8.
-6. **Memory growth:** PF-004 claims resize works. `resize_lcx()` not yet triggered during live training.
-7. **Plateau detection:** When exactly should stages advance? No automatic criterion defined.
+1. **Gray code + bottleneck learning:** Fresh training started (v3.2.000) with Gray code encoding + C19 bottleneck projection. Does 8x data density + content integration pathway enable Phase B breakthrough?
+2. **Dreaming efficacy:** Does consolidation dreaming accelerate routing (TOT-H014)? Does rehearsal dreaming accelerate content integration (TOT-H015)? Progressive dream schedule (TOT-H016)?
+3. **Full-model bottleneck validation:** Mini-model probes (D=128) showed +13.3% bit_acc with LCX+bottleneck at tt=1. Full model (D=6180, 432M params) training is in progress — production-scale validation pending.
+4. **Multi-being dynamics:** PF-001 (AGC) and PF-002 (sqrt(N)) tested at single-being only. Do they hold for num_beings > 1?
+5. **LCX causal proof:** PF-003 shows correlation. VRA-80 ablation (LCX ON vs OFF) needed for causation.
+6. **Gamma stability:** PF-008 establishes batch=1 is unstable. Is batch=5 tt=2 (Gamma spec) actually stable? Untested.
+7. **num_bits expansion:** PF-005 claims phi scaling works. Untested beyond num_bits=8.
+8. **Memory growth:** PF-004 claims resize works. `resize_lcx()` not yet triggered during live training.
+9. **Plateau detection:** When exactly should stages advance? No automatic criterion defined.
 
 ---
 
 ## Change log
 
+- 2026-02-17: Updated open questions — added dreaming hypotheses (H014-H016), bottleneck validation status, Gray code training status (v3.2.000 active).
 - 2026-02-17: Added PF-010 (binary encoding ceiling). Updated open questions — Phase B question now references Gray code.
 - 2026-02-16: Initial creation. 9 findings promoted from TOT-H007/H008/H010, Feb 14-16 sessions, and late Feb 16 training experiments. Consolidation from scattered session logs into single Theory page.

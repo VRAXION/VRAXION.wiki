@@ -2,7 +2,7 @@
 
 # Governance
 
-[![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg)](Wiki-Policy---Wiki-Is-Canonical-(v1)) [![POLICY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/policy.svg)](Wiki-Policy---Wiki-Is-Canonical-(v1)) [![PROTOCOL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/protocol.svg)](Wiki-Policy---Wiki-Is-Canonical-(v1))
+[![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg)](Governance) [![POLICY](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/policy.svg)](Governance) [![PROTOCOL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/protocol.svg)](Governance)
 
 **Stage:** Theory
 This page consolidates all wiki governance: canonical rules, consolidation pipeline, versioning, provenance/IP, and page templates.
@@ -215,12 +215,16 @@ Copy/paste skeletons for consistent pages along the consolidation line.
 
 ## Wiki Structure Map
 
+**29 pages total** (down from 34 after Wave 1 consolidation). 5 pages merged into Governance, 2 archived as stubs.
+
 | Stage | Count | Pages |
 |-------|-------|-------|
-| Theory | ~14 | Home, Ch01 Vision, Diamond Code v3, Scaling Protocol, GPU Ch01, Ch09 Evaluation, Ch10 Failure Modes, Glossary, Legacy Vault, Governance (this page), Proven Findings |
+| Theory | 12 | Home, Ch01 Vision, Diamond Code v3, Scaling Protocol, GPU Ch01, Ch09 Evaluation, Ch10 Failure Modes, Ch08 Telemetry (legacy), Glossary, Legacy Vault, Governance (this page), Proven Findings |
 | Workbench | 1 | Workbench - Consolidation Queue |
-| Hypotheses | ~5 | Hypotheses, Theory of Thought, 3x Research Intakes |
-| Dynamic | ~4 | Roadmap, Release Notes, Session Logs, Ant Ratio Frontier |
+| Hypotheses | 5 | Hypotheses, Theory of Thought, 3x Research Intakes |
+| Dynamic | 7 | Roadmap, Release Notes, 3x Session Logs, Ant Ratio Frontier, Diamond Code Sprint |
+| Archived | 2 | Ch02 Architecture Overview (stub), Ch03 Static Keyspace (stub) |
+| Meta | 1 | Wiki Graph (consolidation tracker) |
 
 Live consolidation tracker: [[Wiki Graph]]
 

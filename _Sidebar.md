@@ -41,6 +41,7 @@
 
 ## Consolidation map
 
+- [[Wiki Graph]] (live consolidation tracker)
 - [[Wiki Consolidation - Theory Workbench Hypotheses (v1)]]
 
 ## Public surfaces

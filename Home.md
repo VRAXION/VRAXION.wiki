@@ -134,7 +134,7 @@ Condensed meaning:
 ## Evidence contract (how we prove progress)
 
 Primary baseline scalar:
-- `throughput_samples_per_s = (measure_steps * batch_size) / measure_wall_time_s`
+- `throughput_samples_per_s = (measure_steps × batch_size) / measure_wall_time_s`
 
 Hard FAIL gates:
 - OOM/CUDA error

@@ -404,6 +404,7 @@ These principles predate Diamond Code but remain active in the LCX architecture:
 
 ## Related Wiki Pages
 
+- [[Engineering]] — Capacity guardrails, evaluation doctrine, failure taxonomy, telemetry principles
 - [[Proven Findings]] — Distilled evidence-backed findings (PF-001 through PF-010)
 - [[Theory-of-Thought]] — Hypothesis tracking (TOT-H### format, includes H014-H016 dreaming hypotheses)
 - [[Session-Log---Feb-2026-Sprint]] — 34 sessions (Feb 8-10, 2026)

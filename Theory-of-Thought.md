@@ -334,8 +334,7 @@ Promote to Theory only when claims are stable, self-contained, reproducible, and
 <summary>References</summary>
 
 Internal:
-- [[Chapter 02 - Architecture Overview]]
-- [[Chapter 03 - Static Keyspace and router_map]]
+- [[Diamond Code v3 Architecture]]
 - [[Engineering]]
 - [[Hypotheses]]
 

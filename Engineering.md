@@ -28,12 +28,12 @@ Policy anchor: [[Governance]]
 | Property | Value |
 |----------|-------|
 | GPU | NVIDIA GeForce RTX 4070 Ti SUPER |
-| VRAM | 16 GB GDDR6X (16 376 MB reported by `nvidia-smi`) |
+| VRAM | 16 GB GDDR6X (16,376 MB reported by `nvidia-smi`) |
 | Driver model | Windows 11 Pro, WDDM |
 
 WDDM note: when reserved VRAM exceeds physical capacity, the driver pages to system RAM, causing multi-second stalls indistinguishable from model bugs. Always check VRAM utilization before debugging step-time anomalies.
 
-### 1.2 Objective Metric (rankable scalar)
+### 1.2 Objective Metric (rankable scalar — a single number that enables unambiguous run comparison)
 
 ```
 throughput_samples_per_s = (measure_steps × batch_size) / measure_wall_time_s
@@ -84,7 +84,7 @@ Measurement semantics:
 
 Dominant knobs (largest impact first): (1) batch\_size, (2) synth\_len, (3) ring\_len, (4) slot\_dim, (5) precision.
 
-**Field evidence:** VRA-78 ant\_ratio sweep on RTX 4070 Ti SUPER (`vram_total_mb = 16376`):
+**Field evidence:** VRA-78 ant\_ratio sweep on RTX 4070 Ti SUPER (`vram_total_mb = 16,376`):
 
 | Tier | ring\_len | slot\_dim | batch | peak\_reserved\_mb | ratio |
 |------|----------:|----------:|------:|-------------------:|------:|
@@ -92,7 +92,7 @@ Dominant knobs (largest impact first): (1) batch\_size, (2) synth\_len, (3) ring
 | real | 8 192 | 576 | 3 | ~14 072 | ~0.859 |
 | stress | 16 384 | 768 | 1 | ~12 488 | ~0.763 |
 
-All tiers remain well under the 0.92 guardrail. The dominant knobs are batch/synth\_len/ring\_len/slot\_dim; expert/head count barely moves peak reserved in OD1.
+All tiers remain well under the 0.92 guardrail. The dominant knobs are batch/synth\_len/ring\_len/slot\_dim; at OD1 (num\_beings=1), being count and routing parameters have negligible VRAM impact.
 
 WDDM caveat: one trace showed `peak_reserved_mb ~ 16718` (reserved > total) — this is driver paging/overcommit accounting. Exclude such points from slope fitting.
 
@@ -157,9 +157,9 @@ When routing or experts matter, also log:
 Treat evaluation as two curves, in strict order:
 
 1. **Systems curve (fast path):** determine what is runnable and stable under the chosen budget. Metrics: throughput, peak VRAM, step-time tails, FAIL gates.
-2. **Quality curve (slow path):** only after systems stability is established, measure task quality under a fixed step budget. Quality metrics MUST be accompanied by the same artifact contract and stability gates.
+2. **Quality curve (slow path):** only after systems stability is established, measure task quality under a fixed step budget. Quality metrics MUST be accompanied by the same artifact bundle and stability gates.
 
-Terminology rule: a systems frontier (VRAM/speed/gates) is not an intelligence frontier. A single synthetic task score is a useful capability proxy, not a general intelligence claim.
+Terminology rule: a **systems frontier** (VRAM/speed/gates) is not an **intelligence frontier**. A single synthetic task score is a useful capability proxy, not a general intelligence claim.
 
 ### 2.4 Sweep Protocol
 
@@ -176,7 +176,7 @@ If results do not replicate across seeds under the same contract, treat the clai
 
 **Ghost Block:** a class of failures where a run appears alive (step counter advances, heartbeat present) but is no longer producing valid learning progress.
 
-Detection heuristic: loss and accuracy unchanged for N consecutive checkpoints AND heartbeat still active.
+Detection heuristic: loss and accuracy unchanged for a configurable number of consecutive checkpoints (project default: 5) AND heartbeat still active.
 
 ### 3.2 Common Symptoms → Likely Causes
 
@@ -233,12 +233,11 @@ Inline definitions for readers unfamiliar with this codebase:
 
 ## Limitations
 
-- All field evidence is from a single GPU: NVIDIA RTX 4070 Ti SUPER (16 GB VRAM, WDDM). No Linux, TCC, or multi-GPU validation exists.
+- All field evidence — including VRA-78 VRAM anchors — is from a single GPU: NVIDIA RTX 4070 Ti SUPER (16 GB VRAM, WDDM). No Linux, TCC, or multi-GPU validation exists.
 - FAIL gate thresholds (k=2.5 step-time ratio, r=0.92 VRAM ratio, 60 s heartbeat) are engineering defaults. They have not been statistically derived or validated across diverse workloads.
 - The sweep protocol (coarse + confirmation with 3–5 seeds) follows standard ML practice but no formal power analysis has been performed.
 - The two-curve principle (systems-first, then intelligence) is a process discipline, not a formally proven evaluation methodology.
 - Telemetry principles describe design intent. The Grafana + InfluxDB stack is the current implementation but is not formally specified in this document.
-- Field evidence (VRA-78 VRAM anchors) is from a single sweep on a single GPU configuration.
 
 ---
 

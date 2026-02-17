@@ -98,7 +98,7 @@ If you want to validate or challenge these observations, do so with reproducible
   - [[Hypotheses]]
 
 - Legacy experiments and deprecated terminology are archived in:
-  - [[Chapter 13 - Legacy Vault]]
+  - [[Legacy Vault]]
 
 ---
 

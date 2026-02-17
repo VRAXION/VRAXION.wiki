@@ -163,6 +163,31 @@ Baseline note:
 Canonical protocol:
 - [Scaling Protocol (Resolution over Reshuffling) (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 
+## Wiki node map
+
+**Use this for:** understanding how the 33 wiki pages connect. Colors indicate knowledge maturity — cyan pages are stable theory, green is the evidence pipeline, magenta is governance, amber is engineering, gold pages update frequently.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/wiki_node_map.svg" alt="VRAXION Wiki — Node Map" width="1000" />
+</p>
+
+<details>
+<summary>Fallback (if the SVG doesn't render)</summary>
+
+Raw SVG:
+https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/wiki_node_map.svg
+
+Clusters:
+- **Core Theory** (cyan): Vision & Scope, Diamond Code v3, Glossary
+- **Evidence Pipeline** (green): Hypotheses → Theory of Thought → Proven Findings
+- **Engineering** (amber): GPU Guardrails, Evaluation, Failure Modes, Telemetry
+- **Governance** (magenta): Wiki Policy, Scaling Protocol, Versioning, Provenance/IP, Consolidation
+- **Dynamic Surfaces** (gold): Roadmap, Release Notes, Session Logs
+- **Workbench** (gray): Consolidation Queue, Templates, Ant Ratio Frontier
+- **Legacy** (dim): Ch02, Ch03, Ch13 — superseded by Diamond Code v3
+
+</details>
+
 ## Navigation (everything)
 
 <details>

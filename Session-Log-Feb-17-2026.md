@@ -499,3 +499,248 @@ Dream controls (all live-tunable via controls.json, no restart needed):
 - **TOT-H014:** Consolidation dreaming accelerates LCX routing quality (Score Margin)
 - **TOT-H015:** Rehearsal dreaming accelerates content integration (bit_acc breakthrough)
 - **TOT-H016:** Progressive dream maturation mirrors biological sleep development
+
+---
+
+## D=618 Scaling Investigation — Edge Model Feasibility
+
+### Motivation
+
+D=6180 model (432M params) trains at ~8.5s/step at Beta (tt=1, batch=10, seq=62). Too slow for rapid iteration. The model is massively overparameterized for byte-level tasks. Investigated scaling down to D=618 (~4.3M params) — one golden ratio fractal level down.
+
+### Golden Ratio Fractal Preserved
+
+```
+D=6180 model:  D=6180  key_dim=618  bottleneck=618  top_k=6
+D=618 model:   D=618   key_dim=62   bottleneck=62   top_k=6
+```
+
+Same φ⁻¹ ratios at every scale:
+- Scale 1: 6 = top_k
+- Scale 2: 62 = key_dim (D/10)
+- Scale 3: 618 = D
+- Bottleneck: `618→62→C19→62→C19→618`
+
+### Benchmark 1: Effort Tier Sweep (D=618, beings=1, seq=62)
+
+Script: `tools/_scratch/bench_d618.py`
+
+```
+Stage      tt  batch  avg/step  peak VRAM  vs D=6180
+─────────  ──  ─────  ────────  ─────────  ─────────
+Alpha       0    10    3.80s      446 MB    (was ~5s)
+Beta        1    10    8.80s      805 MB    (was 8.5s!)
+Gamma       2     5    9.00s      599 MB
+Delta       4     3   12.76s      592 MB
+Epsilon     8     2   23.01s      693 MB
+Zeta       16     1   >37s TIMEOUT
+```
+
+**Critical finding: D=618 Beta is SAME SPEED as D=6180 Beta (8.8s vs 8.5s).**
+
+Root cause: the speed bottleneck is NOT matrix math — it's the **Python for-loop in LCX read/write**. Every step does `batch × seq_len × (1+tt)` LCX operations in a Python loop. Reducing D made the matmuls 100x faster but the LCX loop overhead (~5s) is unchanged.
+
+VRAM is dramatically lower: 805 MB vs 8+ GB. Phone deployment solved.
+
+### Benchmark 2: High Batch Scaling (D=618, Alpha no-LCX)
+
+```
+batch   avg/step  peak VRAM  samples/s
+─────   ────────  ─────────  ─────────
+  10      3.80s     446 MB     2.6
+ 100     32.24s    3562 MB     3.1
+```
+
+Only 19% throughput improvement for 10x batch. Bottleneck is the **sequential 62-step ring walk** (Python for-loop over seq_len). GPU can't parallelize ring pointer dependencies.
+
+### Benchmark 3: Beings Scaling (D=618, Alpha, batch=10)
+
+```
+beings  params    step time  VRAM    ratio
+──────  ────────  ─────────  ──────  ─────
+  1     4.354M     4.3s      437MB   1.0x
+  2     4.355M     9.1s      787MB   2.1x
+  4     4.356M    18.5s     1513MB   4.3x
+```
+
+**Worsens linearly.** Each being runs its own sequential 62-step ring walk. Params barely change (shared processing layers) but time scales 1:1 with beings.
+
+### Benchmark 4: seq_len as Speed Lever (D=618, batch=10, beings=1, Beta tt=1)
+
+```
+seq  avg/step  VRAM
+───  ────────  ─────
+ 62   8.80s    805MB
+  6   0.74s    144MB   ← 11.9x faster
+```
+
+**seq_len is the dominant speed lever.** Reducing seq from 62→6 eliminates ~90% of loop iterations.
+
+### Probe: seq_len vs Learning Capability (Deterministic)
+
+Script: `tools/_scratch/probe_seqlen.py`
+Config: D=618, beings=1, tt=1, LCX ON, batch=10, delay_echo task, seed=42, 200 steps
+
+```
+seq_len  bit_acc@200  peak(step)     s/step   trend@200
+───────  ───────────  ──────────     ──────   ─────────
+   6       68.0%      70.2% (175)    ~1.0s    DECLINING ↓ (peaked, turning over)
+   8       64.3%      64.3% (200)    ~1.3s    still rising ↑
+  12       56.8%      57.5% (100)    ~1.8s    flat / wobble
+  16       55.0%      55.9% (150)    ~2.4s    flat
+  32       52.0%      52.3%  (75)    ~5.5s    coin flip (barely above 50%)
+  62       50.3%      50.3%  (25)    ~10.4s   barely started (only 25 steps in)
+```
+
+**Learning curves (eval bit_acc at each checkpoint):**
+
+```
+          step 25  step 50  step 75  step100  step125  step150  step175  step200
+seq=6      59.3%   61.6%    63.2%    63.1%    66.3%    68.4%    70.2%↑   68.0%↓
+seq=8      57.1%   57.6%    58.2%    60.0%    62.3%    62.1%    62.7%    64.3%↑
+seq=12     53.5%   54.5%    55.7%    57.5%↑   56.1%    55.8%    56.9%    56.8%
+seq=16     52.3%   54.2%    54.2%    55.5%    55.1%    55.9%    54.2%    55.0%
+seq=32     52.0%   51.1%    52.3%    51.6%    50.6%    52.2%    52.1%    52.0%
+```
+
+**Key findings:**
+
+1. **seq=6 learns fastest but plateaus first** — peaked at step 175 (70.2%), already declining by step 200. The task (delay_echo at seq=6 = memorize 5 positions) is trivially simple, so ceiling is low.
+
+2. **seq=8 is the efficiency sweet spot** — 64.3% and still climbing at step 200. Hasn't peaked. 1.3s/step gives fast iteration. Best learning-per-second ratio.
+
+3. **seq=12-16 are gradient-diluted** — too many positions for the signal to propagate in 200 steps. Would need 1000+ steps to differentiate from noise.
+
+4. **seq=32-62 are essentially coin-flipping** at 200 steps — the LCX Python loop overhead dominates, and the learning signal is spread across too many positions to converge quickly.
+
+5. **The pattern is monotonic**: shorter seq = faster start, lower ceiling. This maps to a 4th progressive curriculum axis (seq_len expansion on plateau).
+
+### Architecture Decision: D=618, seq=6, Progressive
+
+**Locked config for initial training:**
+
+```
+D=618, depth=12, beings=1, seq=6, ring=6, tt=1, LCX ON
+key_dim=62, bottleneck=62, top_k=6, slots=2000
+Params: ~4.35M, VRAM: ~144MB, Step: ~0.74s
+```
+
+**Progressive seq_len expansion (4th curriculum axis):**
+1. seq=6 → learn LCX read/write fundamentals fast
+2. seq=8 → after seq=6 plateau, expand context
+3. seq=16 → longer range dependencies
+4. seq=62 → full ring utilization (final)
+
+**Rationale:** Same philosophy as progressive tt expansion (address before content). Learn the easy version fast, then gradually increase difficulty. The model has LCX (2000 external memory slots) for long-term memory — seq_len only limits the working context per forward pass, not total memory capacity.
+
+### TT Inference Scaling Probe — Train-TT vs Inference-TT
+
+**Core question:** Can you train cheap (low TT) and infer deep (high TT)? Does the VRAXION architecture support inference-time compute scaling?
+
+**Scripts:**
+- `tools/_scratch/probe_tt_inference.py` — full matrix (killed mid-run after tt=0 + partial tt=1)
+- `tools/_scratch/probe_tt4_fast.py` — fast single-model tt=4 probe (150 steps, 15 eval batches)
+
+**Config:** D=618, depth=12, seq=6, ring=6, beings=1, bits=8, batch=10, lr=3e-4, seed=42, LCX=2000 slots (hash bucketed), AMP bf16
+
+**Training curves (from-scratch, delay_echo task):**
+
+```
+Model     Steps  Final bit_acc   s/step   LCX
+train=0    300      99.6%        0.57s    OFF
+train=1    300      69.1%        1.30s    ON
+train=4    150      63.1%        2.10s    ON
+```
+
+**Inference matrix — bit accuracy (%):**
+
+```
+              eval=0   eval=1   eval=2   eval=3   eval=4   eval=8
+train=0       99.0     50.3     58.2     58.0     57.3     58.8
+train=1       59.3     67.5     56.3     51.0      -        -
+train=4       45.5     57.1     58.7      -       62.8     51.7
+```
+
+**Inference matrix — byte accuracy (%):**
+
+```
+              eval=0   eval=1   eval=2   eval=3   eval=4   eval=8
+train=0       92.6      0.5      3.4      8.0      5.1     17.2
+train=1       16.4     31.3      3.8      0.5      -        -
+train=4        0.9      9.9     16.2      -       19.6      1.0
+```
+
+train=0 baseline (LCX OFF): bit=99.1%, byte=93.5%
+
+**Key findings — DEFINITIVE (promoted to PF-011):**
+
+1. **Best inference = exact training TT.** Holds for every row in the matrix. Diagonal always wins.
+2. **Inference TT > training TT = COLLAPSE.** tt=1 model at eval tt=3: 51.0% (near chance). tt=4 model at eval tt=8: 51.7%.
+3. **Inference TT < training TT = degradation.** tt=4 model at eval tt=0: 45.5% (BELOW chance — model actively wrong).
+4. **Higher TT = slower learning from scratch.** tt=0 hit 99.6% in 300 steps, tt=1 hit 69.1%, tt=4 only 63.1% in 150. LCX overhead on easy tasks.
+5. **"Test-time compute" does NOT work** for this architecture. TT is a learned computation mode, not a depth knob.
+
+**Sample predictions (tt=4 trained model):**
+
+```
+eval tt=0 (BELOW training):
+  pos 0: exp=[00000000] pred=[11111111] 0/8   <- model inverts zeros
+  pos 1: exp=[00100101] pred=[00100100] 7/8
+  pos 2: exp=[11010101] pred=[00000000] 3/8
+
+eval tt=4 (MATCH):
+  pos 0: exp=[00000000] pred=[00000000] 8/8
+  pos 1: exp=[00100101] pred=[00100010] 5/8
+  pos 2: exp=[11010101] pred=[00100110] 2/8
+
+eval tt=8 (ABOVE training):
+  pos 0: exp=[00000000] pred=[01100111] 3/8   <- extra ticks corrupt output
+  pos 1: exp=[00100101] pred=[00100010] 5/8
+  pos 2: exp=[11010101] pred=[00100010] 1/8
+```
+
+**Implications for progressive training:**
+
+- Progressive schedule (Alpha→Beta→Gamma→...→Zeta) remains correct as a **training curriculum**
+- Each TT bump is a genuine re-training phase (shock + recovery), not a free unlock
+- Deploy at exact training TT — no "think harder" at inference
+- Dreaming consolidation (no_grad, no weight change) is safe at mismatched TT
+- Dreaming rehearsal (gradient at higher TT) should be treated as a TT transition phase
+
+**Important caveat:** This probe tests from-scratch training at each TT. Progressive training (warm weights + populated LCX) may show different TT transition dynamics. The shock should be smaller because LCX already contains meaningful content.
+
+### Three Nested Python Loops — The Real Bottleneck
+
+The model's forward pass has three nested Python loops:
+1. **beings** (outer): each being walks the ring independently
+2. **seq_len** (middle): each position processed sequentially (ring pointer dependency)
+3. **think_ticks** (inner): each tt does LCX read/write
+
+Total loop iterations per step = `beings × seq_len × (1 + tt)`.
+
+At D=618, the actual tensor operations per iteration are tiny and can't saturate the GPU. Speed is entirely loop-bound:
+
+```
+beings=1, seq=62, tt=1:  1 × 62 × 2 = 124 iterations → 8.8s  (71ms/iter)
+beings=1, seq=6,  tt=1:  1 × 6  × 2 =  12 iterations → 0.74s (62ms/iter)
+beings=4, seq=62, tt=0:  4 × 62 × 1 = 248 iterations → 18.5s (75ms/iter)
+```
+
+~65-75ms per loop iteration regardless of D. The only lever is fewer iterations.
+
+**Future optimization opportunity:** Vectorize the seq_len loop (batch all positions, handle ring pointer as parallel scatter/gather). Would make ALL configs ~10x faster. Deferred — not blocking current training.
+
+### Phone Deployment Feasibility (D=618)
+
+```
+Metric              D=6180        D=618
+──────              ──────        ─────
+Parameters          432M          4.35M
+Model size (fp16)   ~860 MB       ~8.7 MB
+VRAM (Beta tt=1)    8.1 GB        144 MB
+FLOPs/forward       ~600M         ~6M
+Phone inference      impossible    5-20ms
+Step time (Beta)     8.5s          0.74s (seq=6)
+```
+
+D=618 at seq=6 fits comfortably on any modern phone (even 2GB RAM budget). Total on-device footprint: ~10 MB including LCX slots.

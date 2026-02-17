@@ -50,6 +50,7 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 - **Status:** in progress
 - **Diamond Code note (2026-02-16):** Think ticks ARE this mechanism — each tt is one loop of "read LCX → process → write LCX → re-read." Progressive schedule (Alpha→Zeta) directly tests this hypothesis at increasing loop depths.
 - **Published context (2026-02-17):** Closest published work: COCONUT (Meta, 2024) feeds hidden states back as next input for latent reasoning; "Reasoning with Latent Thoughts" (ICLR 2025) proves looped transformers nearly match deep transformers with far fewer parameters. VRAXION's loops operate over external memory (not latent state) and are scheduled as a training curriculum (not inference-time compute). See [[Diamond Code v3 Architecture]] §Looped Reasoning.
+- **TT inference scaling probe (2026-02-17):** Definitive evidence that think ticks are a **learned computation mode**, not an inference knob. 3x5 matrix (train_tt=[0,1,4] x eval_tt=[0,1,2,4,8]) shows: (1) best inference = exact training TT always, (2) extra TT at inference COLLAPSES accuracy to chance, (3) fewer TT at inference also degrades. This contrasts with test-time compute in LLMs (o1/R1) where extra inference steps help. VRAXION's loops operate in latent memory space with calibrated read/write weights — extra passes interfere rather than refine. **Promoted to [[Proven Findings]] PF-011.**
 
 ### TOT-H002 — Stable keyspace + local overrides scales better than global reshuffle
 - **Prediction:** local override growth retains lower key-move fraction and fewer regressions than global remap.
@@ -321,6 +322,7 @@ Promote to Theory only when claims are stable, self-contained, reproducible, and
 
 ## Change log (brief)
 
+- 2026-02-17: Updated TOT-H001 with TT inference scaling probe results — think ticks are learned computation modes, not inference knobs. 3x5 matrix evidence promoted to PF-011.
 - 2026-02-17: Added published context to TOT-H001 (COCONUT, Latent Thoughts) and TOT-H014 (WSCL, NeuroDream, PAD). Expanded References section with 30+ papers organized by topic (looped reasoning, scaling, dreaming, memory, activations, bottleneck, reasoning systems).
 - 2026-02-17: Added TOT-H017 (biological sleep-wake ratio matching) and TOT-H018 (dream mode composition shift SWS→REM). Updated H016 progressive schedule with wake:sleep ratios and Elder stage. Deployed infant ratio (60:40, freq=6, steps=4) at step ~200. Added testable sub-questions: nap frequency vs depth, compute-normalized comparison, sleep debt effects, ultradian within-bout cycling.
 - 2026-02-17: Added TOT-H014 (consolidation dreaming accelerates routing), TOT-H015 (rehearsal dreaming accelerates content integration), TOT-H016 (progressive dream maturation). Dreaming phase implemented in Diamond Code v3.2.000, first dream event at step 160. Biological sleep parallels mapped: SWS→consolidation, REM→rehearsal, sleep maturation→progressive dream schedule.

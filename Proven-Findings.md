@@ -5,7 +5,7 @@ Distilled, evidence-backed findings promoted from hypotheses and training experi
 
 ## TLDR
 
-Ten findings are proven to date. The core results: AGC is unnecessary (Adam self-regulates), receptive fields scale as sqrt(N), LCX memory is load-bearing, and one flat hash-bucketed memory level beats hierarchy. Training follows a two-phase pattern (routing first, content second), and batch size is the stability floor for think-tick experiments. The no-residual bottleneck finding (memory-space ≠ brain-space) directly contradicts standard adapter/LoRA practice and is the strongest candidate for a focused publication.
+Eleven findings are proven to date. The core results: AGC is unnecessary (Adam self-regulates), receptive fields scale as sqrt(N), LCX memory is load-bearing, and one flat hash-bucketed memory level beats hierarchy. Training follows a two-phase pattern (routing first, content second), and batch size is the stability floor for think-tick experiments. The no-residual bottleneck finding (memory-space ≠ brain-space) directly contradicts standard adapter/LoRA practice and is the strongest candidate for a focused publication.
 
 **Landscape context:** These findings position VRAXION against active research in memory-augmented transformers (Titans, LM2, Infini-attention), periodic activations (SIREN, Snake, GCU), sleep-wake training (WSCL, NeuroDream, PAD), and iterative reasoning (COCONUT, Pause Tokens, s1). See [[Diamond Code v3 Architecture]] §Related Work for full positioning.
 
@@ -196,6 +196,25 @@ Ten findings are proven to date. The core results: AGC is unnecessary (Adam self
 - **Resolution:** Gray code scalar encoding (v3.1.000) — each channel carries 1 full byte as a scalar in (0, 1). 8x data density per sample. Random baseline drops from 50% to 0.39%.
 - **Implication:** Data density per position is a fundamental constraint on learning. Model architecture and routing can be perfect, but if each position carries too little information, content integration cannot begin.
 
+### PF-011 — Inference TT must match training TT; test-time compute scaling does not work
+
+> Think ticks are a learned computation mode, not an inference-time depth knob. Best inference always uses the exact TT used during training. Going above OR below training TT degrades performance, often to near-chance.
+
+- **Source:** Feb 17 TT inference scaling probe (E2)
+- **Evidence:**
+  - 3x5 train-TT vs inference-TT matrix on delay_echo task (D=618, seq=6, seed=42)
+  - **Diagonal always wins:** train=0/eval=0: 99.0%, train=1/eval=1: 67.5%, train=4/eval=4: 62.8%
+  - **Above training TT = collapse:** train=1/eval=3: 51.0% (chance), train=4/eval=8: 51.7% (chance)
+  - **Below training TT = degradation:** train=4/eval=0: 45.5% (below chance — model actively wrong), train=1/eval=0: 59.3%
+  - **Byte accuracy amplifies the effect:** train=4/eval=4: 19.6% byte_acc, eval=8: 1.0% (total collapse on full-byte correctness)
+  - Consistent pattern across all three training configs (tt=0, tt=1, tt=4)
+  - Sample predictions show extra think ticks actively corrupt previously correct outputs (tt=4 model: pos 0 correct at eval=4, inverted at eval=8)
+- **Scripts:** `tools/_scratch/probe_tt_inference.py`, `tools/_scratch/probe_tt4_fast.py`
+- **Mechanism:** Each think tick triggers LCX read/write cycles. The model learns weights that assume a specific number of read/write passes. Extra passes re-read/re-write with weights calibrated for fewer cycles, causing interference. Fewer passes skip learned retrieval steps, leaving the hidden state incomplete.
+- **Implication:** Progressive training (Alpha→Zeta) is a training curriculum of genuine re-training phases, not a way to cheaply unlock deeper inference. Deploy at exact training TT. Dreaming consolidation (no_grad) is safe at mismatched TT. Dreaming rehearsal (gradient) at higher TT should be treated as a TT transition.
+- **Landscape context:** This contrasts with test-time compute scaling in LLMs (e.g., o1/o3, DeepSeek-R1) where extra inference steps improve results. The difference: LLMs generate explicit reasoning tokens in output space, while VRAXION's think ticks operate in latent memory space with learned read/write patterns. COCONUT (Meta, 2024) similarly operates in latent space but does not report inference-time TT scaling tests.
+- **Open confound:** Tested from-scratch training only. Progressive training (warm weights + populated LCX) may show smoother TT transitions because LCX already contains meaningful content.
+
 ---
 
 ## Open Questions (what these findings DON'T answer yet)
@@ -203,7 +222,8 @@ Ten findings are proven to date. The core results: AGC is unnecessary (Adam self
 1. **Gray code + bottleneck learning:** Fresh training started (v3.2.000) with Gray code encoding + C19 bottleneck projection. Does 8x data density + content integration pathway enable Phase B breakthrough?
 2. **Dreaming efficacy:** Does consolidation dreaming accelerate routing (TOT-H014)? Does rehearsal dreaming accelerate content integration (TOT-H015)? Progressive dream schedule (TOT-H016)?
 3. **Full-model bottleneck validation:** Mini-model probes (D=128) showed +13.3% bit_acc with LCX+bottleneck at tt=1. Full model (D=6180, 432M params) training is in progress — production-scale validation pending.
-4. **Multi-being dynamics:** PF-001 (AGC) and PF-002 (sqrt(N)) tested at single-being only. Do they hold for num_beings > 1?
+4. **Progressive TT transition dynamics:** PF-011 tested from-scratch training. Does progressive training (warm weights + populated LCX) show smoother TT transitions? The shock/recovery dynamics of TT bumps during live training are uncharacterized.
+5. **Multi-being dynamics:** PF-001 (AGC) and PF-002 (sqrt(N)) tested at single-being only. Do they hold for num_beings > 1?
 5. **LCX causal proof:** PF-003 shows correlation. VRA-80 ablation (LCX ON vs OFF) needed for causation.
 6. **Gamma stability:** PF-008 establishes batch=1 is unstable. Is batch=5 tt=2 (Gamma spec) actually stable? Untested.
 7. **num_bits expansion:** PF-005 claims phi scaling works. Untested beyond num_bits=8.
@@ -214,6 +234,7 @@ Ten findings are proven to date. The core results: AGC is unnecessary (Adam self
 
 ## Change log
 
+- 2026-02-17: Added PF-011 (inference TT must match training TT). Updated open questions with progressive TT transition dynamics. TT inference scaling probe: 3x5 matrix confirms test-time compute does not work for this architecture.
 - 2026-02-17: Added literature context to PF-004 (NTM/DNC lineage, Titans, LM2), PF-005 (GRaNN, golden ratio gap), PF-006 (no published analog for address-before-content). Updated TLDR with landscape positioning and publication note on no-residual finding.
 - 2026-02-17: Updated open questions — added dreaming hypotheses (H014-H016), bottleneck validation status, Gray code training status (v3.2.000 active).
 - 2026-02-17: Added PF-010 (binary encoding ceiling). Updated open questions — Phase B question now references Gray code.

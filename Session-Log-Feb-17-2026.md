@@ -262,21 +262,67 @@ tt=1 shows clear, steady learning curve. All others flat or declining.
 
 ---
 
+## Lever 6+9 Probe: Zoom Gate Init x Residual Skip
+
+Script: `tools/_scratch/probe_lever6_9.py` (gitignored)
+Config: D=128, depth=4, batch=32, tt=1, 100 steps, seed=42
+
+### Probe Results
+
+```
+Config                       TailBit  FinalZG  vs Current
+zg=-2.0 noRes (CURRENT)      60.2%   0.0923   baseline
+zg=-1.0 noRes                60.6%   0.2142   +0.4%
+zg=-0.5 noRes                60.6%   0.3151   +0.3%
+zg=+0.0 noRes                61.0%   0.6002   +0.8%  <- WINNER
+zg=-2.0 +Res                 50.8%   0.0915   -9.4%
+zg=-1.0 +Res                 50.6%   0.2048   -9.6%
+```
+
+### Key Findings
+
+**Lever 9 (Residual): DECISIVELY REJECTED**
+- `x + proj(x)` kills learning entirely (50.8% vs 60.2%)
+- Memory-space vectors are fundamentally different from brain-space
+- You can't add a correction -- you need the full transform
+
+**Lever 6 (Zoom Gate Init): LOCKED at 0.0**
+- Marginal accuracy win (+0.8%) but compelling behavioral evidence
+- At balanced init (0.0): gate actively RISES 0.50 -> 0.60 (model opens it)
+- At conservative init (-2.0): gate FALLS 0.12 -> 0.09 (model gives up)
+- Input-time reads are UNGATED -- zoom gate only affects think-tick reads
+
+### Levers Locked: 5 of 10
+
+| Lever | Decision | Method |
+|-------|----------|--------|
+| 1. Bottleneck dim | 618 (10:1 squeeze) | CPU probe |
+| 2. Architecture | 2x618 (3 linears, 2 C19s) | CPU probe |
+| 3. Activation | C19 everywhere | CPU probe |
+| 6. Zoom gate init | 0.0 (balanced) | GPU probe |
+| 9. Residual skip | OFF (proj(x) only) | GPU probe |
+
+Remaining (4, 5, 7, 8, 10): low-impact, not blocking training.
+
+---
+
 ## Updated Status — Checklist
 
 ### Done
 - [x] 5 CPU probes: bottleneck dim, layers, activation, full pipeline, architecture
 - [x] Locked levers 1-3 (dim=618, 2x618, C19 everywhere)
 - [x] C19 activation added to swarm_model.py
-- [x] GELU → C19 in all 6 processing sites
+- [x] GELU -> C19 in all 6 processing sites
 - [x] LCX bottleneck init, method, wired at all 4 integration points
 - [x] being_output_projs + being_input_projs bug fixes
 - [x] Full model GPU smoke test (VRAM, gradient flow, timing)
 - [x] Mini model learning proof (+13.3% from LCX at tt=1)
+- [x] Lever 6+9 GPU probe (zoom gate init + residual skip)
+- [x] Zoom gate init: 0.0 locked (balanced, gate rises to 0.6)
+- [x] Residual skip: REJECTED (-9.4%, kills learning)
+- [x] Revert 3 pointers -> 1 pointer (run_goldilocks.bat)
+- [x] v3.1.002 committed, merged to main, pushed
 
 ### Open
-- [ ] Revert 3 pointers → 1 pointer in ring memory
-- [ ] Lock remaining levers 4-10
-- [ ] Tune zoom gate init (try -1.0 instead of -2.0)
-- [ ] Resume real training at tt=1 with C19+bottleneck
+- [ ] Resume real training at tt=1 with C19+bottleneck+balanced gate
 - [ ] Break 50% eval plateau (Phase B content integration)

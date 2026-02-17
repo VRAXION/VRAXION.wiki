@@ -306,7 +306,79 @@ Remaining (4, 5, 7, 8, 10): low-impact, not blocking training.
 
 ---
 
-## Updated Status — Checklist
+## Lever 4+7+8 Probe: Placement x Init x Normalization
+
+Script: `tools/_scratch/probe_lever4_7_8.py` (gitignored)
+Config: D=128, depth=4, batch=32, tt=1, 100 steps, seed=42
+
+### Probe Results
+
+```
+Config                          TailBit  FinalZG  vs Current
+CURRENT (both,kaiming,noLN)      61.0%   0.6002   baseline
+input-only BN                    56.8%   0.4660   -4.2%
+think-only BN                    50.6%   0.6023   -10.4%
+xavier init                      58.6%   0.6186   -2.4%
+zero-last init                   60.4%   0.6120   -0.6%
+orthogonal init                  61.8%   0.6154   +0.8%  <- WINNER
+LN-before BN                    60.5%   0.6059   -0.4%
+LN-after BN                     58.6%   0.5617   -2.4%
+```
+
+### Key Findings
+
+**Lever 4 (Placement): BOTH wins decisively**
+- Removing input-time BN: -4.2% (model loses initial memory translation)
+- Removing think-tick BN: -10.4% (nearly kills learning — gated read needs transform)
+- LOCK: bottleneck at BOTH integration points
+
+**Lever 7 (Init): Orthogonal wins marginally (+0.8%)**
+- Orthogonal preserves norms through C19 periodic activation
+- Xavier hurts (-2.4%), zero-last neutral (-0.6%)
+- LOCK: orthogonal init for all BN layers
+
+**Lever 8 (Norm): No normalization wins**
+- LN-before: -0.4% (slight hurt)
+- LN-after: -2.4% (actively harmful)
+- LOCK: no LayerNorm in bottleneck path
+
+### Analytically Resolved
+
+**Lever 5 (Read only vs write too): READ ONLY**
+- Writes use values.detach() / no_grad -- bottleneck there gets no gradient signal
+- No test needed, locked by analysis
+
+**Lever 10 (Shared vs per-tick): SHARED**
+- At tt=1, only one tick exists -- per-tick is meaningless
+- Will revisit if/when tt>2 becomes relevant
+
+---
+
+## ALL 10 LEVERS LOCKED -- Architecture Complete (v3.2.000)
+
+| Lever | Decision | Method | Impact |
+|-------|----------|--------|--------|
+| 1. Bottleneck dim | 618 (10:1 squeeze) | CPU probe | +7.1% avg |
+| 2. Architecture | 2x618 (3 linears, 2 C19s) | CPU probe | +0.9% vs 1x |
+| 3. Activation | C19 everywhere | CPU probe | +4.2% vs GELU |
+| 4. Placement | Both (input + think-tick) | GPU probe | removing hurts -4% to -10% |
+| 5. Read/Write | Read only | Analysis | writes have no gradient |
+| 6. Zoom gate init | 0.0 (balanced) | GPU probe | +0.8%, gate rises to 0.6 |
+| 7. Weight init | Orthogonal | GPU probe | +0.8% vs kaiming |
+| 8. Normalization | None | GPU probe | LN hurts -0.4% to -2.4% |
+| 9. Residual skip | OFF (proj(x) only) | GPU probe | residual kills learning -9.4% |
+| 10. Shared/per-tick | Shared | Analysis | moot at tt=1 |
+
+**Final locked design:**
+```
+lcx_read [D] -> Lin(D->D/10) -> C19 -> Lin(D/10->D/10) -> C19 -> Lin(D/10->D)
+  x zoom_gate(sigmoid=0.5) -> + hidden
+Init: orthogonal. No LayerNorm. Both integration points. No residual.
+```
+
+---
+
+## Updated Status -- Checklist
 
 ### Done
 - [x] 5 CPU probes: bottleneck dim, layers, activation, full pipeline, architecture
@@ -322,7 +394,11 @@ Remaining (4, 5, 7, 8, 10): low-impact, not blocking training.
 - [x] Residual skip: REJECTED (-9.4%, kills learning)
 - [x] Revert 3 pointers -> 1 pointer (run_goldilocks.bat)
 - [x] v3.1.002 committed, merged to main, pushed
+- [x] Lever 4+7+8 GPU probe (placement, init, normalization)
+- [x] Orthogonal init applied to BN layers
+- [x] ALL 10 levers locked -- architecture complete
+- [x] v3.2.000 committed, merged to main, pushed
 
 ### Open
-- [ ] Resume real training at tt=1 with C19+bottleneck+balanced gate
+- [ ] Resume real training at tt=1 with fully-locked architecture
 - [ ] Break 50% eval plateau (Phase B content integration)

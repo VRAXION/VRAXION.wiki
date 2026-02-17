@@ -5,7 +5,9 @@ Distilled, evidence-backed findings promoted from hypotheses and training experi
 
 ## TLDR
 
-Nine findings are proven to date. The core results: AGC is unnecessary (Adam self-regulates), receptive fields scale as sqrt(N), LCX memory is load-bearing, and one flat hash-bucketed memory level beats hierarchy. Training follows a two-phase pattern (routing first, content second), and batch size is the stability floor for think-tick experiments.
+Ten findings are proven to date. The core results: AGC is unnecessary (Adam self-regulates), receptive fields scale as sqrt(N), LCX memory is load-bearing, and one flat hash-bucketed memory level beats hierarchy. Training follows a two-phase pattern (routing first, content second), and batch size is the stability floor for think-tick experiments. The no-residual bottleneck finding (memory-space ≠ brain-space) directly contradicts standard adapter/LoRA practice and is the strongest candidate for a focused publication.
+
+**Landscape context:** These findings position VRAXION against active research in memory-augmented transformers (Titans, LM2, Infini-attention), periodic activations (SIREN, Snake, GCU), sleep-wake training (WSCL, NeuroDream, PAD), and iterative reasoning (COCONUT, Pause Tokens, s1). See [[Diamond Code v3 Architecture]] §Related Work for full positioning.
 
 ## Evidence scale
 
@@ -89,6 +91,7 @@ Nine findings are proven to date. The core results: AGC is unnecessary (Adam sel
   - No parent-child pointer overhead, simpler gradient flow
   - Routing layers (`lcx_route_query`, `zoom_gate`, `write_gate`) are level-agnostic — shared across all levels, no per-level learned weights
 - **Implication:** Growth path is 2K → 10K → 50K → 100K+ via `resize_lcx()`, not level-unlocking. Memory cost: ~47 MB per 10K slots at key_dim=618.
+- **Literature context:** In the NTM/DNC lineage (Graves et al., 2014/2016), modern successors include Titans (Google, 2025) with three-component memory, LM2 (ICLR 2025) with gated external memory, and Infini-attention (Google, 2024) with compressive memory. LCX's SimHash bucketing with live resize has no direct published analog — most systems use kNN (Memorizing Transformers) or learned attention (Titans, LM2). See [[Diamond Code v3 Architecture]] §External Memory.
 
 ---
 
@@ -106,6 +109,7 @@ Nine findings are proven to date. The core results: AGC is unnecessary (Adam sel
   - Learns routing from scratch: Score Margin 0.013 → 0.151 (11x improvement over 250 Beta steps)
   - Golden ratio phase embeddings in model (swarm_model.py:444) provide non-repeating positional encoding
 - **Implication:** Architectural dimensions are locked. Future expansion follows phi scaling: `num_bits` 8 → 62 → 618. Cost of 8→618: ~5M params (5% of 101M), +83 MB VRAM.
+- **Literature context:** GRaNN (Springer 2022) uses golden ratio for layer sizing in conventional classifiers, and published work documents golden ratio harmonics in biological neural oscillations. However, no published work uses φ⁻¹ as a fractal constant unifying an entire architecture's dimensions across 4 orders of magnitude. This claim needs empirical validation: D=6180 vs D=6000 or D=6400 must show that the φ relationship produces better learning dynamics, not just that the architecture trains.
 
 ---
 
@@ -124,6 +128,7 @@ Nine findings are proven to date. The core results: AGC is unnecessary (Adam sel
   - Adding tt=2 (more retrieval passes) at step 6387 did NOT help — gradient norms diverged, eval unchanged
   - Data mix change to delay_echo256 designed to force Phase B by requiring memory retrieval
 - **Implication:** Patience required during Phase A. Monitor Score Margin as Phase A indicator, eval accuracy as Phase B indicator. Phase B onset = Score Margin stabilizes AND eval starts climbing simultaneously.
+- **Literature context:** This "address before content" pattern has no direct analog in published memory-augmented transformer literature. Closest: Memorizing Transformers (Wu et al., 2022) note that memory retrieval quality improves with training, but do not report a sequential phase transition. The observation that routing learning (WHERE) must precede content learning (WHAT) may be specific to hash-bucketed memory with detached writes.
 
 ---
 
@@ -209,6 +214,7 @@ Nine findings are proven to date. The core results: AGC is unnecessary (Adam sel
 
 ## Change log
 
+- 2026-02-17: Added literature context to PF-004 (NTM/DNC lineage, Titans, LM2), PF-005 (GRaNN, golden ratio gap), PF-006 (no published analog for address-before-content). Updated TLDR with landscape positioning and publication note on no-residual finding.
 - 2026-02-17: Updated open questions — added dreaming hypotheses (H014-H016), bottleneck validation status, Gray code training status (v3.2.000 active).
 - 2026-02-17: Added PF-010 (binary encoding ceiling). Updated open questions — Phase B question now references Gray code.
 - 2026-02-16: Initial creation. 9 findings promoted from TOT-H007/H008/H010, Feb 14-16 sessions, and late Feb 16 training experiments. Consolidation from scattered session logs into single Theory page.

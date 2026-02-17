@@ -49,6 +49,7 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 - **Tracking link:** [[Hypotheses]]
 - **Status:** in progress
 - **Diamond Code note (2026-02-16):** Think ticks ARE this mechanism — each tt is one loop of "read LCX → process → write LCX → re-read." Progressive schedule (Alpha→Zeta) directly tests this hypothesis at increasing loop depths.
+- **Published context (2026-02-17):** Closest published work: COCONUT (Meta, 2024) feeds hidden states back as next input for latent reasoning; "Reasoning with Latent Thoughts" (ICLR 2025) proves looped transformers nearly match deep transformers with far fewer parameters. VRAXION's loops operate over external memory (not latent state) and are scheduled as a training curriculum (not inference-time compute). See [[Diamond Code v3 Architecture]] §Looped Reasoning.
 
 ### TOT-H002 — Stable keyspace + local overrides scales better than global reshuffle
 - **Prediction:** local override growth retains lower key-move fraction and fewer regressions than global remap.
@@ -229,6 +230,7 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 - **Tracking link:** [[Theory-of-Thought]]
 - **Status:** in progress (E0) — consolidation dreaming launched at v3.2.000 step 160. First data: dream loss stable (1.63→1.63), zoom gate higher in dreams (0.10 vs 0.01 waking), LCX norm grows during dreams (+108/step). Score Margin still 0.000 (too early — model hasn't learned routing yet).
 - **Biological parallel:** Slow-wave sleep (SWS) in humans — hippocampal sharp-wave ripples replay recent experiences at 5-20x compression, reorganizing memory traces without new learning. Our tt=2 dream at no_grad is the computational equivalent: more LCX read/write cycles on existing content without weight changes.
+- **Published context (2026-02-17):** All published dreaming frameworks (WSCL 2024, NeuroDream 2025, PAD 2022) target weight consolidation or latent replay for continual learning. VRAXION's consolidation uniquely targets external memory slot reorganization for single-task acceleration. See [[Diamond Code v3 Architecture]] §Dreaming Phase.
 
 **Expected signals (current run):**
 1. Dream score margin should LEAD waking score margin (dreams see the effect first at higher tt)
@@ -319,6 +321,7 @@ Promote to Theory only when claims are stable, self-contained, reproducible, and
 
 ## Change log (brief)
 
+- 2026-02-17: Added published context to TOT-H001 (COCONUT, Latent Thoughts) and TOT-H014 (WSCL, NeuroDream, PAD). Expanded References section with 30+ papers organized by topic (looped reasoning, scaling, dreaming, memory, activations, bottleneck, reasoning systems).
 - 2026-02-17: Added TOT-H017 (biological sleep-wake ratio matching) and TOT-H018 (dream mode composition shift SWS→REM). Updated H016 progressive schedule with wake:sleep ratios and Elder stage. Deployed infant ratio (60:40, freq=6, steps=4) at step ~200. Added testable sub-questions: nap frequency vs depth, compute-normalized comparison, sleep debt effects, ultradian within-bout cycling.
 - 2026-02-17: Added TOT-H014 (consolidation dreaming accelerates routing), TOT-H015 (rehearsal dreaming accelerates content integration), TOT-H016 (progressive dream maturation). Dreaming phase implemented in Diamond Code v3.2.000, first dream event at step 160. Biological sleep parallels mapped: SWS→consolidation, REM→rehearsal, sleep maturation→progressive dream schedule.
 - 2026-02-16: **Wiki consolidation.** Created [[Proven Findings]] page (PF-001 through PF-009). Promoted TOT-H007→PF-001, TOT-H008→PF-002, TOT-H010→PF-003. Added TOT-H012 (two-phase learning) and TOT-H013 (batch floor for tt stability). Refreshed TOT-H001/H002/H003 with Diamond Code cross-references. Paused TOT-H003 (num_beings=1, multi-being blocked).
@@ -334,13 +337,50 @@ Promote to Theory only when claims are stable, self-contained, reproducible, and
 <summary>References</summary>
 
 Internal:
-- [[Diamond Code v3 Architecture]]
+- [[Diamond Code v3 Architecture]] (includes Related Work & Landscape section)
+- [[Proven Findings]]
 - [[Engineering]]
 - [[Hypotheses]]
 
-External anchors:
+External anchors (architecture lineage):
 - Jump Consistent Hash (Lamping & Veach, 2014)
 - Rendezvous/HRW hashing (Thaler & Ravishankar, 1998)
 - CRUSH placement (Weil et al., 2006)
+
+External anchors (looped reasoning — TOT-H001):
+- Goyal et al. (2024). Think Before You Speak: Pause Tokens. [arXiv:2310.02226](https://arxiv.org/abs/2310.02226)
+- Hao et al. (2024). COCONUT: Reasoning in Continuous Latent Space. [arXiv:2412.06769](https://arxiv.org/abs/2412.06769)
+- Li et al. (2025). Reasoning with Latent Thoughts. ICLR 2025. [arXiv:2502.17416](https://arxiv.org/abs/2502.17416)
+
+External anchors (scaling — TOT-H002):
+- Michaud et al. (2024). Resolution-Limited Scaling. [PNAS](https://www.pnas.org/doi/10.1073/pnas.2311878121)
+- Sohl-Dickstein (2024). Fractal Training Boundaries. [arXiv:2402.06184](https://arxiv.org/abs/2402.06184)
+
+External anchors (dreaming — TOT-H014 through H018):
+- Deperrois et al. (2022). Perturbed and Adversarial Dreaming (PAD). [eLife](https://elifesciences.org/articles/76384)
+- Tadros et al. (2022). Sleep-like Unsupervised Replay. [Nature Communications](https://www.nature.com/articles/s41467-022-34938-7)
+- Carta et al. (2024). Wake-Sleep Consolidated Learning (WSCL). [arXiv:2401.08623](https://arxiv.org/abs/2401.08623)
+- "Dreaming is All You Need" (2024). SleepNet/DreamNet. [arXiv:2409.01633](https://arxiv.org/abs/2409.01633)
+- Tutuncuoglu (2025). NeuroDream: Sleep-Inspired Memory Consolidation. [SSRN 5377250](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5377250)
+- Tutuncuoglu (2025). Dream-Augmented Neural Networks. [SSRN 5402490](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5402490)
+
+External anchors (memory-augmented transformers — TOT-H010):
+- Wu et al. (2022). Memorizing Transformers. [arXiv:2203.08913](https://arxiv.org/abs/2203.08913)
+- Behrouz et al. (2025). Titans: Learning to Memorize at Test Time. [arXiv:2501.00663](https://arxiv.org/abs/2501.00663)
+- Verma et al. (2025). LM2: Large Memory Models. [arXiv:2502.06049](https://arxiv.org/abs/2502.06049)
+- MT-DNC (2025). Brain-Inspired Memory Transformation DNC. [Frontiers AI](https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2025.1635932/full)
+
+External anchors (periodic activations — C19 context):
+- Sitzmann et al. (2020). SIREN: Periodic Activation Functions. [NeurIPS 2020](https://www.vincentsitzmann.com/siren/)
+- Noel & Arunkumar (2021). Growing Cosine Unit. [arXiv:2108.12943](https://arxiv.org/abs/2108.12943)
+
+External anchors (bottleneck / gating):
+- Hu et al. (2022). LoRA. [arXiv:2106.09685](https://arxiv.org/abs/2106.09685)
+- Qiu et al. (2025). Gated Attention. NeurIPS 2025 Best Paper. [GitHub](https://github.com/qiuzh20/gated_attention)
+
+External anchors (reasoning systems — positioning):
+- OpenAI (2024). Learning to Reason with LLMs. [openai.com](https://openai.com/index/learning-to-reason-with-llms/)
+- DeepSeek (2025). DeepSeek-R1. [arXiv:2501.12948](https://arxiv.org/abs/2501.12948)
+- Anthropic (2025). Attribution Graphs / Circuit Tracing. [transformer-circuits.pub](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)
 
 </details>

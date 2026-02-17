@@ -1,8 +1,9 @@
 # Diamond Code v3 Architecture
 
-> **Version:** v3.2.000 (all 10 bottleneck levers locked, C19 activation, dreaming phase)
+> **Version:** v3.2.001 (all 10 bottleneck levers locked, C19 activation, dreaming phase)
 > **Date:** 2026-02-17
 > **Status:** Training — fresh start with Gray code encoding + LCX bottleneck projection + C19 activation
+> **Updated:** 2026-02-17 — Added Related Work & Landscape section positioning against 30+ published papers (2020-2026)
 
 ---
 
@@ -399,6 +400,186 @@ These principles predate Diamond Code but remain active in the LCX architecture:
 - **Routing collapse** → zoom_gate << 0.5 → model has given up on memory pathway; Score Margin near zero
 
 > *Historical note: These principles originated in [[Chapter 02 - Architecture Overview]] (three laws) and [[Chapter 03 - Static Keyspace and router_map]] (minimal disruption, diagnostic taxonomy). Both pages archived 2026-02-17.*
+
+---
+
+## Related Work & Landscape
+
+VRAXION sits at the intersection of several active research threads. This section positions the architecture against published work (2020-2026) to clarify what is shared, what is novel, and what remains unproven.
+
+**One-line positioning:** VRAXION is a memory-augmented looped transformer that learns reasoning mechanisms through iterative memory refinement, with interpretability built into the architecture rather than retrofitted.
+
+### External Memory (LCX lineage)
+
+LCX descends from the Neural Turing Machine / Differentiable Neural Computer lineage (Graves et al., 2014, 2016) but diverges in addressing, gradient handling, and growth strategy.
+
+| System | Addressing | Gradient | Integration | Scale |
+|--------|-----------|----------|-------------|-------|
+| NTM / DNC (2014/2016) | Content + location, differentiable | Full | Controller output | Fixed |
+| Memorizing Transformers (Wu et al., ICLR 2022) | kNN lookup | Non-differentiable | Cross-attention | 262K tokens |
+| RETRO (Borgeaud et al., 2022) | Frozen BERT retriever | Non-differentiable | Chunked cross-attention | 2T token datastore |
+| Infini-attention (Google, 2024) | Compressive, linear | Full | Scalar sigmoid gate | Unbounded (compressive) |
+| Titans (Google Research, 2025) | Learned neural memory | Full | Three-component (short/long/persistent) | 2M+ tokens |
+| LM2 (ICLR 2025) | Cross-attention + gates | Full | Input/forget/output gates | Long-context QA |
+| **VRAXION LCX** | **SimHash bucketed** | **Hybrid (read: differentiable via bottleneck; write: detached)** | **Bottleneck projection + zoom gate** | **2K-100K+ slots, live growable** |
+
+**Key differentiators:**
+- **SimHash bucketing** gives O(1) amortized lookup with ~512 slots searched per query regardless of total memory size. No published memory system uses hash-bucketed addressing with online resize.
+- **Hybrid gradient strategy** (differentiable reads through bottleneck, detached writes) is a pragmatic middle ground. Closest analog: Memorizing Transformers (fully non-differentiable) and LM2 (fully differentiable).
+- **Live growth** via `resize_lcx()` preserves hottest memories while expanding capacity. No retraining needed — routing layers are level-agnostic.
+
+**References:**
+- Graves et al. (2014). Neural Turing Machines. [arXiv:1410.5401](https://arxiv.org/abs/1410.5401)
+- Wu et al. (2022). Memorizing Transformers. [arXiv:2203.08913](https://arxiv.org/abs/2203.08913)
+- Borgeaud et al. (2022). RETRO: Improving Language Models by Retrieving from Trillions of Tokens. [arXiv:2112.04426](https://arxiv.org/abs/2112.04426)
+- Munkhdalai et al. (2024). Infini-attention. [arXiv:2404.07143](https://arxiv.org/abs/2404.07143)
+- Behrouz et al. (2025). Titans: Learning to Memorize at Test Time. [arXiv:2501.00663](https://arxiv.org/abs/2501.00663)
+- Verma et al. (2025). LM2: Large Memory Models. [arXiv:2502.06049](https://arxiv.org/abs/2502.06049)
+- Memory-Augmented Transformers Survey (2025). [arXiv:2508.10824](https://arxiv.org/abs/2508.10824)
+
+### Periodic Activations (C19 lineage)
+
+C19 is a piecewise parabolic periodic activation with linear tails beyond ±6π. Most periodic activation research targets implicit neural representations (INRs) or physics-informed networks. VRAXION's use in transformer processing layers is a distinct application domain.
+
+| Activation | Formula | Domain | Tails |
+|-----------|---------|--------|-------|
+| SIREN (NeurIPS 2020) | sin(ωx) | INRs | Bounded |
+| Snake (NeurIPS 2020) | x + sin²(ax)/a | Periodic data | Unbounded (linear growth) |
+| GCU (2021) | z·cos(z) | Classification | Unbounded (growing envelope) |
+| FINER (CVPR 2024) | sin((|x|+1)x) | INRs | Variable-periodic |
+| **VRAXION C19** | **Piecewise parabolic wave, ρ=4.0** | **Transformer + external memory** | **Linear beyond ±6π** |
+
+**Key differentiators:**
+- C19 has no published analog as a named activation. Parabolic segments give smoother gradient flow than pure sinusoids.
+- Linear tails provide gradient flow at extreme values without spectral ringing (SIREN is bounded, GCU/Snake are unbounded).
+- Mini-model probes: C19 90.7% BitAcc vs GELU 86.5% in processing layers; C19+C19 94.6% vs GELU+GELU 91.0% in full pipeline with LCX.
+- **Open gap:** No published ablation compares C19 against Snake/GCU in a transformer+memory architecture.
+
+**References:**
+- Sitzmann et al. (2020). SIREN: Implicit Neural Representations with Periodic Activation Functions. [NeurIPS 2020](https://www.vincentsitzmann.com/siren/)
+- Ziyin et al. (2020). Snake: Neural Networks with Periodic Activations. [NeurIPS 2020](https://proceedings.neurips.cc/paper/2020/file/1160453108d3e537255e9f7b931f4e90-Paper.pdf)
+- Noel & Arunkumar (2021). Growing Cosine Unit. [arXiv:2108.12943](https://arxiv.org/abs/2108.12943)
+- Liu et al. (2024). FINER: Flexible Spectral-bias Tuning in Implicit Neural Representation. CVPR 2024.
+
+### Looped Reasoning (think-tick lineage)
+
+VRAXION's think-tick mechanism (iterative memory read/write passes) belongs to the family of looped/iterative computation in neural networks. The key distinction: VRAXION applies iterative depth at **training time** over **external memory**, while most published work scales computation at inference time over latent states.
+
+| System | Loop target | When | Memory | Training curriculum |
+|--------|-----------|------|--------|-------------------|
+| Pause Tokens (Google, ICLR 2024) | Extra computation before output | Inference | Latent state | No |
+| COCONUT (Meta, Dec 2024) | Continuous latent thought loops | Inference | Hidden states fed back | No |
+| s1 (Jan 2025) | "Wait" tokens for budget forcing | Inference | Token-level CoT | No |
+| Reasoning with Latent Thoughts (ICLR 2025) | k-layer transformer looped L times | Both | Latent state | No |
+| LoopLM (Oct 2025) | Adaptive loop count | Both | Latent state | Uniform prior for halting |
+| **VRAXION think-ticks** | **Iterative passes over LCX memory** | **Training** | **External hash-bucketed memory** | **6-stage progressive curriculum (batch-for-tt tradeoff)** |
+
+**Key differentiators:**
+- **Training-time think scaling** with a structured curriculum (Alpha→Zeta) is novel. Published test-time scaling operates at inference.
+- **VRAM-constant envelope** by halving batch while doubling tt has no published counterpart.
+- **Three-axis progressive curriculum** (thought depth × sensory width × memory capacity) is more structured than any published curriculum framework.
+- **Open gap:** VRAXION's tt=2 showed gradient divergence (grad norms 5.5→29) that published latent reasoning work does not report. The memory-loop architecture may face unique stability challenges.
+
+**References:**
+- Goyal et al. (2024). Think Before You Speak: Pause Tokens. [arXiv:2310.02226](https://arxiv.org/abs/2310.02226)
+- Hao et al. (2024). COCONUT: Training Large Language Models to Reason in a Continuous Latent Space. [arXiv:2412.06769](https://arxiv.org/abs/2412.06769)
+- Muennighoff et al. (2025). s1: Simple Test-Time Scaling. [arXiv:2501.19393](https://arxiv.org/abs/2501.19393)
+- Li et al. (2025). Reasoning with Latent Thoughts. ICLR 2025. [arXiv:2502.17416](https://arxiv.org/abs/2502.17416)
+
+### Memory Bottleneck (adapter lineage)
+
+The LCX read bottleneck (`D→D/10→C19→D/10→C19→D × zoom_gate`) translates memory-space values into brain-space representations. This is structurally similar to adapter layers and LoRA, but **critically diverges on the residual connection**.
+
+| Module | Architecture | Residual | Activation | Gate |
+|--------|-------------|----------|------------|------|
+| LoRA (ICLR 2022) | W + BA (rank decomposition) | Yes (additive) | None | None |
+| Bottleneck Adapters (2019) | Down → Act → Up | Yes (x + f(x)) | ReLU/GELU | None |
+| Infini-attention gate (2024) | Memory output blending | N/A | None | Scalar sigmoid |
+| Gated Attention (NeurIPS 2025 Best Paper) | After SDPA output | N/A | None | Query-dependent sparse sigmoid |
+| **VRAXION bottleneck** | **D→618→C19→618→C19→D** | **NO (proj(x) only)** | **C19 (periodic)** | **Scalar sigmoid zoom_gate, init=0.0** |
+
+**Key differentiator — no residual:**
+- LoRA, adapters, and virtually all bottleneck modules use residual connections (x + f(x)).
+- VRAXION probe: residual **kills** learning (-9.4% tail_bit). Full transformation required because memory-space ≠ brain-space.
+- This is the single most novel finding with direct contradiction of standard practice. No published analog.
+
+**Additional divergences:**
+- Orthogonal init (preserves norms through C19 periodic activation). Xavier hurts -2.4%.
+- No LayerNorm in bottleneck path (LN-before -0.4%, LN-after -2.4%).
+- Placed at both input-time AND think-tick integration (removing either hurts: input-only -4.2%, think-only -10.4%).
+- **Open gap:** Scalar zoom_gate is known to be limited (NeurIPS 2025 best paper showed scalar gates provide "only block-constant monotonic weighting"). Vector gating is a potential upgrade.
+
+**References:**
+- Hu et al. (2022). LoRA: Low-Rank Adaptation of Large Language Models. [arXiv:2106.09685](https://arxiv.org/abs/2106.09685)
+- Houlsby et al. (2019). Parameter-Efficient Transfer Learning for NLP. ICML 2019.
+- Munkhdalai et al. (2024). Infini-attention. [arXiv:2404.07143](https://arxiv.org/abs/2404.07143)
+- Qiu et al. (2025). Gated Attention for Large Language Models. NeurIPS 2025 Best Paper. [GitHub](https://github.com/qiuzh20/gated_attention)
+
+### Dreaming Phase (sleep-wake lineage)
+
+VRAXION's dreaming phase maps biological sleep cycles to training: consolidation (SWS analog, no_grad) and rehearsal (REM analog, with gradient). Published sleep-wake training work primarily targets continual learning and catastrophic forgetting. VRAXION uses dreaming for single-task acceleration and memory quality improvement — a different use case.
+
+| System | NREM analog | REM analog | Target | Purpose |
+|--------|-----------|-----------|--------|---------|
+| PAD (eLife 2022) | Perturbed replay | Adversarial generation (GAN) | Weights | Continual learning |
+| WSCL (IEEE TNNLS 2024) | Hippocampal replay | Adversarial dreaming | Weights | Continual learning |
+| NeuroDream (2025) | Latent embedding replay | Synthetic simulation | Latent embeddings | 38% less forgetting |
+| "Dreaming is All You Need" (2024) | Unsupervised sleep stages | Encoder-decoder reconstruction | Representations | Exploration/precision balance |
+| **VRAXION dreaming** | **Consolidation: no_grad LCX reorg at tt=2** | **Rehearsal: gradient at scaled LR, tt=2** | **External memory slots** | **Single-task acceleration** |
+
+**Key differentiators:**
+- **Dreams reorganize external memory (LCX slots), not weights or latent embeddings.** No published framework does this.
+- **Single-task training acceleration** rather than anti-forgetting across tasks.
+- **Higher tt during dreams** maps to hippocampal replay at 5-20x compression speed (biological SWS property).
+- **Progressive dream maturation** (TOT-H016): dream depth/duration increases with training maturity, mirroring biological sleep architecture development (infant→adult).
+- **Open gap:** Consolidation dreaming not yet characterized for effectiveness (TOT-H014 pending). Published frameworks report quantitative gains (NeuroDream: 38% forgetting reduction). VRAXION needs comparable evidence.
+
+**References:**
+- Deperrois et al. (2022). Learning Cortical Representations Through Perturbed and Adversarial Dreaming. [eLife](https://elifesciences.org/articles/76384)
+- Tadros et al. (2022). Sleep-like Unsupervised Replay Reduces Catastrophic Forgetting. [Nature Communications](https://www.nature.com/articles/s41467-022-34938-7)
+- Carta et al. (2024). Wake-Sleep Consolidated Learning. [arXiv:2401.08623](https://arxiv.org/abs/2401.08623)
+- "Dreaming is All You Need" (2024). [arXiv:2409.01633](https://arxiv.org/abs/2409.01633)
+- Tutuncuoglu (2025). NeuroDream. [SSRN 5377250](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5377250)
+
+### Scaling Philosophy
+
+VRAXION's "Resolution over Reshuffling" principle — grow capacity via local refinement at deterministic boundaries — aligns with recent theoretical work on resolution-limited scaling.
+
+| Theory | Key insight | VRAXION connection |
+|--------|-----------|-------------------|
+| Chinchilla scaling (Hoffmann et al., 2022) | Optimal parameter:data ratio | Baseline — VRAXION grows capacity via memory, not parameter count |
+| Resolution-Limited Scaling (Michaud et al., PNAS 2024) | Two regimes: variance-limited vs resolution-limited | VRAXION operates in resolution-limited regime — more memory resolution, not more parameters |
+| Fractal Training Boundaries (Sohl-Dickstein, 2024) | Trainability boundary is fractal across 10+ decades | Validates sensitivity to hyperparameters at boundaries |
+| Multifractal Loss Landscapes (Nature Comms 2025) | Loss landscapes as multifractal structures | Theoretical context for VRAXION's golden ratio dimension choices |
+
+**Golden ratio fractal stack:** Using φ⁻¹ to derive self-similar dimensions (6, 62, 618, 6180) has no published precedent as an architectural scaling principle. GRaNN (Springer 2022) uses golden ratio for layer sizing in conventional classifiers, but not as a fractal constant unifying an entire architecture. Published work on golden ratio in neural oscillations (frequency organization at φ harmonics) provides suggestive biological support.
+
+**Open gap:** The golden ratio stack lacks theoretical justification beyond empirical trainability. VRAXION would benefit from a mathematical argument for why φ-scaled dimensions produce better learning dynamics than arbitrary choices.
+
+**References:**
+- Hoffmann et al. (2022). Training Compute-Optimal Large Language Models.
+- Michaud et al. (2024). The Quantization Model of Neural Scaling. [PNAS](https://www.pnas.org/doi/10.1073/pnas.2311878121)
+- Sohl-Dickstein (2024). Boundary of Neural Network Trainability is Fractal. [arXiv:2402.06184](https://arxiv.org/abs/2402.06184)
+- Multifractal Analysis of Loss Landscapes (2025). [Nature Communications](https://www.nature.com/articles/s41467-025-58532-9)
+
+### Positioning vs. Reasoning Systems (o1, R1, Gemini)
+
+VRAXION bets on a fundamentally different approach to reasoning than the dominant paradigm:
+
+| Aspect | o1/o3/R1/Gemini | VRAXION |
+|--------|----------------|---------|
+| Reasoning location | Token-space (explicit chain-of-thought) | Latent space + external memory |
+| Training signal | RL + reward models | Standard loss (BCE) |
+| Memory | Implicit (in weights) | Explicit (LCX hash-bucketed slots) |
+| Scale | 100B+ parameters | 424M parameters |
+| Interpretability | Post-hoc (Anthropic circuit tracing) | By design (Score Margin, write heat, zoom gate telemetry) |
+
+VRAXION does not compete on scale or benchmarks. The bet is that learning **the mechanism that generates logic** — observable through instrumented internal paths — will produce more reliable reasoning under pressure (noise, longer contexts, resets) than scaling explicit chain-of-thought.
+
+**References:**
+- OpenAI (2024). Learning to Reason with LLMs. [openai.com](https://openai.com/index/learning-to-reason-with-llms/)
+- DeepSeek (2025). DeepSeek-R1. [arXiv:2501.12948](https://arxiv.org/abs/2501.12948)
+- Anthropic (2025). On the Biology of a Large Language Model — Attribution Graphs. [transformer-circuits.pub](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)
 
 ---
 

@@ -165,7 +165,7 @@ Canonical protocol:
 
 ## Wiki node map
 
-**Use this for:** understanding how the 33 wiki pages connect. Colors indicate knowledge maturity — cyan pages are stable theory, green is the evidence pipeline, magenta is governance, amber is engineering, gold pages update frequently.
+**Use this for:** understanding how wiki pages connect. Colors indicate knowledge maturity — cyan pages are stable theory, green is the evidence pipeline, magenta is governance, amber is engineering, gold pages update frequently. Live consolidation status: [[Wiki Graph]].
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/wiki_node_map.svg" alt="VRAXION Wiki — Node Map" width="1000" />
@@ -181,47 +181,59 @@ Clusters:
 - **Core Theory** (cyan): Vision & Scope, Diamond Code v3, Glossary
 - **Evidence Pipeline** (green): Hypotheses → Theory of Thought → Proven Findings
 - **Engineering** (amber): GPU Guardrails, Evaluation, Failure Modes, Telemetry
-- **Governance** (magenta): Wiki Policy, Scaling Protocol, Versioning, Provenance/IP, Consolidation
+- **Governance** (magenta): [[Governance]] hub (Wiki Policy, Versioning, Provenance/IP, Consolidation Pipeline, Templates)
 - **Dynamic Surfaces** (gold): Roadmap, Release Notes, Session Logs
-- **Workbench** (gray): Consolidation Queue, Templates, Ant Ratio Frontier
-- **Legacy** (dim): Ch02, Ch03, Ch13 — superseded by Diamond Code v3
+- **Workbench** (gray): Consolidation Queue, Ant Ratio Frontier
+- **Legacy** (dim): Ch02, Ch03 (archived) — see [[Legacy Vault]]
 
 </details>
 
 ## Navigation (everything)
 
 <details>
-<summary>Core doctrine (Theory)</summary>
+<summary>Core</summary>
 
+- [[Diamond Code v3 Architecture]]
+- [[Governance]]
+- [[Proven Findings]]
 - [[Chapter 01 - Vision and Scope]]
-- [[Chapter 02 - Architecture Overview]]
-- [[Chapter 03 - Static Keyspace and router_map]]
-- [[Chapter 09 - Evaluation (Measurement Doctrine)]]
-- [[Chapter 12 - Glossary]]
-- [[Provenance - Citation - Zenodo and IP SOP (v1)]]
+- [[Glossary]]
 
 </details>
 
 <details>
-<summary>Protocols + engineering</summary>
+<summary>Engineering</summary>
 
-- [Wiki Policy (Wiki is canonical)](Wiki-Policy---Wiki-Is-Canonical-(v1))
-- [Scaling Protocol (Resolution over Reshuffling) (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 - [GPU Chapter 01 - Capacity Guardrails (ChanWidth=1)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1))
-- [[Chapter 08 - Telemetry (Mitosis Logs)]]
+- [[Chapter 09 - Evaluation (Measurement Doctrine)]]
 - [[Chapter 10 - Failure Modes (Ghost Block)]]
+- [Scaling Protocol (Resolution over Reshuffling) (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 
 </details>
 
 <details>
-<summary>Consolidation line + exploratory surfaces</summary>
+<summary>Evidence & hypotheses</summary>
 
-- [[Wiki Consolidation - Theory Workbench Hypotheses (v1)]]
-- [[Workbench - Consolidation Queue (v1)]]
-- [[Hypotheses]]
 - [[Theory of Thought]]
+- [[Hypotheses]]
+- [[Workbench - Consolidation Queue (v1)]]
+
+</details>
+
+<details>
+<summary>Progress</summary>
+
 - [[Chapter 11 - Roadmap]]
 - [[Release Notes]]
+- [Ant Ratio Frontier (VRA-78)](Ant-Ratio-Frontier-(VRA-78))
+
+</details>
+
+<details>
+<summary>Reference & archive</summary>
+
+- [[Legacy Vault]]
+- [[Wiki Graph]]
 
 </details>
 

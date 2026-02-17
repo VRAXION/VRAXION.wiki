@@ -1,69 +1,45 @@
-# Chapter 12 - Glossary
+# Glossary
 
-![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![GUIDE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/guide.svg) ![NOTE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/note.svg)
+[![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg)](Governance) [![GUIDE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/guide.svg)](Governance)
 
 **Stage:** Theory
 
-Short definitions for terms used across the wiki. Each definition points to the canonical page where the term is used.
+Short definitions for terms used across the wiki. Each definition points to the canonical page where the term is defined or used.
 
 ## Terms (alphabetical)
 
-**Address (ptr_int)**  
-A discrete coordinate in the stable keyspace, typically in `[0, L-1]`. See [[Chapter 03 - Static Keyspace and router_map]].
+**Artifacts (run bundle)**
+The files required to treat a run as evidence: `run_cmd.txt`, `env.json`, `metrics.json`, `summary.md` (optional `metrics.csv`). See `## Evidence contract` on [[Home]] and [GPU Chapter 01](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)).
 
-**Arc / hot arc**  
-A contiguous region of addresses. A “hot arc” is an overloaded region selected deterministically for local refinement (migrate/split only that region). See [Scaling Protocol (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1)).
+**Bottleneck projection**
+The learned compression layer that translates LCX read values into the model's hidden space: `Lin(D→D/10) → C19 → Lin(D/10→D/10) → C19 → Lin(D/10→D)`, modulated by zoom_gate. See [[Diamond Code v3 Architecture]].
 
-**Artifacts (run bundle)**  
-The files required to treat a run as evidence (e.g., `run_cmd.txt`, `env.json`, `metrics.json`, `summary.md`). See `## Evidence contract` on [[Home]] and [GPU Chapter 01](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)).
+**E0–E5 (evidence level)**
+Internal shorthand for how much evidence exists for a claim: E0 (speculation) → E5 (widely replicated). See [[Hypotheses]] and [[Governance]].
 
-**Bus / sketch (fixed-width interface)**  
-A bounded global communication surface that compresses many contributors into a fixed-size representation. Collisions are the cost of compression. See [[Chapter 02 - Architecture Overview]] and [Scaling Protocol (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1)).
+**Fail gates (hard gates)**
+Explicit conditions that invalidate a run: OOM, NaN/Inf, step-time explosion, heartbeat stall, VRAM guard breach. See [GPU Chapter 01](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)) and [[Chapter 09 - Evaluation (Measurement Doctrine)]].
 
-**Coverage ceiling**  
-If “one address → one expert id”, then `N > L` can waste capacity because some experts receive no addresses. See [[Chapter 03 - Static Keyspace and router_map]].
+**LCX (Latent Context Exchange)**
+The model's external hash-bucketed memory system. SimHash routing queries ~512 slots per read regardless of total slot count. Grows live via `resize_lcx()`. See [[Diamond Code v3 Architecture]].
 
-**E0–E5 (evidence level)**  
-Internal shorthand for how much evidence exists for a claim: E0 (speculation) → E5 (widely replicated). See [[Hypotheses]].
+**Load imbalance / write heat skew**
+How concentrated memory access is into a small set of slots. Measured via write heat heatmaps and Score Margin in Grafana. Analogous to routing collapse but applied to LCX memory slots. See [[Diamond Code v3 Architecture]].
 
-**Fail gates (hard gates)**  
-Explicit conditions that invalidate a run (OOM, NaN/Inf, step-time explosion, heartbeat stall, VRAM guard breach, etc.). See [GPU Chapter 01](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)) and [[Chapter 09 - Evaluation (Measurement Doctrine)]].
+**M0–M4 (maturity level)**
+Internal shorthand for maturity: M0 (captured) → M4 (production-stable). See [[Hypotheses]] and [[Governance]].
 
-**Key-move fraction**  
-When membership changes, the fraction of keys/addresses whose assigned expert changes. Lower is better for stable semantics. See [Scaling Protocol (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1)) and [[Chapter 03 - Static Keyspace and router_map]].
+**Routing collapse (zoom gate saturation)**
+Memory pathway becomes effectively closed — zoom_gate approaches 0 (model ignores LCX reads) or all reads converge to the same slots. Diagnose with Score Margin + zoom_gate telemetry. See [[Diamond Code v3 Architecture]].
 
-**`k` (experts per sample)**  
-Active experts per sample/step. Early work commonly starts with `k=1` for clarity and determinism. See [[Chapter 02 - Architecture Overview]].
+**Score Margin (routing quality)**
+Cosine similarity gap between the top-K winner slot and the first loser: `margin = cos_sim(query, slot_K) - cos_sim(query, slot_K+1)`. Higher margin = more confident slot selection. See [[Diamond Code v3 Architecture]] and [[Proven Findings]].
 
-**`L` (address-space length)**  
-Routed address-space length. Canonical truth is `L = len(router_map)`. See [[Chapter 03 - Static Keyspace and router_map]].
+**Telemetry**
+The measurements required to treat claims as evidence: objective scalar, stability gates, artifacts, system stats (VRAM, step-time). Primary stack: Grafana + InfluxDB. See [[Chapter 09 - Evaluation (Measurement Doctrine)]] and [[Diamond Code v3 Architecture]].
 
-**Load imbalance / dominance / max-share**  
-How concentrated routing is into a small set of experts (routing collapse symptom). Measured via max-share and entropy. See [[Chapter 03 - Static Keyspace and router_map]] and [[Chapter 09 - Evaluation (Measurement Doctrine)]].
+**Traffic pressure / write heat**
+How unevenly workload hits the memory address space. Measured via write heat counters per slot. High skew indicates the model is over-writing a small region. See [[Diamond Code v3 Architecture]].
 
-**M0–M4 (maturity level)**  
-Internal shorthand for maturity: M0 (captured) → M4 (production-stable). See [[Hypotheses]].
-
-**Mitosis (split / fission)**  
-Checkpoint-time operation: clone a parent expert into a new highest-index expert and redirect selected addresses to it. See [Scaling Protocol (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1)) and [[Chapter 02 - Architecture Overview]].
-
-**`N` (expert count)**  
-Number of experts/nodes available for routing. Increasing `N` does not automatically increase resolution unless the address scheme/refinement does. See [[Chapter 02 - Architecture Overview]].
-
-**Prune / merge**  
-Checkpoint-time operation: remove only the highest-index expert and remap its addresses into a kept expert, deleting its tensors. See [[Chapter 02 - Architecture Overview]].
-
-**`router_map`**  
-Explicit mapping `address -> expert_id`. This is the anchor for stable semantics under growth. See [[Chapter 03 - Static Keyspace and router_map]].
-
-**Routing collapse (entropy loss)**  
-Router uses only a few experts; effective capacity drops. Diagnose with entropy/max-share/active-expert count. See [[Chapter 03 - Static Keyspace and router_map]].
-
-**Telemetry**  
-The measurements required to treat claims as evidence (objective scalar, stability gates, artifacts, and system stats like VRAM and step-time). See [[Chapter 09 - Evaluation (Measurement Doctrine)]] and [[Chapter 08 - Telemetry (Mitosis Logs)]].
-
-**Traffic pressure**  
-How much and how unevenly workload hits the address space (hot arcs, collisions, imbalance). See [[Chapter 02 - Architecture Overview]] and [[Chapter 03 - Static Keyspace and router_map]].
-
-**Utilization ceiling**  
-Even if `N << L`, scaling `N` fails if routing collapses to a small subset (imbalance). See [[Chapter 03 - Static Keyspace and router_map]].
+**Zoom gate**
+Learned sigmoid gate that controls how much LCX read content is blended into the hidden state. Init at 0.0 (sigmoid=0.5, balanced). The model opens it (gate rises) when memory is useful. See [[Diamond Code v3 Architecture]].

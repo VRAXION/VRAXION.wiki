@@ -221,6 +221,90 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 - Verify batch=5 tt=2 (Gamma spec) is stable for 500+ steps
 - Verify batch=3 tt=4 (Delta spec) is stable
 
+### TOT-H014 — Consolidation dreaming accelerates LCX routing quality
+
+- **Prediction:** Running the model on its own binarized output at higher tt (tt=2) in `no_grad` mode every N waking steps causes LCX memory to reorganize into a more useful topology. Measurable as faster Score Margin rise compared to waking-only training at matched step count.
+- **Falsifier:** Score Margin slope over 200 dream-on steps is <= waking-only slope at matched step count, OR waking metrics (loss, bit_acc) degrade after dream events.
+- **Minimum artifacts:** Grafana Score Margin timeseries comparing dream-on vs dream-off windows. Dream Phase panel data (dream_loss, dream_lcx_norm, dream_score_margin) from InfluxDB `dream_step` measurement.
+- **Tracking link:** [[Theory-of-Thought]]
+- **Status:** in progress (E0) — consolidation dreaming launched at v3.2.000 step 160. First data: dream loss stable (1.63→1.63), zoom gate higher in dreams (0.10 vs 0.01 waking), LCX norm grows during dreams (+108/step). Score Margin still 0.000 (too early — model hasn't learned routing yet).
+- **Biological parallel:** Slow-wave sleep (SWS) in humans — hippocampal sharp-wave ripples replay recent experiences at 5-20x compression, reorganizing memory traces without new learning. Our tt=2 dream at no_grad is the computational equivalent: more LCX read/write cycles on existing content without weight changes.
+
+**Expected signals (current run):**
+1. Dream score margin should LEAD waking score margin (dreams see the effect first at higher tt)
+2. LCX norm trajectory should steepen during dream-on windows vs dream-off
+3. Waking loss/accuracy should NOT degrade (consolidation changes memory, not weights)
+4. Within-cycle signal: dream step 3 should outperform dream step 1 (chaining builds)
+
+### TOT-H015 — Rehearsal dreaming accelerates content integration
+
+- **Prediction:** Gradient-enabled dreaming (rehearsal mode) at tt=2 with scaled LR (5-10% of waking) on self-generated binarized input helps the model integrate LCX content faster. Measurable as earlier breakthrough past the 50% bit_acc plateau compared to consolidation-only or no-dream training.
+- **Falsifier:** Rehearsal mode shows no bit_acc improvement over consolidation-only after 500 waking steps, OR causes gradient instability (grad norm divergence, loss envelope widening >50%).
+- **Minimum artifacts:** A/B comparison of rehearsal-on vs consolidation-only on eval bit_acc trajectory. Gradient norm telemetry before/after rehearsal events.
+- **Tracking link:** [[Theory-of-Thought]]
+- **Status:** hypothesis (E0) — not yet tested. Will activate after consolidation (TOT-H014) is characterized. Rehearsal carries gradient risk and should follow the safer consolidation test.
+- **Biological parallel:** REM sleep — cortex active with gradient-like plasticity, processing self-generated imagery (dreams). Humans cycle SWS→REM; we plan consolidation first, rehearsal second.
+- **Dependency:** TOT-H014 must be characterized (neutral or positive) before activating rehearsal.
+
+### TOT-H016 — Progressive dream maturation mirrors biological sleep development
+
+- **Prediction:** Dream effectiveness depends on LCX content maturity. Like biological sleep architecture development (infant→adult), dream depth (tt) and duration (dream_steps) must increase progressively as LCX content matures. Premature deep dreaming (high tt on immature LCX) amplifies noise and hurts learning, while mature-content dreaming at high tt enables multi-pass memory consolidation.
+- **Falsifier:** High-tt dreaming (tt=8+) from early training (step <500, LCX content immature) outperforms low-tt dreaming (tt=2) on Score Margin and bit_acc over 200 steps.
+- **Minimum artifacts:** Comparison of dream effectiveness at different training stages: early (step 200-500), mid (step 2K-5K), late (step 10K+), each with tt=2 vs tt=4 vs tt=8 dream configurations.
+- **Tracking link:** [[Theory-of-Thought]]
+- **Status:** hypothesis (E0) — supported by existing evidence that tt>1 hurts from random init (mini-model proof showed tt=2 at -5.8% vs tt=1 at +13.3%). Full progressive schedule not yet tested.
+- **Biological parallel:** Human sleep architecture matures over development:
+  - Newborns: ~50% REM, fragmented sleep, no structured SWS (our "infant" stage — no dreams)
+  - Children: SWS-dominant, deep consolidation (our "child" stage — consolidation at tt=2)
+  - Adolescents: SWS + REM cycles establish (our "adolescent" stage — consolidation + rehearsal at tt=4)
+  - Adults: 4-6 full sleep cycles per night, tt equivalent of 5-20x compression (our "adult" stage — full cycle at tt=8-16)
+
+**Proposed progressive dream schedule:**
+
+| Training Stage | Steps | Wake:Sleep | Dream Config | Biological Equivalent |
+|---------------|-------|-----------|-------------|----------------------|
+| Newborn | 0-200 | Dreams OFF | — | Newborn: no structured sleep yet |
+| Infant | 200-500 | 60:40 | consolidation, freq=6, steps=4, tt=2 | Infant: frequent naps, light SWS, 50-70% sleep |
+| Child | 500-2K | 67:33 | consolidation, freq=10, steps=5, tt=2 | Child: SWS-dominant, human adult ratio |
+| Adolescent | 2K-10K | 67:33 | consol+rehearsal, freq=10, steps=5, tt=4 (3c+2r) | Teen: SWS+REM cycles establish |
+| Adult | 10K+ | 67:33 | full cycle, freq=10, steps=8, tt=8 (5c+3r) | Adult: mature 90-min sleep cycles |
+| Elder | 50K+ | 75:25 | rehearsal-heavy, freq=12, steps=4, tt=8 (1c+3r) | Elderly: SWS declines, REM dominant |
+
+**Key ratio transitions:**
+- Infant→Child: ratio drops from 60:40 to 67:33 (less sleep as model matures)
+- Child→Adolescent: ratio stays 67:33, but dream MODE shifts (add rehearsal)
+- Adult→Elder: ratio drops to 75:25, composition shifts to rehearsal-heavy (less consolidation needed, memory structure stable)
+
+---
+
+### TOT-H017 — Biological sleep-wake ratio matching optimizes dream training efficiency
+
+- **Prediction:** The ratio of waking to dreaming steps has a trainable optimum that mirrors biological sleep ratios. For early training (infant), a higher dream ratio (~40% sleep) accelerates LCX topology formation. For mature training (adult), the human-optimal 67:33 ratio maximizes the waking-learning / sleeping-consolidation tradeoff.
+- **Falsifier:** Random/fixed ratios (e.g., always 80:20 or always 50:50 regardless of training stage) perform equal or better than stage-adaptive ratios across 500-step windows at early, mid, and late training.
+- **Minimum artifacts:** Comparison runs at matched total compute: 80:20 vs 67:33 vs 50:50 vs stage-adaptive. Metrics: Score Margin slope, eval bit_acc trajectory, LCX norm dynamics per ratio.
+- **Tracking link:** [[Theory-of-Thought]]
+- **Status:** hypothesis (E0) — infant ratio (60:40) deployed at step ~200. Will compare to prior 77:23 window (steps 160-200) once enough data accumulates.
+
+**Testable sub-questions:**
+1. **Nap frequency vs depth:** Many short naps (freq=3, steps=2) vs few long sleeps (freq=20, steps=10) at same total ratio — is rhythm or volume more important?
+2. **Compute-normalized comparison:** Dreams cost compute. At equal wall-clock time, does dreaming beat just training more waking steps?
+3. **Sleep debt:** What happens if you skip dreams for 100 steps then do a long dream bout? Does "sleep deprivation" cause measurable degradation?
+
+### TOT-H018 — Dream mode composition shifts from SWS-heavy to REM-emergent with maturity
+
+- **Prediction:** Within the sleeping portion of each cycle, the optimal ratio of consolidation (SWS) to rehearsal (REM) dream steps shifts with training maturity. Early training: 100% consolidation (safe, no gradient risk on immature weights). Mid training: 60% consolidation + 40% rehearsal (add plasticity after routing stabilizes). Late training: 40% consolidation + 60% rehearsal (weights refined, memory structure stable, focus on content integration).
+- **Falsifier:** Fixed 50:50 consolidation:rehearsal from the start performs equal or better than the adaptive composition schedule across all training stages.
+- **Minimum artifacts:** Comparison at mid-training (step 2K-5K): pure consolidation vs pure rehearsal vs 60:40 mix vs 40:60 mix. Metrics: eval bit_acc delta, gradient norm stability, Score Margin trajectory.
+- **Tracking link:** [[Theory-of-Thought]]
+- **Status:** hypothesis (E0) — currently running 100% consolidation (infant/child stage). Rehearsal introduction blocked until consolidation is characterized (TOT-H014).
+- **Biological parallel:** Human sleep composition changes across the lifespan. Newborns: ~80% REM (active sleep for synaptogenesis). Adults: ~60% SWS + ~40% REM. Elderly: SWS declines dramatically, REM percentage increases. Our model's "synaptogenesis" is initial random weight training — no dream equivalent needed.
+
+**Proposed within-bout cycling (ultradian rhythm — future implementation):**
+- Humans cycle SWS→REM within each 90-minute sleep bout, not separately
+- Model equivalent: within a 5-step dream bout, steps 1-3 = consolidation, steps 4-5 = rehearsal
+- Requires mixed-mode dream support (currently single mode per bout)
+- Biological insight: SWS consolidation FIRST makes the content that REM THEN integrates with gradient
+
 ---
 
 ## Disconfirmed / parked hypotheses
@@ -235,6 +319,8 @@ Promote to Theory only when claims are stable, self-contained, reproducible, and
 
 ## Change log (brief)
 
+- 2026-02-17: Added TOT-H017 (biological sleep-wake ratio matching) and TOT-H018 (dream mode composition shift SWS→REM). Updated H016 progressive schedule with wake:sleep ratios and Elder stage. Deployed infant ratio (60:40, freq=6, steps=4) at step ~200. Added testable sub-questions: nap frequency vs depth, compute-normalized comparison, sleep debt effects, ultradian within-bout cycling.
+- 2026-02-17: Added TOT-H014 (consolidation dreaming accelerates routing), TOT-H015 (rehearsal dreaming accelerates content integration), TOT-H016 (progressive dream maturation). Dreaming phase implemented in Diamond Code v3.2.000, first dream event at step 160. Biological sleep parallels mapped: SWS→consolidation, REM→rehearsal, sleep maturation→progressive dream schedule.
 - 2026-02-16: **Wiki consolidation.** Created [[Proven Findings]] page (PF-001 through PF-009). Promoted TOT-H007→PF-001, TOT-H008→PF-002, TOT-H010→PF-003. Added TOT-H012 (two-phase learning) and TOT-H013 (batch floor for tt stability). Refreshed TOT-H001/H002/H003 with Diamond Code cross-references. Paused TOT-H003 (num_beings=1, multi-being blocked).
 - 2026-02-13: TOT-H010 evidence item 10 — batch=1 run completed (9133 steps). Per-task eval: OR 99.6%, AND 90.8%, XOR 78.4%, ADD 59.0%. Cooperation gap identified. LCX still searching (not converged). Flowchart divergence #2 (per-pixel addition vs flat concat) identified as architectural ceiling. Status upgraded to E3.
 - 2026-02-13: Added TOT-H010 evidence item 8-9 (5120-step extended run results, flowchart design divergences). batch=1 run started for VRA-81.

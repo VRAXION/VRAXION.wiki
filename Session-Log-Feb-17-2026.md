@@ -1,7 +1,7 @@
 # Session Log — Feb 17, 2026
 
-> **Version:** v3.1.001 (C19 + bottleneck implemented and validated)
-> **Key outcome:** LCX bottleneck projection design locked (3 of 10 levers), C19 activation rediscovered, implemented in model, GPU-validated on full and mini models. Architecture PROVEN: +13.3% bit accuracy over baseline with LCX tt=1.
+> **Version:** v3.2.000 (all 10 levers locked, dreaming phase added)
+> **Key outcome:** LCX bottleneck projection design locked (all 10 levers), C19 activation implemented, GPU-validated. Architecture PROVEN: +13.3% bit accuracy over baseline with LCX tt=1. Dreaming phase implemented and launched — biological sleep/wake cycle mapped to training (consolidation + rehearsal modes). Three new hypotheses filed (TOT-H014, H015, H016).
 
 ---
 
@@ -400,5 +400,102 @@ Init: orthogonal. No LayerNorm. Both integration points. No residual.
 - [x] v3.2.000 committed, merged to main, pushed
 
 ### Open
-- [ ] Resume real training at tt=1 with fully-locked architecture
+- [x] Resume real training at tt=1 with fully-locked architecture
 - [ ] Break 50% eval plateau (Phase B content integration)
+- [ ] Characterize consolidation dreaming (TOT-H014)
+- [ ] Test rehearsal dreaming after consolidation characterized (TOT-H015)
+- [ ] Progressive dream schedule implementation (TOT-H016)
+
+---
+
+## Dreaming Phase — Implementation & Launch
+
+### Concept
+
+Biological sleep/wake cycle mapped to training. The model alternates between:
+- **Waking** (normal training): real data in, gradient, weight updates, tt=1
+- **Dreaming** (self-replay): own binarized output fed back as input, higher tt, LCX memory reorganization
+
+Two modes:
+1. **Consolidation** (SWS equivalent): `no_grad`, LCX writes happen (always detached), brain weights unchanged. Pure memory reorganization at higher tt.
+2. **Rehearsal** (REM equivalent): with gradient, same real targets, scaled LR (5-10%). Brain learns deeper memory integration.
+
+### Implementation (4 files, ~150 lines total)
+
+| File | Change |
+|------|--------|
+| `live_controls.py` | 7 dream fields in DEFAULT_CONTROLS + read_controls() validation |
+| `influx_writer.py` | `log_dream()` function → InfluxDB `dream_step` measurement |
+| `test_swarm_config.py` | ~100 line dream loop (lines 1350-1504), consolidation + rehearsal paths |
+| `diamond-main.json` | 4 Grafana panels in collapsible "Dream Phase" row |
+
+Dream controls (all live-tunable via controls.json, no restart needed):
+
+| Control | Default | Description |
+|---------|---------|-------------|
+| `dream_enabled` | false | Master on/off |
+| `dream_frequency` | 10 | Dream every N waking steps |
+| `dream_steps` | 3 | Forward passes per dream cycle |
+| `dream_think_ticks` | 2 | tt during dreams (>= waking tt) |
+| `dream_mode` | consolidation | `consolidation` or `rehearsal` |
+| `dream_binarize` | true | Crisp 0/1 input via sigmoid > 0.5 |
+| `dream_lr_scale` | 0.1 | LR multiplier for rehearsal mode |
+
+### Dream Mechanics
+
+1. After waking step N completes (forward + backward + optimizer):
+2. If `step % dream_frequency == 0`:
+   - Save waking tt, set `model.think_ticks = dream_think_ticks`
+   - Take waking output, binarize: `(sigmoid(output) > 0.5).float()`
+   - For each dream step:
+     - Forward pass with dream input at higher tt
+     - Consolidation: `no_grad` (monitor loss only)
+     - Rehearsal: backward + AGC + optimizer at scaled LR
+     - Chain: binarize output → next dream input
+   - Restore waking tt and LR
+3. Log to text + InfluxDB per dream step
+
+### First Dream Event (step 160)
+
+```
+[DREAM step 160] mode=consolidation steps=3 tt=2 binarize=True
+[DREAM 1/3] loss=1.632 bit_acc=0.000 lcx_norm=18323 zg=0.104 sm=0.000 time=10.9s
+[DREAM 2/3] loss=1.627 bit_acc=0.000 lcx_norm=18377 zg=0.105 sm=0.000 time=12.1s
+[DREAM 3/3] loss=1.627 bit_acc=0.000 lcx_norm=18431 zg=0.105 sm=0.000 time=12.2s
+[DREAM DONE] total=35.4s (3 steps)
+```
+
+**Observations:**
+- Dream loss drops slightly 1→2 then stabilizes (chain not diverging)
+- Zoom gate 0.104 in dreams vs 0.016 waking — dreams open the gate 6x wider (tt=2 gives more LCX passes)
+- LCX norm grows +108 per dream step (memory being written during dreams)
+- Score margin 0.000 everywhere (too early — model hasn't learned routing yet)
+- Step time: 10-12s per dream step (well under 30s timeout)
+- Total overhead: ~35s per dream cycle on top of ~11s waking step
+
+### Biological Sleep Mapping
+
+| Human Biology | Our Model |
+|--------------|-----------|
+| 16h awake / 8h sleep | 10 waking steps / 1 dream cycle |
+| SWS (3-4h, memory consolidation) | Consolidation mode (no_grad, LCX reorg) |
+| REM (1.5-2h, creative replay) | Rehearsal mode (gradient, scaled LR) |
+| Hippocampal replay at 5-20x speed | Higher tt during dreams (2x currently, up to 16x later) |
+| Sleep spindles (6-21 oscillations) | Dream steps (3 chained passes) |
+| Sleep matures infant→adult | Progressive dream schedule (OFF→tt=2→tt=8) |
+
+### Expected Outcomes from Current Run
+
+1. **Short term (steps 160-300):** Dreams fire stably, no waking degradation, LCX norm grows during dreams. Score margin still 0 (model hasn't learned routing). This is the "infant dreaming" phase — exercising the machinery, not yet useful.
+
+2. **Medium term (steps 300-1000):** As waking Score Margin starts rising (Phase A routing), dream score margin should LEAD waking margin (dreams at tt=2 see the routing improvement first). LCX norm trajectory should steepen during dream-on windows.
+
+3. **Key test (steps 1000-5000):** Does the model break the 50% eval bit_acc plateau FASTER with dreams than the old run (v3.1, no dreams) did? Old run hit 50% around step 5865 and was stuck for 500+ steps. If dreams help content integration, we should see earlier breakthrough.
+
+4. **Dream-within-cycle signal:** If dream step 3 outperforms dream step 1 consistently (within the same dream cycle), the chaining is productive. If flat, reduce to dream_steps=1 to save 66% overhead.
+
+### Hypotheses Filed
+
+- **TOT-H014:** Consolidation dreaming accelerates LCX routing quality (Score Margin)
+- **TOT-H015:** Rehearsal dreaming accelerates content integration (bit_acc breakthrough)
+- **TOT-H016:** Progressive dream maturation mirrors biological sleep development

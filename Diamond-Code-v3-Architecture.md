@@ -361,6 +361,26 @@ Phase A must stabilize before Phase B begins. With Gray code encoding, each posi
 
 ---
 
+## Design Principles (carried from v0/v1)
+
+These principles predate Diamond Code but remain active in the LCX architecture:
+
+**Three Laws** (architecture breaks if violated):
+1. **Stable semantics under growth** — slot IDs keep meaning across `resize_lcx()`. Growing from 2K → 50K slots preserves hot memories; routing layers are level-agnostic.
+2. **Bounded global bandwidth** — single hash level with SimHash bucketing avoids O(N*D) global concat. ~512 slots searched per query regardless of total count.
+3. **Multi-resolution capacity** — depth expansion via progressive training (Axis 1→2→3) scales content, not just addresses.
+
+**Minimal disruption under change** — `resize_lcx()` preserves hottest memories, pads new slots, rebuilds hash planes. Model weights untouched. No retraining needed. This is the LCX equivalent of "only a small fraction of keys move on membership change."
+
+**Diagnostic taxonomy** (reframed for LCX):
+- **Aliasing** → high SimHash bucket collision rate → increase `key_dim` or add another level
+- **Hotspot** → write heat skewed to few slots → input structure not yet learned, or slots over-specialized
+- **Routing collapse** → zoom_gate << 0.5 → model has given up on memory pathway; Score Margin near zero
+
+> *Historical note: These principles originated in [[Chapter 02 - Architecture Overview]] (three laws) and [[Chapter 03 - Static Keyspace and router_map]] (minimal disruption, diagnostic taxonomy). Both pages archived 2026-02-17.*
+
+---
+
 ## Related Wiki Pages
 
 - [[Proven Findings]] — Distilled evidence-backed findings (PF-001 through PF-009)

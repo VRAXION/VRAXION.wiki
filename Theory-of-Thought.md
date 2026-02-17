@@ -34,10 +34,10 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 
 | Signal | Indicates | Where logged | Confounds |
 |---|---|---|---|
-| Throughput (`samples/s`) | Systems capacity baseline | [[Chapter 09 - Evaluation (Measurement Doctrine)]] | Higher throughput can coexist with poorer quality |
-| Step-time tail (`p95/median`) | Instability/stalls under pressure | [[Chapter 08 - Telemetry (Mitosis Logs)]] | Infra jitter |
-| Usage entropy / max-share | Router collapse risk | [[Chapter 09 - Evaluation (Measurement Doctrine)]] | Small workloads can mask true utilization |
-| OOM/NaN/heartbeat violations | Hard gate breaches | [[Chapter 10 - Failure Modes (Ghost Block)]] | Environment misconfiguration |
+| Throughput (`samples/s`) | Systems capacity baseline | [[Engineering]] | Higher throughput can coexist with poorer quality |
+| Step-time tail (`p95/median`) | Instability/stalls under pressure | [[Engineering]] | Infra jitter |
+| Usage entropy / max-share | Router collapse risk | [[Engineering]] | Small workloads can mask true utilization |
+| OOM/NaN/heartbeat violations | Hard gate breaches | [[Engineering]] | Environment misconfiguration |
 | Key-move fraction | Semantic drift under growth | [Scaling Protocol (Resolution over Reshuffling) (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1)) | Mapping policy changes |
 
 ## Consolidated hypotheses
@@ -62,7 +62,7 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 - **Prediction:** a stable Pareto region appears in `N × per-expert-capacity` sweeps under fixed budget mode.
 - **Falsifier:** no repeatable frontier after coarse + confirmation runs.
 - **Minimum artifacts:** sweep matrix, per-run telemetry bundle, frontier summary with replication notes.
-- **Tracking link:** [[Chapter 09 - Evaluation (Measurement Doctrine)]]
+- **Tracking link:** [[Engineering]]
 - **Status:** paused (2026-02-16) — currently running num_beings=1 in Diamond Code. Blocked until multi-being experiments resume. See TOT-H008/PF-002 for receptive field scaling law that constrains this search.
 
 ### TOT-H004 — Deterministic consistency + controlled noise anneal improves early stability
@@ -336,9 +336,7 @@ Promote to Theory only when claims are stable, self-contained, reproducible, and
 Internal:
 - [[Chapter 02 - Architecture Overview]]
 - [[Chapter 03 - Static Keyspace and router_map]]
-- [[Chapter 08 - Telemetry (Mitosis Logs)]]
-- [[Chapter 09 - Evaluation (Measurement Doctrine)]]
-- [[Chapter 10 - Failure Modes (Ghost Block)]]
+- [[Engineering]]
 - [[Hypotheses]]
 
 External anchors:

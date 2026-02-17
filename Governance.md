@@ -215,15 +215,15 @@ Copy/paste skeletons for consistent pages along the consolidation line.
 
 ## Wiki Structure Map
 
-**29 pages total** (down from 34 after Wave 1 consolidation). 5 pages merged into Governance, 2 archived as stubs.
+**30 pages total** (down from 34; Wave 1 + Wave 2 consolidation). 5 pages merged into Governance, 4 merged into Engineering, 6 archived as stubs.
 
 | Stage | Count | Pages |
 |-------|-------|-------|
-| Theory | 12 | Home, Ch01 Vision, Diamond Code v3, Scaling Protocol, GPU Ch01, Ch09 Evaluation, Ch10 Failure Modes, Ch08 Telemetry (legacy), Glossary, Legacy Vault, Governance (this page), Proven Findings |
+| Theory | 9 | Home, Ch01 Vision, Diamond Code v3, Scaling Protocol, Engineering, Glossary, Legacy Vault, Governance (this page), Proven Findings |
 | Workbench | 1 | Workbench - Consolidation Queue |
 | Hypotheses | 5 | Hypotheses, Theory of Thought, 3x Research Intakes |
 | Dynamic | 7 | Roadmap, Release Notes, 3x Session Logs, Ant Ratio Frontier, Diamond Code Sprint |
-| Archived | 2 | Ch02 Architecture Overview (stub), Ch03 Static Keyspace (stub) |
+| Archived | 6 | Ch02 Architecture Overview, Ch03 Static Keyspace, GPU Ch01, Ch09 Evaluation, Ch10 Failure Modes, Ch08 Telemetry (all stubs) |
 | Meta | 1 | Wiki Graph (consolidation tracker) |
 
 Live consolidation tracker: [[Wiki Graph]]

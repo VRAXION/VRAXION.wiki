@@ -9,7 +9,7 @@ Short definitions for terms used across the wiki. Each definition points to the 
 ## Terms (alphabetical)
 
 **Artifacts (run bundle)**
-The files required to treat a run as evidence: `run_cmd.txt`, `env.json`, `metrics.json`, `summary.md` (optional `metrics.csv`). See `## Evidence contract` on [[Home]] and [GPU Chapter 01](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)).
+The files required to treat a run as evidence: `run_cmd.txt`, `env.json`, `metrics.json`, `summary.md` (optional `metrics.csv`). See `## Evidence contract` on [[Home]] and [[Engineering]].
 
 **Bottleneck projection (v3.2.000)**
 Learned compression layer that translates LCX read values from memory-space into the model's brain-space: `Lin(D→D/10) → C19 → Lin(D/10→D/10) → C19 → Lin(D/10→D)`, modulated by zoom_gate. Solves the raw-add problem where LCX reads were added directly to the hidden state with only a scalar gate. Mini-model probes: +7.1% average bit accuracy, C19+2x618 architecture locked. ~8.4M params (2% of model). Init: orthogonal, no LayerNorm, no residual. Applied at both input-time and think-tick integration points. See [[Diamond Code v3 Architecture]].
@@ -18,7 +18,7 @@ Learned compression layer that translates LCX read values from memory-space into
 Internal shorthand for how much evidence exists for a claim: E0 (speculation) → E5 (widely replicated). See [[Hypotheses]] and [[Governance]].
 
 **Fail gates (hard gates)**
-Explicit conditions that invalidate a run: OOM, NaN/Inf, step-time explosion, heartbeat stall, VRAM guard breach. See [GPU Chapter 01](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)) and [[Chapter 09 - Evaluation (Measurement Doctrine)]].
+Explicit conditions that invalidate a run: OOM, NaN/Inf, step-time explosion, heartbeat stall, VRAM guard breach. See [[Engineering]].
 
 **LCX (Latent Context Exchange)**
 The model's external hash-bucketed memory system. SimHash routing queries ~512 slots per read regardless of total slot count. Grows live via `resize_lcx()`. See [[Diamond Code v3 Architecture]].
@@ -36,7 +36,7 @@ Memory pathway becomes effectively closed — zoom_gate approaches 0 (model igno
 Cosine similarity gap between the top-K winner slot and the first loser: `margin = cos_sim(query, slot_K) - cos_sim(query, slot_K+1)`. Higher margin = more confident slot selection. See [[Diamond Code v3 Architecture]] and [[Proven Findings]].
 
 **Telemetry**
-The measurements required to treat claims as evidence: objective scalar, stability gates, artifacts, system stats (VRAM, step-time). Primary stack: Grafana + InfluxDB. See [[Chapter 09 - Evaluation (Measurement Doctrine)]] and [[Diamond Code v3 Architecture]].
+The measurements required to treat claims as evidence: objective scalar, stability gates, artifacts, system stats (VRAM, step-time). Primary stack: Grafana + InfluxDB. See [[Engineering]] and [[Diamond Code v3 Architecture]].
 
 **Traffic pressure / write heat**
 How unevenly workload hits the memory address space. Measured via write heat counters per slot. High skew indicates the model is over-writing a small region. See [[Diamond Code v3 Architecture]].

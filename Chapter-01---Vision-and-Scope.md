@@ -85,8 +85,7 @@ We treat numerical stability as a first-class engineering constraint.
 In internal stress regimes, we have observed extremely large gradient transients and occasional overflow behavior (INF/NaN). The system can remain stable through brief, isolated explainable spikes, but persistent overflow across multiple consecutive steps remains a failure condition.
 
 If you want to validate or challenge these observations, do so with reproducible configurations and logs. Telemetry and failure signatures belong in:
-- [[Chapter 08 - Telemetry (Mitosis Logs)]]
-- [[Chapter 10 - Failure Modes (Ghost Block)]]
+- [[Engineering]]
 
 ---
 

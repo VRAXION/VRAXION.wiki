@@ -4,7 +4,7 @@
 
 **Target end state:** HOME + 5 hub pages + Glossary + Legacy Vault = ~8-9 total pages.
 
-**Current:** 29 pages (down from 34). Wave 1 complete.
+**Current:** 30 pages (24 active + 6 archived stubs, down from 34). Waves 1–2 complete.
 
 ---
 
@@ -46,10 +46,8 @@ HOME
 │   └─ (absorbs Ant Ratio Frontier VRA-78)
 │
 ├── Engineering                  ← Reproducibility, evaluation, guardrails
-│   ├─ (absorbs GPU Ch01 Capacity Guardrails)
-│   ├─ (absorbs Ch09 Evaluation Doctrine)
-│   ├─ (absorbs Ch10 Failure Modes)
-│   └─ (absorbs Ch08 Telemetry — legacy)
+│   [DONE] Created from: GPU Ch01 + Ch09 Evaluation + Ch10 Failure Modes + Ch08 Telemetry
+│   FAIL gates consolidated (single canonical list), Ch10 TODO removed, Golden Draft refs cut
 │
 ├── Governance                   ← Wiki rules, versioning, IP
 │   [DONE] Created from: Wiki Policy + Versioning + Provenance + Wiki Consolidation + Wiki Templates
@@ -86,7 +84,7 @@ HOME
 | Proven-Findings.md | 200+ | **Evidence** | ACTIVE | Absorb ToT hypotheses, Research Intakes |
 | Chapter-11---Roadmap.md | 183 | **Roadmap** | ACTIVE | Absorb Release Notes, compress Session Logs |
 | Governance.md | ~230 | **Governance** | CREATED (Wave 1) | None — hub complete |
-| *(new) Engineering.md* | — | **Engineering** | NOT CREATED | Create in Wave 2 |
+| Engineering.md | ~185 | **Engineering** | CREATED (Wave 2) | None — hub complete |
 
 ### Tier 2: Leaf Pages
 
@@ -111,13 +109,13 @@ HOME
 | Chapter-12---Glossary.md | CLEANED | 12 obsolete terms removed, 4 updated for LCX, 4 new v3 terms added |
 | Chapter-13---Legacy-Vault.md | CLEANED | Archive table added with Ch02/Ch03 entries |
 
-**Ready to fold (Wave 2 — Engineering hub):**
-| Page | Lines | Folds Into | Blocker | Notes |
-|------|-------|-----------|---------|-------|
-| GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1).md | 230 | Engineering | NONE | Core guardrails doc (all content active) |
-| Chapter-09---Evaluation-(Measurement-Doctrine).md | 73 | Engineering | NONE | Measurement rules (all content active) |
-| Chapter-10---Failure-Modes-(Ghost-Block).md | 58 | Engineering | NONE | Fail gates reference (all content active) |
-| Chapter-08---Telemetry-(Mitosis-Logs).md | 53 | Engineering | NONE | Superseded by Grafana+InfluxDB. Extract telemetry principles |
+**Merged into Engineering (Wave 2 — done):**
+| Page | Status | Merged Into |
+|------|--------|------------|
+| ~~GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1).md~~ | MERGED | [[Engineering]] §1 (Capacity Guardrails). Golden Draft refs cut |
+| ~~Chapter-09---Evaluation-(Measurement-Doctrine).md~~ | MERGED | [[Engineering]] §2 (Evaluation Doctrine) |
+| ~~Chapter-10---Failure-Modes-(Ghost-Block).md~~ | MERGED | [[Engineering]] §3 (Failure Modes). FAIL gates deduplicated, TODO removed |
+| ~~Chapter-08---Telemetry-(Mitosis-Logs).md~~ | MERGED | [[Engineering]] §4 (Telemetry Principles). System details discarded |
 
 **Needs distillation (Wave 3 — Evidence):**
 | Page | Lines | Folds Into | Blocker | Notes |
@@ -153,8 +151,8 @@ HOME
 2. ~~Clean up **Glossary** and **Legacy Vault**~~ DONE
 3. ~~Fold Ch02, Ch03 useful bits into Diamond Code v3 → archive Ch02/Ch03~~ DONE
 
-**Wave 2 — Engineering hub (next):**
-4. Create **Engineering** hub from: GPU Ch01 + Ch09 Evaluation + Ch10 Failure Modes + Ch08 Telemetry
+**Wave 2 — Engineering hub: COMPLETE**
+4. ~~Create **Engineering** hub from: GPU Ch01 + Ch09 Evaluation + Ch10 Failure Modes + Ch08 Telemetry~~ DONE
 
 **Wave 3 — Evidence distillation:**
 5. Distill 3x Research Intakes → extract findings into Proven Findings → archive raw pages
@@ -181,4 +179,5 @@ HOME
 | 2026-02-17 | Graph page created, initial audit | Wiki-Graph (new) | 33 → 34 |
 | 2026-02-17 | **Wave 1 complete:** Governance hub created (5 leaves merged), Glossary cleaned (12 obsolete terms removed, 4 v3 terms added), Ch02/Ch03 archived (content extracted to Architecture hub), Legacy Vault updated, _Sidebar/_Footer restructured | Governance.md (new), Wiki Policy (deleted), Versioning (deleted), Provenance (deleted), Wiki Templates (deleted), Wiki Consolidation (deleted), Ch02 (archived stub), Ch03 (archived stub), Glossary (cleaned), Legacy Vault (updated), Diamond Code v3 (expanded), _Sidebar (restructured), _Footer (simplified) | 34 → 29 |
 | 2026-02-17 | **Adversarial audit + fix sweep:** Fixed 10+ broken links to deleted Wave 1 pages across 8 files (Home, Governance, GPU Ch01, Roadmap, Ch01 Vision, 2 Research Intakes, Workbench). Updated Diamond Code v3 Architecture (v3.1→v3.2, added Dreaming Phase Axis 4, refreshed Known Issues). Updated Proven Findings open questions (dreaming hypotheses, bottleneck validation). Expanded Glossary definitions (bottleneck projection, routing collapse, added C19 activation). Updated Governance wiki structure map (29 pages). Fixed Ch08 badge (CANONICAL→LEGACY). Updated Home Reader Map (archived/deleted targets → current hubs). | Home.md, Governance.md, GPU-Ch01, Ch11-Roadmap, Ch01-Vision, 2× Research Intakes, Workbench, Diamond-Code-v3, Proven-Findings, Glossary, Ch08-Telemetry, Wiki-Graph | 29 (no change) |
+| 2026-02-17 | **Wave 2 complete:** Engineering hub created (4 leaves merged). GPU Ch01, Ch09, Ch10, Ch08 archived as stubs. FAIL gates consolidated into single canonical table. Ch10 TODO removed. Ch08 legacy system details discarded, principles extracted. Golden Draft tool refs + VRA-35 verification cut from GPU Ch01. 22 cross-references updated across 10 files (Home, Sidebar, Footer, Glossary, ToT, Ch01, Release Notes, Governance, Roadmap, Wiki-Graph). 4 Legacy Vault entries added. Terminology + Limitations sections added for peer review readiness. | Engineering.md (new), GPU-Ch01 (archived stub), Ch09 (archived stub), Ch10 (archived stub), Ch08 (archived stub), Home.md, _Sidebar.md, _Footer.md, Glossary, Theory-of-Thought, Ch01 Vision, Release-Notes, Governance, Roadmap, Legacy Vault, Wiki-Graph | 29 → 30 (24 active + 6 stubs) |
 | | | | Target: ~9 |

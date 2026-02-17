@@ -8,9 +8,7 @@
 
 ## Engineering
 
-- [GPU Chapter 01 - Capacity Guardrails](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1))
-- [[Chapter 09 - Evaluation (Measurement Doctrine)]]
-- [[Chapter 10 - Failure Modes (Ghost Block)]]
+- [[Engineering]]
 - [Scaling Protocol (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 
 ## Evidence & Hypotheses

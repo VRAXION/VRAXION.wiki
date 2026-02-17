@@ -2,7 +2,7 @@
 
 # VRAXION Wiki
 
-[![LOCKED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/locked.svg)](Governance) [![WIKI](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/wiki.svg)](https://github.com/VRAXION/VRAXION/wiki/_pages) [![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg)](Governance) [![EVIDENCE REQUIRED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/evidence_required.svg)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1))
+[![LOCKED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/locked.svg)](Governance) [![WIKI](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/wiki.svg)](https://github.com/VRAXION/VRAXION/wiki/_pages) [![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg)](Governance) [![EVIDENCE REQUIRED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/evidence_required.svg)](Engineering)
 
 **Stage:** Theory  
 This page is intentionally stable; dynamic status lives in [[Chapter 11 - Roadmap]] / [[Release Notes]] / [[Hypotheses]].
@@ -33,7 +33,7 @@ VRAXION treats “progress” as something you can reproduce: a run has an objec
 | Reader | Start here | Outcome |
 |---|---|---|
 | New reader | [[Chapter 01 - Vision and Scope]] → [[Diamond Code v3 Architecture]] | Understand what VRAXION is and what invariants are non-negotiable. |
-| Engineer (reproduce) | [GPU Chapter 01 - Capacity Guardrails (ChanWidth=1)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1)) → [[Diamond Code v3 Architecture]] → [[Chapter 10 - Failure Modes (Ghost Block)]] | Run reproducible capacity/evaluation with hard fail gates. |
+| Engineer (reproduce) | [[Engineering]] → [[Diamond Code v3 Architecture]] | Run reproducible capacity/evaluation with hard fail gates. |
 | Contributor | [[Governance]] → [[Wiki Graph]] | Add/update content without creating drift or sprawl. |
 
 ## Core pillars (At a glance)
@@ -151,7 +151,7 @@ Required artifacts:
 - optional `metrics.csv`
 
 Baseline note:
-- This scalar is the GPU Chapter 01 baseline; other evaluations must define their own objective + gates + artifacts.
+- This scalar is the [[Engineering]] hub baseline; other evaluations must define their own objective + gates + artifacts.
 
 ## Scaling contract (Resolution over reshuffling)
 
@@ -180,11 +180,11 @@ https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/wiki_node_map
 Clusters:
 - **Core Theory** (cyan): Vision & Scope, Diamond Code v3, Glossary
 - **Evidence Pipeline** (green): Hypotheses → Theory of Thought → Proven Findings
-- **Engineering** (amber): GPU Guardrails, Evaluation, Failure Modes, Telemetry
+- **Engineering** (amber): [[Engineering]] hub (consolidates: capacity guardrails, evaluation doctrine, failure modes, telemetry principles)
 - **Governance** (magenta): [[Governance]] hub (consolidates: policy, versioning, provenance/IP, consolidation pipeline, templates)
 - **Dynamic Surfaces** (gold): Roadmap, Release Notes, Session Logs
 - **Workbench** (gray): Consolidation Queue, Ant Ratio Frontier
-- **Legacy** (dim): Ch02, Ch03 (archived) — see [[Legacy Vault]]
+- **Legacy** (dim): Ch02, Ch03, GPU Ch01, Ch08, Ch09, Ch10 (archived stubs) — see [[Legacy Vault]]
 
 </details>
 
@@ -204,9 +204,7 @@ Clusters:
 <details>
 <summary>Engineering</summary>
 
-- [GPU Chapter 01 - Capacity Guardrails (ChanWidth=1)](GPU-Chapter-01---Capacity-Guardrails-(ChanWidth-1))
-- [[Chapter 09 - Evaluation (Measurement Doctrine)]]
-- [[Chapter 10 - Failure Modes (Ghost Block)]]
+- [[Engineering]]
 - [Scaling Protocol (Resolution over Reshuffling) (v1)](Scaling-Protocol---Resolution-Over-Reshuffling-(v1))
 
 </details>

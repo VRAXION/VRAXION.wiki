@@ -7,7 +7,7 @@ Distilled, evidence-backed findings promoted from hypotheses and training experi
 
 Eleven findings are proven to date. The core results: AGC is unnecessary (Adam self-regulates), receptive fields scale as sqrt(N), LCX memory is load-bearing, and one flat hash-bucketed memory level beats hierarchy. Training follows a two-phase pattern (routing first, content second), and batch size is the stability floor for think-tick experiments. The no-residual bottleneck finding (memory-space ≠ brain-space) directly contradicts standard adapter/LoRA practice and is the strongest candidate for a focused publication.
 
-**Landscape context:** These findings position VRAXION against active research in memory-augmented transformers (Titans, LM2, Infini-attention), periodic activations (SIREN, Snake, GCU), sleep-wake training (WSCL, NeuroDream, PAD), and iterative reasoning (COCONUT, Pause Tokens, s1). See [[Diamond Code v3 Architecture]] §Related Work for full positioning.
+**Landscape context:** These findings position VRAXION against active research in memory-augmented transformers (Titans, LM2, Infini-attention), periodic activations (SIREN, Snake, GCU), sleep-wake training (WSCL, NeuroDream, PAD), iterative reasoning (COCONUT, Pause Tokens, s1), and predictive coding (Rao & Ballard 1999, Whittington & Bogacz 2017). The no-residual bottleneck finding gains additional theoretical support from PC: prediction error should be a full prediction, not a correction to current state — matching VRAXION's finding that `proj(x)` beats `x+proj(x)`. See [[Diamond Code v3 Architecture]] §Related Work for full positioning.
 
 ## Evidence scale
 
@@ -235,6 +235,7 @@ Eleven findings are proven to date. The core results: AGC is unnecessary (Adam s
 ## Change log
 
 - 2026-02-17: Added PF-011 (inference TT must match training TT). Updated open questions with progressive TT transition dynamics. TT inference scaling probe: 3x5 matrix confirms test-time compute does not work for this architecture.
+- 2026-02-17: Added Predictive Coding to landscape context (Rao & Ballard 1999, Whittington & Bogacz 2017). No-residual finding gains PC theoretical backing: full prediction, not correction.
 - 2026-02-17: Added literature context to PF-004 (NTM/DNC lineage, Titans, LM2), PF-005 (GRaNN, golden ratio gap), PF-006 (no published analog for address-before-content). Updated TLDR with landscape positioning and publication note on no-residual finding.
 - 2026-02-17: Updated open questions — added dreaming hypotheses (H014-H016), bottleneck validation status, Gray code training status (v3.2.000 active).
 - 2026-02-17: Added PF-010 (binary encoding ceiling). Updated open questions — Phase B question now references Gray code.

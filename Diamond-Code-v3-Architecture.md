@@ -581,6 +581,40 @@ VRAXION does not compete on scale or benchmarks. The bet is that learning **the 
 - DeepSeek (2025). DeepSeek-R1. [arXiv:2501.12948](https://arxiv.org/abs/2501.12948)
 - Anthropic (2025). On the Biology of a Large Language Model — Attribution Graphs. [transformer-circuits.pub](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)
 
+### Predictive Coding & Iterative Inference
+
+Predictive Coding (PC) posits that the brain minimizes prediction error through iterative local computation — higher layers predict lower layers, and only mismatches propagate. This framework (Rao & Ballard 1999, formalized as the Free Energy Principle by Friston 2005) argues that biological learning cannot use backpropagation's global error signal and frozen forward/backward phases; instead, neurons perform local updates that settle into energy minima.
+
+VRAXION was not designed from PC theory, but several architectural choices independently converge on PC principles:
+
+| PC Principle | VRAXION Analog | Structural Match |
+|---|---|---|
+| Iterative relaxation (network settles to minimize energy) | Think-ticks (tt=1→16, repeated refinement on same input) | Strong — both iterate to convergence, not single-pass |
+| Local computation (no global controller) | Detached LCX writes (no_grad), zoom_gate as local decision | Strong — memory interface operates without global backprop signal |
+| Error neurons (separate population encoding prediction vs reality) | Bottleneck projection (D→618→C19→618→C19→D translates between memory-space and brain-space) | Medium — bottleneck acts as translator, not explicit error computation |
+| Full prediction, not correction | No-residual bottleneck (Lever 9: proj(x) only, NOT x+proj(x)) | Strong — PC predicts the full signal, not a delta. VRAXION's -9.4% from residual confirms full transform is required |
+| Generative free-running (freeze weights, let network settle) | Consolidation dreaming (no_grad, LCX reorg, model runs on own output) | Strong — same operation: frozen weights, iterative settling |
+| Two-phase operation (settle activity, then update weights) | Address-before-content (PF-006: routing stabilizes THEN content integrates) | Medium — sequential phases, though at training scale not step scale |
+
+**Key theoretical bridge:** Whittington & Bogacz (2017) proved that predictive coding approximates backpropagation when the network converges through sufficient iterations. This provides a formal argument for why think-ticks work: each tt pass through LCX is an iteration toward the energy minimum. More passes = closer to the PC-optimal state, up to the point where the memory content supports it (explaining why tt>1 hurts from random init — iterating on noise amplifies rather than converges).
+
+**Where VRAXION diverges from PC:**
+- Core training uses standard backpropagation + Adam optimizer, not PC update rules
+- LCX reads are differentiable through the bottleneck (PC would use local error signals only)
+- No explicit error neuron population — the bottleneck serves a translation role, not error encoding
+- Think-ticks are training-time (curriculum-scheduled), not inference-time settling
+
+**Honest framing:** VRAXION operates as a **hybrid** — standard backprop for core weight updates, but PC-like local dynamics for the memory interface (detached writes, gated reads, iterative refinement). The architecture independently discovered principles that PC advocates: iterative local refinement, full-transform integration (not correction), and sleep-wake consolidation.
+
+**Pedagogical reference:** Artem Kirsanov (2026). "The Brain's Learning Algorithm Isn't Backpropagation." [YouTube](https://www.youtube.com/watch?v=l-OLgbdZ3kk) — accessible introduction to PC's biological motivation, iterative relaxation, and generative capability.
+
+**References:**
+- Rao & Ballard (1999). Predictive Coding in the Visual Cortex. [Nature Neuroscience 2:79-87](https://www.nature.com/articles/nn0199_79)
+- Friston (2005). A Theory of Cortical Responses. [Philosophical Transactions B](https://doi.org/10.1098/rstb.2005.1622)
+- Whittington & Bogacz (2017). An Approximation of the Error Backpropagation Algorithm in a Predictive Coding Network with Local Hebbian Synaptic Plasticity. [Neural Computation 29(5)](https://doi.org/10.1162/NECO_a_00949)
+- Millidge et al. (2022). Predictive Coding Approximates Backprop Along Arbitrary Computation Graphs. [NeurIPS 2022](https://arxiv.org/abs/2006.04182)
+- Salvatori et al. (2023). Brain-Inspired Computational Intelligence via Predictive Coding. [arXiv:2308.07870](https://arxiv.org/abs/2308.07870)
+
 ---
 
 ## Related Wiki Pages

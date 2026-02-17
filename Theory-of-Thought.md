@@ -50,6 +50,7 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 - **Status:** in progress
 - **Diamond Code note (2026-02-16):** Think ticks ARE this mechanism — each tt is one loop of "read LCX → process → write LCX → re-read." Progressive schedule (Alpha→Zeta) directly tests this hypothesis at increasing loop depths.
 - **Published context (2026-02-17):** Closest published work: COCONUT (Meta, 2024) feeds hidden states back as next input for latent reasoning; "Reasoning with Latent Thoughts" (ICLR 2025) proves looped transformers nearly match deep transformers with far fewer parameters. VRAXION's loops operate over external memory (not latent state) and are scheduled as a training curriculum (not inference-time compute). See [[Diamond Code v3 Architecture]] §Looped Reasoning.
+- **Predictive Coding connection (2026-02-17):** Think-ticks are structurally analogous to iterative relaxation in Predictive Coding (Rao & Ballard 1999). Whittington & Bogacz (2017) proved PC approximates backprop at convergence through iterative settling — each tt pass moves the system closer to an energy minimum. This provides theoretical grounding for why tt=1 from trained init helps (+13.3%) but tt>1 from random init hurts (-5.8%): iterating on noise amplifies error rather than converging. See [[Diamond Code v3 Architecture]] §Predictive Coding.
 - **TT inference scaling probe (2026-02-17):** Definitive evidence that think ticks are a **learned computation mode**, not an inference knob. 3x5 matrix (train_tt=[0,1,4] x eval_tt=[0,1,2,4,8]) shows: (1) best inference = exact training TT always, (2) extra TT at inference COLLAPSES accuracy to chance, (3) fewer TT at inference also degrades. This contrasts with test-time compute in LLMs (o1/R1) where extra inference steps help. VRAXION's loops operate in latent memory space with calibrated read/write weights — extra passes interfere rather than refine. **Promoted to [[Proven Findings]] PF-011.**
 
 ### TOT-H002 — Stable keyspace + local overrides scales better than global reshuffle
@@ -322,6 +323,7 @@ Promote to Theory only when claims are stable, self-contained, reproducible, and
 
 ## Change log (brief)
 
+- 2026-02-17: Added Predictive Coding connection to TOT-H001 (Rao & Ballard 1999, Whittington & Bogacz 2017 PC-backprop equivalence). Added PC reference block to References section.
 - 2026-02-17: Updated TOT-H001 with TT inference scaling probe results — think ticks are learned computation modes, not inference knobs. 3x5 matrix evidence promoted to PF-011.
 - 2026-02-17: Added published context to TOT-H001 (COCONUT, Latent Thoughts) and TOT-H014 (WSCL, NeuroDream, PAD). Expanded References section with 30+ papers organized by topic (looped reasoning, scaling, dreaming, memory, activations, bottleneck, reasoning systems).
 - 2026-02-17: Added TOT-H017 (biological sleep-wake ratio matching) and TOT-H018 (dream mode composition shift SWS→REM). Updated H016 progressive schedule with wake:sleep ratios and Elder stage. Deployed infant ratio (60:40, freq=6, steps=4) at step ~200. Added testable sub-questions: nap frequency vs depth, compute-normalized comparison, sleep debt effects, ultradian within-bout cycling.
@@ -379,6 +381,12 @@ External anchors (periodic activations — C19 context):
 External anchors (bottleneck / gating):
 - Hu et al. (2022). LoRA. [arXiv:2106.09685](https://arxiv.org/abs/2106.09685)
 - Qiu et al. (2025). Gated Attention. NeurIPS 2025 Best Paper. [GitHub](https://github.com/qiuzh20/gated_attention)
+
+External anchors (predictive coding — TOT-H001, Lever 9):
+- Rao & Ballard (1999). Predictive Coding in the Visual Cortex. [Nature Neuroscience 2:79-87](https://www.nature.com/articles/nn0199_79)
+- Friston (2005). Free Energy Principle. [Phil. Trans. B](https://doi.org/10.1098/rstb.2005.1622)
+- Whittington & Bogacz (2017). PC Approximates Backprop via Local Hebbian Plasticity. [Neural Computation 29(5)](https://doi.org/10.1162/NECO_a_00949)
+- Millidge et al. (2022). Predictive Coding Approximates Backprop Along Arbitrary Computation Graphs. [NeurIPS 2022](https://arxiv.org/abs/2006.04182)
 
 External anchors (reasoning systems — positioning):
 - OpenAI (2024). Learning to Reason with LLMs. [openai.com](https://openai.com/index/learning-to-reason-with-llms/)

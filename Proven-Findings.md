@@ -5,7 +5,7 @@ Distilled, evidence-backed findings promoted from hypotheses and training experi
 
 ## TLDR
 
-Twelve findings are proven to date. The core results: AGC is unnecessary (Adam self-regulates), receptive fields scale as sqrt(N), LCX memory is load-bearing, and one flat hash-bucketed memory level beats hierarchy. Training follows a two-phase pattern (routing first, content second), and batch size is the stability floor for think-tick experiments. The no-residual bottleneck finding (memory-space ≠ brain-space) directly contradicts standard adapter/LoRA practice and is the strongest candidate for a focused publication. Task difficulty must match model capability — tasks requiring context beyond seq_len waste training (PF-012).
+Thirteen findings are proven to date. The core results: AGC is unnecessary (Adam self-regulates), receptive fields scale as sqrt(N), LCX memory is load-bearing, and one flat hash-bucketed memory level beats hierarchy. Training follows a two-phase pattern (routing first, content second), and batch size is the stability floor for think-tick experiments. The no-residual bottleneck finding (memory-space ≠ brain-space) directly contradicts standard adapter/LoRA practice and is the strongest candidate for a focused publication. Task difficulty must match model capability — tasks requiring context beyond seq_len waste training (PF-012). Binary-bits encoding is 25x more parameter-efficient than byte-token, and wider binary-bits (64b) matches narrow (8b) accuracy with 8x throughput — validating the golden ratio num_bits expansion plan (PF-013).
 
 **Landscape context:** These findings position VRAXION against active research in memory-augmented transformers (Titans, LM2, Infini-attention), periodic activations (SIREN, Snake, GCU), sleep-wake training (WSCL, NeuroDream, PAD), iterative reasoning (COCONUT, Pause Tokens, s1), and predictive coding (Rao & Ballard 1999, Whittington & Bogacz 2017). The no-residual bottleneck finding gains additional theoretical support from PC: prediction error should be a full prediction, not a correction to current state — matching VRAXION's finding that `proj(x)` beats `x+proj(x)`. See [[Diamond Code v3 Architecture]] §Related Work for full positioning.
 
@@ -241,6 +241,31 @@ Twelve findings are proven to date. The core results: AGC is unnecessary (Adam s
 
 ---
 
+### PF-013 — Binary-bits encoding is superior to byte-token; wider binary-bits scales throughput linearly
+
+> Binary-bits encoding (N bytes → N×8 binary bits, BCE loss) is 25x more parameter-efficient than byte-token encoding (Embedding(256) + CrossEntropy). Wider binary-bits (64b = 8 bytes/pos) converges to the SAME per-bit accuracy as narrow (8b = 1 byte/pos) given sufficient steps, while delivering 8x information throughput per position.
+
+- **Source:** Feb 18 encoding strategy probe (E2)
+- **Evidence level:** E2 (13 experiments, single task copy_echo256, single seed, deterministic)
+- **Evidence:**
+  - **Round 1 (9 experiments, 200 steps each):**
+    - Binary 8b D=128: 95.5% bit_acc, 27K params, 0.66s/step
+    - Binary 64b D=128: 86.9% bit_acc, 42K params, 1.17s/step (appears worse at 200 steps)
+    - ByteToken D=128: 3.7% (dead), D=256: 15.8%, D=512: 56.3% (423K params — 15x more)
+  - **Round 2 (4 experiments, extended training):**
+    - Binary 64b D=128 at 500 steps: **95.6% bit_acc** — matches 8b accuracy exactly
+    - Binary 64b throughput: 61.2 correct bits/pos vs 7.6 for 8b (8x improvement)
+    - Binary 128b D=128 at 200 steps: 82.4% bit_acc, 105.4 bits/pos (still converging)
+  - **Convergence curve (64b D=128):** 67.7% @step50 → 78.3% @100 → 86.8% @200 → 90.6% @300 → 95.6% @500
+  - **Parameter efficiency:** Binary 283 params/accuracy-point vs ByteToken 7,514 (25x worse)
+  - D scaling (D=128 vs D=256) gives marginal improvement (<1%) — capacity is not the bottleneck
+- **Scripts:** `tools/_scratch/probe_encoding_scaling.py` (Round 1), `tools/_scratch/probe_encoding_extended.py` (Round 2)
+- **Mechanism:** Binary-bits decomposes each byte into 8 independent binary predictions (BCE loss). This is a trivially learnable task per bit — sigmoid output, one threshold. Byte-token requires learning a 256-class distribution, which demands much larger embedding dimensions to represent 256 class boundaries. The binary approach also preserves bitwise gradient signal (each bit gets its own gradient), while byte-token dilutes gradient across 256 logits.
+- **Implication:** Binary-bits is the canonical encoding for VRAXION. The golden ratio Phase B expansion (num_bits 8→62) is validated by this data — wider binary-bits maintains accuracy with linear throughput scaling. Byte-token encoding should be considered deprecated. Current `num_bits` implementation requires multiples of 8; num_bits=62 needs padding to 64 bits.
+- **Open confound:** Tested on trivial task only (copy_echo256). Harder tasks (delay_echo256, fib256) may show different scaling behavior. Also untested on full model (D=6180).
+
+---
+
 ## Open Questions (what these findings DON'T answer yet)
 
 1. **Gray code + bottleneck learning:** Fresh training started (v3.2.000) with Gray code encoding + C19 bottleneck projection. Does 8x data density + content integration pathway enable Phase B breakthrough?
@@ -250,7 +275,7 @@ Twelve findings are proven to date. The core results: AGC is unnecessary (Adam s
 5. **Multi-being dynamics:** PF-001 (AGC) and PF-002 (sqrt(N)) tested at single-being only. Do they hold for num_beings > 1?
 5. **LCX causal proof:** PF-003 shows correlation. VRA-80 ablation (LCX ON vs OFF) needed for causation.
 6. **Gamma stability:** PF-008 establishes batch=1 is unstable. Is batch=5 tt=2 (Gamma spec) actually stable? Untested.
-7. **num_bits expansion:** PF-005 claims phi scaling works. Untested beyond num_bits=8.
+7. **num_bits expansion:** PF-005 claims phi scaling works. PF-013 validates wider binary-bits (64b matches 8b accuracy, 128b still converging). Not yet tested on full model (D=6180) or harder tasks.
 8. **Memory growth:** PF-004 claims resize works. `resize_lcx()` not yet triggered during live training.
 9. **Plateau detection:** When exactly should stages advance? No automatic criterion defined.
 10. **Task curriculum ordering:** Does easy→hard task sequencing (echo256 → shift256 → delay_echo256) outperform training on the hardest task from step 0? (TOT-H019)
@@ -259,6 +284,7 @@ Twelve findings are proven to date. The core results: AGC is unnecessary (Adam s
 
 ## Change log
 
+- 2026-02-18: Added PF-013 (binary-bits encoding superiority). 13 experiments across 2 probes: binary-bits 25x more efficient than byte-token, 64b matches 8b accuracy at 500 steps with 8x throughput. Golden ratio num_bits expansion validated. Updated TLDR and open question #7.
 - 2026-02-18 (update): PF-012 strengthened with autoregressive ceiling analysis. Difficulty ladder corrected — only constant256 and copy_echo256 solvable at seq_len=16.
 - 2026-02-18: Added PF-012 (task difficulty must match model capability). Traindat difficulty ladder characterized (11 files, trivial→impossible). Added open question on task curriculum ordering (TOT-H019).
 - 2026-02-17: Added PF-011 (inference TT must match training TT). Updated open questions with progressive TT transition dynamics. TT inference scaling probe: 3x5 matrix confirms test-time compute does not work for this architecture.

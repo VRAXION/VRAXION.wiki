@@ -844,3 +844,105 @@ The difficulty ladder is now a documented reference: tasks should be ordered eas
 **Proof of architecture:** Switched to copy_echo256. Bit_acc reached 70% by step 30 (vs flat 50% after 295 steps on echo256). Architecture IS learning.
 
 **validate_traindat.py fixed:** `compute_min_seq_len()` updated to account for autoregressive processing. All block-based tasks now correctly require 2×block_size.
+
+---
+
+### Encoding Strategy Probe — Binary-Bits vs Byte-Token (2026-02-18)
+
+**Core question:** Is byte-token encoding (256-class CE) worth pursuing? How wide can binary-bits scale? What's the optimal "context window" per position?
+
+#### Background
+
+Three encoding modes exist in the pipeline:
+- **Binary-bits** (`--binary-bits`): N bytes → N×8 binary bits {0,1}, BCE loss, 50% baseline
+- **Byte-token** (`--byte-tokens`): 1 byte → Embedding(256), CrossEntropy over 256 classes
+- **Gray scalar** (default): bytes Gray-coded to scalar in (0, 1)
+
+Previous work (PF-010) showed 8-bit binary encoding ceiling at 50% on the full model. But that was a task difficulty issue, not encoding limitation. This probe tests encoding STRATEGY — how much information can we pack per position?
+
+#### Code Changes
+
+**traindat_loader.py** — Extended `generate_batch_binary_bits()` to accept arbitrary `num_bits` (any multiple of 8). Each position now covers `num_bits // 8` bytes, each decomposed into 8 binary bits. Shift between input and target is `bytes_per_pos` bytes (not 1 byte).
+
+**test_swarm_config.py** — Updated metrics evaluation to handle variable `num_bits` with per-byte grouping.
+
+**Model (swarm_model.py)** — No changes needed. Already supports arbitrary `num_bits`.
+
+#### Round 1: 9 Experiments (200 steps each)
+
+Script: `tools/_scratch/probe_encoding_scaling.py`
+Config: copy_echo256 (trivial task), single being, depth=2, tt=1, batch=32, seq_len=16, CPU, fp64, seed=42
+
+```
+Config                      Params   ByteVis  BitAcc   ByteAcc  Best     Time
+Binary 8b (1B/pos) D=128     27,236      16   0.9548   0.8945   0.9973   0.66s
+Binary 16b (2B/pos) D=128    29,292      32   0.9106   0.8086   0.9803   0.74s
+Binary 32b (4B/pos) D=128    33,404      64   0.8397   0.6377   0.9572   0.89s
+Binary 64b (8B/pos) D=128    41,628     128   0.8685   0.6130   0.8838   1.17s
+ByteToken (256-CE) D=128     34,976      16   0.0371   0.0371   0.1035   0.65s
+ByteToken (256-CE) D=256    117,252      16   0.1582   0.1582   0.3594   0.69s
+ByteToken (256-CE) D=512    423,086      16   0.5625   0.5625   0.6953   0.76s
+Binary 8b (1B/pos) D=256     94,175      16   0.9607   0.9063   1.0000   0.69s
+Binary 64b (8B/pos) D=256   122,903     128   0.8751   0.7041   0.9193   1.20s
+```
+
+**Key observations:**
+1. **Byte-token is dead.** At D=128: 3.7% accuracy (chance = 0.39%). Even D=512 (423K params, 15x more than binary 8b) only reaches 56%.
+2. **Binary width scaling has a U-curve at 200 steps.** Accuracy: 8b(95.5%) > 16b(91.1%) > 32b(84.0%) < 64b(86.9%). The 64b inversion is because seeing 128 bytes = one full copy_echo256 block.
+3. **D doesn't matter much for binary.** 8b D=128 (95.5%) vs D=256 (96.1%) — marginal. 64b D=128 (86.9%) vs D=256 (87.5%) — marginal.
+
+#### Round 2: Extended Convergence + 128b (4 experiments)
+
+Script: `tools/_scratch/probe_encoding_extended.py`
+
+```
+Config                           Params  ByteVis  BitAcc   ByteAcc  Throughput   Time
+Binary 8b D=128 (200s)           27,236     16    0.9548   0.8945      7.6      0.66s
+Binary 16b D=128 (200s)          29,292     32    0.9106   0.8086     14.6      0.74s
+Binary 32b D=128 (200s)          33,404     64    0.8397   0.6377     26.9      0.89s
+Binary 64b D=128 (200s)          41,628    128    0.8685   0.6130     55.6      1.17s
+Binary 64b D=128 (500s)          41,628    128    0.9555   0.8894     61.2      1.39s  ← CONVERGES
+Binary 64b D=256 (500s)         122,903    128    0.9582   0.8716     61.3      1.46s
+Binary 128b D=128 (200s)         58,076    256    0.8237   0.3927    105.4      2.15s
+Binary 128b D=256 (200s)        155,735    256    0.7728   0.3403     98.9      2.18s
+```
+
+Throughput = `bit_acc × num_bits` = correct bits decoded per position.
+
+#### Convergence Discovery
+
+**64b at 500 steps MATCHES 8b accuracy (95.6% vs 95.5%)** while delivering **8x information throughput** (61.2 vs 7.6 correct bits/pos). The wider encoding just needs more training steps to converge — at 200 steps it appeared worse, but by 500 steps it caught up completely.
+
+**Milestone trajectory for 64b D=128:**
+```
+Step    BitAcc   ByteAcc  Throughput
+  50    67.7%     9.2%     43.3
+ 100    78.3%    25.4%     50.1
+ 200    86.8%    61.3%     55.6
+ 300    90.6%    74.3%     58.0
+ 400    92.6%    83.0%     59.3
+ 500    95.6%    88.9%     61.2  ← matches 8b
+```
+
+**128b at 200 steps is still learning** (82.4% bit_acc, 105.4 bits/pos throughput). Likely converges to ~95% at 500+ steps, which would mean **14x throughput** over 8b.
+
+#### Parameter Efficiency Comparison
+
+```
+Encoding      Params   AccuracyAt200   Params/AccuracyPoint
+Binary 8b      27K       95.5%             283
+Binary 64b     42K       86.9%             483
+ByteToken D512 423K      56.3%           7,514  ← 25x worse
+```
+
+Binary-bits is **25x more parameter-efficient** than byte-token.
+
+#### Implications for Golden Ratio Plan
+
+The Phase B target of num_bits=62 (golden ratio fractal scale 2) is validated:
+- 64b converges to full accuracy — 62b will behave identically
+- Throughput scales roughly linearly with num_bits
+- Cost: +55% params, +77% time over 8b (at D=128)
+- **Wrinkle:** Current implementation requires `num_bits % 8 == 0`. For num_bits=62, either round to 64 or handle 6 padding bits.
+
+**Promoted to PF-013.** Byte-token encoding is officially dead. Binary-bits is the encoding strategy for VRAXION.

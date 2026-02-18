@@ -230,8 +230,14 @@ Twelve findings are proven to date. The core results: AGC is unnecessary (Adam s
   - LCX saturated (~1830/2000 slots) — model IS writing to memory, but can't retrieve useful content yet
   - Contrast: echo256 (16-byte blocks, no gap) is within seq_len=16 — predicted solvable
   - Traindat difficulty ladder characterized (11 files from trivial to impossible at seq_len=16)
-- **Implication:** Training task selection is a hyperparameter as important as learning rate. Start with tasks solvable within seq_len (echo256, not256), graduate to tasks requiring LCX (delay_echo256) only after LCX content integration (Phase B) is proven. See TOT-H019 for curriculum ordering hypothesis.
-- **Open test:** Switch to echo256, confirm bit_acc climbs above 50% within ~200 steps. If it doesn't, the problem is architecture, not task difficulty.
+- **Autoregressive ceiling (2026-02-18 update):** The original difficulty ladder was wrong — it assumed bidirectional access. The model is causal (`for t in range(T)`). Corrected min_seq_len for all tasks:
+  - echo256: was 16 (solvable), actually 32 (impossible@16). Theoretical ceiling ~55% bit_acc, observed 50% after 295 steps.
+  - All block-based tasks: need 2×block_size for autoregressive prediction.
+  - Only constant256 and copy_echo256 solvable at seq_len=16.
+  - Proof: copy_echo256 reached 70% bit_acc by step 30 (vs flat 50% on echo256 after 295 steps).
+  - `validate_traindat.py` compute_min_seq_len() fixed to account for causal processing.
+- **Implication:** Training task selection is a hyperparameter as important as learning rate. Start with tasks solvable within seq_len (constant256, copy_echo256 at seq_len=16; echo256, not256 at seq_len=32+), graduate to tasks requiring LCX (delay_echo256) only after LCX content integration (Phase B) is proven. See TOT-H019 for curriculum ordering hypothesis.
+- **Test result (2026-02-18):** echo256 confirmed impossible at seq_len=16 (295 steps, flat 50%). copy_echo256 proved architecture works: 70% bit_acc by step 30. PF-012 CONFIRMED with autoregressive ceiling analysis.
 
 ---
 
@@ -253,6 +259,7 @@ Twelve findings are proven to date. The core results: AGC is unnecessary (Adam s
 
 ## Change log
 
+- 2026-02-18 (update): PF-012 strengthened with autoregressive ceiling analysis. Difficulty ladder corrected — only constant256 and copy_echo256 solvable at seq_len=16.
 - 2026-02-18: Added PF-012 (task difficulty must match model capability). Traindat difficulty ladder characterized (11 files, trivial→impossible). Added open question on task curriculum ordering (TOT-H019).
 - 2026-02-17: Added PF-011 (inference TT must match training TT). Updated open questions with progressive TT transition dynamics. TT inference scaling probe: 3x5 matrix confirms test-time compute does not work for this architecture.
 - 2026-02-17: Added Predictive Coding to landscape context (Rao & Ballard 1999, Whittington & Bogacz 2017). No-residual finding gains PC theoretical backing: full prediction, not correction.

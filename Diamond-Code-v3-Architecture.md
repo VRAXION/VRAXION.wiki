@@ -278,21 +278,21 @@ Previously (v3.0.x): each byte was expanded to 8 binary bits. This limited the m
 
 ### Tasks Available
 
-| File | Task | Difficulty | Description |
-|------|------|-----------|-------------|
-| constant256 | Constant | Trivial | All zeros |
-| copy_echo256 | Copy+Echo | Trivial | Each byte repeated 128x |
-| echo256 | Echo | Easy | 16-byte blocks repeated 8x (87% identity) |
-| not256 | NOT | Easy | Alternating bitwise negation blocks |
-| shift256 | Shift | Moderate | Rotating 16-byte seed |
-| count256 | Count | Moderate | Incrementing 16-byte counter |
-| fib256 | Fibonacci | Hard | Fibonacci recurrence (2 blocks back) |
-| add256 | Addition | Hard | Byte-level arithmetic, no temporal pattern |
-| denoise256 | Denoise | Hard | 10% bit-flip noise correction |
-| delay_echo256 | Delay Echo | **Impossible@16** | Echo with 64-byte gap (exceeds seq_len=16) |
-| gold_origin_echo | Gold Origin | **Impossible@16** | Sparse echo from Golden Code |
+| File | Task | Difficulty@16 | min_seq | Description |
+|------|------|--------------|---------|-------------|
+| constant256 | Constant | **Trivial** | 1 | All zeros |
+| copy_echo256 | Copy+Echo | **Trivial** | 1 | Each byte repeated 128x |
+| echo256 | Echo | Impossible@16 | 32 | 16-byte blocks repeated 8x |
+| not256 | NOT | Impossible@16 | 32 | Alternating bitwise negation blocks |
+| shift256 | Shift | Impossible@16 | 33 | Rotating 16-byte seed |
+| count256 | Count | Impossible@16 | 32 | Incrementing 16-byte counter |
+| fib256 | Fibonacci | Impossible@16 | 48 | Fibonacci recurrence (3 blocks needed) |
+| add256 | Addition | Impossible@16 | 32 | Byte-level arithmetic |
+| denoise256 | Denoise | Impossible@16 | 32 | 10% bit-flip noise correction |
+| delay_echo256 | Delay Echo | Impossible@16 | 96 | Echo with 64-byte gap |
+| gold_origin_echo | Gold Origin | Impossible@16 | ??? | Sparse echo from Golden Code (no metadata) |
 
-Tasks marked **Impossible@16** require context beyond seq_len=16. These are designed to test LCX long-range retrieval after Phase B content integration is established (see [[Proven Findings]] PF-012).
+**Autoregressive ceiling (2026-02-18 correction):** The model processes positions causally (`for t in range(T)`) — at position t, only inputs[0:t] are visible. Block-based tasks need 2×block_size minimum seq_len for ANY prediction signal. At seq_len=16, only constant256 and copy_echo256 are solvable. At seq_len=62 (big model), 9/11 tasks become solvable.
 
 ---
 
@@ -371,13 +371,13 @@ Diamond Code/
 |-------|-------|
 | Model | D=128, depth=4, ring=16, seq_len=16, 60K params |
 | Encoding | Binary bits (per-bit {0, 1}) |
-| Task | delay_echo256 (**impossible** — 64-byte gap > seq_len) |
+| Task | copy_echo256 (trivial) — switched from echo256 after autoregressive ceiling discovered |
 | Steps | ~1944 |
 | Loss | 1.08 → 0.81 (improving) |
-| Bit_acc | 50% flat (task-bound, not architecture-bound) |
+| Bit_acc | 70% by step 30 (rising fast, architecture proven) |
 | LCX | 100 slots, ~1830 allocated (near saturation) |
 | Device | CPU fp64, 1.5-1.6 s/step |
-| Next action | Switch to echo256 (easy) to validate architecture on real data |
+| Next action | Monitor to 90%+, then graduate to harder tasks at increased seq_len |
 
 **Diagnosis:** Loss improvement with zero accuracy gain = task physically unsolvable at seq_len=16. Not an architecture problem. See [[Proven Findings]] PF-012.
 

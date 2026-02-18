@@ -812,3 +812,35 @@ The difficulty ladder is now a documented reference: tasks should be ordered eas
 - [x] TOT-H019 filed (task curriculum ordering hypothesis)
 - [ ] Switch to echo256 and validate learning
 - [ ] Full model (D=6180) resume with corrected task selection
+
+---
+
+### Autoregressive Ceiling Correction (2026-02-18 later)
+
+**Critical bug found in difficulty ladder:** The original characterization assumed bidirectional access to the input sequence. The SwarmByteRingModel is **autoregressive** — `for t in range(T)` at `swarm_model.py:1259`. At position t, only past inputs are visible through ring memory.
+
+**Impact:** For echo256 (16-byte block repeated 8x) at seq_len=16:
+- Within one block period, byte[t+1] is random and unrelated to byte[t]
+- The model at position t cannot see byte[t+1] (it's in the future)
+- Only at position 15 (last) does the target wrap to match position 0's input
+- **1/16 = 6.25% of positions are predictable → theoretical ceiling ~55% bit_acc**
+- After 295 steps on echo256: bit_acc flat at 50% (confirmed ceiling)
+
+**Corrected difficulty ladder at seq_len=16:**
+
+| File | min_seq_len | Old Rating | Corrected |
+|------|-------------|------------|-----------|
+| constant256 | 1 | Trivial | Trivial |
+| copy_echo256 | 1 | Trivial | Trivial |
+| echo256 | 32 | Easy | **Impossible@16** |
+| not256 | 32 | Easy | **Impossible@16** |
+| count256 | 32 | Moderate | **Impossible@16** |
+| shift256 | 33 | Moderate | **Impossible@16** |
+| denoise256 | 32 | Hard | **Impossible@16** |
+| fib256 | 48 | Hard | **Impossible@16** |
+| add256 | 32 | Hard | **Impossible@16** |
+| delay_echo256 | 96 | Impossible | Impossible@16 |
+
+**Proof of architecture:** Switched to copy_echo256. Bit_acc reached 70% by step 30 (vs flat 50% after 295 steps on echo256). Architecture IS learning.
+
+**validate_traindat.py fixed:** `compute_min_seq_len()` updated to account for autoregressive processing. All block-based tasks now correctly require 2×block_size.

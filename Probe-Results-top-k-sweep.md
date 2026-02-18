@@ -3,7 +3,7 @@
 **Date:** 2026-02-19
 **Issue:** [#91](https://github.com/VRAXION/VRAXION/issues/91)
 **Script:** `tools/_scratch/probe_topk.py`
-**Status:** COMPLETE -- needs:decision
+**Status:** INCOMPLETE -- needs:test (peer review identified 3 blockers, see below)
 
 ---
 
@@ -89,7 +89,28 @@ All 6 candidates were completely stable: no NaN, no Inf, no divergence on any ru
 
 ---
 
-## Decision Required
+## Peer Review Blockers (2026-02-19)
+
+Three blockers identified by GPU training agent before production switch is allowed:
+
+**Blocker 1 — Single seed:** +0.010 delta on seed=42 only. Could be noise. Need 3-seed sweep (42, 137, 314159) -- k=4 must win all 3.
+
+**Blocker 2 — Operating point mismatch:** Mini probe used 100 LCX slots (k=4 = 4% coverage). Production uses 2000 slots with SimHash bucketing ~500 searched (k=4 = 0.8% coverage). Optimal k likely shifts at scale. Mini result not directly transferable.
+
+**Blocker 3 — Wrong task:** copy_echo256 is solvable WITHOUT using LCX at all (model echoes from ring buffer). top_k has no effect when retrieval is unnecessary. Must test on delay_echo256 (64-byte gap, answer outside attention window -- model MUST use LCX to solve).
+
+**Missing metrics:** Score Margin + cold_slot_rate were in the #91 protocol but not collected in this probe. Score Margin directly measures routing decisiveness per k value.
+
+### Next steps before decision
+1. Add Score Margin + cold_slot_rate to probe_topk.py
+2. 3-seed sweep on copy_echo256 -- confirm ranking stability
+3. 3-seed sweep on delay_echo256 -- confirm k=4 wins where LCX actually matters
+4. If confirmed: 50-step A/B on D=6180 (checkpoint live run)
+5. Only then: switch run_goldilocks.bat
+
+---
+
+## Decision Required (BLOCKED)
 
 Switch `lcx_top_k` from 6 → 4 in:
 

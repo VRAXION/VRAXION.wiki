@@ -214,6 +214,36 @@ Corrected the difficulty ladder from the earlier session. The original assumed b
 
 ---
 
+## Codebase Consolidation — v3.3.000
+
+Deep cleanup of the Diamond Code repository. All experimental knowledge extracted to wiki before deletion.
+
+### Knowledge Extraction
+- Created [[Probe Archive v3]] wiki page (335 lines, 9 sections)
+- Captured results from 30+ probe scripts: bottleneck levers 1-10, encoding scaling, GPU timing benchmarks
+- Preserved 5 legacy analysis documents verbatim (ablation, addition failure, hard jumps, minimal multitask, Mobius)
+- Preserved pre-beta 4096D harvest report (phase transition at step 945)
+
+### Deletions (78 files, -14,393 lines)
+- 3 legacy models (byte_ring_model, ring_memory_model, dual_pointer_model)
+- 14 training scripts, 10 test scripts, 6 debug, 9 diagnose, 5 sweep, 20 misc
+- 5 legacy markdown analysis documents
+- 2 scratch probes, 1 duplicate launcher
+
+### Local Archival (not git-tracked)
+- Probe scripts: `tools/_scratch/` → `tools/_archive/probes_v3/`
+- Old logs: 6 dirs + 10 files → `logs/_legacy/`
+- Old checkpoints: 10 dirs → `checkpoints/_archive/`
+- LCX film: `lcx_film/` → `tools/_archive/lcx_film_v3/`
+
+### Result
+- Tracked files: ~90 → ~25
+- Lines of code: ~35K → ~20.6K
+- README rewritten for dual-model strategy with 14 proven findings
+- Release: https://github.com/VRAXION/VRAXION/releases/tag/v3.3.000
+
+---
+
 ## Open Questions
 
 1. Will Nano bit_acc break above 50% after warmup? (Step 100+ is the real test)

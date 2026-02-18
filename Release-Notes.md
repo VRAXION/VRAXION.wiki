@@ -12,6 +12,18 @@ Curated work bundles are tracked as "Public Update" issues:
 
 ## Upcoming
 
+- **v3.3.000 — Codebase Consolidation (2026-02-18)**
+  - Deep cleanup: 78 legacy files removed (-14,393 lines), repo ~90 tracked → ~25 tracked
+  - Knowledge preserved: all probe/experiment findings → [[Probe Archive v3]] wiki page
+  - Removed: 3 legacy models, 14 training scripts, 10 test scripts, 6 debug, 9 diagnose, 5 sweep, 20 misc, 5 analysis docs
+  - Added: launch_nano_golden.py, run_d128.bat, VRAXION Control Desk, tools/control_desk.pyw, tools/validate_traindat.py
+  - README.md rewritten: dual-model strategy, 14 proven findings, full file inventory
+  - .gitignore updated: tools/_archive/, lcx_film/, *.csv, *.bak
+  - Local cleanup: old logs → logs/_legacy/, old checkpoints → checkpoints/_archive/, probes → tools/_archive/probes_v3/
+  - No breaking changes. Production code unchanged. Active Nano training unaffected.
+  - Release: https://github.com/VRAXION/VRAXION/releases/tag/v3.3.000
+  - Sprint record: [[Session-Log-Feb-18-2026]]
+
 - Cadence anchor (pre-release): v3.2.002 — Goldilocks Nano (2026-02-18)
   - **Two-model strategy:** Goldilocks Ant (101M, GPU research) + Goldilocks Nano (31.2M, CPU edge)
   - Goldilocks Nano config locked: D=618, depth=62, seq_len=6, num_bits=6184, binary-bits

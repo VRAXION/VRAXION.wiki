@@ -12,6 +12,28 @@ Curated work bundles are tracked as "Public Update" issues:
 
 ## Upcoming
 
+- Cadence anchor (pre-release): v3.2.002 — Goldilocks Nano (2026-02-18)
+  - **Two-model strategy:** Goldilocks Ant (101M, GPU research) + Goldilocks Nano (31.2M, CPU edge)
+  - Goldilocks Nano config locked: D=618, depth=62, seq_len=6, num_bits=6184, binary-bits
+  - Golden ratio fractal at ALL dimensions (seq=φ×10, depth=φ×100, D=φ×1000, bits=φ×10000)
+  - Deploy profile: 59.5 MB fp16, 0.7 GB RAM inference, CPU-only, no GPU
+  - Data loader vectorization: 3,837x speedup (9.3s→2.4ms per batch) in `traindat_loader.py`
+  - Binary-bits encoding validated: 25x more parameter-efficient than byte-token (PF-013)
+  - Context window: 4,638 bytes + 2,000 LCX slots long-term memory
+  - Training active: ~1.8s/step on CPU, copy_echo256 task, Beta effort
+  - New launcher: `launch_nano_golden.py` (Python subprocess, avoids shell escaping)
+  - 3 proven findings: PF-012 (strengthened), PF-013 (binary-bits), PF-014 (nano fractal)
+  - Sprint record: [[Session-Log-Feb-18-2026]]
+
+- Cadence anchor (pre-release): v3.2.000 — All 10 levers locked (2026-02-17)
+  - Architecture complete: LCX bottleneck `D→618→C19→618→C19→D × zoom_gate`
+  - C19 periodic activation replaced GELU at all 6 sites
+  - 10 bottleneck levers locked via 8 GPU/CPU probes (see [[Proven Findings]])
+  - No-residual finding: `proj(x)` beats `x+proj(x)` by 9.4% — contradicts standard adapter practice
+  - Dreaming phase: consolidation + rehearsal modes with live controls
+  - Mini model learning proof: +13.3% bit_acc from LCX at tt=1
+  - Sprint record: [[Session-Log-Feb-17-2026]]
+
 - Public Update: 2.11 (GPU capacity baseline + stability contract)
   - Issue: https://github.com/VRAXION/VRAXION/issues/8
   - Key PRs:

@@ -5,7 +5,7 @@ Distilled, evidence-backed findings promoted from hypotheses and training experi
 
 ## TLDR
 
-Fourteen findings are proven to date. The core results: AGC is unnecessary (Adam self-regulates), receptive fields scale as sqrt(N), LCX memory is load-bearing, and one flat hash-bucketed memory level beats hierarchy. Training follows a two-phase pattern (routing first, content second), and batch size is the stability floor for think-tick experiments. The no-residual bottleneck finding (memory-space ≠ brain-space) directly contradicts standard adapter/LoRA practice and is the strongest candidate for a focused publication. Task difficulty must match model capability — tasks requiring context beyond seq_len waste training (PF-012). Binary-bits encoding is 25x more parameter-efficient than byte-token, and wider binary-bits (64b) matches narrow (8b) accuracy with 8x throughput — validating the golden ratio num_bits expansion plan (PF-013). The full golden ratio fractal can be applied at ALL architectural dimensions simultaneously: D=618, depth=62, num_bits=6184, seq_len=6 — a 31.2M param model that trains at 1.64s/step on CPU with a 4.6KB context window (PF-014).
+Fourteen findings are proven to date. The core results: AGC is unnecessary (Adam self-regulates), receptive fields scale as sqrt(N), LCX memory is load-bearing, and one flat hash-bucketed memory level beats hierarchy. Training follows a two-phase pattern (routing first, content second), and batch size is the stability floor for think-tick experiments. The no-residual bottleneck finding (memory-space ≠ brain-space) directly contradicts standard adapter/LoRA practice and is the strongest candidate for a focused publication. Task difficulty must match model capability — tasks requiring context beyond seq_len waste training (PF-012). Binary-bits encoding is 25x more parameter-efficient than byte-token, and wider binary-bits (64b) matches narrow (8b) accuracy with 8x throughput — validating the golden ratio num_bits expansion plan (PF-013). The full golden ratio fractal can be applied at ALL architectural dimensions simultaneously: D=618, depth=62, num_bits=6184, seq_len=6 — a 31.2M param model that trains at 1.8s/step on CPU with a 4.6KB context window (PF-014). Goldilocks Nano is now in active training — the first live test of the fully-realized fractal architecture.
 
 **Landscape context:** These findings position VRAXION against active research in memory-augmented transformers (Titans, LM2, Infini-attention), periodic activations (SIREN, Snake, GCU), sleep-wake training (WSCL, NeuroDream, PAD), iterative reasoning (COCONUT, Pause Tokens, s1), and predictive coding (Rao & Ballard 1999, Whittington & Bogacz 2017). The no-residual bottleneck finding gains additional theoretical support from PC: prediction error should be a full prediction, not a correction to current state — matching VRAXION's finding that `proj(x)` beats `x+proj(x)`. See [[Diamond Code v3 Architecture]] §Related Work for full positioning.
 
@@ -302,16 +302,19 @@ Fourteen findings are proven to date. The core results: AGC is unnecessary (Adam
   - top_k = 6 (phi x 10)
   - Every architectural dimension at a phi scale
 - **Deployment profile:** 31.2M params = 59.5MB fp16 = fits any modern phone. Training on CPU at 1.64s/step. Context: 4,638 bytes per forward pass + 2000 LCX slots for long-term memory.
-- **Implication:** Locked as "Goldilocks Nano" config. Launcher: `run_nano_golden.bat`. This is the edge deployment target. The D=6180 "Goldilocks Ant" remains the GPU research model.
-- **Open confound:** Depth=62 means 61 processing layers — gradient vanishing risk in extended training. The NaN at D=6180 d=12 hints at numerical instability. Learning capacity of 31M params for "general knowledge" is unproven. Only timing tested, not learning convergence.
+- **Implication:** Locked as "Goldilocks Nano" config. Launchers: `run_nano_golden.bat`, `launch_nano_golden.py`. This is the edge deployment target. The D=6180 "Goldilocks Ant" remains the GPU research model.
+- **Data loader optimization (2026-02-18):** `generate_batch_binary_bits()` vectorized with numpy — 3,837x speedup (9.3s→2.4ms per batch). Required for practical training at num_bits=6184. Without this, step time was ~10s instead of ~1.8s.
+- **Live training (2026-02-18):** Nano training launched on copy_echo256 (trivial task). Step 96, loss 1.28→1.00, bit_acc ~50% (still in LR warmup at step 96/100). Gradient ratio depth[0]/depth[60] = 2.0-2.4 (healthy, no vanishing at 62 layers). LCX norm growing 42K→49K. ~1.8s/step on CPU fp64. Two-model strategy: Ant (GPU research) + Nano (CPU edge).
+- **Open confound:** Depth=62 means 61 processing layers — gradient vanishing risk in extended training. Early gradient ratios (2.0-2.4) are healthy but extended training may differ. The NaN at D=6180 d=12 hints at numerical instability. Learning capacity of 31M params for "general knowledge" is unproven. Live training in progress — learning convergence pending.
 
 ---
 
 ## Open Questions (what these findings DON'T answer yet)
 
-1. **Gray code + bottleneck learning:** Fresh training started (v3.2.000) with Gray code encoding + C19 bottleneck projection. Does 8x data density + content integration pathway enable Phase B breakthrough?
-2. **Dreaming efficacy:** Does consolidation dreaming accelerate routing (TOT-H014)? Does rehearsal dreaming accelerate content integration (TOT-H015)? Progressive dream schedule (TOT-H016)?
-3. **Full-model bottleneck validation:** Mini-model probes (D=128) showed +13.3% bit_acc with LCX+bottleneck at tt=1. Full model (D=6180, 432M params) training is in progress — production-scale validation pending.
+1. **Goldilocks Nano convergence:** Nano training launched (v3.2.002, copy_echo256). Will bit_acc break above 50% after LR warmup? Mini model hit 70% at step 30 — Nano (31.2M params) may take longer. This is the first live test of the fully-realized golden ratio fractal.
+2. **Nano on hard tasks:** Can Nano solve tasks requiring context beyond seq_len=6 (echo256, delay_echo256) via LCX long-range retrieval? This would prove the LCX is functionally extending the 6-position window.
+3. **Dreaming efficacy:** Does consolidation dreaming accelerate routing (TOT-H014)? Does rehearsal dreaming accelerate content integration (TOT-H015)? Progressive dream schedule (TOT-H016)?
+4. **Full-model bottleneck validation:** Mini-model probes (D=128) showed +13.3% bit_acc with LCX+bottleneck at tt=1. Full model (D=6180, 432M params) not yet tested with v3.2.000 architecture. Nano model (D=618, 31.2M params) training in progress.
 4. **Progressive TT transition dynamics:** PF-011 tested from-scratch training. Does progressive training (warm weights + populated LCX) show smoother TT transitions? The shock/recovery dynamics of TT bumps during live training are uncharacterized.
 5. **Multi-being dynamics:** PF-001 (AGC) and PF-002 (sqrt(N)) tested at single-being only. Do they hold for num_beings > 1?
 5. **LCX causal proof:** PF-003 shows correlation. VRA-80 ablation (LCX ON vs OFF) needed for causation.
@@ -325,6 +328,7 @@ Fourteen findings are proven to date. The core results: AGC is unnecessary (Adam
 
 ## Change log
 
+- 2026-02-18 (update): PF-014 updated with live training data and data loader optimization (3,837x speedup). Nano training active at step 96, gradient health confirmed at depth=62.
 - 2026-02-18: Added PF-014 (full golden ratio fractal nano model). 11 configs probed: D=618 depth=62 bits=6184 seq=6 locked as Goldilocks Nano. 31.2M params, 1.64s/step CPU, 4.6KB context, 59.5MB fp16 deploy. num_bits is 100% free, depth scales linearly. D=6180 too heavy for CPU.
 - 2026-02-18: Added PF-013 (binary-bits encoding superiority). 13 experiments across 2 probes: binary-bits 25x more efficient than byte-token, 64b matches 8b accuracy at 500 steps with 8x throughput. Golden ratio num_bits expansion validated. Updated TLDR and open question #7.
 - 2026-02-18 (update): PF-012 strengthened with autoregressive ceiling analysis. Difficulty ladder corrected — only constant256 and copy_echo256 solvable at seq_len=16.

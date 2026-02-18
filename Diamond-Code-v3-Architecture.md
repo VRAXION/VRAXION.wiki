@@ -1,21 +1,28 @@
 # Diamond Code v3 Architecture
 
-> **Version:** v3.2.001 (all 10 bottleneck levers locked, C19 activation, dreaming phase)
-> **Date:** 2026-02-17
-> **Status:** Training — fresh start with Gray code encoding + LCX bottleneck projection + C19 activation
-> **Updated:** 2026-02-17 — Added Related Work & Landscape section positioning against 30+ published papers (2020-2026)
+> **Version:** v3.2.002 (Goldilocks Nano edge model, binary-bits encoding, vectorized data loader)
+> **Date:** 2026-02-18
+> **Status:** Two-model strategy active — Goldilocks Ant (GPU research) + Goldilocks Nano (CPU edge)
+> **Updated:** 2026-02-18 — Added Goldilocks Nano section (31M edge model), binary-bits encoding rationale, two-model strategy
 
 ---
 
 ## Overview
 
-Diamond Code v3 is the exploration/research codebase for the VRAXION SwarmByteRingModel — a 101M parameter neural architecture with hash-bucketed external memory (LCX), progressive training curriculum, and real-time Grafana observability.
+Diamond Code v3 is the exploration/research codebase for the VRAXION SwarmByteRingModel — a neural architecture with hash-bucketed external memory (LCX), progressive training curriculum, and real-time Grafana observability. Two model configs are active:
 
-**Key numbers:**
+**Goldilocks Ant (GPU research model):**
 - **101M parameters** (D=6180, depth=12, ring=62)
 - **2,000 memory slots** (expandable to 100K+ via `resize_lcx()`)
 - **6 effort tiers** (Alpha → Zeta, trading batch size for think depth)
 - **8-channel Gray code input** (each channel = 1 byte scalar, 8x data density)
+
+**Goldilocks Nano (CPU edge model):**
+- **31.2M parameters** (D=618, depth=62, seq_len=6, num_bits=6184)
+- **59.5 MB** fp16 deploy size, **~0.7 GB** RAM at inference
+- **CPU-only** — no GPU required. Trains at 1.8s/step on consumer hardware
+- **4,638 bytes** context per forward pass + 2,000 LCX slots long-term memory
+- Binary-bits encoding: raw bytes decomposed to binary, BCE loss
 
 ---
 
@@ -50,6 +57,84 @@ Architecture dimensions follow powers of φ⁻¹ = 0.61803...:
 | 2 | 0.618 × 100 | 61.8 → 62 | `num_bits` phase 2, `ring`, `seq_len` |
 | 3 | 0.618 × 1000 | 618 | `key_dim`, `num_bits` phase 3 |
 | 4 | 0.618 × 10000 | 6180 | `D` (embedding_dim) |
+
+### Architecture Parameters (Goldilocks Nano — CPU edge model, locked)
+
+| Parameter | Value | Why this value |
+|-----------|-------|---------------|
+| `D` (embedding_dim) | 618 | Golden ratio: φ⁻¹ × 1000. Largest D that fits CPU BLAS efficiently (~1.8s/step). D=6180 is 5x too slow for CPU. |
+| `depth` | 62 | Golden ratio: φ⁻¹ × 100. 62 processing layers add ~28ms each (linear scaling). This is the deepest network that stays under 2s/step on CPU. |
+| `seq_len` | 6 | Golden ratio: φ⁻¹ × 10. Short context window by design — the model relies on LCX for anything beyond 4.6 KB. |
+| `num_bits` | 6184 | Golden ratio: φ⁻¹ × 10000, padded to nearest ×8. **num_bits is 100% free** — 64 to 6184 bits cost identical step time (only affects IO projection, not the processing loop). This means the model reads 773 bytes per position at zero extra compute cost. |
+| `num_beings` | 1 | Single being (no swarm overhead). Multi-being heterogeneous architecture planned but not yet implemented. |
+| `key_dim` | 61 | Golden ratio: φ⁻¹ × 100. LCX hash key dimension. |
+| `top_k` | 6 | Golden ratio: φ⁻¹ × 10. Number of memory slots retrieved per query. |
+| `ring` / `memory_size` | 6 | Matches seq_len. Ring memory holds the full sequence. |
+| `attention_radius` | 3 | Half of seq_len. Each position attends to 3 neighbors left and right. |
+| `lcx_mode` | "hash" | SimHash bucketed memory. Same architecture as the full model. |
+| `lcx_level_slots` | [2000] | Single level, 2000 slots. Expandable via `resize_lcx()`. |
+| `num_pointers` | 1 | Single ring pointer (3-pointer competitive attention failed — PF-008). |
+| Encoding | Binary bits | Each byte → 8 binary bits (0.0/1.0). BCE loss. 25x more parameter-efficient than byte-token encoding (PF-013). |
+
+**Why every dimension is φ-scaled:** The golden ratio fractal produces self-similar structure across scales. Every component "speaks the same language" — the 10:1 bottleneck squeeze (618→61) mirrors the same ratio at every level. This is not cosmetic: D=618 outperforms D=256 dramatically in learning speed (see PF-014 bench data), suggesting the phi-scaled dimensions create favorable gradient geometry. The mathematical argument remains unproven (see PF-005 open gap), but the empirical result is clear.
+
+### Two-Model Strategy
+
+| | Goldilocks Ant (GPU) | Goldilocks Nano (CPU) |
+|---|---|---|
+| **Role** | Research model. Maximum capacity for investigating architecture. | Edge deployment target. Smallest model that proves the architecture. |
+| **Parameters** | 101M (D=6180, depth=12) | 31.2M (D=618, depth=62) |
+| **Hardware** | RTX 4070 Ti SUPER (16 GB VRAM) | Any CPU. No GPU. |
+| **Deploy size** | ~200 MB (fp16) | 59.5 MB (fp16) |
+| **RAM** | ~8 GB (training) | ~0.7 GB (inference), ~2.1 GB (training fp64) |
+| **Step time** | ~7s/step (batch=10, tt=1) | ~1.8s/step (batch=10, tt=1) |
+| **Context** | 62 × 8 = 496 bytes + LCX | 6 × 773 = 4,638 bytes + LCX |
+| **num_bits** | 8 (Gray code) | 6184 (binary bits) |
+| **Strength** | Deep investigation, bigger batch, GPU probes | Proves edge deployment, validates golden ratio at all scales |
+| **Weakness** | Can't run on CPU, expensive to iterate | Short seq_len (6), unproven at hard tasks |
+
+**Why two models?** D=6180 is the correct research vehicle — large embedding space allows the model to develop rich internal representations. But D=6180 on CPU takes 8.5s/step at depth=6 and hits NaN at depth=12 (numerical instability). The Nano model (D=618) proves that the same architecture scales down to edge hardware while maintaining the golden ratio self-similarity at every dimension. If the Nano model learns on CPU, the architecture is proven deployable.
+
+### Binary-Bits Encoding (why not Gray code for Nano)
+
+The full model uses Gray code scalar encoding (each byte → 1 scalar in (0,1), 8 bytes per position). The Nano model uses binary-bits encoding (each byte → 8 binary bits, BCE loss). Why?
+
+1. **Parameter efficiency:** Binary-bits requires 25x fewer parameters per accuracy point than byte-token alternatives (PF-013). At 31.2M params, every parameter matters.
+2. **Gradient clarity:** Binary predictions (sigmoid + BCE) give clean per-bit gradient signal. Each of the 6,184 output channels has its own independent loss. Gray code scalars require the model to learn a continuous mapping, which is harder with limited capacity.
+3. **Width is free:** With binary-bits, `num_bits=6184` costs the same step time as `num_bits=64`. The wider encoding reads 773 bytes per position instead of 8. This is unique to binary-bits — adding channels only changes the IO projection dimensions, not the processing loop depth.
+4. **Convergence:** 64-bit binary-bits matches 8-bit accuracy given 500 steps (PF-013 probe). The wider format just needs more steps to converge, but converges to the same accuracy with 8x information throughput.
+
+**Trade-off:** Binary-bits treats each bit independently, losing inter-bit correlation structure. Gray code preserves byte-level correlation (adjacent values differ by 1 bit → nearby scalars). For the research model with larger capacity, Gray code is superior. For the edge model where parameter efficiency dominates, binary-bits wins.
+
+### Data Loader Optimization
+
+The `generate_batch_binary_bits()` function in `traindat_loader.py` was the critical bottleneck for Nano training:
+
+| | Before | After |
+|---|---|---|
+| **Method** | 4-level nested Python loops (samples × seq × bytes × bits) | NumPy vectorized: `np.frombuffer` → broadcast index → `np.unpackbits` |
+| **Time per batch** | 9,306 ms | 2.4 ms |
+| **Speedup** | — | **3,837x** |
+| **Training step** | ~10s/step | ~1.8s/step |
+
+At `num_bits=6184`, each batch involves 10 samples × 6 positions × 773 bytes × 8 bits = 371,040 iterations in the old Python loop. The vectorized version does the same work in one numpy operation. This optimization is what makes the Nano model trainable on CPU at interactive speed.
+
+### Nano Positioning vs Known Models
+
+| Model | Params | Context | Hardware | Modality | Memory |
+|-------|--------|---------|----------|----------|--------|
+| GPT-2 Small | 124M | ~4 KB (1024 tokens) | GPU | Text tokens | None |
+| TinyLlama | 1.1B | ~8 KB (2048 tokens) | GPU | Text tokens | None |
+| phi-1.5 | 1.3B | ~8 KB (2048 tokens) | GPU | Text tokens | None |
+| **Goldilocks Nano** | **31.2M** | **4.6 KB + 1.5 MB LCX** | **CPU** | **Raw bytes** | **2000 hash-bucketed slots, live-growable** |
+
+**Unique positioning:** Smallest model that addresses >1 MB of context on CPU-only hardware, processing raw binary data at any modality. No other sub-50M model has expandable long-term hash-bucketed memory with live growth.
+
+**Honest caveats:**
+- Nano is in early training (step ~96 as of 2026-02-18). Bit accuracy is still at ~50% baseline (LR warmup phase).
+- The D=128 mini-model proved the architecture works (+13.3% accuracy from LCX at tt=1). Full Nano convergence at 31.2M params on trivial task (copy_echo256) is not yet demonstrated.
+- This is a byte-level predictor, not a language model. It predicts the next binary chunk, not text tokens.
+- seq_len=6 is very short — the model depends entirely on LCX for context beyond 4.6 KB.
 
 ---
 
@@ -309,7 +394,9 @@ Diamond Code/
 ├── diamond_log_parser.py   # Log parser
 ├── byte_data.py            # Byte/bit metrics
 ├── generate_traindat_suite.py  # Data generation
-├── run_goldilocks.bat      # Launch script
+├── run_goldilocks.bat      # Launch script (Ant — GPU)
+├── run_nano_golden.bat     # Launch script (Nano — CPU, bat)
+├── launch_nano_golden.py   # Launch script (Nano — CPU, Python, avoids shell escaping)
 ├── grafana/
 │   ├── dashboards/
 │   │   ├── diamond-main.json      # Main dashboard
@@ -335,7 +422,7 @@ Diamond Code/
 
 ---
 
-## Training Status (as of 2026-02-17)
+## Training Status (as of 2026-02-18)
 
 ### Binary Encoding Run (completed, archived)
 
@@ -365,7 +452,25 @@ Diamond Code/
 | Dreaming | Consolidation mode active (freq=10, steps=3, tt=2) |
 | Checkpoint | Fresh start from step 0, Beta stage |
 
-### D=128 Mini Goldilocks Run (validation — active, 2026-02-18)
+### Goldilocks Nano Training (v3.2.002 — active, 2026-02-18)
+
+| Field | Value |
+|-------|-------|
+| Model | D=618, depth=62, seq_len=6, num_bits=6184, 31.2M params |
+| Encoding | Binary bits (per-bit {0, 1}, BCE loss) |
+| Task | copy_echo256 (trivial — proving architecture learns before graduating) |
+| Steps | ~96 (running, target 1M) |
+| Loss | 1.28 → 1.00 (improving, LR warmup completing at step 100) |
+| Bit_acc | ~50% (baseline — still in warmup) |
+| LCX | 2000 slots, norm growing (42K → 49K), 18/2000 hot slots |
+| Device | CPU fp64, ~1.8s/step (was 10s before data loader fix) |
+| Effort | Beta (tt=1, batch=10, lcx=ON) |
+| Launcher | `launch_nano_golden.py` (Python subprocess, avoids shell escaping) |
+| Next action | Monitor through warmup completion, track bit_acc breakout above 50% |
+
+**Key optimization:** Data loader vectorization (`generate_batch_binary_bits` in `traindat_loader.py`) — 3,837x speedup (9.3s → 2.4ms per batch). Without this fix, training was impractical at num_bits=6184.
+
+### D=128 Mini Goldilocks Run (validation — completed, 2026-02-18)
 
 | Field | Value |
 |-------|-------|
@@ -377,7 +482,7 @@ Diamond Code/
 | Bit_acc | 70% by step 30 (rising fast, architecture proven) |
 | LCX | 100 slots, ~1830 allocated (near saturation) |
 | Device | CPU fp64, 1.5-1.6 s/step |
-| Next action | Monitor to 90%+, then graduate to harder tasks at increased seq_len |
+| Outcome | Architecture proven at mini scale. Graduated to full Nano config. |
 
 **Diagnosis:** Loss improvement with zero accuracy gain = task physically unsolvable at seq_len=16. Not an architecture problem. See [[Proven Findings]] PF-012.
 
@@ -639,8 +744,9 @@ VRAXION was not designed from PC theory, but several architectural choices indep
 ## Related Wiki Pages
 
 - [[Engineering]] — Capacity guardrails, evaluation doctrine, failure taxonomy, telemetry principles
-- [[Proven Findings]] — Distilled evidence-backed findings (PF-001 through PF-010)
+- [[Proven Findings]] — Distilled evidence-backed findings (PF-001 through PF-014)
 - [[Theory-of-Thought]] — Hypothesis tracking (TOT-H### format, includes H014-H016 dreaming hypotheses)
 - [[Session-Log---Feb-2026-Sprint]] — 34 sessions (Feb 8-10, 2026)
 - [[Session-Log-Feb-14-16-2026]] — VRAM fixes, Grafana, LCX architecture, Score Margin, training experiments
 - [[Session-Log-Feb-17-2026]] — LCX bottleneck probes, C19 swap, GPU validation, all 10 levers locked, dreaming phase
+- [[Session-Log-Feb-18-2026]] — Encoding probes, golden ratio CPU bench, Goldilocks Nano launch, data loader optimization

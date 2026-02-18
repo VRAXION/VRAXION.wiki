@@ -744,3 +744,71 @@ Step time (Beta)     8.5s          0.74s (seq=6)
 ```
 
 D=618 at seq=6 fits comfortably on any modern phone (even 2GB RAM budget). Total on-device footprint: ~10 MB including LCX slots.
+
+---
+
+## 2026-02-18 — Overnight D=128 Run: Metric Mismatch & Traindat Difficulty Ladder
+
+### Metric Mismatch Discovery
+
+The mini-model probe (`test_c19_bn_mini.py`) reported 71.6% bit_acc while the actual training run (`run_d128.bat`) showed 0.4%. Root cause: **three incompatible differences**:
+
+| Aspect | Probe | Training |
+|--------|-------|----------|
+| Encoding | Binary bits {0, 1} | Gray scalar (0.002-0.998) |
+| Accuracy metric | Per-bit (50% baseline) | Per-byte Gray-decode (0.39% baseline) |
+| Data source | Synthetic delay_echo | Real traindat files |
+
+The comparison was completely apples-to-oranges. The probe's 71.6% is only 21.6% above its 50% random baseline. The training's 0.4% is essentially at its 0.39% random baseline (1/256). Both were performing similarly relative to their baselines — but the numbers looked wildly different.
+
+Fixed by adding `--binary-bits` to `run_d128.bat`, which uses the same encoding and metric as the probe.
+
+### Effort Tier Override Bug
+
+`live_controls.py` `write_default_controls()` hardcoded `DEFAULT_EFFORT_TIERS` (batch=500 for Beta) on every startup, overwriting user's controls.json customization. Even after user set batch=64 via the control desk, the next startup reset it to 500.
+
+**Fix:** Preserve existing `effort_tiers` from controls.json when writing defaults. Three fields now preserved across restarts: `data_weights`, `eval_every`, `effort_tiers`.
+
+### Traindat Difficulty Ladder
+
+Complete characterization of all 11 traindat files (at seq_len=16):
+
+| Difficulty | Files | Pattern |
+|------------|-------|---------|
+| TRIVIAL | constant256, copy_echo256 | All zeros / 128x repeat per byte |
+| EASY | echo256, not256 | 16-byte block repeat / alternating NOT |
+| MODERATE | shift256, count256 | Rotating seed / incrementing counter |
+| HARD | fib256, add256, denoise256 | Fibonacci / arithmetic / 10% noise |
+| IMPOSSIBLE@16 | delay_echo256, gold_origin_echo | 64-byte gap (exceeds seq_len=16) / sparse |
+
+**Critical finding:** `delay_echo256` has a 64-byte gap between original and echo. With seq_len=16, the model cannot see the original when the echo arrives. This task is designed to prove LCX long-range retrieval — it's the final boss, not the first training task.
+
+The difficulty ladder is now a documented reference: tasks should be ordered easy→hard as a training curriculum. See PF-012 and TOT-H019.
+
+### Overnight Results (D=128, binary-bits, delay_echo256)
+
+| Metric | Value |
+|--------|-------|
+| Steps | ~1944 |
+| Step time | 1.54-1.63 s/step (CPU fp64) |
+| Loss | 1.08 → 0.81 (improving) |
+| Bit accuracy | 50% flat (task-impossible, not architecture failure) |
+| LCX allocation | ~1830/2000 slots (near saturation) |
+| Diagnosis | Model learning internal representations but task physically unsolvable at seq_len=16 |
+
+### Action Items
+
+- [ ] Switch data_weights from delay_echo256 to echo256 to prove architecture learns
+- [ ] After echo256 validated, graduate to harder tasks (shift256, count256, then delay_echo256)
+- [ ] Consider task curriculum as formal training axis (alongside thought depth, sensory width, memory expansion)
+
+### Updated Status — Checklist
+
+- [x] D=128 mini Goldilocks launched (binary-bits mode)
+- [x] Metric mismatch diagnosed (probe vs training accuracy baselines)
+- [x] Effort tier override bug fixed (live_controls.py)
+- [x] Traindat difficulty ladder characterized (11 files)
+- [x] PF-012 filed (task difficulty must match model capability)
+- [x] TOT-H019 filed (task curriculum ordering hypothesis)
+- [ ] Switch to echo256 and validate learning
+- [ ] Full model (D=6180) resume with corrected task selection

@@ -278,18 +278,21 @@ Previously (v3.0.x): each byte was expanded to 8 binary bits. This limited the m
 
 ### Tasks Available
 
-| File | Task | Description |
-|------|------|-------------|
-| echo256 | Echo | Copy input to output |
-| copy_echo256 | Copy+Echo | Dual echo channels |
-| delay_echo256 | Delay Echo | Echo with temporal offset |
-| add256 | Addition | Byte-level addition |
-| not256 | NOT | Bitwise negation |
-| shift256 | Shift | Bit shifting |
-| count256 | Count | Sequence counting |
-| constant256 | Constant | Constant output |
-| denoise256 | Denoise | Noise removal |
-| fib256 | Fibonacci | Fibonacci sequence |
+| File | Task | Difficulty | Description |
+|------|------|-----------|-------------|
+| constant256 | Constant | Trivial | All zeros |
+| copy_echo256 | Copy+Echo | Trivial | Each byte repeated 128x |
+| echo256 | Echo | Easy | 16-byte blocks repeated 8x (87% identity) |
+| not256 | NOT | Easy | Alternating bitwise negation blocks |
+| shift256 | Shift | Moderate | Rotating 16-byte seed |
+| count256 | Count | Moderate | Incrementing 16-byte counter |
+| fib256 | Fibonacci | Hard | Fibonacci recurrence (2 blocks back) |
+| add256 | Addition | Hard | Byte-level arithmetic, no temporal pattern |
+| denoise256 | Denoise | Hard | 10% bit-flip noise correction |
+| delay_echo256 | Delay Echo | **Impossible@16** | Echo with 64-byte gap (exceeds seq_len=16) |
+| gold_origin_echo | Gold Origin | **Impossible@16** | Sparse echo from Golden Code |
+
+Tasks marked **Impossible@16** require context beyond seq_len=16. These are designed to test LCX long-range retrieval after Phase B content integration is established (see [[Proven Findings]] PF-012).
 
 ---
 
@@ -361,6 +364,22 @@ Diamond Code/
 | BN params | ~8.4M (2% of model) |
 | Dreaming | Consolidation mode active (freq=10, steps=3, tt=2) |
 | Checkpoint | Fresh start from step 0, Beta stage |
+
+### D=128 Mini Goldilocks Run (validation — active, 2026-02-18)
+
+| Field | Value |
+|-------|-------|
+| Model | D=128, depth=4, ring=16, seq_len=16, 60K params |
+| Encoding | Binary bits (per-bit {0, 1}) |
+| Task | delay_echo256 (**impossible** — 64-byte gap > seq_len) |
+| Steps | ~1944 |
+| Loss | 1.08 → 0.81 (improving) |
+| Bit_acc | 50% flat (task-bound, not architecture-bound) |
+| LCX | 100 slots, ~1830 allocated (near saturation) |
+| Device | CPU fp64, 1.5-1.6 s/step |
+| Next action | Switch to echo256 (easy) to validate architecture on real data |
+
+**Diagnosis:** Loss improvement with zero accuracy gain = task physically unsolvable at seq_len=16. Not an architecture problem. See [[Proven Findings]] PF-012.
 
 ### Two-Phase Learning Pattern
 

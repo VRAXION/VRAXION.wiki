@@ -5,7 +5,7 @@ Distilled, evidence-backed findings promoted from hypotheses and training experi
 
 ## TLDR
 
-Eleven findings are proven to date. The core results: AGC is unnecessary (Adam self-regulates), receptive fields scale as sqrt(N), LCX memory is load-bearing, and one flat hash-bucketed memory level beats hierarchy. Training follows a two-phase pattern (routing first, content second), and batch size is the stability floor for think-tick experiments. The no-residual bottleneck finding (memory-space ≠ brain-space) directly contradicts standard adapter/LoRA practice and is the strongest candidate for a focused publication.
+Twelve findings are proven to date. The core results: AGC is unnecessary (Adam self-regulates), receptive fields scale as sqrt(N), LCX memory is load-bearing, and one flat hash-bucketed memory level beats hierarchy. Training follows a two-phase pattern (routing first, content second), and batch size is the stability floor for think-tick experiments. The no-residual bottleneck finding (memory-space ≠ brain-space) directly contradicts standard adapter/LoRA practice and is the strongest candidate for a focused publication. Task difficulty must match model capability — tasks requiring context beyond seq_len waste training (PF-012).
 
 **Landscape context:** These findings position VRAXION against active research in memory-augmented transformers (Titans, LM2, Infini-attention), periodic activations (SIREN, Snake, GCU), sleep-wake training (WSCL, NeuroDream, PAD), iterative reasoning (COCONUT, Pause Tokens, s1), and predictive coding (Rao & Ballard 1999, Whittington & Bogacz 2017). The no-residual bottleneck finding gains additional theoretical support from PC: prediction error should be a full prediction, not a correction to current state — matching VRAXION's finding that `proj(x)` beats `x+proj(x)`. See [[Diamond Code v3 Architecture]] §Related Work for full positioning.
 
@@ -217,6 +217,24 @@ Eleven findings are proven to date. The core results: AGC is unnecessary (Adam s
 
 ---
 
+### PF-012 — Task difficulty must match model capability; impossible tasks waste training
+
+> A task whose required context window exceeds the model's seq_len produces loss reduction but zero accuracy improvement. The model learns internal representations (loss drops) but cannot solve the task (accuracy flat at baseline). This is distinguishable from architecture failure by checking whether the task is physically solvable given the model's attention window.
+
+- **Source:** Feb 17-18 overnight D=128 run (E2)
+- **Evidence:**
+  - `delay_echo256` places the echo 64 bytes after the original. Model seq_len=16 bytes.
+  - Original is completely outside the attention window when the echo arrives
+  - 1944 steps: loss dropped 1.08 → 0.81 (model learning internal patterns)
+  - bit_acc flat at 50% for ALL 1944 steps (task physically impossible without LCX retrieval)
+  - LCX saturated (~1830/2000 slots) — model IS writing to memory, but can't retrieve useful content yet
+  - Contrast: echo256 (16-byte blocks, no gap) is within seq_len=16 — predicted solvable
+  - Traindat difficulty ladder characterized (11 files from trivial to impossible at seq_len=16)
+- **Implication:** Training task selection is a hyperparameter as important as learning rate. Start with tasks solvable within seq_len (echo256, not256), graduate to tasks requiring LCX (delay_echo256) only after LCX content integration (Phase B) is proven. See TOT-H019 for curriculum ordering hypothesis.
+- **Open test:** Switch to echo256, confirm bit_acc climbs above 50% within ~200 steps. If it doesn't, the problem is architecture, not task difficulty.
+
+---
+
 ## Open Questions (what these findings DON'T answer yet)
 
 1. **Gray code + bottleneck learning:** Fresh training started (v3.2.000) with Gray code encoding + C19 bottleneck projection. Does 8x data density + content integration pathway enable Phase B breakthrough?
@@ -229,11 +247,13 @@ Eleven findings are proven to date. The core results: AGC is unnecessary (Adam s
 7. **num_bits expansion:** PF-005 claims phi scaling works. Untested beyond num_bits=8.
 8. **Memory growth:** PF-004 claims resize works. `resize_lcx()` not yet triggered during live training.
 9. **Plateau detection:** When exactly should stages advance? No automatic criterion defined.
+10. **Task curriculum ordering:** Does easy→hard task sequencing (echo256 → shift256 → delay_echo256) outperform training on the hardest task from step 0? (TOT-H019)
 
 ---
 
 ## Change log
 
+- 2026-02-18: Added PF-012 (task difficulty must match model capability). Traindat difficulty ladder characterized (11 files, trivial→impossible). Added open question on task curriculum ordering (TOT-H019).
 - 2026-02-17: Added PF-011 (inference TT must match training TT). Updated open questions with progressive TT transition dynamics. TT inference scaling probe: 3x5 matrix confirms test-time compute does not work for this architecture.
 - 2026-02-17: Added Predictive Coding to landscape context (Rao & Ballard 1999, Whittington & Bogacz 2017). No-residual finding gains PC theoretical backing: full prediction, not correction.
 - 2026-02-17: Added literature context to PF-004 (NTM/DNC lineage, Titans, LM2), PF-005 (GRaNN, golden ratio gap), PF-006 (no published analog for address-before-content). Updated TLDR with landscape positioning and publication note on no-residual finding.

@@ -309,6 +309,26 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 - Requires mixed-mode dream support (currently single mode per bout)
 - Biological insight: SWS consolidation FIRST makes the content that REM THEN integrates with gradient
 
+### TOT-H019 — Task curriculum ordering determines training efficiency
+
+- **Prediction:** Training on tasks solvable within the model's seq_len (echo256, not256) first, then graduating to tasks requiring LCX retrieval (delay_echo256), will reach higher accuracy faster than starting with the hardest task. The optimal curriculum is: trivial → easy → moderate → hard → impossible, where "impossible" tasks become solvable only after Phase B content integration.
+- **Falsifier:** A model trained exclusively on delay_echo256 from step 0 reaches >60% bit_acc before a curriculum-trained model does (at same total compute).
+- **Minimum artifacts:** Two parallel D=128 runs: (1) echo256 → delay_echo256 curriculum, (2) delay_echo256 from scratch. Compare bit_acc at step 500, 1000, 2000.
+- **Tracking link:** [[Proven Findings]] PF-012
+- **Status:** hypothesis (E0) — overnight run on delay_echo256 showed 0% learning over 1944 steps (bit_acc flat at 50%), consistent with prediction that impossible tasks waste training. Traindat difficulty ladder characterized (11 files from trivial to impossible at seq_len=16).
+
+**Traindat difficulty ladder (seq_len=16):**
+
+| Difficulty | Files | Pattern |
+|------------|-------|---------|
+| Trivial | constant256, copy_echo256 | All zeros / 128x repeat |
+| Easy | echo256, not256 | 16-byte block repeat / alternating NOT |
+| Moderate | shift256, count256 | Rotating seed / incrementing counter |
+| Hard | fib256, add256, denoise256 | Fibonacci / arithmetic / noise |
+| Impossible@16 | delay_echo256, gold_origin_echo | 64-byte gap / sparse |
+
+**Connection to Axis 1 (Thought Depth):** Task difficulty interacts with progressive training. Easy tasks validate the architecture before committing compute to hard tasks. This is a fourth curriculum axis: **Task Difficulty**, orthogonal to Thought Depth, Sensory Width, and Memory Expansion.
+
 ---
 
 ## Disconfirmed / parked hypotheses
@@ -323,6 +343,7 @@ Promote to Theory only when claims are stable, self-contained, reproducible, and
 
 ## Change log (brief)
 
+- 2026-02-18: Added TOT-H019 (task curriculum ordering). Traindat difficulty ladder documented (11 files, trivial→impossible at seq_len=16). Linked to PF-012. Proposed as fourth curriculum axis alongside Thought Depth, Sensory Width, Memory Expansion.
 - 2026-02-17: Added Predictive Coding connection to TOT-H001 (Rao & Ballard 1999, Whittington & Bogacz 2017 PC-backprop equivalence). Added PC reference block to References section.
 - 2026-02-17: Updated TOT-H001 with TT inference scaling probe results — think ticks are learned computation modes, not inference knobs. 3x5 matrix evidence promoted to PF-011.
 - 2026-02-17: Added published context to TOT-H001 (COCONUT, Latent Thoughts) and TOT-H014 (WSCL, NeuroDream, PAD). Expanded References section with 30+ papers organized by topic (looped reasoning, scaling, dreaming, memory, activations, bottleneck, reasoning systems).

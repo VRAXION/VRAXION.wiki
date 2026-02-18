@@ -946,3 +946,73 @@ The Phase B target of num_bits=62 (golden ratio fractal scale 2) is validated:
 - **Wrinkle:** Current implementation requires `num_bits % 8 == 0`. For num_bits=62, either round to 64 or handle 6 padding bits.
 
 **Promoted to PF-013.** Byte-token encoding is officially dead. Binary-bits is the encoding strategy for VRAXION.
+
+---
+
+### Golden Ratio Fractal CPU Probe — Goldilocks Nano Locked (2026-02-18)
+
+**Core question:** Can we push the golden ratio fractal to ALL architectural dimensions (D, depth, num_bits, seq_len) and still train on CPU?
+
+**Script:** `tools/_scratch/bench_golden_ratio.py`
+**Config:** 11 configs, seq_len=6, tt=1, CPU fp64, random data, 5 timing steps each, 120s timeout
+
+#### Results — D=618 Depth Scaling (batch=10)
+
+```
+depth    s/step    params       fp16 size   budget
+  6      0.33s     2.1M         4.0MB      FAST
+ 12      0.50s     4.4M         8.4MB      FAST
+ 32      0.99s    12.1M        23.1MB      FAST
+ 62      1.76s    23.6M        45.0MB       YES
+```
+
+Depth scales at **~28ms per additional layer**. Dead linear. All depths fit CPU budget.
+
+#### Results — D=618 d=62 Bits Scaling
+
+```
+bits    s/step    params    context   budget
+  64    1.76s    23.6M       48B      YES
+ 128    1.72s    23.7M       96B      YES
+ 624    1.79s    24.3M      468B      YES
+6184    1.64s    31.2M     4638B      YES   ← WINNER
+```
+
+**num_bits is 100% free.** 64→6184 bits = same step time, 97x more context. Only IO projections grow; the loop body (the bottleneck) is unchanged.
+
+#### Results — D=6180 (Too Heavy for CPU)
+
+```
+depth    s/step    params       status
+  6      8.55s    205M        SLOW (matrix ops overwhelm CPU BLAS)
+ 12       ---     434M        NaN crash (numerical instability)
+ 12      17.8s    440M        SLOW (with bits=624)
+ 62       ---     ~2.3B       SKIPPED (est 73 GB RAM)
+```
+
+D=6180 is GPU-only. The 6180×6180 matrix multiplications (~38M ops per layer) are too large for CPU.
+
+#### Locked Config: Goldilocks Nano
+
+```
+D=618  depth=62  num_bits=6184  seq_len=6  tt=1  beings=1
+LCX: 2000 slots, hash mode, key_dim=61, top_k=6
+
+  31.2M params (59.5MB fp16)
+  1.64s/step on CPU
+  4,638 bytes context per forward pass
+  0.7 GB RAM for training
+  + 2000 LCX slots long-term memory
+```
+
+**Golden ratio at every dimension:**
+- seq_len = 6 (phi × 10)
+- key_dim = 61 (phi × 100)
+- depth = 62 (phi × 100)
+- D = 618 (phi × 1000)
+- num_bits = 6184 (phi × 10000, padded to ×8)
+- top_k = 6 (phi × 10)
+
+**Launcher created:** `run_nano_golden.bat` — CPU fp64, binary-bits, batch=10
+
+**Promoted to PF-014.** Goldilocks Nano is the official edge deployment config.

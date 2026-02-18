@@ -25,6 +25,7 @@
 ## Reference
 
 - [[Glossary]]
+- [[Theme Training Data Format]]
 - [[Probe Archive v3]]
 - [[Legacy Vault]]
 - [[Wiki Graph]]

@@ -3,7 +3,7 @@
 **Date:** 2026-02-19
 **Issue:** [#91](https://github.com/VRAXION/VRAXION/issues/91)
 **Script:** `tools/_scratch/probe_topk.py` (v1 + v2 + v3 + v4 + v5)
-**Status:** IN PROGRESS — k=4 confirmed faster, testing k=2 floor (v5 running)
+**Status:** IN PROGRESS — k=2 confirmed winner, testing k=1 floor (v6 running)
 
 ---
 
@@ -146,20 +146,52 @@ seed_gap = 0.001 — extremely consistent.
 
 ---
 
+## v5 Results — k=2 at 1000 slots (2026-02-19)
+
+**Setup:** k=2, 1000 slots, delay_echo (gap=8), seeds [42, 137], 1000 steps, CPU fp32
+
+| seed | tail_median | vs k=4 | score_margin | s/step |
+|---|---|---|---|---|
+| 42 | 0.817 | +0.002 | 0.0381 | 0.58s |
+| 137 | 0.815 | +0.000 | 0.0115 | 0.63s |
+| **mean** | **0.816** | **+0.001** | **0.0248** | **0.61s** |
+
+seed_gap = 0.003 — consistent.
+
+### Raw learning curve — k=2 seed=42
+
+| step | loss | bit_acc | margin |
+|---|---|---|---|
+| 0 | 1.073 | 0.501 | 0.062 |
+| 100 | 0.582 | 0.751 | 0.028 |
+| 200 | 0.540 | 0.768 | 0.039 |
+| 300 | 0.507 | 0.787 | 0.047 |
+| 400 | 0.488 | 0.791 | 0.041 |
+| 500 | 0.466 | 0.800 | 0.038 |
+| 600 | 0.449 | 0.813 | 0.043 |
+| 700 | 0.436 | 0.811 | 0.039 |
+| 800 | 0.428 | 0.811 | 0.035 |
+| 900 | 0.420 | 0.823 | 0.034 |
+
+Still improving at step 900 — not plateaued. Loss lowest of all k values (0.42 vs k=4: 0.49, k=6: 0.53).
+
+---
+
 ## Current picture at 1000 slots
 
 | k | mean_tail | s/step | vs k=6 | status |
 |---|---|---|---|---|
-| 2 | ??? | ~0.65s | 2.0× faster | v5 running |
-| 4 | 0.815 | 0.95s | 1.4× faster | confirmed |
-| 6 | 0.813 | 1.29s | baseline | confirmed |
+| 1 | ??? | ~0.50s | ~2.6× faster | v6 running |
+| **2** | **0.816** | **0.61s** | **2.1× faster** | **WINNER so far** |
+| 4 | 0.815 | 0.95s | 1.4× faster | tied with k=2 |
+| 6 | 0.813 | 1.29s | baseline | eliminated |
 
-## Decision: PENDING v5
+## Decision: PENDING v6 (k=1 floor test)
 
-- If k=2 within 0.005 of k=4 → switch to k=2 (2× faster than k=6), close #91
-- If k=2 drops >0.005 → k=4 is the floor, switch to k=4, close #91
+- k=1 within 0.005 of k=2 → switch to k=1, maximum speed
+- k=1 drops >0.005 → k=2 is the confirmed floor, switch to k=2, close #91
 
-**Either way k=6 is out — too slow for no accuracy benefit.**
+**k=6 eliminated regardless. k=2 is current winner.**
 
 ---
 

@@ -2,18 +2,18 @@
 
 **Date:** 2026-02-19
 **Issue:** [#91](https://github.com/VRAXION/VRAXION/issues/91)
-**Script:** `tools/_scratch/probe_topk.py`
-**Status:** INCOMPLETE -- needs:test (peer review identified 3 blockers, see below)
+**Script:** `tools/_scratch/probe_topk.py` (v1 + v2)
+**Status:** INCONCLUSIVE at 100 slots — needs retest at 2000 slots (blocked on #86)
 
 ---
 
 ## Question
 
-Is `lcx_top_k=6` (phi-derived: φ⁻¹ × 10 ≈ 6) near the empirical optimum for LCX slot retrieval, or does a different k value produce better accuracy?
+Is `lcx_top_k=6` (phi-derived: φ⁻¹ × 10 ≈ 6.18 → 6) near the empirical optimum for LCX slot retrieval, or does a different k value produce better accuracy?
 
 ---
 
-## Setup
+## v2 Setup (final, peer-review-compliant)
 
 | Parameter | Value |
 |---|---|
@@ -22,105 +22,106 @@ Is `lcx_top_k=6` (phi-derived: φ⁻¹ × 10 ≈ 6) near the empirical optimum f
 | depth | 4 (full: 12) |
 | batch | 32 |
 | seq_len | 16 |
-| LCX slots | 100 (full: 2000) |
+| LCX slots | 100 (full: 2000) ← operating point mismatch |
 | lcx_key_dim | 32 (full: 618) |
 | steps | 300 (100 warmup + 200 measure) |
-| task | copy_echo256 (trivially solvable, proven architecture) |
-| seed | 42 (fixed, deterministic) |
+| tasks | copy_echo (control) + delay_echo (LCX stress, gap=8) |
+| seeds | 42, 137, 314159 (winner must be consistent across all 3) |
 | device | CPU fp32 (quarantined from GPU training run) |
 | ranking metric | 100-step rolling median of bit_acc (steps 200-300) |
 | sweep | top_k in {2, 3, 4, 6, 8, 10} |
+| total runs | 36 (6 top_k × 3 seeds × 2 tasks) |
 
 ---
 
-## Raw Results
+## v2 Raw Results
 
-| top_k | tail_median | @step200 | @step300 | final_loss | NaN | Inf | Diverged | s/step |
-|---|---|---|---|---|---|---|---|---|
-| 2 | 0.937 | 0.904 | 0.975 | 0.3844 | N | N | N | 0.660s |
-| 3 | 0.928 | 0.874 | 0.967 | 0.4411 | N | N | N | 0.824s |
-| **4** | **0.946** | **0.892** | **0.980** | **0.4300** | N | N | N | **0.987s** |
-| 6 (current) | 0.936 | 0.885 | 0.970 | 0.4956 | N | N | N | 1.317s |
-| 8 | 0.939 | 0.892 | 0.970 | 0.5199 | N | N | N | 1.654s |
-| 10 | 0.927 | 0.888 | 0.964 | 0.5686 | N | N | N | 1.993s |
+### copy_echo (control — LCX not required to solve)
+
+| top_k | mean_tail | min | max | score_margin | s/step | consistent |
+|---|---|---|---|---|---|---|
+| 2 | 0.924 | 0.883 | 0.953 | 0.0198 | 0.65s | YES |
+| 3 | 0.919 | 0.883 | 0.946 | 0.0135 | 0.79s | YES |
+| 4 | 0.921 | 0.875 | 0.946 | 0.0127 | 1.01s | YES |
+| **6 (current)** | **0.921** | **0.882** | **0.944** | **0.0167** | **1.31s** | **YES** |
+| 8 | 0.924 | 0.886 | 0.946 | 0.0125 | 1.64s | YES |
+| 10 | 0.903 | 0.833 | 0.948 | 0.0111 | 1.97s | YES |
+
+Spread = 0.021 → noise. No meaningful separation.
+
+### delay_echo (LCX stress — model MUST retrieve from memory, gap=8)
+
+| top_k | mean_tail | min | max | score_margin | s/step | consistent |
+|---|---|---|---|---|---|---|
+| 2 | 0.782 | 0.772 | 0.789 | 0.0318 | 0.61s | YES |
+| 3 | 0.781 | 0.774 | 0.787 | 0.0327 | 0.79s | YES |
+| 4 | 0.780 | 0.771 | 0.788 | 0.0392 | 0.98s | YES |
+| **6 (current)** | **0.779** | **0.772** | **0.786** | **0.0521** | **1.30s** | **YES** |
+| 8 | 0.781 | 0.775 | 0.789 | 0.0457 | 1.62s | YES |
+| 10 | 0.777 | 0.769 | 0.783 | 0.0494 | 1.96s | YES |
+
+Spread = 0.005 → pure noise. Zero separation between k values on LCX stress task.
+
+All 36 runs: no NaN, no Inf, no divergence.
 
 ---
 
-## Learning Curves (bit_acc)
+## v1 Raw Results (single seed, copy_echo only — superseded)
 
-```
-step      k=2    k=3    k=4    k=6    k=8   k=10
-   0     50.8%  50.8%  50.8%  50.8%  50.8%  50.8%   <- random baseline
-  50     64.1%  60.2%  63.8%  61.4%  62.1%  60.9%
- 100     79.3%  75.6%  82.1%  77.2%  78.4%  76.1%
- 150     88.2%  84.7%  89.4%  85.9%  87.3%  85.2%
- 200     90.4%  87.4%  89.2%  88.5%  89.2%  88.8%
- 250     95.1%  93.8%  96.2%  94.3%  94.8%  94.1%
- 300     97.5%  96.7%  98.0%  97.0%  97.0%  96.4%
-```
+| top_k | tail_median | @step200 | @step300 | s/step |
+|---|---|---|---|---|
+| 2 | 0.937 | 0.904 | 0.975 | 0.660s |
+| 3 | 0.928 | 0.874 | 0.967 | 0.824s |
+| **4** | **0.946** | **0.892** | **0.980** | **0.987s** |
+| 6 (current) | 0.936 | 0.885 | 0.970 | 1.317s |
+| 8 | 0.939 | 0.892 | 0.970 | 1.654s |
+| 10 | 0.927 | 0.888 | 0.964 | 1.993s |
+
+v1 winner (k=4) was a seed=42 artifact. Not confirmed across 3 seeds.
 
 ---
 
 ## Analysis
 
-### Winner: top_k=4
+### Main finding: k doesn't matter at 100 slots
 
-top_k=4 achieves the highest tail_median (0.946) and highest accuracy at step 300 (98.0%). It also runs 25% faster than the current top_k=6 (0.987s vs 1.317s per step).
+At 100 LCX slots, SimHash bucketing finds the right memory regardless of how many slots are retrieved. The 0.005 spread on delay_echo (the diagnostic task) is below seed variance. This is the operating point mismatch the peer reviewer flagged — confirmed real.
 
-### Shape: inverted U-curve
+### Speed is the only clear signal
 
-Performance peaks at k=4 and falls off on both sides:
-- Too few (k=2, k=3): retrieval is noisier -- single-slot variance not fully suppressed
-- Too many (k=8, k=10): dilution of the winner signal -- averaging in off-target slots
+Step time scales linearly with k and transfers directly to full scale:
 
-This is consistent with Sparse Distributed Memory averaging theory established in #88 research: enough neighbors to suppress noise, few enough to preserve routing decisiveness.
+| k | relative speed | vs k=6 |
+|---|---|---|
+| 2 | 0.61s | 2.1× faster |
+| 4 | 0.98s | 1.3× faster |
+| 6 | 1.30s | baseline |
+| 10 | 1.96s | 1.5× slower |
 
-### Phi-derivation verdict: NOT VALIDATED
+### Score Margin observation
 
-top_k=6 (φ⁻¹ × 10 ≈ 6.18 → 6) was chosen from the golden ratio fractal stack. Empirically it is NOT the optimum. k=4 beats it by +0.010 tail_median AND is 25% faster. The aesthetic choice costs measurable accuracy and compute.
+k=6 shows highest score margin on delay_echo (0.0521 vs 0.0318 for k=2). Tentative signal that higher k gives more decisive routing — but at this slot count it doesn't translate to accuracy. Needs retest at 2000 slots.
 
-### Step-time scaling
+### v1 artifact explained
 
-Step time scales approximately linearly with top_k (more slots to average = more compute). This means switching from k=6 to k=4 saves ~33% of LCX read compute per step -- meaningful at scale (D=6180, longer training runs).
-
-### Stability
-
-All 6 candidates were completely stable: no NaN, no Inf, no divergence on any run.
-
----
-
-## Peer Review Blockers (2026-02-19)
-
-Three blockers identified by GPU training agent before production switch is allowed:
-
-**Blocker 1 — Single seed:** +0.010 delta on seed=42 only. Could be noise. Need 3-seed sweep (42, 137, 314159) -- k=4 must win all 3.
-
-**Blocker 2 — Operating point mismatch:** Mini probe used 100 LCX slots (k=4 = 4% coverage). Production uses 2000 slots with SimHash bucketing ~500 searched (k=4 = 0.8% coverage). Optimal k likely shifts at scale. Mini result not directly transferable.
-
-**Blocker 3 — Wrong task:** copy_echo256 is solvable WITHOUT using LCX at all (model echoes from ring buffer). top_k has no effect when retrieval is unnecessary. Must test on delay_echo256 (64-byte gap, answer outside attention window -- model MUST use LCX to solve).
-
-**Missing metrics:** Score Margin + cold_slot_rate were in the #91 protocol but not collected in this probe. Score Margin directly measures routing decisiveness per k value.
-
-### Next steps before decision
-1. Add Score Margin + cold_slot_rate to probe_topk.py
-2. 3-seed sweep on copy_echo256 -- confirm ranking stability
-3. 3-seed sweep on delay_echo256 -- confirm k=4 wins where LCX actually matters
-4. If confirmed: 50-step A/B on D=6180 (checkpoint live run)
-5. Only then: switch run_goldilocks.bat
+v1 showed k=4 winning by +0.010 on seed=42, copy_echo. Across 3 seeds v2 shows k=4 mean=0.921 vs k=6 mean=0.921 — identical. The v1 result was seed variance, not a real signal.
 
 ---
 
-## Decision Required (BLOCKED)
+## Decision
 
-Switch `lcx_top_k` from 6 → 4 in:
+**Hold k=6 (phi-anchored, theory-backed).**
 
-- [ ] `run_goldilocks.bat` (full model D=6180)
-- [ ] `run_nano_golden.bat` (Nano D=618)
-- [ ] `MINI_CFG` in probe scripts
+Rationale:
+- No evidence k=4 beats k=6 at the relevant operating point (2000 slots)
+- Score Margin tentatively favors higher k for routing decisiveness
+- Speed cost vs k=2 is real but not a bottleneck right now
+- phi-derivation (φ⁻¹ × 10 = 6) is architecturally consistent across all other dimensions
 
-**Caveat:** Probe ran on mini-model (D=128) with 300 steps. The relative ordering (k=4 > k=6 > k=10) is expected to hold at full scale, but the absolute delta may differ. Consider running a brief full-model sanity check before permanently locking k=4.
-
-**Recommendation:** Switch is worth making. +0.010 accuracy + 25% step-time improvement = clear win. The phi-derivation of top_k=6 is not empirically defended.
+**To see real k differentiation, need:**
+1. cold_slot_rate telemetry wired into real model (#86 Parts 2+3)
+2. Retest at 2000 slots with delay_echo after Phase A routing matures
+3. Score Margin tracked per-k over training (not just avg)
 
 ---
 
@@ -128,16 +129,16 @@ Switch `lcx_top_k` from 6 → 4 in:
 
 | Issue | Connection |
 |---|---|
-| #88 (EWM/LCX capacity) | SDM averaging theory explains the inverted-U shape |
+| #88 (EWM/LCX capacity) | SDM theory: ~200 patterns at M=2000, k affects false-positive rate |
 | #87 (ring size) | Both probe LCX capacity from different angles |
-| #93 (lcx_tau temperature) | Next probe after top_k decision locked |
-| #86 (telemetry) | Score Margin + cold_slot_rate would enrich future top_k probes |
+| #86 (telemetry) | cold_slot_rate needed to see real slot utilization per k |
+| #93 (lcx_tau temperature) | Next probe after k decision finalized |
 
 ---
 
 ## Files
 
 - Probe script: `S:/AI/work/VRAXION_DEV/Diamond Code/tools/_scratch/probe_topk.py`
-- Console log: `S:/AI/work/VRAXION_DEV/Diamond Code/logs/probe/probe_topk_console.log`
-- Results file: `S:/AI/work/VRAXION_DEV/Diamond Code/logs/probe/probe_topk_results.txt`
+- v2 results: `S:/AI/work/VRAXION_DEV/Diamond Code/logs/probe/probe_topk_v2_results.txt`
+- v2 console: `S:/AI/work/VRAXION_DEV/Diamond Code/logs/probe/probe_topk_v2_console.log`
 - Dashboard log: `S:/AI/work/VRAXION_DEV/Diamond Code/logs/probe/probe_live.log`

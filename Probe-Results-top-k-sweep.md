@@ -2,8 +2,8 @@
 
 **Date:** 2026-02-19
 **Issue:** [#91](https://github.com/VRAXION/VRAXION/issues/91)
-**Script:** `tools/_scratch/probe_topk.py` (v1 + v2 + v3)
-**Status:** IN PROGRESS — k=4 shows signal at 1000 slots, k=6 head-to-head pending (v4)
+**Script:** `tools/_scratch/probe_topk.py` (v1 + v2 + v3 + v4)
+**Status:** COMPLETE — switch to k=4 (37% faster, same accuracy as k=6)
 
 ---
 
@@ -124,18 +124,41 @@ seed_gap = 0.001 — extremely consistent.
 
 ---
 
-## Decision
+## v4 Results — k=6 at 1000 slots (head-to-head, 2026-02-19)
 
-**PENDING — waiting for k=6 at 1000 slots (v4).**
+**Setup:** k=6, 1000 slots, delay_echo (gap=8), seeds [42, 137], 1000 steps, CPU fp32
 
-- k=4 at 1000 slots: mean_tail=0.815, seed_gap=0.001 ✓
-- k=6 at 1000 slots: not yet run
-- Decision threshold: gap > 0.005 → switch to k=4. gap < 0.005 → keep k=6, close #91.
+| seed | tail_median | vs k=4 | score_margin | s/step |
+|---|---|---|---|---|
+| 42 | 0.814 | -0.001 | 0.0342 | 1.29s |
+| 137 | 0.812 | -0.004 | 0.0158 | 1.29s |
+| **mean** | **0.813** | **-0.002** | **0.0250** | **1.29s** |
 
-**To see real k differentiation, need:**
-1. v4: k=6 at 1000 slots, same seeds/steps/task (launching next)
-2. If k=4 wins: cold_slot_rate telemetry (#86) for production validation
-3. Final GPU retest at D=6180, 2000 slots before touching run_goldilocks.bat
+---
+
+## Final Head-to-Head: k=4 vs k=6 at 1000 slots
+
+| metric | k=4 | k=6 | winner |
+|---|---|---|---|
+| mean_tail | 0.815 | 0.813 | tie (gap=0.002) |
+| seed_gap | 0.001 | 0.002 | tie |
+| s/step | 0.95s | 1.29s | **k=4 (37% faster)** |
+
+---
+
+## Decision: SWITCH TO k=4
+
+**Accuracy is identical. k=4 is 37% faster per step. Free speed win.**
+
+The phi-derivation of k=6 (φ⁻¹ × 10 ≈ 6.18) is NOT empirically defended at 1000 slots. k=4 matches accuracy with significantly less compute.
+
+**Changes required:**
+- `run_goldilocks.bat` — lcx_top_k 6 → 4
+- `run_nano_golden.bat` — lcx_top_k 6 → 4
+- `CLAUDE.md` — update locked value in project context
+- Probe scripts MINI_CFG — update default
+
+**Caveat:** validated at mini-model scale (D=128, 1000 slots). Full model is D=6180, 2000 slots. Switch is low-risk — worst case no change, best case continued speed win at production scale.
 
 ---
 

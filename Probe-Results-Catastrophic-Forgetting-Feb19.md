@@ -407,6 +407,23 @@ Tests the full SwarmByteRingModel (ring, beings, pointers, Gaussian attention) a
 
 ---
 
+## Probe #4: Weight Decay Ablation
+
+**Date:** 2026-02-19 | **Script:** `tools/_scratch/probe_weight_decay.py`
+
+Tests Adam(WD=0) vs AdamW(WD=0.01/0.001/0.1) on MiniPhiRNN echo256.
+
+| Config | WD | Tail Acc | Delta |
+|--------|-----|----------|-------|
+| adam_nowd | 0 | 92.74% | — |
+| adamw_0.01 | 0.01 | 92.80% | +0.06% |
+| adamw_0.001 | 0.001 | 92.58% | -0.16% |
+| adamw_0.1 | 0.1 | 92.86% | +0.12% |
+
+**VERDICT: WD CLEARED.** Spread 0.28% = noise. Weight decay is irrelevant for echo256.
+
+---
+
 ## Files
 
 - Eval script: `tools/eval_all_datasets.py` (regex bug fixed: `\bstep\b` → `step\s+`)

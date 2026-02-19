@@ -2,7 +2,7 @@
 
 **Date:** 2026-02-19
 **Issues:** [#101](https://github.com/VRAXION/VRAXION/issues/101) (bug), [#102](https://github.com/VRAXION/VRAXION/issues/102) (TOT-H020), [#103](https://github.com/VRAXION/VRAXION/issues/103) (TOT-H021), [#104](https://github.com/VRAXION/VRAXION/issues/104) (text baseline)
-**Status:** ~~ROOT CAUSE CONFIRMED~~ **REVISED** — TOT-H020 DISPROVEN. Architecture CAN learn echo256 without PE. Root cause shifts to optimization/interference.
+**Status:** ~~ROOT CAUSE CONFIRMED~~ ~~**REVISED**~~ **ROOT CAUSE IDENTIFIED** — Three-factor stack confirmed: LR too low (-19.9%), LCX noise from random init (-12.8%), architecture overhead (-6.4%). Total explained ~39%.
 
 ---
 
@@ -379,6 +379,31 @@ The -19.9% from LR and the additional -21.9% from "everything else" are roughly 
 SwarmByteRingModel at D=128, echo256, LCX OFF, LR=1e-3 — tests the full architecture (ring + beings + pointers) at the known-good LR to isolate whether ring memory is interfering.
 
 See [#102 comment](https://github.com/VRAXION/VRAXION/issues/102#issuecomment-3929158036).
+
+---
+
+## Probe #3: Real SwarmByteRingModel Ablation
+
+**Date:** 2026-02-19 | **Script:** `tools/_scratch/probe_real_model.py`
+
+Tests the full SwarmByteRingModel (ring, beings, pointers, Gaussian attention) at D=128 vs MiniPhiRNN control. All at LR=1e-3, echo256 BLOCK=4, seq_len=32, 500 steps, 2 seeds.
+
+| Config | Params | Tail Acc | vs Control | Verdict |
+|--------|--------|----------|------------|---------|
+| **mini** (phi-EMA + C19) | 52K | **92.7%** | — | Control |
+| **real** (no LCX) | 55K | **86.4%** | -6.4% | CLEARED |
+| **real_lcx** (LCX ON, tt=1) | 77K | **73.6%** | -19.2% | Interference |
+
+**Finding:** Architecture CLEARED. The full model learns echo256 at 86.4%. LCX adds -12.8% noise from random init.
+
+### Cumulative Root Cause Stack
+
+| Factor | Impact | Source |
+|--------|--------|--------|
+| LR=1e-4 (too low) | -19.9% | Probe #2 |
+| LCX noise from random init | -12.8% | Probe #3 |
+| Architecture overhead | -6.4% | Probe #3 |
+| **Total explained** | **~39%** | Combined |
 
 ---
 

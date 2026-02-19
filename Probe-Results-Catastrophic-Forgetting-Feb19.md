@@ -2,7 +2,7 @@
 
 **Date:** 2026-02-19
 **Issues:** [#101](https://github.com/VRAXION/VRAXION/issues/101) (bug), [#102](https://github.com/VRAXION/VRAXION/issues/102) (TOT-H020), [#103](https://github.com/VRAXION/VRAXION/issues/103) (TOT-H021), [#104](https://github.com/VRAXION/VRAXION/issues/104) (text baseline)
-**Status:** ACTIVE — root cause investigation in progress
+**Status:** ~~ROOT CAUSE CONFIRMED~~ **REVISED** — TOT-H020 DISPROVEN. Architecture CAN learn echo256 without PE. Root cause shifts to optimization/interference.
 
 ---
 
@@ -177,6 +177,208 @@ As a difficulty calibration, a fresh 203M param model was trained on `fineweb_ed
 Text prediction is final-boss difficulty. The model needs to master synthetic byte-level tasks first. This establishes a baseline: any future text accuracy > 0% will be a milestone.
 
 See [#104](https://github.com/VRAXION/VRAXION/issues/104).
+
+---
+
+## Code Inspection: Position Encoding Analysis (2026-02-19)
+
+A thorough code inspection of `swarm_model.py` confirms TOT-H020 (offset selectivity) as proven architectural gap. The model has **zero** mechanisms for position-dependent behavior.
+
+### FINDING 1: ZERO explicit position encoding
+
+Variable `t` (timestep) is **NEVER** injected into the model's computation. The only use of `t` is dormancy checking:
+
+- `swarm_model.py:1307`: `tick_active = (t % self.tick_periods) == 0`
+
+No sinusoidal position embeddings. No learned position embeddings. No timestep tokens.
+
+### FINDING 2: Phase embedding is per-BEING, not per-POSITION
+
+- `swarm_model.py:483`: `phase = being_id * PHI`
+
+Fixed identity signal differentiating beings — same value at every timestep. Provides **zero positional information**.
+
+### FINDING 3: Phi-EMA has NO learned gating
+
+- `swarm_model.py:1414`: `state_update = 0.618 * self.state_norm(hidden_states) + 0.382 * combined`
+
+Fixed 0.618/0.382 mixing ratio (unlike LSTM/GRU with learned forget gates). Signal decay:
+
+| Steps back | Signal remaining |
+|---|---|
+| t-1 | 23.6% |
+| t-4 | **5.6%** |
+| t-10 | **0.3%** |
+
+Formula: `0.618^n * 0.382`. Signal from t-4 (echo256 BLOCK=4 target) is at 5.6% — buried in noise.
+
+### FINDING 4: Ring attention gives only 2.7% weight to echo target
+
+- `swarm_model.py:1049`: `logits = -(delta**2) / temperature` (Gaussian kernel, temperature=8.0, radius=6)
+
+Normalized attention weights (fixed Gaussian, **NOT learnable**):
+
+| Offset | Weight |
+|---|---|
+| 0 (self) | 20.0% |
+| -1 | 17.6% |
+| -2 | 12.1% |
+| -3 | 6.5% |
+| **-4 (echo target)** | **2.7%** |
+| -5 | 0.9% |
+| -6 | 0.2% |
+
+The model **CANNOT** shift the peak from offset 0 to offset -4. 97.3% of the ring read is irrelevant data.
+
+### FINDING 5: Explains copy_echo vs echo asymmetry
+
+- **copy_echo256** (BLOCK=128, seq_len=62): Entire sequence within one block. ALL ring positions have same content. Attention weights irrelevant → **100%**
+- **echo256** (BLOCK=4): Answer at offset -4 gets only 2.7% of ring read. 97.3% is irrelevant data → **50% (random)**
+
+### FINDING 6: Chicken-and-egg with pointer jumps
+
+Pointer CAN jump (`jump_gate` at line 1530), but to know **WHEN** to jump back, model needs position info — which doesn't exist.
+
+### Comparison Table
+
+| Signal | Standard RNN | LSTM/GRU | VRAXION |
+|---|---|---|---|
+| Explicit position embed | optional | optional | **ABSENT** |
+| Learned forget gate | no | **yes** (sigmoid) | **ABSENT** (fixed 0.618) |
+| Learnable attention offset | n/a | n/a | **ABSENT** (fixed Gaussian) |
+
+### Conclusion
+
+echo256 at BLOCK=4 is **architecturally unlearnable**. The model has no way to distinguish "output the byte from 4 steps ago" from "output the byte from 1 step ago."
+
+**This reframes the catastrophic forgetting event:** echo256 was never learnable in the first place. Training on an impossible task simply corrupted the copy_echo256 weights with harmful gradients. The below-chance accuracy (47.5%) is gradient damage from an impossible optimization target, not classical catastrophic forgetting.
+
+**TOT-H020 status upgraded to Confirmed (E4).** See [#102 comment](https://github.com/VRAXION/VRAXION/issues/102#issuecomment-3928950655).
+
+### Updated Next Steps (after code inspection — now SUPERSEDED)
+
+1. ~~Exp 1: echo256 from scratch, LCX OFF~~ — **MOOT** (code inspection proves unlearnability without position encoding)
+2. ~~**Exp 2: Add `position_bias[2*attention_radius+1]` to ring attention**~~ — **MOOT** (TOT-H020 disproven, PE not needed)
+3. Exp 3-5 (replay, distillation, PCGrad) — valid for FUTURE curriculum transitions after position encoding added
+
+---
+
+## Position Encoding Probe: UNEXPECTED Result (2026-02-19 late)
+
+**MAJOR REVISION: TOT-H020 is DISPROVEN.** The phi-EMA + C19 processing layers CAN learn echo256 without position encoding.
+
+### Probe Setup
+
+- **Script:** `tools/_scratch/probe_pos_encoding.py`
+- **Model:** MiniPhiRNN, 52,744 params, D=128, depth=4, phi-EMA + C19 processing layers (3 residual blocks)
+- **Task:** echo256 BLOCK=4 (4-byte block repeated), seq_len=32
+- **Theoretical ceiling:** 95.3% bit_acc (positions 0-2 unpredictable = 50%, positions 3-31 predictable = 100%)
+- **Config:** LCX OFF, AGC OFF, ring memory OFF, CPU, 500 steps, 2 seeds
+
+### Results
+
+| Config | Position Encoding | Seed 42 | Seed 137 | Mean Tail | Gap |
+|--------|------------------|---------|----------|-----------|-----|
+| no_pe | OFF | 92.70% | 92.77% | 92.74% | 0.07% |
+| sin_pe | Sinusoidal | 92.55% | 92.65% | 92.60% | 0.10% |
+
+**Delta: -0.13% (PE makes NO difference)**
+
+Both configs learned echo256 to ~92.7% in 500 steps — approaching the 95.3% theoretical ceiling.
+
+### Analysis Revision
+
+The code inspection findings from earlier on this page (FINDING 1-6) are all **correct as facts**:
+- Zero explicit position encoding (TRUE)
+- Fixed phi-EMA ratio 0.618/0.382 with no learned gating (TRUE)
+- Fixed Gaussian ring attention giving 2.7% weight at offset -4 (TRUE)
+
+But the **conclusion** ("echo256 is architecturally unlearnable") was **WRONG**. The 3 residual C19 processing layers provide enough nonlinear capacity to implicitly learn position-within-block from the recurrence dynamics alone. The phi-EMA decay pattern, when combined with C19's periodic activation function across 3 layers + residual connections, creates enough signal for the model to distinguish temporal positions.
+
+The "fixed 0.618/0.382 ratio = architecturally unlearnable" analysis was a reductionist error — it analyzed the EMA in isolation without accounting for the processing layers' ability to compensate.
+
+### Mini Probe vs Real Training — Root Cause Shifts
+
+| Dimension | Mini Probe (SUCCESS) | Real Training (FAILURE) |
+|-----------|---------------------|------------------------|
+| Params | 52K | 203M |
+| LR | 1e-3 | 1e-4 |
+| AGC | OFF | ON (1% passthrough) |
+| Ring memory | OFF | ON (Gaussian blurred reads) |
+| LCX | OFF | ON (50 slots, routing noise) |
+| bit_acc | **92.7%** | **50.9%** |
+
+**The architecture IS capable.** Something in the training setup prevents learning.
+
+### New Suspects (Optimization, Not Architecture)
+
+1. **LR 10x too low** — mini probe used 1e-3, real training used 1e-4. The positional signal may need higher LR to extract from recurrence.
+2. **AGC crushing gradients** — 1% passthrough may kill the learning signal before it reaches the phi-EMA layers.
+3. **Ring memory noise** — fixed Gaussian-weighted blurred reads inject irrelevant neighbor data, diluting the positional recurrence signal.
+4. **LCX routing noise** — random LCX reads from untrained memory slots interfere with learning before convergence.
+
+### Revised Next Steps (2026-02-19 late)
+
+Previous experiment plan (Exp 1-5 from multi-AI consultation) is **SUPERSEDED**. New plan: **ablation to find which component kills echo256 learning**.
+
+| Step | Config | Result | What It Tests |
+|------|--------|--------|---------------|
+| A | phi-EMA only (MiniPhiRNN) | **92.7%** (done) | Baseline — architecture works |
+| B | + ring memory | ??? | Does ring noise kill learning? |
+| C | + ring + LCX | ??? | Does LCX routing noise compound the problem? |
+| D | SwarmByteRingModel D=128, LCX OFF | ??? | Does the full model architecture still work? |
+| E | same as D but LR=1e-4 | ??? | Is LR the sole culprit? |
+
+Each step adds ONE variable. The first step that drops below 80% bit_acc identifies the killer component.
+
+**Position encoding is NOT needed.** The fix is in optimization/training setup, not architecture.
+
+---
+
+## LR Ablation Probe (2026-02-19 late)
+
+**Script:** `tools/_scratch/probe_lr_ablation.py`
+**Model:** MiniPhiRNN (52,744 params, D=128, depth=4, phi-EMA + C19) — same model as position encoding probe
+**Task:** echo256 BLOCK=4, seq_len=32, CPU, 500 steps, 2 seeds each
+
+### Results
+
+| Config | LR | Seed 42 | Seed 137 | Mean Tail | Gap |
+|--------|-----|---------|----------|-----------|-----|
+| lr_1e3 | 1e-3 | 92.70% | 92.77% | 92.74% | 0.07% |
+| lr_1e4 | 1e-4 | 73.00% | 72.66% | 72.83% | 0.34% |
+
+**Delta: -19.91% (LR=1e-4 is 19.9% worse at 500 steps)**
+
+### Key Finding
+
+**LR=1e-4 is a contributing factor but NOT the killer.** The model IS learning at LR=1e-4 — it reached 72.8% and was still climbing (not plateaued). Given more steps (2000-5000) it would likely approach the ~90% ceiling.
+
+But the real SwarmByteRingModel training only reached 50.9% after 450 steps. That leaves a **~22% gap** between the mini model at LR=1e-4 (72.8%) and real training (50.9%). Something else is compounding on top of the slower LR.
+
+### Gap Analysis
+
+| Model | LR | bit_acc | Notes |
+|-------|-----|---------|-------|
+| MiniPhiRNN | 1e-3 | 92.7% | Baseline — architecture works, fast LR |
+| MiniPhiRNN | 1e-4 | 72.8% | LR penalty: -19.9%, still climbing |
+| SwarmByteRingModel | 1e-4 | 50.9% | Real training — additional -21.9% gap |
+
+The -19.9% from LR and the additional -21.9% from "everything else" are roughly equal contributors. The remaining gap must come from one or more of: ring memory noise, LCX routing noise, AGC gradient crushing, or scale effects.
+
+### Updated Suspect Ranking
+
+1. **LR=1e-4:** CONTRIBUTING (-19.9% at 500 steps, but still learning — not fatal)
+2. **Ring memory:** UNTESTED (Gaussian reads inject blurred noise into hidden states)
+3. **LCX:** UNTESTED (routing noise before convergence adds irrelevant slot content)
+4. **AGC:** UNTESTED (1% gradient passthrough confirmed — 99% of learning signal suppressed)
+5. **Scale (203M vs 52K):** UNTESTED (larger model may need more steps to show learning)
+
+### Next Experiment
+
+SwarmByteRingModel at D=128, echo256, LCX OFF, LR=1e-3 — tests the full architecture (ring + beings + pointers) at the known-good LR to isolate whether ring memory is interfering.
+
+See [#102 comment](https://github.com/VRAXION/VRAXION/issues/102#issuecomment-3929158036).
 
 ---
 

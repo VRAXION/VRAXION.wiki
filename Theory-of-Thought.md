@@ -329,6 +329,61 @@ Claims here stay provisional until they survive reproducible artifact-backed tes
 
 **Connection to Axis 1 (Thought Depth):** Task difficulty interacts with progressive training. Easy tasks validate the architecture before committing compute to hard tasks. This is a fourth curriculum axis: **Task Difficulty**, orthogonal to Thought Depth, Sensory Width, and Memory Expansion.
 
+### TOT-H020 — Ring attention lacks learnable per-offset signal (offset selectivity)
+
+- **Prediction:** The ring attention mechanism uses content-based scoring (`dot(query, key)`) with no learnable per-offset bias. This means the model cannot distinguish "copy from position t-1" vs "copy from position t-4" — it can weight neighbors by content similarity but not by relative position. Tasks requiring offset selectivity (echo256, not256) are architecturally impossible without a position bias term. Tasks where offset is irrelevant (copy_echo256, where all neighbors have the same value) succeed trivially.
+- **Falsifier:** Adding a learnable `position_bias[2*attention_radius+1]` to ring attention scores does NOT enable echo256 learning from scratch (>70% bit_acc within 500 steps at D=128), meaning offset selectivity is not the bottleneck.
+- **Minimum artifacts:** (1) echo256 from-scratch run with LCX OFF proving brain alone cannot learn it, (2) position_bias implementation in swarm_model.py, (3) echo256 from-scratch run WITH position bias showing improvement.
+- **Tracking link:** [#102](https://github.com/VRAXION/VRAXION/issues/102)
+- **Status:** hypothesis (E0) — strong circumstantial evidence from task performance pattern (copy_echo256 100% vs echo256 50%), 97% accuracy spikes only inside repeat blocks where offset is irrelevant. Not yet experimentally tested.
+- **Origin:** GPT Pro analysis during multi-AI consultation on catastrophic forgetting (#101). Identified as the deepest root cause — curriculum fixes are moot if the architecture cannot learn the target task.
+
+**Evidence chain:**
+
+| Task | Needs Offset Selectivity? | Result | Explains? |
+|---|---|---|---|
+| copy_echo256 | No (all neighbors identical) | 100% | Yes — content-based attention sufficient |
+| echo256 | Yes (must select t-16) | 50% | Yes — no position signal to select offset |
+| not256 | Yes (must select t-1 and negate) | 50% | Yes — same root cause |
+| 97% spikes in echo256 | No (inside repeat blocks) | 97% | Yes — offset irrelevant when block is uniform |
+
+**Proposed fix (minimal):**
+```python
+# In ring attention, before softmax:
+position_bias = nn.Parameter(torch.zeros(2 * attention_radius + 1))  # [13] for radius=6
+scores = dot(query[t], key[neighbors]) + position_bias  # content + position
+```
+
+### TOT-H021 — Optimal replay ratio and anti-forgetting mechanisms for curriculum training
+
+- **Prediction:** Sequential curriculum training requires structured anti-forgetting mechanisms: (1) replay ratio >= 50% (CLEAR framework), (2) knowledge distillation from golden checkpoint, (3) optimizer state reset at transition, (4) gradient conflict handling (PCGrad/GEM) when task gradients oppose. The current 10% replay ratio is catastrophically insufficient, producing negative transfer (below-chance on old task) and zero learning on new task.
+- **Falsifier:** echo256-only training from scratch achieves >70% bit_acc within 500 steps (proving the model CAN learn echo256, making curriculum the real bottleneck). OR: 50:50 replay + distillation from golden checkpoint fails to maintain >90% on copy_echo256 while achieving >60% on echo256 within 1000 steps.
+- **Minimum artifacts:** (1) echo256 from-scratch learnability test (LCX OFF, AGC OFF), (2) 50:50 replay comparison run, (3) distillation run from golden checkpoint, (4) gradient cosine similarity measurement between copy_echo256 and echo256 gradients.
+- **Tracking link:** [#103](https://github.com/VRAXION/VRAXION/issues/103)
+- **Status:** hypothesis (E0) — multi-AI consultation consensus, no experiments run yet. Gated by TOT-H020 (if brain can't learn echo256, curriculum fixes are moot).
+
+**Multi-AI consultation sources:**
+- GPT Pro: offset selectivity root cause, parametric echo(k) curriculum
+- Grok: CLEAR replay ratios (30-50%), gradient conflict metrics, AGC diagnosis
+- Kimi: knowledge distillation (KD loss), progressive mixing, EWC parameter importance
+
+**Literature:**
+- CLEAR — Rolnick et al. (2019). Experience Replay for Continual Learning. NeurIPS.
+- EWC — Kirkpatrick et al. (2017). Overcoming Catastrophic Forgetting. PNAS 114(13).
+- PCGrad — Yu et al. (2020). Gradient Surgery for Multi-Task Learning. NeurIPS.
+- GEM — Lopez-Paz & Ranzato (2017). Gradient Episodic Memory. NeurIPS.
+- LwF — Li & Hoiem (2017). Learning Without Forgetting. IEEE TPAMI.
+
+**Ranked experiment plan:**
+
+| # | Experiment | Gates |
+|---|---|---|
+| Exp 1 | echo256 from scratch, LCX OFF, AGC OFF | If fails → Exp 2. If passes → Exp 3 |
+| Exp 2 | Add position_bias to ring attention (TOT-H020) | If passes → confirmed architectural fix |
+| Exp 3 | 50:50 replay + reset optimizer from golden | Tests replay ratio |
+| Exp 4 | Distillation from golden teacher | Tests knowledge preservation |
+| Exp 5 | PCGrad/GEM for gradient conflict | Tests gradient interference |
+
 ---
 
 ## Disconfirmed / parked hypotheses
@@ -343,6 +398,7 @@ Promote to Theory only when claims are stable, self-contained, reproducible, and
 
 ## Change log (brief)
 
+- 2026-02-19: Added TOT-H020 (ring attention offset selectivity — GPT Pro root cause analysis) and TOT-H021 (optimal replay ratio and anti-forgetting mechanisms). Both from multi-AI consultation on catastrophic forgetting (#101). Added catastrophic forgetting references (CLEAR, EWC, PCGrad, GEM, LwF). Created [[Probe-Results-Catastrophic-Forgetting-Feb19]] wiki page. GitHub issues: #101 (bug), #102 (H020), #103 (H021), #104 (text baseline).
 - 2026-02-18: Added TOT-H019 (task curriculum ordering). Traindat difficulty ladder documented (11 files, trivial→impossible at seq_len=16). Linked to PF-012. Proposed as fourth curriculum axis alongside Thought Depth, Sensory Width, Memory Expansion.
 - 2026-02-17: Added Predictive Coding connection to TOT-H001 (Rao & Ballard 1999, Whittington & Bogacz 2017 PC-backprop equivalence). Added PC reference block to References section.
 - 2026-02-17: Updated TOT-H001 with TT inference scaling probe results — think ticks are learned computation modes, not inference knobs. 3x5 matrix evidence promoted to PF-011.
@@ -408,6 +464,14 @@ External anchors (predictive coding — TOT-H001, Lever 9):
 - Friston (2005). Free Energy Principle. [Phil. Trans. B](https://doi.org/10.1098/rstb.2005.1622)
 - Whittington & Bogacz (2017). PC Approximates Backprop via Local Hebbian Plasticity. [Neural Computation 29(5)](https://doi.org/10.1162/NECO_a_00949)
 - Millidge et al. (2022). Predictive Coding Approximates Backprop Along Arbitrary Computation Graphs. [NeurIPS 2022](https://arxiv.org/abs/2006.04182)
+
+External anchors (continual learning / catastrophic forgetting — TOT-H021):
+- Rolnick et al. (2019). Experience Replay for Continual Learning (CLEAR). [NeurIPS 2019](https://arxiv.org/abs/1811.11682)
+- Kirkpatrick et al. (2017). Overcoming Catastrophic Forgetting (EWC). [PNAS 114(13)](https://doi.org/10.1073/pnas.1611835114)
+- Yu et al. (2020). Gradient Surgery for Multi-Task Learning (PCGrad). [NeurIPS 2020](https://arxiv.org/abs/2001.06782)
+- Lopez-Paz & Ranzato (2017). Gradient Episodic Memory (GEM). [NeurIPS 2017](https://arxiv.org/abs/1706.08840)
+- Li & Hoiem (2017). Learning Without Forgetting (LwF). [IEEE TPAMI 40(12)](https://arxiv.org/abs/1606.09282)
+- Rebuffi et al. (2017). iCaRL: Incremental Classifier and Representation Learning. [CVPR 2017](https://arxiv.org/abs/1611.07725)
 
 External anchors (reasoning systems — positioning):
 - OpenAI (2024). Learning to Reason with LLMs. [openai.com](https://openai.com/index/learning-to-reason-with-llms/)

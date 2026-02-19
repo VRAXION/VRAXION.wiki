@@ -2,8 +2,8 @@
 
 **Date:** 2026-02-19
 **Issue:** [#91](https://github.com/VRAXION/VRAXION/issues/91)
-**Script:** `tools/_scratch/probe_topk.py` (v1 + v2 + v3 + v4)
-**Status:** COMPLETE — switch to k=4 (37% faster, same accuracy as k=6)
+**Script:** `tools/_scratch/probe_topk.py` (v1 + v2 + v3 + v4 + v5)
+**Status:** IN PROGRESS — k=4 confirmed faster, testing k=2 floor (v5 running)
 
 ---
 
@@ -146,19 +146,20 @@ seed_gap = 0.001 — extremely consistent.
 
 ---
 
-## Decision: SWITCH TO k=4
+## Current picture at 1000 slots
 
-**Accuracy is identical. k=4 is 37% faster per step. Free speed win.**
+| k | mean_tail | s/step | vs k=6 | status |
+|---|---|---|---|---|
+| 2 | ??? | ~0.65s | 2.0× faster | v5 running |
+| 4 | 0.815 | 0.95s | 1.4× faster | confirmed |
+| 6 | 0.813 | 1.29s | baseline | confirmed |
 
-The phi-derivation of k=6 (φ⁻¹ × 10 ≈ 6.18) is NOT empirically defended at 1000 slots. k=4 matches accuracy with significantly less compute.
+## Decision: PENDING v5
 
-**Changes required:**
-- `run_goldilocks.bat` — lcx_top_k 6 → 4
-- `run_nano_golden.bat` — lcx_top_k 6 → 4
-- `CLAUDE.md` — update locked value in project context
-- Probe scripts MINI_CFG — update default
+- If k=2 within 0.005 of k=4 → switch to k=2 (2× faster than k=6), close #91
+- If k=2 drops >0.005 → k=4 is the floor, switch to k=4, close #91
 
-**Caveat:** validated at mini-model scale (D=128, 1000 slots). Full model is D=6180, 2000 slots. Switch is low-risk — worst case no change, best case continued speed win at production scale.
+**Either way k=6 is out — too slow for no accuracy benefit.**
 
 ---
 

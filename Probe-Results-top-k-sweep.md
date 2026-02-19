@@ -2,8 +2,8 @@
 
 **Date:** 2026-02-19
 **Issue:** [#91](https://github.com/VRAXION/VRAXION/issues/91)
-**Script:** `tools/_scratch/probe_topk.py` (v1 + v2)
-**Status:** INCONCLUSIVE at 100 slots — needs retest at 2000 slots (blocked on #86)
+**Script:** `tools/_scratch/probe_topk.py` (v1 + v2 + v3)
+**Status:** IN PROGRESS — k=4 shows signal at 1000 slots, k=6 head-to-head pending (v4)
 
 ---
 
@@ -108,20 +108,34 @@ v1 showed k=4 winning by +0.010 on seed=42, copy_echo. Across 3 seeds v2 shows k
 
 ---
 
+## v3 Results — k=4 at 1000 slots (2026-02-19)
+
+**Setup:** k=4, 1000 slots, delay_echo (gap=8), seeds [42, 137], 1000 steps, CPU fp32
+
+| seed | tail_median | vs v2 baseline | score_margin | s/step |
+|---|---|---|---|---|
+| 42 | 0.815 | +0.036 | 0.0168 | 0.95s |
+| 137 | 0.816 | +0.037 | 0.0142 | 0.95s |
+| **mean** | **0.815** | **+0.037** | **0.0155** | **0.95s** |
+
+seed_gap = 0.001 — extremely consistent.
+
+**Reading:** Both seeds beat the v2 baseline (k=6 @ 100 slots = 0.779) by +0.037. However two things changed simultaneously — k AND slot count. Cannot attribute gain to k alone. Need k=6 at 1000 slots for direct comparison (v4).
+
+---
+
 ## Decision
 
-**Hold k=6 (phi-anchored, theory-backed).**
+**PENDING — waiting for k=6 at 1000 slots (v4).**
 
-Rationale:
-- No evidence k=4 beats k=6 at the relevant operating point (2000 slots)
-- Score Margin tentatively favors higher k for routing decisiveness
-- Speed cost vs k=2 is real but not a bottleneck right now
-- phi-derivation (φ⁻¹ × 10 = 6) is architecturally consistent across all other dimensions
+- k=4 at 1000 slots: mean_tail=0.815, seed_gap=0.001 ✓
+- k=6 at 1000 slots: not yet run
+- Decision threshold: gap > 0.005 → switch to k=4. gap < 0.005 → keep k=6, close #91.
 
 **To see real k differentiation, need:**
-1. cold_slot_rate telemetry wired into real model (#86 Parts 2+3)
-2. Retest at 2000 slots with delay_echo after Phase A routing matures
-3. Score Margin tracked per-k over training (not just avg)
+1. v4: k=6 at 1000 slots, same seeds/steps/task (launching next)
+2. If k=4 wins: cold_slot_rate telemetry (#86) for production validation
+3. Final GPU retest at D=6180, 2000 slots before touching run_goldilocks.bat
 
 ---
 

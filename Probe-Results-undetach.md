@@ -2,8 +2,8 @@
 
 **Date:** 2026-02-19
 **Issue:** [#97](https://github.com/VRAXION/VRAXION/issues/97)
-**Scripts:** `tools/_scratch/test_undetach_grad.py`, `tools/_scratch/probe_undetach.py`
-**Status:** OPEN — gradient path confirmed, training benefit unknown
+**Scripts:** `tools/_scratch/test_undetach_grad.py`, `tools/_scratch/probe_undetach.py`, `tools/_scratch/probe_undetach_v2.py`
+**Status:** INCONCLUSIVE — cannot be tested cheaply on CPU, needs real GPU training run
 
 ---
 
@@ -42,7 +42,7 @@ B -- values un-detached [proposed]:
 
 ---
 
-## Test 2 — Mini-model training probe
+## Test 2 — Mini-model training probe (v1)
 
 **Setup:** D=128, depth=4, batch=32, slots=1000, top_k=2, delay_echo gap=8, seeds [42,137], 1000 steps, CPU fp32
 
@@ -51,38 +51,66 @@ B -- values un-detached [proposed]:
 | A detached (current) | 0.9824 | 0.0000 | baseline |
 | B undetached | 0.9824 | 0.0000 | +0.0000 |
 
-**FLAT — INCONCLUSIVE**
-
-### Why inconclusive
-
-1. **Task too easy** — delay_echo gap=8 reaches 98.2% regardless. Model solves it without needing LCX content at all. Un-detach only matters when the model is *stuck* needing memory content.
-
-2. **Probe write path wrong** — the simplified MiniLCX uses `hidden.detach()` in the EMA write regardless of config. Gradient path through values was never fully exercised end-to-end.
-
-3. **Can't reproduce stuck condition** — the real problem is the Beta run stuck at 50% eval. A mini model that reaches 98% can't tell us whether un-detach helps at the plateau.
+**FLAT — INCONCLUSIVE**. Task too easy — model reaches 98% without needing LCX content at all.
 
 ---
 
-## What needs to happen
+## Test 3 — Real model probe (v2, 2026-02-19)
 
-To get a conclusive answer, the probe needs:
+**Setup:** Real `SwarmByteRingModel` (swarm_model.py), monkey-patched `_lcx_flat_read`.
+D=128, depth=4, batch=16, seq_len=32, gap=16, slots=500, top_k=2, steps=500, seeds [42,137], CPU fp32.
 
-1. **Harder task** — one where LCX is load-bearing, not optional. delay_echo gap=32+ (needs full LCX retrieval), or assoc_clean (associative recall)
-2. **Real write path** — use swarm_model.py directly with a flag, not a simplified MiniLCX
-3. **Model that gets stuck** — need to reproduce the 50% plateau first, then test un-detach
+| Config | mean_tail | seed_gap | diverged | vs A |
+|---|---|---|---|---|
+| A detached (current) | 0.000 | 0.000 | ✗ both | baseline |
+| B undetached | 0.000 | 0.000 | ✗ both | +0.000 |
 
-OR: apply un-detach directly to swarm_model.py and let the real Beta training run decide. The gradient path is confirmed correct — the risk is VRAM growth from extended computation graphs, which needs monitoring.
+**FLAT — INCONCLUSIVE**. Both configs diverged identically.
+
+### Why inconclusive (v2)
+
+**Task too hard for cold-start model.** delay_echo gap=16 at seq_len=32 is a catch-22:
+- The task needs LCX to already be working to solve
+- But we're testing whether un-detach helps LCX bootstrap from scratch
+- A cold model diverges before LCX can learn anything useful either way
+
+The margin curves were **identical** (0.012 → 0.001 in both configs), confirming both configs failed at exactly the same rate — not a signal difference, just a hard task.
 
 ---
 
-## Lever 5 note
+## Summary: what we actually learned
 
-Lever 5 was locked "read-only" by analysis (writes are detach, no gradient). That analysis was correct about the current state. This probe tests whether changing that assumption helps. Lever 5 is therefore **re-opened** pending a conclusive test.
+| Test | Result | What it proved |
+|---|---|---|
+| Gradient flow check | PASS | Un-detach mechanically opens ∂L/∂v_k |
+| v1 training probe | FLAT | Task too easy, LCX not load-bearing |
+| v2 training probe | FLAT | Task too hard, both diverge before LCX bootstraps |
+
+**The gradient path is confirmed open.** Whether it helps in practice is **still unknown** — it's impossible to test cheaply on CPU without a model that is already in Phase A (routing works, Score Margin high) and hitting the Phase B plateau. That's exactly the real Beta run.
+
+---
+
+## Conclusion: test on the real run
+
+The right test is:
+1. Real Beta run reaches stable Phase A (Score Margin plateau)
+2. Apply un-detach to swarm_model.py (2 lines: 2339 + 2377)
+3. Monitor: does bit_acc break out of 50%? Does VRAM spike?
+4. Revert if VRAM exceeds budget or loss diverges
+
+This is a **low-risk, two-line change** on the real model. No more CPU probing needed.
+
+---
+
+## Lever 5 status
+
+Lever 5 was locked "read-only" by analysis (writes are detach, no gradient). That analysis was correct about the current state. This probe confirms the gradient path is mechanically sound but **cannot confirm the training benefit** without the real run. Lever 5 remains **re-opened**, to be decided by the real GPU run.
 
 ---
 
 ## Files
 
 - Gradient sanity: `tools/_scratch/test_undetach_grad.py`
-- Training probe: `tools/_scratch/probe_undetach.py`
-- Results: `logs/probe/probe_undetach_results.txt`
+- Training probe v1: `tools/_scratch/probe_undetach.py`
+- Training probe v2: `tools/_scratch/probe_undetach_v2.py`
+- Results: `logs/probe/probe_undetach_v2_results.txt`

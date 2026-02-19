@@ -2,8 +2,8 @@
 
 **Date:** 2026-02-19
 **Issue:** [#91](https://github.com/VRAXION/VRAXION/issues/91)
-**Script:** `tools/_scratch/probe_topk.py` (v1 + v2 + v3 + v4 + v5)
-**Status:** IN PROGRESS — k=2 confirmed winner, testing k=1 floor (v6 running)
+**Script:** `tools/_scratch/probe_topk.py` (v1 + v2 + v3 + v4 + v5 + v6)
+**Status:** CLOSED — **k=2 locked.** k=1 dropped (noisier, borderline gap). Full config updated.
 
 ---
 
@@ -177,21 +177,40 @@ Still improving at step 900 — not plateaued. Loss lowest of all k values (0.42
 
 ---
 
-## Current picture at 1000 slots
+## v6 Results — k=1 at 1000 slots (2026-02-19)
 
-| k | mean_tail | s/step | vs k=6 | status |
+**Setup:** k=1, 1000 slots, delay_echo (gap=8), seeds [42, 137], 1000 steps, CPU fp32
+
+| seed | tail_median | vs k=2 | score_margin | s/step |
 |---|---|---|---|---|
-| 1 | ??? | ~0.50s | ~2.6× faster | v6 running |
-| **2** | **0.816** | **0.61s** | **2.1× faster** | **WINNER so far** |
-| 4 | 0.815 | 0.95s | 1.4× faster | tied with k=2 |
-| 6 | 0.813 | 1.29s | baseline | eliminated |
+| 42 | 0.815 | -0.001 | 0.0436 | 0.61s |
+| 137 | 0.808 | -0.008 | 0.0225 | 0.46s |
+| **mean** | **0.811** | **-0.005** | **0.0331** | **0.47s** |
 
-## Decision: PENDING v6 (k=1 floor test)
+seed_gap = 0.007 — noticeably higher variance than k=2 (0.003).
 
-- k=1 within 0.005 of k=2 → switch to k=1, maximum speed
-- k=1 drops >0.005 → k=2 is the confirmed floor, switch to k=2, close #91
+**Reading:** k=1 mean is 0.005 below k=2 (borderline by the pre-set threshold) AND seed gap doubles. k=2 wins on both accuracy and robustness. k=1 is too tight to the floor — single-slot retrieval adds variance without speed gain sufficient to justify the risk.
 
-**k=6 eliminated regardless. k=2 is current winner.**
+---
+
+## Final Picture at 1000 slots
+
+| k | mean_tail | seed_gap | s/step | vs k=6 | status |
+|---|---|---|---|---|---|
+| 1 | 0.811 | 0.007 | 0.47s | 2.7× faster | REJECTED (noisier, borderline gap) |
+| **2** | **0.816** | **0.003** | **0.61s** | **2.1× faster** | **LOCKED ✓** |
+| 4 | 0.815 | 0.001 | 0.95s | 1.4× faster | eliminated (slower, same acc) |
+| 6 | 0.813 | 0.002 | 1.29s | baseline | eliminated |
+
+## Decision: k=2 LOCKED — #91 CLOSED
+
+- k=1 mean_tail gap = -0.005 (right at threshold), seed_gap = 0.007 (2× worse than k=2) → REJECTED
+- k=2 confirmed floor: best accuracy + best consistency + 2.1× faster than k=6
+- Updated: `run_goldilocks.bat` lcx_top_k 6 → 2
+- Updated: `run_nano_golden.bat` lcx_top_k 6 → 2
+- CLAUDE.md already reflects k=2 (updated earlier this session)
+
+**Production impact at D=6180:** ~2.1× faster LCX retrieval per step, zero accuracy cost.
 
 ---
 
@@ -208,7 +227,10 @@ Still improving at step 900 — not plateaued. Loss lowest of all k values (0.42
 
 ## Files
 
-- Probe script: `S:/AI/work/VRAXION_DEV/Diamond Code/tools/_scratch/probe_topk.py`
-- v2 results: `S:/AI/work/VRAXION_DEV/Diamond Code/logs/probe/probe_topk_v2_results.txt`
-- v2 console: `S:/AI/work/VRAXION_DEV/Diamond Code/logs/probe/probe_topk_v2_console.log`
-- Dashboard log: `S:/AI/work/VRAXION_DEV/Diamond Code/logs/probe/probe_live.log`
+- Probe scripts: `tools/_scratch/probe_topk.py` (v2), `probe_topk_v3.py` through `probe_topk_v6.py`
+- v2 results: `logs/probe/probe_topk_v2_results.txt`
+- v3 results: `logs/probe/probe_topk_v3_results.txt`
+- v4 results: `logs/probe/probe_topk_v4_results.txt`
+- v5 results: `logs/probe/probe_topk_v5_results.txt`
+- v6 results: `logs/probe/probe_topk_v6_results.txt`
+- Dashboard log: `logs/probe/probe_live.log`

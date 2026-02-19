@@ -221,7 +221,7 @@ seed_gap = 0.007 — noticeably higher variance than k=2 (0.003).
 | #88 (EWM/LCX capacity) | SDM theory: ~200 patterns at M=2000, k affects false-positive rate |
 | #87 (ring size) | Both probe LCX capacity from different angles |
 | #86 (telemetry) | cold_slot_rate needed to see real slot utilization per k |
-| #93 (lcx_tau temperature) | Next probe after k decision finalized |
+| #93 (lcx_tau temperature) | CLOSED FLAT — tau=1.0 kept, softmax confirmed correct |
 
 ---
 

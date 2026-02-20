@@ -1,14 +1,19 @@
 # Probe Results: D (Embedding Dimension) Ablation
 
 **Date:** 2026-02-20
-**Status:** IN PROGRESS (D=6180 running, D=8192 pending)
+**Status:** IN PROGRESS (D=8192 running)
 **Scripts:** `tools/_scratch/probe_d_ablation.py` (v1, underpowered), `tools/_scratch/probe_d_stressed.py` (v2, stressed bottleneck)
 
 ## Summary
 
 D (embedding_dim) controls the model's hidden state width and, critically, the LCX bottleneck width (D/10). Tested D={2048, 4096, 6180, 8192} in a two-phase design that stresses the bottleneck with high num_bits.
 
-**Key finding:** 8-bit I/O cannot differentiate D values (all flat at ~53%). Expanding to 200-bit I/O reveals the bottleneck: D=2048 (ratio 1.0:1) is completely choked, D=4096 (ratio 2.0:1) shows marginal improvement.
+**Key findings:**
+1. 8-bit I/O cannot differentiate D values (all flat at ~53%)
+2. 200-bit I/O reveals the bottleneck: D=2048 (ratio 1.0:1) is choked at 50.4%
+3. D=4096 and D=6180 reach similar tails (~50.6%) but via **different trajectories**
+4. D=6180 learns faster mid-game but plateaus; D=4096 learns slower but accelerates late
+5. Larger D may need higher LR to compensate for gradient dilution across more params
 
 ## Phase 1: Underpowered Sweep (v1, num_bits=8)
 
@@ -75,10 +80,10 @@ Phase 2 tail (800-999): 50.39%
 ```
 VRAM: 0.49 GB. Time: 29.9 min. **DEAD** -- 204 dims cannot carry 200 bits.
 
-#### D=4096 (BN ratio 2.0:1) -- MARGINAL
+#### D=4096 (BN ratio 2.0:1) -- LATE ACCELERATOR
 ```
 Phase 1 (num_bits=8):  smooth_acc=0.5182 at step 199
-Phase 2 (num_bits=200): slight upward trend, still near random
+Phase 2 (num_bits=200): slow start, accelerating late
 
 Step   Smooth Acc  Phase
   199    51.82%     P1
@@ -86,38 +91,71 @@ Step   Smooth Acc  Phase
   300    50.12%     P2
   500    50.26%     P2
   700    50.39%     P2
+  850    50.62%     P2
   999    50.79%     P2
 
 Phase 2 tail (800-999): 50.63%
 ```
-VRAM: 1.15 GB. Time: 29.7 min. **+0.24% over D=2048.** Still climbing at step 999 (not plateaued).
+VRAM: 1.15 GB. Time: 29.7 min. **+0.24% over D=2048.** Still accelerating at step 999.
 
-#### D=6180 (BN ratio 3.1:1) -- IN PROGRESS
+#### D=6180 (BN ratio 3.1:1) -- EARLY LEADER, LATE PLATEAU
 ```
 Phase 1 (num_bits=8):  smooth_acc=0.5180 at step 199
-Phase 2 (num_bits=200): running, step ~350
+Phase 2 (num_bits=200): fast mid-game, plateaus late
 
 Step   Smooth Acc  Phase
   199    51.80%     P1
   200    50.65%     P2  (expansion shock)
-  250    50.06%     P2
-  350    50.19%     P2
+  300    50.15%     P2
+  500    50.33%     P2
+  700    50.43%     P2
+  850    50.62%     P2
+  999    50.62%     P2
+
+Phase 2 tail (800-999): 50.60%
 ```
-VRAM: 2.01 GB. 52.6M params. Results pending.
+VRAM: 2.04 GB. Time: 29.8 min. **+0.21% over D=2048.**
 
-#### D=8192 (BN ratio 4.1:1) -- PENDING
+#### D=8192 (BN ratio 4.1:1) -- RUNNING
+Phase 1 in progress. 88M params. Results pending.
 
-### Preliminary Analysis
+### Trajectory Analysis
 
-Phase 1 (8-bit) converges to ~52% for all D values -- confirming the v1 finding that 8-bit I/O can't differentiate D.
+Tail numbers (50.60% vs 50.63%) suggest D=4096 and D=6180 are equivalent. But the **learning curves tell a different story:**
 
-Phase 2 (200-bit) shows a clear gradient:
-- D=2048 (1.0:1): **flatline at 50.4%** -- pipe completely choked
-- D=4096 (2.0:1): **50.6% and climbing** -- marginal headroom
-- D=6180 (3.1:1): too early to tell
-- D=8192 (4.1:1): pending
+| Step | D=2048 | D=4096 | D=6180 | Leader |
+|------|--------|--------|--------|--------|
+| 350 | 50.13% | 50.19% | 50.19% | tie |
+| 450 | 50.17% | 50.23% | **50.30%** | D=6180 |
+| 550 | 50.27% | 50.31% | **50.44%** | D=6180 |
+| 700 | 50.33% | 50.39% | **50.43%** | D=6180 |
+| 850 | 50.41% | **50.62%** | 50.62% | tie |
+| 999 | 50.45% | **50.79%** | 50.62% | D=4096 |
 
-The gap between D=2048 and D=4096 is small (0.24%) but consistent -- D=4096 was above D=2048 at every checkpoint after step 400, and was still rising at step 999.
+**Late-game velocity (step 700 → 999):**
+- D=2048: +0.12% (crawling)
+- D=6180: +0.19% (decelerating)
+- D=4096: **+0.40%** (accelerating)
+
+**Interpretation:** D=6180 has 52M params vs D=4096's 24M. At the same LR (1e-4) and batch size (16), the gradient gets diluted across 2x more weights. D=6180's wider bottleneck gives it a faster start (more capacity available immediately), but D=4096's stronger per-parameter gradient signal lets it learn more efficiently in the long run.
+
+**Implication:** D=6180 may need a higher LR to compensate for gradient dilution. The bottleneck ratio (3.1:1 vs 2.0:1) is NOT the limiting factor once ratio > ~2:1. The optimization dynamics (gradient per param) become the bottleneck instead.
+
+### Statistical Significance
+
+At 200 bits, batch=16, 16 echo positions: **51,200 bit predictions per step.**
+Tail average over 200 steps: **10.2M predictions.** Standard error: **0.016%.**
+
+| Comparison | Gap | Standard errors | Significant? |
+|---|---|---|---|
+| D=2048 vs 50% | +0.39% | 24σ | Yes |
+| D=4096 vs 50% | +0.63% | 39σ | Yes |
+| D=6180 vs 50% | +0.60% | 37σ | Yes |
+| D=4096 vs D=2048 | +0.24% | 15σ | Yes |
+| D=6180 vs D=2048 | +0.21% | 13σ | Yes |
+| D=4096 vs D=6180 | +0.03% | 2σ | No (noise) |
+
+All configs are statistically above random. D≥4096 significantly beats D=2048. D=4096 vs D=6180 is indistinguishable in tails but divergent in trajectory.
 
 ## Gemini Cross-Check
 

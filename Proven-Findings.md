@@ -309,6 +309,23 @@ Fourteen findings are proven to date. The core results: AGC is unnecessary (Adam
 
 ---
 
+### PF-015: Cross-batch contamination kills LCX whiteboard signal
+
+> **The LCX whiteboard mechanism works (+2.18% on fixed batch) but cross-batch noise destroys read quality (+0.37% on random batches).** The problem is on the READ side, not the write side. Write method (EMA vs raw overwrite) is irrelevant. Evo selection (step-by-step tournament) can't distinguish good from bad (win_rate=50.5%). The root cause is that each batch writes its own hidden state, and the next batch reads notes about the wrong data.
+
+- **Source:** 4 independent probes at D=128, 400-1000 steps, copy_echo task. [[Probe-Results-LCX-Write-Strategy]]
+- **Evidence level:** E3 (4 probes, consistent results, clear mechanism identified)
+- **Evidence:**
+  1. **Fixed batch probe:** Whiteboard advantage +2.18% when every step trains on the same batch (vs +0.37% with random batches). Proves the mechanism works when reads return relevant content.
+  2. **Evo selection probe:** Win_rate=50.5% (coin flip). Selection can't detect 1% EMA changes on fresh eval batches. Signal too small relative to batch-to-batch variation.
+  3. **Raw writes probe:** Full overwrite vs 1% EMA = -0.02% difference (noise). wb_norm diverges (EMA=20.3, raw=3.8) but accuracy identical. Write method is not the bottleneck.
+  4. **Snapshot tournament:** 100 snapshots tested on one eval batch. Spread=0.027 (whiteboard content matters), r=-0.927 (later snapshots are better). Top-10 variance 19x lower than bottom-10 (good states converge). Proves whiteboard IS learning, slowly.
+- **Implication:** Any fix must address read contamination, not write quality. The double-buffer architecture (golden reads + scratch writes + sleep selection, TOT-H022) directly targets this root cause. The dreaming mechanism (TOT-H014-H018) gains a concrete mechanistic justification: sleep cycles select proven-good whiteboard states, ensuring reads are stable during training.
+- **Open confound:** All probes at D=128 mini-model. Full-scale model (D=6180) may behave differently. The fixed batch test is pure memorization -- whiteboard advantage there may not generalize.
+- **Scripts:** `probe_evo_whiteboard_cpu.py`, `probe_evo_whiteboard_fixedbatch.py`, `probe_lcx_snapshot_tournament.py`, `probe_evo_raw_writes.py`
+
+---
+
 ## Open Questions (what these findings DON'T answer yet)
 
 1. **Goldilocks Nano convergence:** Nano training launched (v3.2.002, copy_echo256). Will bit_acc break above 50% after LR warmup? Mini model hit 70% at step 30 — Nano (31.2M params) may take longer. This is the first live test of the fully-realized golden ratio fractal.
@@ -322,12 +339,14 @@ Fourteen findings are proven to date. The core results: AGC is unnecessary (Adam
 7. **num_bits expansion:** PF-005 claims phi scaling works. PF-013 validates wider binary-bits (64b matches 8b accuracy, 128b still converging). Not yet tested on full model (D=6180) or harder tasks.
 8. **Memory growth:** PF-004 claims resize works. `resize_lcx()` not yet triggered during live training.
 9. **Plateau detection:** When exactly should stages advance? No automatic criterion defined.
-10. **Task curriculum ordering:** Does easy→hard task sequencing (echo256 → shift256 → delay_echo256) outperform training on the hardest task from step 0? (TOT-H019)
+10. **Task curriculum ordering:** Does easy->hard task sequencing (echo256 -> shift256 -> delay_echo256) outperform training on the hardest task from step 0? (TOT-H019)
+11. **Double-buffer efficacy:** Does the golden read / scratch write / sleep architecture (TOT-H022) produce >1% advantage over normal LCX? Does the advantage compound? Does it persist when sleep stops? (probe running)
 
 ---
 
 ## Change log
 
+- 2026-02-20: Added PF-015 (cross-batch contamination kills LCX whiteboard signal). 4 independent probes: fixed batch +2.18% vs random +0.37%, evo win_rate=50.5%, raw vs EMA irrelevant, snapshot tournament spread=0.027. Root cause: reads contaminated by other batches' writes. Double-buffer architecture (TOT-H022) under test. Added open question #11.
 - 2026-02-18 (update): PF-014 updated with live training data and data loader optimization (3,837x speedup). Nano training active at step 96, gradient health confirmed at depth=62.
 - 2026-02-18: Added PF-014 (full golden ratio fractal nano model). 11 configs probed: D=618 depth=62 bits=6184 seq=6 locked as Goldilocks Nano. 31.2M params, 1.64s/step CPU, 4.6KB context, 59.5MB fp16 deploy. num_bits is 100% free, depth scales linearly. D=6180 too heavy for CPU.
 - 2026-02-18: Added PF-013 (binary-bits encoding superiority). 13 experiments across 2 probes: binary-bits 25x more efficient than byte-token, 64b matches 8b accuracy at 500 steps with 8x throughput. Golden ratio num_bits expansion validated. Updated TLDR and open question #7.

@@ -396,13 +396,39 @@ scores = dot(query[t], key[neighbors]) + position_bias  # content + position
 - Keep rejected hypotheses here with reason + evidence link (do not delete historical failures).
 - Current parked item: `TOT-H004` (awaiting bounded E1 probe plan).
 
+### TOT-H022 -- Double-buffer LCX with sleep selection fixes cross-batch contamination
+
+- **Prediction:** Separating LCX into a read-only "golden" buffer and a write-only "scratch" buffer, with periodic sleep cycles that test accumulated scratch snapshots on multiple fresh eval batches and promote the best to golden, will produce >1% accuracy advantage over normal single-buffer LCX at D=128 on copy_echo task. The advantage should compound over multiple sleep cycles (later cycles have better golden content than earlier ones).
+- **Falsifier:** Double-buffer probe shows <0.5% advantage over normal LCX at 1000 steps with 5 sleep cycles. OR: Phase 2 fork shows no_sleep catches up within 500 steps (advantage is temporary, not structural).
+- **Minimum artifacts:** (1) `probe_double_buffer.py` results (3 configs, 1000 steps), (2) sleep cycle promotion log (how many snapshots promoted vs rejected), (3) Phase 2 fork comparison (with_sleep vs no_sleep from same checkpoint), (4) cross-eval on 5 fresh batches at end.
+- **Tracking link:** [[Probe-Results-LCX-Write-Strategy]]
+- **Status:** in progress (E1) -- probe running on CPU, 3 configs (brain_only, normal_lcx, double_buffer).
+
+**Motivation (from 4 prior probes):**
+1. Fixed batch probe proved whiteboard mechanism works (+2.18%) but cross-batch contamination kills it (+0.37%) -- PF-015
+2. Evo selection (step-by-step tournament) failed: win_rate=50.5% (coin flip), 1% EMA changes too small
+3. Raw writes vs EMA irrelevant (-0.02% difference), problem is on READ side
+4. Snapshot tournament proved whiteboard content matters (spread=0.027, r=-0.927)
+
+**Design:**
+```
+WAKE (200 steps): read from golden, write to scratch, snapshot every 10 steps
+SLEEP: test 20 snapshots on 3 fresh eval batches, promote best to golden
+Repeat 5x over 1000 steps
+Phase 2: fork with_sleep vs no_sleep from same checkpoint
+```
+
+**Connection to dreaming (TOT-H014-H018):**
+Double-buffer sleep cycles are a mechanistic implementation of the dreaming metaphor. Wake = training with stable golden reads. Sleep = tournament selection on accumulated scratch. Promotion = dream consolidation.
+
 ## Promotion criteria (to Workbench/Theory)
 
-Promote to Workbench only when hypothesis entries are complete (prediction + falsifier + artifacts + tracker + status).  
+Promote to Workbench only when hypothesis entries are complete (prediction + falsifier + artifacts + tracker + status).
 Promote to Theory only when claims are stable, self-contained, reproducible, and non-time-sensitive.
 
 ## Change log (brief)
 
+- 2026-02-20: Added TOT-H022 (double-buffer LCX with sleep selection). Five LCX write strategy probes: evo whiteboard (50.5% win rate = coin flip), fixed batch (+2.18% proves cross-batch contamination), snapshot tournament (spread=0.027, r=-0.927), raw writes (irrelevant), double-buffer (running). Cross-batch contamination promoted to PF-015 (E3). Created [[Probe-Results-LCX-Write-Strategy]] and [[Session-Log-Feb-20-2026]].
 - 2026-02-19 (#4): **Weight decay ablation (Probe #4)** — `probe_weight_decay.py` tests Adam(WD=0) vs AdamW(WD=0.001/0.01/0.1). All 4 configs produce identical ~92.8% accuracy. Spread 0.28% = noise. WD CLEARED as non-factor. Updated TOT-H020 and [[Probe-Results-Catastrophic-Forgetting-Feb19]].
 - 2026-02-19 (late, #3): **Real model ablation (Probe #3)** — `probe_real_model.py` tests full SwarmByteRingModel at D=128. Architecture CLEARED at 86.4% (-6.4% vs control). LCX ON drops to 73.6% (-12.8% from random init noise). Three-factor root cause stack: LR (-19.9%) + LCX noise (-12.8%) + arch overhead (-6.4%) = ~39% total. Updated TOT-H020 and [[Probe-Results-Catastrophic-Forgetting-Feb19]].
 - 2026-02-19 (late, #2): **LR ablation probe** — `probe_lr_ablation.py` shows LR=1e-4 contributes -19.9% vs 1e-3 (72.8% vs 92.7% at 500 steps) but model still learns. Real training at 50.9% has ~22% additional gap beyond LR. Updated #102, #101, [[Probe-Results-Catastrophic-Forgetting-Feb19]], TOT-H020 with LR evidence. Next: SwarmByteRingModel D=128 at LR=1e-3, LCX OFF to isolate ring memory interference.

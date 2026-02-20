@@ -90,17 +90,23 @@ This explains the entire pattern:
 
 **Weaknesses:** LCX cognitive replay is creative but wrong for our architecture — LCX read values are detached (no gradient), so replaying through LCX cannot preserve learned representations. The suggestion reveals a misunderstanding of our LCX detach architecture.
 
-### Kimi — Strongest on Distillation
+### Kimi k2 — Strongest on Distillation
 
-**Key insights:**
+**Key insights (round 1):**
 - Recommended knowledge distillation from golden checkpoint: `L = L_task + alpha * KL(p_student || p_teacher)`
 - Progressive mixing schedule: start 80:20 old:new, end 20:80 over 500 steps
 - EWC-style parameter importance weighting for critical weights
 - Noted LR=3e-4 is too high for curriculum transition (should be 1e-5 to 3e-5)
 
-**Strengths:** Most practical implementation details for distillation. Correct LR diagnosis.
+**Additional insights (round 2, 2026-02-20):**
+- Replay weight 40%+ minimum (aligned with GPT/Grok consensus)
+- LwF (Learning without Forgetting) with CPU-hosted teacher model + joint loss
+- Layer-specific learning rates — **unique suggestion**, not raised by GPT or Grok
+- Synthetic data = infinite replay: reframes forgetting from a storage problem into a generation problem (good framing, already how traindat works)
 
-**Weaknesses:** Focused on curriculum-level fixes without questioning whether the target task is learnable at all. Assumed the architecture can learn echo256 if training is configured correctly.
+**Strengths:** Most practical implementation details for distillation. Correct LR diagnosis. Layer-specific LR is a genuinely novel suggestion for future investigation.
+
+**Weaknesses:** Focused on curriculum-level fixes without questioning whether the target task is learnable at all. All suggestions (LwF, EWC, replay ratios) targeted the wrong root cause — probes later showed the failure was a 3-factor optimization stack (LR too low, LCX noise, architecture overhead), not classical catastrophic forgetting.
 
 ### Common Ground (all three agreed)
 
@@ -111,11 +117,13 @@ This explains the entire pattern:
 
 ### Unique Contributions
 
-| AI | Unique insight | Value |
-|---|---|---|
-| GPT Pro | Offset selectivity as architectural root cause | **Critical** — may explain all echo-family failures |
-| Grok | Gradient conflict cosine metric | High — cheap diagnostic to add |
-| Kimi | Progressive mixing schedule (80:20 → 20:80) | Medium — practical but assumes task is learnable |
+| AI | Unique insight | Value | Post-probe status |
+|---|---|---|---|
+| GPT Pro | Offset selectivity as architectural root cause | **Critical** — led to key probes | **Disproven** (E4) — architecture CAN learn echo256 |
+| Grok | Gradient conflict cosine metric | High — cheap diagnostic to add | Untested — still valid for future curriculum work |
+| Kimi | Progressive mixing schedule (80:20 → 20:80) | Medium — practical but assumes task is learnable | **Superseded** — root cause was optimization, not curriculum |
+| Kimi (r2) | Layer-specific learning rates | Medium — novel, untested | **Open** — worth testing if layers converge at different speeds |
+| Kimi (r2) | Synthetic data = infinite replay (reframing) | Low — already how traindat works | **Absorbed** — good framing, no action needed |
 
 ---
 

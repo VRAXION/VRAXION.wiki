@@ -212,3 +212,13 @@ Gemini recommended pivoting to swarm cardinality testing -- this was rejected be
 - num_bits=200 chosen to create ratio 1.0:1 at D=2048 (maximum stress)
 - `expand_model_bits()` copies matching weights from Phase 1 model, randomly initializes new projection rows
 - All configs: same seeds, same LCX (2000 slots, hash), same depth=2, same LR=1e-4
+
+---
+
+## Related Probes
+
+| Probe | Connection |
+|---|---|
+| [[BN Width Series\|Probe-Results-BN-Width]] | **Direct follow-up.** Isolates bottleneck width as the cause of D=2048's choke. Giving D=2048 a BN=409 pipe (matching D=4096's native pipe) recovered D=4096's accuracy at 1/3 the params. Proves the choke was pipe width, not brain size. |
+| [[top-k sweep\|Probe-Results-top-k-sweep]] | Both probe LCX read path efficiency from different angles (retrieval count vs pipe width). |
+| [[Depth Ablation\|Probe-Results-Depth-Ablation]] | Depth probe held D=2048 constant while varying depth. BN width probe held D=2048 constant while varying BN dim. Together they isolate depth vs width contributions. |

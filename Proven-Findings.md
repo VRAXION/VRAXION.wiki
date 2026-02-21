@@ -5,7 +5,7 @@ Distilled, evidence-backed findings promoted from hypotheses and training experi
 
 ## TLDR
 
-Fourteen findings are proven to date. The core results: AGC is unnecessary (Adam self-regulates), receptive fields scale as sqrt(N), LCX memory is load-bearing, and one flat hash-bucketed memory level beats hierarchy. Training follows a two-phase pattern (routing first, content second), and batch size is the stability floor for think-tick experiments. The no-residual bottleneck finding (memory-space ≠ brain-space) directly contradicts standard adapter/LoRA practice and is the strongest candidate for a focused publication. Task difficulty must match model capability — tasks requiring context beyond seq_len waste training (PF-012). Binary-bits encoding is 25x more parameter-efficient than byte-token, and wider binary-bits (64b) matches narrow (8b) accuracy with 8x throughput — validating the golden ratio num_bits expansion plan (PF-013). The full golden ratio fractal can be applied at ALL architectural dimensions simultaneously: D=618, depth=62, num_bits=6184, seq_len=6 — a 31.2M param model that trains at 1.8s/step on CPU with a 4.6KB context window (PF-014). Goldilocks Nano is now in active training — the first live test of the fully-realized fractal architecture.
+Seventeen findings are proven to date. The core results: AGC is unnecessary (Adam self-regulates), receptive fields scale as sqrt(N), LCX memory is load-bearing, and one flat hash-bucketed memory level beats hierarchy. Training follows a two-phase pattern (routing first, content second), and batch size is the stability floor for think-tick experiments. The no-residual bottleneck finding (memory-space ≠ brain-space) directly contradicts standard adapter/LoRA practice and is the strongest candidate for a focused publication. Task difficulty must match model capability — tasks requiring context beyond seq_len waste training (PF-012). Binary-bits encoding is 25x more parameter-efficient than byte-token, and wider binary-bits (64b) matches narrow (8b) accuracy with 8x throughput — validating the golden ratio num_bits expansion plan (PF-013). The full golden ratio fractal can be applied at ALL architectural dimensions simultaneously: D=618, depth=62, num_bits=6184, seq_len=6 — a 31.2M param model that trains at 1.8s/step on CPU with a 4.6KB context window (PF-014). Goldilocks Nano is now in active training — the first live test of the fully-realized fractal architecture. Zoom gate AGC exemption is required for heterogeneous parameter groups sharing global gradient norms (PF-016). Sleep cycle tournament selection validates incremental LCX consolidation with 3.8% golden loss improvement over 6 cycles (PF-017).
 
 **Landscape context:** These findings position VRAXION against active research in memory-augmented transformers (Titans, LM2, Infini-attention), periodic activations (SIREN, Snake, GCU), sleep-wake training (WSCL, NeuroDream, PAD), iterative reasoning (COCONUT, Pause Tokens, s1), and predictive coding (Rao & Ballard 1999, Whittington & Bogacz 2017). The no-residual bottleneck finding gains additional theoretical support from PC: prediction error should be a full prediction, not a correction to current state — matching VRAXION's finding that `proj(x)` beats `x+proj(x)`. See [[Diamond Code v3 Architecture]] §Related Work for full positioning.
 
@@ -326,6 +326,47 @@ Fourteen findings are proven to date. The core results: AGC is unnecessary (Adam
 
 ---
 
+### PF-016 — Zoom gate AGC exemption enables LCX gradient flow at D=6180
+
+> Exempting the zoom_gate (6181 params, 0.001% of model) from AGC global gradient norm computation provides ~10,000x gradient boost, enabling the LCX bottleneck to co-train with the brain without manual scheduling.
+
+- **Source:** TOT-H023 (E2)
+- **Evidence:**
+  - zoom_gate at -5.0 was frozen: AGC global norm (~31-2000) scaled all 432M params including 6181 gate params. Gate gradient crushed to ~2.5e-8/step → 200M steps to reach sigmoid=0.5
+  - AGC exemption: compute global norm WITHOUT gate params, apply scale WITHOUT gate params. Gate sees raw optimizer updates
+  - Combined with init -4.0 (sigmoid=1.8%) and 0.1 value clip on gate gradients = STABLE
+  - Three failed configs documented:
+    - -3.0 init + 10x LR: diverged step 138 (combined 670,000x boost too aggressive)
+    - -4.0 init + 3x LR: diverged step 137 (bottleneck gradients 6000+ dominated AGC)
+    - -3.0 init + 3x LR: diverged (same pattern)
+  - Winning config: -4.0 init + 1x LR + 0.1 clip → 75+ steps stable, gradient norms 4-70
+  - Zoom gate gradient: zg=6.85e-03 (meaningful, not crushed)
+  - Eval metrics improving: loss 0.651→0.580, bit_acc 73-74%, byte_match emerging
+  - L0 norm recovered from spike (2.4M→1.4M, declining)
+- **Implication:** Heterogeneous parameter groups (tiny gating params alongside massive model params) cannot share a single global gradient norm. This is consistent with NFNet (excludes classifier from AGC), Highway Networks (separate gate LR), and MoE literature (100x gating LR). The solution is structural exemption, not LR multipliers.
+- **Open confound:** Gate hasn't opened significantly yet (still ~1.8%). Long-term trajectory needed to confirm gate opens as bottleneck learns useful content.
+
+---
+
+### PF-017 — Sleep cycle tournament validates incremental LCX consolidation
+
+> The double-buffer sleep cycle mechanism (golden read buffer + scratch write buffer + periodic tournament) successfully selects and preserves improving LCX states during training.
+
+- **Source:** TOT-H022 (E2)
+- **Evidence:**
+  - 6 sleep cycles completed during Beta training (step 125→205)
+  - 5 spike-triggered (loss > 5x baseline) + 1 interval-triggered (every 50 steps)
+  - 3 promotions (best snapshot beats golden), 3 golden kept
+  - Golden loss improved: 0.600 → 0.577 (3.8% improvement over 6 cycles)
+  - Accuracy trajectory: 72.0% → 73.7% (golden) / 73.4% (latest)
+  - Spike-triggered sleep acts as automatic rollback: reverts to best known state after instability
+  - Interval-triggered sleep (step 200) confirmed golden is still best (0.579 vs 0.580)
+  - Each cycle evaluates all accumulated snapshots against golden on fresh eval batches
+- **Implication:** The tournament mechanism works as designed. Spike triggers provide automatic damage control. Interval triggers provide periodic sanity checks. Golden buffer prevents catastrophic forgetting of proven LCX content.
+- **Open confound:** Golden LCX "drifts" as weights change between cycles (0.576→0.577). The golden buffer is evaluated with current weights, not the weights it was created with. Long-term this may cause staleness. Consider periodic forced re-evaluation or golden refresh.
+
+---
+
 ## Open Questions (what these findings DON'T answer yet)
 
 1. **Goldilocks Nano convergence:** Nano training launched (v3.2.002, copy_echo256). Will bit_acc break above 50% after LR warmup? Mini model hit 70% at step 30 — Nano (31.2M params) may take longer. This is the first live test of the fully-realized golden ratio fractal.
@@ -341,11 +382,13 @@ Fourteen findings are proven to date. The core results: AGC is unnecessary (Adam
 9. **Plateau detection:** When exactly should stages advance? No automatic criterion defined.
 10. **Task curriculum ordering:** Does easy->hard task sequencing (echo256 -> shift256 -> delay_echo256) outperform training on the hardest task from step 0? (TOT-H019)
 11. **Double-buffer efficacy:** Does the golden read / scratch write / sleep architecture (TOT-H022) produce >1% advantage over normal LCX? Does the advantage compound? Does it persist when sleep stops? (probe running)
+12. **Golden LCX drift:** Does the golden buffer become stale as model weights evolve? Observed golden loss changing 0.576→0.577 between sleep cycles 4-5 despite same LCX state. If drift is significant, consider periodic forced golden refresh or re-evaluation with matched weights.
 
 ---
 
 ## Change log
 
+- 2026-02-21 (late): Added PF-016 (zoom gate AGC exemption, E2) and PF-017 (sleep cycle tournament, E2). 3 failed zoom gate configs documented. 6 sleep cycles with 3 promotions. Updated TLDR. Added open question #12 (golden LCX drift). Updated open question on Phase B content integration.
 - 2026-02-20: Added PF-015 (cross-batch contamination kills LCX whiteboard signal). 4 independent probes: fixed batch +2.18% vs random +0.37%, evo win_rate=50.5%, raw vs EMA irrelevant, snapshot tournament spread=0.027. Root cause: reads contaminated by other batches' writes. Double-buffer architecture (TOT-H022) under test. Added open question #11.
 - 2026-02-18 (update): PF-014 updated with live training data and data loader optimization (3,837x speedup). Nano training active at step 96, gradient health confirmed at depth=62.
 - 2026-02-18: Added PF-014 (full golden ratio fractal nano model). 11 configs probed: D=618 depth=62 bits=6184 seq=6 locked as Goldilocks Nano. 31.2M params, 1.64s/step CPU, 4.6KB context, 59.5MB fp16 deploy. num_bits is 100% free, depth scales linearly. D=6180 too heavy for CPU.

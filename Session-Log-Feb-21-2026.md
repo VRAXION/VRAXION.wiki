@@ -196,3 +196,81 @@ Stats/logging code only. Does not affect training, just prevents crash when poin
 
 - Alpha: `logs/swarm/1beings_6180d_2layers_traindat_gpu.log` (steps 0-305)
 - Beta: `logs/swarm/1beings_6180d_2layers_traindat_think1_gpu.log` (steps 0-853, diverged)
+
+---
+
+## Zoom Gate Unfreeze — Late Session
+
+### Problem
+
+zoom_gate bias at -5.0 (sigmoid=0.67%) was frozen by AGC. Global gradient norm (~31-2000) scaled ALL 432M params by the same factor, crushing the gate's 6181 params to ~2.5e-8 per step. Estimated 200M steps (~63 years) to open.
+
+### Deep Research
+
+64 sources consulted. Key precedents:
+- NFNet: excludes classifier from AGC
+- Highway Networks: gate bias init -2 to -4 (Srivastava 2015)
+- MoE: 100x gating LR (Lepikhin 2020)
+- LSTM forget gate: bias=1.0 (Jozefowicz 2015)
+
+### Three Fixes Applied
+
+1. **AGC exempt:** zoom_gate params excluded from global norm computation + scaling
+2. **Init override:** -5.0 → -4.0 (sigmoid=1.8%) via `--zoom_gate_init` arg
+3. **Value clip:** 0.1 clip on gate gradients (instead of global clip_grad_norm_)
+
+LR multiplier tested but NOT needed (AGC exemption alone = ~10,000x boost).
+
+### Failed Configurations
+
+| Config | Init | LR mult | Clip | Result |
+|--------|------|---------|------|--------|
+| Attempt 1 | -3.0 | 10x | 1.0 | Diverged step 138 (670,000x combined boost) |
+| Attempt 2 | -4.0 | 3x | 1.0 | Diverged step 137 (bn grads 6000+) |
+| Attempt 3 | -3.0 | 3x | 1.0 | Diverged (same pattern) |
+| **Winner** | **-4.0** | **1x** | **0.1** | **Stable 75+ steps** |
+
+### Training Results (step 125→205)
+
+```
+Step  Train acc  Eval loss  Eval acc  lcx_delta  L0 norm
+125   70.0%      0.651      73.25%    -0.0012    450K
+135   67.5%      0.621      71.25%    -0.0008    368K
+140   70.0%      0.587      72.75%    -0.0001    334K  [SPIKE: loss=71.6]
+150   72.5%      0.703      72.50%    +0.0005    2.4M  [SPIKE: loss=36.5]
+160   80.0%      0.580      74.00%    -0.0006    1.8M  ← new eval best
+175   82.5%      0.620      72.50%    -0.0003    1.7M
+190   82.5%      0.591      72.00%    -0.0005    1.6M
+200   77.5%      0.595      68.25%    +0.0003    1.5M  [SLEEP 6 INTERVAL]
+205   85.0%      —          —         —          1.4M  ← training peak
+```
+
+### Per-Bit Accuracy (eval step 190)
+
+```
+bit0=98%  bit1=78%  bit2=90%  bit3=72%  ← coarse structure (ASCII, lowercase, class)
+bit4=62%  bit5=56%  bit6=70%  bit7=50%  ← fine structure (specific character)
+```
+
+Model knows: "ASCII text, mostly lowercase letters, rough character group." Doesn't know: specific characters.
+
+### Sleep Cycles
+
+| # | Trigger  | Snaps | Winner  | Best loss | Golden loss | Result   | Acc   |
+|---|----------|-------|---------|-----------|-------------|----------|-------|
+| 1 | SPIKE    | 16    | step137 | 0.593     | 0.600       | PROMOTED | 72.0% |
+| 2 | SPIKE    | 5     | step141 | 0.597     | 0.594       | KEPT     | 71.6% |
+| 3 | SPIKE    | 5     | step146 | 0.581     | 0.581       | KEPT     | 73.2% |
+| 4 | SPIKE    | 30    | step160 | 0.576     | 0.576       | PROMOTED | 73.7% |
+| 5 | SPIKE    | 7     | step184 | 0.577     | 0.577       | PROMOTED | 73.6% |
+| 6 | INTERVAL | 13    | step199 | 0.580     | 0.579       | KEPT     | 73.4% |
+
+### Code Changes
+
+- `test_swarm_config.py`: AGC exempt zoom_gate, optimizer 2-group split, adaptive LR ceiling, checkpoint load try/except, metrics init before loop
+- `swarm_model.py`: zoom_gate init -5.0 → -4.0
+- `run_goldilocks.bat`: added --zoom_gate_init -4.0
+
+### Verdict
+
+Zoom gate is unfrozen. LCX gradient flows. Training is stable and improving. Phase A (routing) maturing, Phase B (content integration) beginning. Sleep cycle tournament works mechanically. Ready for extended training run.

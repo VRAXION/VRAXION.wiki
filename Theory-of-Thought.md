@@ -421,6 +421,44 @@ Phase 2: fork with_sleep vs no_sleep from same checkpoint
 **Connection to dreaming (TOT-H014-H018):**
 Double-buffer sleep cycles are a mechanistic implementation of the dreaming metaphor. Wake = training with stable golden reads. Sleep = tournament selection on accumulated scratch. Promotion = dream consolidation.
 
+**Feb 21 update:** Double-buffer deployed in Beta run (D=6180, tt=1, batch=5, db_sleep_interval=200). Sleep cycles ran mechanically (SLEEP 1 at step ~500 promoted, SLEEP 2-4 at steps ~700-850 kept golden). However, the entire Beta run suffered catastrophic gradient explosion (see TOT-H023), so sleep cycle data is not meaningful. Double-buffer mechanism is validated (it runs), but evaluation blocked until gradient stability is achieved.
+
+**Biological parallel strengthened (Feb 21):** YouTube video ["How Your Brain Chooses What to Remember"](https://www.youtube.com/watch?v=ceFFEmkxTLg) describes Sharp-Wave Ripples (SWR) — the brain's memory tagging and consolidation mechanism. Direct mapping: hippocampus=scratch buffer, neocortex=golden buffer, awake ripples=snapshots, sleep replay=sleep cycle tournament, consolidation to neocortex=golden promotion. The double-buffer architecture independently mirrors the hippocampal-neocortical consolidation pathway.
+
+### TOT-H023 — zoom_gate_init=-5.0 prevents gradient explosion at D=6180
+
+- **Prediction:** Initializing the LCX bottleneck zoom gate at -5.0 (sigmoid=0.007) instead of 0.0 (sigmoid=0.5) prevents the positive gradient feedback loop that causes catastrophic divergence at D=6180. The gate's self-braking property (sigmoid derivative at -5.0 is 0.007, limiting update speed to ~0.000007/step) ensures gradual LCX integration without manual intervention.
+- **Falsifier:** Model with zoom_gate_init=-5.0, lr=0.001, D=6180, tt=1, batch=5 still shows gradient norm explosion (>100) within 500 steps. OR: gate reaches sigmoid>0.3 within 1000 steps (indicating insufficient damping). OR: model fails to reach Alpha-equivalent bit_acc (77%) within 500 steps (gate too closed, brain can't learn).
+- **Minimum artifacts:** (1) Training log from step 0-500 showing stable gradient norms (2-50 range), (2) zoom gate value trajectory, (3) bit_acc comparison with Alpha at wall-clock equivalent.
+- **Tracking link:** [[Session-Log-Feb-21-2026]]
+- **Status:** hypothesis (E0) — not yet tested. Motivated by catastrophic Beta run.
+
+**Root cause (from Beta run at D=6180, steps 0-853):**
+```
+zoom_gate_init = 0.0  →  sigmoid = 0.5  →  50% LCX noise into hidden state
+                                          →  gradient norms: 22 → 845,080
+                                          →  loss: 0.89 → 166,461
+                                          →  AGC crushed to 0.00001 passthrough
+                                          →  model frozen at random performance
+```
+
+**Why D=128 probes didn't predict this:**
+- Gradient norms scale with D (6180/128 ≈ 48×)
+- Bottleneck has 48× more parameters at D=6180
+- Total gradient interactions scale as D² ≈ 2300×
+- What's manageable noise at D=128 is a hurricane at D=6180
+
+**Self-regulation mechanism:**
+- sigmoid_derivative(-5.0) = 0.0070 → gate update per step ≈ 0.000007
+- Estimated 700,000+ steps to reach sigmoid=0.5 from -5.0
+- Gate opening ACCELERATES as sigmoid derivative increases toward 0.0
+- But bottleneck weights co-train gradually during slow phase
+- By time gate is "open enough" to matter, bottleneck produces useful output
+- If LCX content becomes harmful, gradient pushes gate CLOSED (bidirectional)
+
+**Connection to biological gating:**
+The zoom gate parallels the thalamocortical gating system — the thalamus gates sensory input to cortex, starting nearly closed in early development and opening as cortical circuits mature. A newborn's thalamic gates are ~10% open; they reach adult levels (~50%) over years of gradual development. Our zoom gate follows the same trajectory: 0.7% → growing as the "cortex" (brain weights) and "hippocampus" (LCX content) co-mature.
+
 ## Promotion criteria (to Workbench/Theory)
 
 Promote to Workbench only when hypothesis entries are complete (prediction + falsifier + artifacts + tracker + status).
@@ -428,6 +466,7 @@ Promote to Theory only when claims are stable, self-contained, reproducible, and
 
 ## Change log (brief)
 
+- 2026-02-21: Added TOT-H023 (zoom_gate_init=-5.0 prevents gradient explosion at D=6180). Updated TOT-H022 with Beta run results (sleep cycles ran mechanically, blocked by gradient explosion). Added SWR biological parallel (sharp-wave ripple ↔ double-buffer architecture mapping). Created [[Session-Log-Feb-21-2026]]. Alpha training proven (77.8% bit_acc, 300 steps). Beta catastrophically diverged (grad norms 22→845,080).
 - 2026-02-20: Added TOT-H022 (double-buffer LCX with sleep selection). Five LCX write strategy probes: evo whiteboard (50.5% win rate = coin flip), fixed batch (+2.18% proves cross-batch contamination), snapshot tournament (spread=0.027, r=-0.927), raw writes (irrelevant), double-buffer (running). Cross-batch contamination promoted to PF-015 (E3). Created [[Probe-Results-LCX-Write-Strategy]] and [[Session-Log-Feb-20-2026]].
 - 2026-02-19 (#4): **Weight decay ablation (Probe #4)** — `probe_weight_decay.py` tests Adam(WD=0) vs AdamW(WD=0.001/0.01/0.1). All 4 configs produce identical ~92.8% accuracy. Spread 0.28% = noise. WD CLEARED as non-factor. Updated TOT-H020 and [[Probe-Results-Catastrophic-Forgetting-Feb19]].
 - 2026-02-19 (late, #3): **Real model ablation (Probe #3)** — `probe_real_model.py` tests full SwarmByteRingModel at D=128. Architecture CLEARED at 86.4% (-6.4% vs control). LCX ON drops to 73.6% (-12.8% from random init noise). Three-factor root cause stack: LR (-19.9%) + LCX noise (-12.8%) + arch overhead (-6.4%) = ~39% total. Updated TOT-H020 and [[Probe-Results-Catastrophic-Forgetting-Feb19]].

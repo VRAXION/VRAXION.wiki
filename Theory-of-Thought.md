@@ -434,6 +434,8 @@ Double-buffer sleep cycles are a mechanistic implementation of the dreaming meta
 | 6     | INTERVAL | 13    | step199 | 0.579       | KEPT       | 73.4% |
 Golden loss trajectory: 0.600→0.577 (3.8% improvement). Observation: golden LCX "drifts" as weights change (0.576→0.577 between cycles 4-5). Mechanical validation complete. Evaluation pending: does promotion frequency correlate with training quality improvement?
 
+**Feb 22 update:** Sleep cycle snapshots cleaned during checkpoint cleanup (32 GB -> 3 GB). 6 cycles ran successfully before GPU training paused at step 2210. Mechanism validated but evaluation of promotion-quality correlation blocked by plateau investigation.
+
 **Biological parallel strengthened (Feb 21):** YouTube video ["How Your Brain Chooses What to Remember"](https://www.youtube.com/watch?v=ceFFEmkxTLg) describes Sharp-Wave Ripples (SWR) — the brain's memory tagging and consolidation mechanism. Direct mapping: hippocampus=scratch buffer, neocortex=golden buffer, awake ripples=snapshots, sleep replay=sleep cycle tournament, consolidation to neocortex=golden promotion. The double-buffer architecture independently mirrors the hippocampal-neocortical consolidation pathway.
 
 ### TOT-H023 — zoom_gate AGC exemption + init=-4.0 prevents gradient explosion at D=6180
@@ -488,6 +490,7 @@ Promote to Theory only when claims are stable, self-contained, reproducible, and
 
 ## Change log (brief)
 
+- 2026-02-22: **Plateau investigation session.** GPU training paused at step 2210 (~79% eval bit_acc plateau). Probes: radius sweep (r=4-32, 0.5% spread = NOT bottleneck), seq_len sweep (s=128-384, longer=worse = NOT bottleneck), tt=2 (75.3%, WORSE than tt=1), beings=2 (early negative -4.4%). **DISCOVERY: LCX delegation** — model delegates bit2 (character class byte) ENTIRELY to LCX. LCX OFF drops bit2 from 97% to 5%. Proves deep co-adaptation between brain and memory (Phase B content integration IS working). D=2000 (no LCX) superiority at 84.4% remains unexplained. TOT-H022 updated (sleep snapshots cleaned, 6 cycles validated before pause). Checkpoints cleaned 32 GB -> 3 GB. See [[Session-Log-Feb-22-2026]].
 - 2026-02-21 (late): TOT-H023 upgraded E0→E2 (zoom gate -4.0 + AGC exempt stable, 75+ steps). TOT-H022 upgraded E1→E2 (6 sleep cycles, 3 promotions, golden loss 0.600→0.577). Added PF-016 (zoom gate AGC exemption) and PF-017 (sleep cycle tournament) to [[Proven Findings]].
 - 2026-02-21: Added TOT-H023 (zoom_gate_init=-5.0 prevents gradient explosion at D=6180). Updated TOT-H022 with Beta run results (sleep cycles ran mechanically, blocked by gradient explosion). Added SWR biological parallel (sharp-wave ripple ↔ double-buffer architecture mapping). Created [[Session-Log-Feb-21-2026]]. Alpha training proven (77.8% bit_acc, 300 steps). Beta catastrophically diverged (grad norms 22→845,080).
 - 2026-02-20: Added TOT-H022 (double-buffer LCX with sleep selection). Five LCX write strategy probes: evo whiteboard (50.5% win rate = coin flip), fixed batch (+2.18% proves cross-batch contamination), snapshot tournament (spread=0.027, r=-0.927), raw writes (irrelevant), double-buffer (running). Cross-batch contamination promoted to PF-015 (E3). Created [[Probe-Results-LCX-Write-Strategy]] and [[Session-Log-Feb-20-2026]].

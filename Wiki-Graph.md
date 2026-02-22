@@ -57,7 +57,8 @@ HOME
 │   ├─ (absorbs Release Notes)
 │   ├─ (absorbs Session Log Feb 8-10)
 │   ├─ (absorbs Session Log Feb 14-16)
-│   └─ (absorbs Session Log Feb 17)
+│   ├─ (absorbs Session Log Feb 17)
+│   └─ (absorbs Session Log Feb 22)
 │
 ├── Glossary                     ← Reference (standalone)
 │   [DONE] Cleaned: 12 obsolete terms removed, 4 updated, 4 new v3 terms added
@@ -142,6 +143,7 @@ HOME
 | Session-Log---Feb-2026-Sprint.md | 101 | Roadmap | Extract unproven findings first | 34 sessions compressed |
 | Session-Log-Feb-14-16-2026.md | 100+ | Roadmap | Extract unproven findings first | Sprint record |
 | Session-Log-Feb-17-2026.md | 100+ | Roadmap | STILL ACTIVE | Current sprint |
+| Session-Log-Feb-22-2026.md | 80+ | Roadmap | STILL ACTIVE | Plateau investigation, LCX delegation |
 | Chapter-01---Vision-and-Scope.md | 127 | Architecture | Canonical — carefully merge | Foundational |
 | Scaling-Protocol---Resolution-Over-Reshuffling-(v1).md | 202 | Architecture | NONE | Core scaling law |
 | Release-Notes.md | 50 | Roadmap | Keep updating until merge | Version index |
@@ -189,4 +191,5 @@ HOME
 | 2026-02-17 | **Predictive Coding integration:** Added §8 "Predictive Coding & Iterative Inference" to Architecture Related Work (Rao & Ballard 1999, Friston 2005, Whittington & Bogacz 2017, Millidge et al. 2022). 6-row structural parallel table mapping PC principles to VRAXION analogs (iterative relaxation→think-ticks, local computation→detached writes, full prediction→no-residual, free-running→consolidation dreaming). Added PC context to TOT-H001 (PC-backprop equivalence explains why tt>1 from random init hurts). Updated Proven Findings landscape context (no-residual gains PC theoretical backing). | Diamond-Code-v3-Architecture.md, Theory-of-Thought.md, Proven-Findings.md, Wiki-Graph.md | 30 (no change) |
 | 2026-02-21 (late) | TOT-H022 E1→E2 (6 sleep cycles validated), TOT-H023 E0→E2 (zoom gate -4.0 stable). PF-016 + PF-017 added to Proven Findings. Session log appended. Active pages: 21. No structural changes this session. | Theory-of-Thought.md, Proven-Findings.md, Session-Log-Feb-21-2026.md, Wiki-Graph.md | 30 (no change) |
 | 2026-02-22 | PF-018 + PF-019 added. Radius irrelevant (PF-018). Depth=2 = +4.4% acc, 3.7x byte_acc (PF-019). Diamond Code committed (L0 guard, spike cooldown). Overnight chain running (depth=4, D=4000). GPU at step 972, stable. | Proven-Findings.md, Wiki-Graph.md | 30 (no change) |
+| 2026-02-22 | Session-Log-Feb-22-2026 created. Plateau investigation session — radius/seq_len/tt=2 hypotheses eliminated, LCX delegation discovered. GPU training paused at step 2210. | Session-Log-Feb-22-2026.md, Wiki-Graph.md, Theory-of-Thought.md | 31 (new session log) |
 | | | | Target: ~9 |

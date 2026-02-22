@@ -397,7 +397,7 @@ Nineteen findings are proven to date. The core results: AGC is unnecessary (Adam
   - Directly validates PF-018: radius didn't help because the bottleneck was depth, not context
   - Consistent with GPU model (depth=2) achieving 77% eval vs Nano (depth=1) at 75%
 - **Implication:** Single processing layers cannot extract character-level patterns regardless of context window or embedding dimension. Content prediction requires serial computation (multiple passes through the data). The overnight chain tests depth=4 and D=4000 to map the full scaling curve.
-- **Open confound:** Only tested at D=2000. The depth-width interaction (does depth=2 at D=4000 compound?) is being tested in the overnight chain.
+- **Open confound:** Overnight chain tested depth=4 and D=4000 — neither helped. depth=4 at D=2000 = 74.2% (same as d=1). D=4000 at depth=2 = 74.7% (worse than D=2000 d=2). Depth=2 is the sweet spot; more depth or width adds params without accuracy. The gain is seed-dependent (earlier probe +4.4%, overnight chain +1.8%) but direction is consistent.
 
 ---
 

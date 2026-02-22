@@ -5,7 +5,7 @@ Distilled, evidence-backed findings promoted from hypotheses and training experi
 
 ## TLDR
 
-Eighteen findings are proven to date. The core results: AGC is unnecessary (Adam self-regulates), receptive fields scale as sqrt(N), LCX memory is load-bearing, and one flat hash-bucketed memory level beats hierarchy. Training follows a two-phase pattern (routing first, content second), and batch size is the stability floor for think-tick experiments. The no-residual bottleneck finding (memory-space ≠ brain-space) directly contradicts standard adapter/LoRA practice and is the strongest candidate for a focused publication. Task difficulty must match model capability — tasks requiring context beyond seq_len waste training (PF-012). Binary-bits encoding is 25x more parameter-efficient than byte-token, and wider binary-bits (64b) matches narrow (8b) accuracy with 8x throughput — validating the golden ratio num_bits expansion plan (PF-013). The full golden ratio fractal can be applied at ALL architectural dimensions simultaneously: D=618, depth=62, num_bits=6184, seq_len=6 — a 31.2M param model that trains at 1.8s/step on CPU with a 4.6KB context window (PF-014). Goldilocks Nano is now in active training — the first live test of the fully-realized fractal architecture. Zoom gate AGC exemption is required for heterogeneous parameter groups sharing global gradient norms (PF-016). Sleep cycle tournament selection validates incremental LCX consolidation with 3.8% golden loss improvement over 6 cycles (PF-017). Attention radius has zero effect at depth=1 — the bottleneck is processing depth, not context window size (PF-018).
+Nineteen findings are proven to date. The core results: AGC is unnecessary (Adam self-regulates), receptive fields scale as sqrt(N), LCX memory is load-bearing, and one flat hash-bucketed memory level beats hierarchy. Training follows a two-phase pattern (routing first, content second), and batch size is the stability floor for think-tick experiments. The no-residual bottleneck finding (memory-space ≠ brain-space) directly contradicts standard adapter/LoRA practice and is the strongest candidate for a focused publication. Task difficulty must match model capability — tasks requiring context beyond seq_len waste training (PF-012). Binary-bits encoding is 25x more parameter-efficient than byte-token, and wider binary-bits (64b) matches narrow (8b) accuracy with 8x throughput — validating the golden ratio num_bits expansion plan (PF-013). The full golden ratio fractal can be applied at ALL architectural dimensions simultaneously: D=618, depth=62, num_bits=6184, seq_len=6 — a 31.2M param model that trains at 1.8s/step on CPU with a 4.6KB context window (PF-014). Goldilocks Nano is now in active training — the first live test of the fully-realized fractal architecture. Zoom gate AGC exemption is required for heterogeneous parameter groups sharing global gradient norms (PF-016). Sleep cycle tournament selection validates incremental LCX consolidation with 3.8% golden loss improvement over 6 cycles (PF-017). Attention radius has zero effect at depth=1 — the bottleneck is processing depth, not context window size (PF-018). Depth=2 unlocks content bits: +4.4% eval acc, 3.7x byte accuracy, every content bit improves (PF-019).
 
 **Landscape context:** These findings position VRAXION against active research in memory-augmented transformers (Titans, LM2, Infini-attention), periodic activations (SIREN, Snake, GCU), sleep-wake training (WSCL, NeuroDream, PAD), iterative reasoning (COCONUT, Pause Tokens, s1), and predictive coding (Rao & Ballard 1999, Whittington & Bogacz 2017). The no-residual bottleneck finding gains additional theoretical support from PC: prediction error should be a full prediction, not a correction to current state — matching VRAXION's finding that `proj(x)` beats `x+proj(x)`. See [[Diamond Code v3 Architecture]] §Related Work for full positioning.
 
@@ -383,6 +383,24 @@ Eighteen findings are proven to date. The core results: AGC is unnecessary (Adam
 
 ---
 
+### PF-019 — Processing depth is the Nano bottleneck (depth=2 unlocks content bits)
+
+> Doubling depth from 1 to 2 at D=2000 produces +4.4% eval bit_acc and 3.7x byte_acc improvement. Every content bit (3-7) improves, with bit7 (even/odd character) gaining +9%. Depth is confirmed as the primary capacity bottleneck.
+
+- **Source:** CPU depth probe (Feb 22, 2026)
+- **Evidence:**
+  - depth=1: eval_acc=75.0%, byte_acc=6.0%, loss=0.563, per_bit=[99,79,96,73,68,58,66,61]%
+  - depth=2: eval_acc=79.4%, byte_acc=22.2%, loss=0.520, per_bit=[100,88,97,75,71,63,71,70]%
+  - All 5 content bits improved: bit3 +2%, bit4 +3%, bit5 +5%, bit6 +5%, bit7 +9%
+  - byte_acc 6% -> 22% (3.7x) — model starts predicting actual characters, not just categories
+  - Params: 72K -> 4.1M (56x), speed: 2.6s -> 4.1s/step (1.6x) — acceptable tradeoff
+  - Directly validates PF-018: radius didn't help because the bottleneck was depth, not context
+  - Consistent with GPU model (depth=2) achieving 77% eval vs Nano (depth=1) at 75%
+- **Implication:** Single processing layers cannot extract character-level patterns regardless of context window or embedding dimension. Content prediction requires serial computation (multiple passes through the data). The overnight chain tests depth=4 and D=4000 to map the full scaling curve.
+- **Open confound:** Only tested at D=2000. The depth-width interaction (does depth=2 at D=4000 compound?) is being tested in the overnight chain.
+
+---
+
 ## Open Questions (what these findings DON'T answer yet)
 
 1. **Goldilocks Nano convergence:** Nano training launched (v3.2.002, copy_echo256). Will bit_acc break above 50% after LR warmup? Mini model hit 70% at step 30 — Nano (31.2M params) may take longer. This is the first live test of the fully-realized golden ratio fractal.
@@ -404,6 +422,7 @@ Eighteen findings are proven to date. The core results: AGC is unnecessary (Adam
 
 ## Change log
 
+- 2026-02-22: Added PF-019 (depth=2 unlocks content bits). depth=1 75.0% -> depth=2 79.4% eval acc, byte_acc 6%->22% (3.7x). All 5 content bits improved, bit7 +9%. Overnight chain running (depth=4, D=4000).
 - 2026-02-22: Added PF-018 (attention radius irrelevant at depth=1). 5 radii tested, spread=0.020 loss / 1.3% acc — pure noise. Processing depth is the bottleneck, not context window. Updated TLDR.
 - 2026-02-21 (late): Added PF-016 (zoom gate AGC exemption, E2) and PF-017 (sleep cycle tournament, E2). 3 failed zoom gate configs documented. 6 sleep cycles with 3 promotions. Updated TLDR. Added open question #12 (golden LCX drift). Updated open question on Phase B content integration.
 - 2026-02-20: Added PF-015 (cross-batch contamination kills LCX whiteboard signal). 4 independent probes: fixed batch +2.18% vs random +0.37%, evo win_rate=50.5%, raw vs EMA irrelevant, snapshot tournament spread=0.027. Root cause: reads contaminated by other batches' writes. Double-buffer architecture (TOT-H022) under test. Added open question #11.

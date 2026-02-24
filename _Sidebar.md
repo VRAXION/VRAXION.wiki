@@ -15,6 +15,7 @@
 
 - [[Theory of Thought]]
 - [[Hypotheses]]
+- [Research Intake - v4 Parameter Sweeps (2026-02-24)](Research-Intake---v4-Parameter-Sweeps-2026-02-24)
 
 ## Progress
 

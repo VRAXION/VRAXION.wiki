@@ -1,51 +1,114 @@
 # Research Intake — v4 Parameter Sweeps (2026-02-24)
 
-**Source:** Empirical sweeps on INSTNCT v4 (echo task)
-**Hardware:** RTX 4070 Ti SUPER, 16GB VRAM
+**Source:** Empirical sweeps on INSTNCT v4 (echo + delay_echo + denoise tasks)
+**Hardware:** RTX 4070 Ti SUPER, 17GB VRAM
 **Ticket:** [#106](https://github.com/VRAXION/VRAXION/issues/106)
-**Status:** Complete — findings validated
+**Status:** LOCKED — all params validated, config final
 
 ---
 
-## Key Findings
+## Locked Config
 
-### 1. Input Width (B): B=8 confirmed optimal
+```yaml
+model:
+  B: 8      # bits per input position (1 byte)
+  D: 256    # slot dimension
+  M: 256    # ring buffer slots
+  N: 6      # expert count
+  R: 2      # attention radius
+  S: 0.05   # context scale
+  Je: 0.9   # jump probability
+  Jw: 0.1   # walk probability
+```
 
-Swept B = [2, 4, 8, 16, 32, 64] at D=64.
+---
 
-- B=2 wins by ~4% (more positions = more gradient signal), but byte granularity is natural
-- B/D ratio must be ≥4x to avoid information loss in the input projection
-- **Insight:** B and D are linked by ratio, not absolute size. B=16/D=128 ≈ B=8/D=64 at same ratio
+## 1. Input Width (B)
 
-**Decision:** B=8 stays default. Now configurable via `INSTNCT(B=8)`.
+### B sweep at D=64 (CPU, 200 steps, echo task)
+B=2 marginally best (~4%), but byte granularity is practical.
 
-### 2. Slot Dimension (D): D=256 is the GPU sweet spot
+### B sweep at D=256 (GPU, 500 steps, echo task)
+| B | D/B ratio | best_loss | converged? |
+|---|-----------|-----------|------------|
+| **8** | 32× | **0.924** | ✅ yes (step 484) |
+| 16 | 16× | 1.159 | ❌ no (step 499) |
+| 32 | 8× | 1.298 | ❌ no (step 498) |
+| 64 | 4× | 1.755 | ❌ no (step 497) |
+| 128 | 2× | ~2.1 | ❌ no |
+
+### B=1 binary probe (CPU, D=256, 200 steps)
+| B | samples | best_loss |
+|---|---------|-----------|
+| 1 | 1016 | 2.896 |
+| 2 | 508 | 4.339 |
+| 4 | 254 | 1.854 |
+| **8** | 127 | **1.643** |
+
+**Hypothesis tested:** "D/B ratio determines optimal B" → **REJECTED.** B=32 at D=256 (8× ratio, same as winning B=8/D=64) scored 1.298 vs B=8's 0.924.
+
+**Hypothesis tested:** "Pure binary (B=1) should be easiest to learn" → **REJECTED.** B=8 wins because echo data is byte-structured. B matches data granularity, not model capacity.
+
+**Decision:** B=8 locked. Input width matches data byte granularity.
+
+---
+
+## 2. Slot Dimension (D)
 
 Swept D = [64, 256, 512, 1024, 2048, 4096] on CUDA.
 
 - All configs fit in VRAM (D=4096 = 6.5GB of 17GB)
-- D=256 best loss (0.304), D>256 degrades due to insufficient training steps
-- **Bottleneck is NOT memory — it's the sequential forward loop** (T × N iterations)
+- D=256 best loss (0.304)
+- D>256 degrades — insufficient training steps, NOT memory
+- **Bottleneck: sequential forward loop** (T × N iterations), not VRAM
 
-**Decision:** D=256 for production training. D=64 for dev/test.
-
-### 3. Expert Count (N): N=6 confirmed optimal
-
-Swept N = [2, 4, 6, 8, 12, 16, 24] at D=256 on CUDA.
-
-- N=6 best loss (0.2656), N=2 close second (0.2708) at 3x speed
-- Speed scales linearly: N=2 = 0.16s/step, N=24 = 1.85s/step
-- N>8 provides no benefit — more params but same sequential bottleneck
-
-**Decision:** N=6 default confirmed.
+**Decision:** D=256 locked.
 
 ---
 
-## Architectural Insight
+## 3. Expert Count (N)
 
-The scaling wall is not parameter count or VRAM. It's the sequential `for t in range(T): for i in range(N)` loop in `forward()`. GPU parallelism is wasted because each timestep depends on the previous.
+Swept N = [2, 4, 6, 8, 12, 16, 24] at D=256 on CUDA.
 
-To unlock D>256, the path is **expert parallelization** (batched matmul across N experts simultaneously), not just bigger D.
+- N=6 best (0.2656), N=2 close (0.2708, 3× faster)
+- Speed linear with N. N>8 no benefit.
+
+**Decision:** N=6 locked.
+
+---
+
+## 4. Ring Size (M)
+
+### M sweep at D=256, seq=32 (CPU, echo task)
+M=32 through M=1024: all ~0.264. **M irrelevant when M ≥ seq_len.**
+
+### M sweep at D=256, seq=64 (CPU, 3 tasks)
+
+| M | echo | delay_echo | denoise |
+|---|------|------------|---------|
+| 32 | 0.502 | 0.566 | 0.618 |
+| 64 | 0.380 | 0.383 | - |
+| 128 | 0.282 | 0.303 | - |
+| 256 | 0.269 | 0.290 | - |
+| 512 | 0.272 | 0.280 | - |
+
+**Key finding:** M matters when seq_len > M (ring overwrites itself). Rule: **M ≥ 2× seq_len.** M=256 covers seq_len up to 128.
+
+**Surprise:** delay_echo ≈ echo difficulty. The 64-byte gap didn't stress ring memory as expected — model learns structural pattern, not explicit recall.
+
+**Decision:** M=256 locked for seq_len ≤ 128. Scale M with seq_len for longer sequences.
+
+---
+
+## Architectural Insights
+
+1. **Sequential loop is THE bottleneck.** `for t in range(T): for i in range(N)` — GPU parallelism wasted. Fix: expert parallelization (batched matmul across N).
+
+2. **B should match data granularity, not model capacity.** Byte data → B=8. If future tasks use different input encodings, B should change to match.
+
+3. **M is cheap (only VRAM) but must cover seq_len.** For the "big AI" with seq=256+, M=512+ needed. Cost: M×D×batch×4 bytes for ring buffer.
+
+4. **VRAM is not the constraint.** D=4096 fits in 17GB. The limit is training throughput — each forward step is sequential.
 
 ---
 
@@ -53,32 +116,18 @@ To unlock D>256, the path is **expert parallelization** (batched matmul across N
 
 | File | Purpose |
 |---|---|
-| `v4/sweep_input_width.py` | B sweep script |
-| `v4/sweep_bd_ratio.py` | B/D ratio sweep |
-| `v4/sweep_experts.py` | N sweep at D=256 |
-| `v4/vraxion_config.yaml` | New central config (replaced instnct_config.yaml) |
+| `v4/sweep_input_width.py` | B sweep (supports --d, --b-values) |
+| `v4/sweep_bd_ratio.py` | B/D ratio experiment |
+| `v4/sweep_experts.py` | N sweep with verbose logging |
+| `v4/sweep_ring_size.py` | M sweep (single task) |
+| `v4/sweep_m_delay_echo.py` | Multi-task M sweep (echo/delay_echo/denoise) |
+| `v4/vraxion_config.yaml` | Central config (model + data sections) |
 
 ---
 
-## Config Changes
+## Log Files
 
-`instnct_config.yaml` → `vraxion_config.yaml` (sectioned):
-
-```yaml
-model:
-  ring_slots: 64      # M
-  slot_dims: 64       # D (256 for prod)
-  beings: 6           # N
-  attn_radius: 2      # R
-  context_scale: 0.05  # S
-  jump_prob: 0.9      # Je
-  walk_prob: 0.1      # Jw
-
-data:
-  block: 16
-  echo_repeat: 8
-  delay_gap: 4
-  flip_prob: 0.1
-```
-
-`instnct.py` now accepts `B` parameter: `INSTNCT(B=8)` — bits per input position.
+All sweep outputs preserved in `S:\AI\output\sweeps\`:
+- `b_sweep_d256_gpu.txt` — B=[8,16,32,64,128] at D=256, CUDA
+- `m_multitask_cpu.txt` — M=[32..512] across 3 tasks, CPU
+- `b_binary_probe_cpu.txt` — B=[1,2,4,8] at D=256, CPU

@@ -4,6 +4,7 @@
 **Hardware:** RTX 4070 Ti SUPER, 17GB VRAM
 **Ticket:** [#106](https://github.com/VRAXION/VRAXION/issues/106)
 **Status:** LOCKED — all params validated, config final
+**Update 2026-02-26:** Hidden/slot split implemented. See [#108](https://github.com/VRAXION/VRAXION/issues/108) and [[Session-Log-Feb-26-2026]].
 
 ---
 
@@ -11,15 +12,19 @@
 
 ```yaml
 model:
-  B: 8      # bits per input position (1 byte)
-  D: 256    # slot dimension
-  M: 256    # ring buffer slots
-  N: 6      # expert count
-  R: 2      # attention radius
-  S: 0.05   # context scale
-  Je: 0.9   # jump probability
-  Jw: 0.1   # walk probability
+  B: 8           # bits per input position (1 byte)
+  D: 256         # legacy fallback (used when hidden_dim/slot_dim absent)
+  hidden_dim: 4096  # expert brain width (NEW 2026-02-26)
+  slot_dim: 32      # ring cell width (NEW 2026-02-26)
+  M: 256         # ring buffer slots
+  N: 2           # expert count (changed from 6 — 3x faster, ~same loss)
+  R: 2           # attention radius
+  S: 0.05        # context scale (may need re-tuning at hidden_dim=4096)
+  Je: 0.9        # jump probability
+  Jw: 0.1        # walk probability
 ```
+
+> **2026-02-26 update:** `embed_dim` (D) split into `hidden_dim` + `slot_dim`. N reduced from 6 to 2 for speed (3x faster, loss difference <2%). See "Hidden/Slot Split" section below.
 
 ---
 
@@ -109,6 +114,29 @@ M=32 through M=1024: all ~0.264. **M irrelevant when M ≥ seq_len.**
 3. **M is cheap (only VRAM) but must cover seq_len.** For the "big AI" with seq=256+, M=512+ needed. Cost: M×D×batch×4 bytes for ring buffer.
 
 4. **VRAM is not the constraint.** D=4096 fits in 17GB. The limit is training throughput — each forward step is sequential.
+
+---
+
+## 5. Hidden/Slot Split (2026-02-26)
+
+**Problem:** Single `embed_dim` controlled both hidden state (brain) and ring slots (memory). Widening the brain also widened the ring, and ring clones scale as T×N×B×M×D during backprop. At D=768: ~12.5 GB for ring alone.
+
+**Solution:** Split into independent dimensions:
+- `hidden_dim` (4096) — expert brain width, controls capacity
+- `slot_dim` (32) — ring cell width, controls VRAM
+- `write_proj`: Linear(hidden_dim → slot_dim) compresses before ring write
+- `read_proj`: Linear(slot_dim → hidden_dim) decompresses after ring read
+
+| Config | Params | Ring VRAM |
+|---|---|---|
+| Old: D=768 | 1.57M | ~12.5 GB |
+| **New: hidden=4096, slot=32** | **~2.6M** | **~0.1 GB** |
+
+**Also implemented:** Precompute attention weights — moved kernel computation before T×N loop. 40% speedup, bit-identical outputs.
+
+**Training Run #1 baseline:** D=256, N=6, 528K params. Best: loss 2.108, accuracy 45.5% at step 380. Full data in [#107](https://github.com/VRAXION/VRAXION/issues/107).
+
+**Decision:** hidden_dim=4096, slot_dim=32 locked. N reduced to 2 (from 6) for 3x speed at <2% loss cost.
 
 ---
 

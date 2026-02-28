@@ -2,11 +2,11 @@
 
 # Engineering
 
-> The Engineering of the "I"
-
 [![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg)](Governance) [![ENGINEERING](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/engineering.svg)](Engineering) [![PROTOCOL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/protocol.svg)](Governance) [![FAIL GATES](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/fail_gates.svg)](Engineering) [![EVIDENCE REQUIRED](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/evidence_required.svg)](Engineering)
 
 **Stage:** Theory
+
+> The Engineering of the "I"
 
 This page consolidates all engineering discipline: capacity guardrails, evaluation doctrine, failure taxonomy, and telemetry principles. The theme: **contracts before runs, auditability before scale.**
 

@@ -483,6 +483,26 @@ zoom_gate_init = 0.0  →  sigmoid = 0.5  →  50% LCX noise into hidden state
 **Connection to biological gating:**
 The zoom gate parallels the thalamocortical gating system — the thalamus gates sensory input to cortex, starting nearly closed in early development and opening as cortical circuits mature. A newborn's thalamic gates are ~10% open; they reach adult levels (~50%) over years of gradual development. Our zoom gate follows the same trajectory: 0.7% → growing as the "cortex" (brain weights) and "hippocampus" (LCX content) co-mature.
 
+### TOT-H024 — outer-loop loss training blocks persistent self-continuity
+
+- **Prediction:** A system trained only by outer-loop loss minimization and backprop will optimize behavior without forming a durable, self-maintaining subject. The key failure mode is ontological, not merely behavioral: each gradient step is an external rewrite of the agent's internals, so learning is imposed from outside rather than experienced and integrated from within. If this is correct, then adding persistent internal learning mechanisms (online plasticity, self-editing state, local update rules, continuity-preserving memory) should outperform pure loss-only training on self-continuity tasks even when ordinary task loss is matched.
+- **Falsifier:** A standard loss-trained model with no persistent internal plasticity matches or exceeds an otherwise comparable self-modifying / locally plastic model on all of the following: (1) stable self-prediction across long horizons, (2) continuity of internal identity under resets/interruptions, (3) causal use of autobiographical state rather than static lookup behavior, and (4) introspective reports that remain calibrated under perturbation. OR: adding persistent internal learning produces no measurable gain on these axes despite careful controls.
+- **Minimum artifacts:** (1) A/B experiments: loss-only vs loss+online-plasticity / persistent local learning, (2) a self-continuity benchmark with resets, pauses, and resumed episodes, (3) telemetry showing whether identity-bearing internal state is actually reused rather than overwritten, (4) ablations separating static memory banks from genuinely updated self-state, (5) a written metric contract for "self-continuity" so the claim is testable rather than rhetorical.
+- **Tracking link:** [[Workbench---Consolidation-Queue-(v1)]]
+- **Status:** in progress (E0) — research direction locked, evidence contract still being assembled.
+
+**Core intuition:**
+- Loss does not merely "guide" the model; it can act like repeated external rewriting of the agent.
+- In that picture, the trained network is not learning from its own experience in the strong sense; it is being sculpted from outside.
+- This may be enough for competence, but insufficient for a persistent subject that accumulates its own history.
+- VRAXION's persistent-memory and local-update directions are partly motivated by this exact concern.
+
+**Near-term proving strategy:**
+1. Separate "task competence" from "self-continuity" metrics.
+2. Show that a loss-only system can solve tasks while still behaving like a complex lookup mechanism with weak identity continuity.
+3. Show that persistent online state/plasticity improves continuity-sensitive tasks without needing a different outer objective.
+4. Only then promote this from philosophical framing to engineering theory.
+
 ## Promotion criteria (to Workbench/Theory)
 
 Promote to Workbench only when hypothesis entries are complete (prediction + falsifier + artifacts + tracker + status).
@@ -490,6 +510,7 @@ Promote to Theory only when claims are stable, self-contained, reproducible, and
 
 ## Change log (brief)
 
+- 2026-03-12: Added TOT-H024 (outer-loop loss training blocks persistent self-continuity). This is currently a hypothesis, not a proven finding. It frames the research program's push toward persistent state, local plasticity, and continuity-sensitive evaluation.
 - 2026-02-22: **Plateau investigation session.** GPU training paused at step 2210 (~79% eval bit_acc plateau). Probes: radius sweep (r=4-32, 0.5% spread = NOT bottleneck), seq_len sweep (s=128-384, longer=worse = NOT bottleneck), tt=2 (75.3%, WORSE than tt=1), beings=2 (early negative -4.4%). **DISCOVERY: LCX delegation** — model delegates bit2 (character class byte) ENTIRELY to LCX. LCX OFF drops bit2 from 97% to 5%. Proves deep co-adaptation between brain and memory (Phase B content integration IS working). D=2000 (no LCX) superiority at 84.4% remains unexplained. TOT-H022 updated (sleep snapshots cleaned, 6 cycles validated before pause). Checkpoints cleaned 32 GB -> 3 GB. See [[Session-Log-Feb-22-2026]].
 - 2026-02-21 (late): TOT-H023 upgraded E0→E2 (zoom gate -4.0 + AGC exempt stable, 75+ steps). TOT-H022 upgraded E1→E2 (6 sleep cycles, 3 promotions, golden loss 0.600→0.577). Added PF-016 (zoom gate AGC exemption) and PF-017 (sleep cycle tournament) to [[Proven Findings]].
 - 2026-02-21: Added TOT-H023 (zoom_gate_init=-5.0 prevents gradient explosion at D=6180). Updated TOT-H022 with Beta run results (sleep cycles ran mechanically, blocked by gradient explosion). Added SWR biological parallel (sharp-wave ripple ↔ double-buffer architecture mapping). Created [[Session-Log-Feb-21-2026]]. Alpha training proven (77.8% bit_acc, 300 steps). Beta catastrophically diverged (grad norms 22→845,080).

@@ -227,9 +227,12 @@ First test on real natural language (FineWeb-Edu, 100MB educational text).
 - Train: 3x80 bytes, Eval: 2x80 bytes
 
 ### Results
-- **11.4% eval accuracy** (29x random baseline of 0.39%)
-- **274 synapses**, 100% accept rate (every edge accepted was useful)
+- **31.5% eval accuracy** (80x random baseline of 0.39%), 5924 synapses @ 5650 steps
+- Earlier checkpoint: 11.4% @ 274 synapses (all edges important)
+- **Random sampling** from 100MB text prevents overfitting (delta-based eval)
+- **18 parallel workers**, 100% accept rate
 - **Staircase learning**: long plateaus (600-800 steps) + sudden breakthroughs
+- **Generation**: outputs "the the the..." (learned dominant bigram, no context diversity yet)
 
 ### Edge Importance (ranked all 274 edges individually)
 - **272/274 actively useful**, 0 harmful, 2 neutral
@@ -254,6 +257,22 @@ Crystal is a **deploy optimization for easy tasks**, not a universal pruning too
 - 18 workers on 24-core CPU = sweet spot (77 candidates/sec at 768 neurons)
 - Each step: all workers try random add from same master, best accepted
 - Speculative execution model (not shared-memory mutation)
+
+## CRITICAL: Threshold Blocks Recurrent Dynamics
+
+With pattern encoding (256-dim random fingerprints), the signal entering the hidden layer via W_in peaks at **charge=0.35**. The fixed threshold of **0.5** means **nothing fires** — `act = max(charge - 0.5, 0) = 0` everywhere.
+
+Consequence: the 6 ticks do **nothing useful**. Tick 0 injects signal, ticks 1-5 just decay the charge via retention. The edges barely propagate signal. The network is effectively **linear**: `W_in -> charge -> W_out`.
+
+This is the primary bottleneck. The 31.5% accuracy comes entirely from the charge pattern (sub-threshold), not from recurrent computation.
+
+**Next step**: adaptive threshold (learnable parameter, percentile-based, or threshold=0) to unlock recurrent dynamics. Prediction: with working recurrence, ticks become meaningful computation and accuracy should jump significantly.
+
+| Approach | Description | Complexity |
+|----------|------------|------------|
+| threshold=0 | No threshold, all charge propagates | Trivial, test first |
+| Percentile | threshold = top K% of charge | Simple, adaptive |
+| Learnable | threshold co-evolves like loss_pct | Matches SWG philosophy |
 
 ## Files
 

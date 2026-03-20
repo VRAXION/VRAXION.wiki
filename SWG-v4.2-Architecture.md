@@ -91,7 +91,7 @@ This was the single biggest architectural improvement: +44pp accuracy at V=16 co
 |----------|---------|----------|
 | **Flip mutation** | Actively harmful | V=32: -15.5% when included (overnight sweep, 455 trials) |
 | **Drive parameter** | Harmful, over-adds edges | Uniform random beats evolved drive by +13% on V=16 |
-| **Frequent crystal** | Budget waste | Crystal every 1K steps: -45% on V=64 (budget eaten by failed removes) |
+| **Frequent crystal (budget-counted)** | Budget waste if crystal eats growth budget | Crystal every 1K steps with shared budget: -45% on V=64. But FREE crystal mid-training: +4.9% (see Grow-Crystal Cycle) |
 | **Random init** | Worse than empty start | Empty start consistently matches or beats seeded density |
 | **Batch remove** | No benefit after single-crystal | 35,000 batch-remove attempts (N=2..20): 0 accepts post-crystal |
 
@@ -108,11 +108,29 @@ This was the single biggest architectural improvement: +44pp accuracy at V=16 co
 
 ### Grow-Crystal Cycle (V=64, 32K adds)
 
-| Schedule | Score | Edges |
-|----------|-------|-------|
-| No crystal | 95.05% | 4347 |
-| 1 crystal (halfway) | **99.91%** | 3553 |
-| 2 crystals | 99.96% | 3214 |
+| Schedule | Score | Edges | Takeaway |
+|----------|-------|-------|----------|
+| No crystal | 95.05% | 4347 | Baseline |
+| 1 crystal | **99.91%** | 3553 | **First crystal = biggest jump (+4.9%)** |
+| 2 crystals | 99.96% | 3214 | Marginal score gain, fewer edges |
+| 4 crystals | 99.46% | 2836 | Score noise, continued compression |
+| 8 crystals | **99.98%** | 2537 | Best score (within noise) |
+| 16 crystals | 99.97% | 2331 | Pure compression |
+| 32 crystals | 99.97% | **2191** | Maximum compression (50% of no-crystal) |
+
+**Key insight — crystal has two distinct effects:**
+
+1. **Score breakthrough (1st crystal):** Removes dead-weight edges that block growth. Frees space for better edges in the next growth phase. The first crystal is worth +4.9% on V=64. This is analogous to **sleep** — the brain prunes weak synapses overnight, making room for stronger ones.
+
+2. **Compression (subsequent crystals):** Score already at 99.9%+, but each cycle removes more edges. The network encodes the same knowledge in fewer synapses. 4347 edges (no crystal) vs 2191 edges (32 crystals) = same score, half the synapses. This is **iterative distillation** — same capability, cheaper inference.
+
+**When to crystallize:**
+
+| Phase | Strategy | Why |
+|-------|----------|-----|
+| **Training plateau** | 1 crystal mid-training | Breaks through plateau, +4.9% on V=64 |
+| **End of training** | 1 crystal | Clean up dead weight before deploy |
+| **Deploy optimization** | Iterative grow-crystal until convergence | Minimize synapses for cheapest inference |
 
 ### Crystal Pruning Statistics
 
@@ -120,6 +138,20 @@ This was the single biggest architectural improvement: +44pp accuracy at V=16 co
 - Score maintained or slightly improved after pruning
 - Post-crystal plateau is a TRUE local minimum (batch remove confirms 0 further removal possible)
 - Pass-based crystal outperforms random-pick crystal: more pruning, fewer attempts, zero parameters
+
+### Network Topology (post-crystal)
+
+Crystal produces uniformly connected networks with no hubs:
+
+| Neurons | Avg Degree | Std | CV | Fanout |
+|---------|-----------|-----|-----|--------|
+| 48 | 22.8 | 4.8 | 0.21 | 47.5% |
+| 96 | 28.4 | 4.4 | 0.15 | 29.6% |
+| 192 | 35.4 | 5.1 | 0.14 | 18.4% |
+
+- **CV 0.14-0.21** = very uniform (biological brains CV>1.0, internet CV>2.0)
+- **Zero isolated neurons, zero hubs** — every neuron participates equally
+- **Fanout decreases with scale** — healthy sparse scaling (neurons don't need to know everyone)
 
 ### Neighborhood Probe (exact, deterministic)
 

@@ -216,6 +216,45 @@ The gap is structural: the network needs edges for signal propagation through ti
 - Improvement delta per edge scales as ~O(1/V) (vanishing delta at large V)
 - Forward pass: O(edges * ticks)
 
+## English Language (Next-Byte Prediction)
+
+First test on real natural language (FineWeb-Edu, 100MB educational text).
+
+### Setup
+- **768 neurons** (I/O=256), pattern encoding (256 bytes as random 256-dim fingerprints)
+- **Sequential**: bytes fed one by one, persistent charge/state carries context (recurrent)
+- **18 parallel workers**, add_only, 4000 steps
+- Train: 3x80 bytes, Eval: 2x80 bytes
+
+### Results
+- **11.4% eval accuracy** (29x random baseline of 0.39%)
+- **274 synapses**, 100% accept rate (every edge accepted was useful)
+- **Staircase learning**: long plateaus (600-800 steps) + sudden breakthroughs
+
+### Edge Importance (ranked all 274 edges individually)
+- **272/274 actively useful**, 0 harmful, 2 neutral
+- Removing bottom 10% (27 edges) causes proportional -1.3% eval loss
+- **No dead weight** — unlike permutation tasks where 50% is prunable
+
+### Key Insight: Crystal Behavior is Task-Dependent
+
+| Task | Difficulty | Crystal removes | Why |
+|------|-----------|----------------|-----|
+| Permutation (V=64) | Easy | ~50% | Network over-grows, many redundant edges |
+| English next-byte | Hard | ~0% | Network uses every edge it builds |
+
+Crystal is a **deploy optimization for easy tasks**, not a universal pruning tool. On hard tasks, the network is already lean because the search pressure keeps every edge that helps.
+
+### Sparse Forward (v2.13.1)
+- O(edges) instead of O(H^2), auto-switches below 10% density
+- Enables 10K+ neurons without memory/compute explosion
+- Verified: max diff vs dense = 1.19e-6
+
+### Parallel Training
+- 18 workers on 24-core CPU = sweet spot (77 candidates/sec at 768 neurons)
+- Each step: all workers try random add from same master, best accepted
+- Speculative execution model (not shared-memory mutation)
+
 ## Files
 
 | File | Purpose |
@@ -235,6 +274,7 @@ The gap is structural: the network needs edges for signal propagation through ti
 | v4.2 | 2026-03 | PassiveIO, drive parameter, 3-phase mutation |
 | v4.2 (v2.12.583) | 2026-03-15 | Branch merge: PassiveIO + ticks=6 + save/load |
 | v4.2 (v2.13.0) | 2026-03-20 | Crystal pruning, empty-start training, add_only policy |
+| v4.2 (v2.13.1) | 2026-03-20 | Sparse forward, parallel training, English next-byte probe |
 
 ## Related
 

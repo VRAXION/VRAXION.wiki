@@ -1,0 +1,211 @@
+# SWG v4.2 Architecture — Self-Wiring Graph
+
+> **Version:** v2.13.0 (2026-03-20)
+> **Status:** Active — gradient-free training via mutation + selection
+> **Code:** `v4.2/model/graph.py`
+
+---
+
+## Overview
+
+The Self-Wiring Graph (SWG) is a gradient-free neural network that learns via mutation + selection. Pure numpy + random, zero dependencies. No backpropagation, no optimizer, no GPU required.
+
+The network discovers its own wiring through evolutionary search: random edge mutations are tested, improvements kept, regressions undone. The architecture co-evolved from v4.0 (INSTNCT ring-buffer) through v4.1 (chain ensemble) to v4.2 (PassiveIO + crystal pruning).
+
+## Architecture
+
+```
+Input (V tokens)
+    |
+    v
+ [W_in]  Fixed random projection (V x H), not learned
+    |
+    v
+ Hidden layer (H = V * 3 neurons)
+    |  mask (H x H): ternary {-0.6, 0, +0.6}
+    |  THE ONLY LEARNABLE STRUCTURE
+    |  Updated via mutation + selection
+    |
+    |  Capacitor dynamics (6 ticks):
+    |    charge += act @ mask
+    |    charge *= retention
+    |    act = max(charge - threshold, 0)
+    |
+    v
+ [W_out] Fixed random projection (H x V), not learned
+    |
+    v
+Output (V logits)
+```
+
+### Key Design Decisions
+
+| Decision | Value | Why |
+|----------|-------|-----|
+| PassiveIO | W_in/W_out fixed random | Halves learnable edges, +44pp accuracy (v4.2 finding) |
+| Mask values | Ternary {-DRIVE, 0, +DRIVE} | DRIVE = 0.6 (GAIN * CHARGE_RATE), baked in |
+| NV_RATIO | 3 | Hidden neurons per vocab unit (sweep validated) |
+| Ticks | 6 | Signal propagation steps per forward pass |
+| Threshold | 0.5 | Firing threshold for capacitor neurons |
+| Density | 4% init | Initial random edge density |
+| DRIVE | 0.6 | Edge weight magnitude (GAIN=2 x CHARGE_RATE=0.3) |
+
+### PassiveIO
+
+W_in and W_out are fixed random projections (unit-norm columns/rows, scaled by INJ_SCALE=3.0). They inject input into hidden space and read output from hidden space. They are NOT learned — only the hidden-to-hidden mask evolves.
+
+This was the single biggest architectural improvement: +44pp accuracy at V=16 compared to the previous split-I/O architecture where input/output neurons were part of the mutable mask.
+
+## Training Pipeline
+
+### v2.13.0 Canonical Recipe
+
+```
+1. EMPTY START
+   - All edges zero, grow from nothing
+   - No random init, no density seeding
+
+2. GROWTH PHASE (add_only)
+   - Each step: pick random empty cell, add edge (+/-DRIVE)
+   - Evaluate: if score improves -> accept, else -> undo
+   - No flip, no drive parameter, no burst add
+   - Continue for budget steps (scales with V)
+
+3. CRYSTALLIZE (pass-based, at end or mid-training)
+   - Shuffle all alive edges
+   - Try removing each one exactly once
+   - If score doesn't drop -> accept removal
+   - Repeat passes until full pass removes zero
+   - Removes ~50% of edges at score parity
+   - Zero parameters needed
+
+4. (Optional) GROW-CRYSTAL CYCLES
+   - grow(half_budget) -> crystallize -> grow(half_budget)
+   - +4.6% on V=64 vs continuous growth
+   - Crystal frees space for better edges
+```
+
+### What Does NOT Work
+
+| Approach | Finding | Evidence |
+|----------|---------|----------|
+| **Flip mutation** | Actively harmful | V=32: -15.5% when included (overnight sweep, 455 trials) |
+| **Drive parameter** | Harmful, over-adds edges | Uniform random beats evolved drive by +13% on V=16 |
+| **Frequent crystal** | Budget waste | Crystal every 1K steps: -45% on V=64 (budget eaten by failed removes) |
+| **Random init** | Worse than empty start | Empty start consistently matches or beats seeded density |
+| **Batch remove** | No benefit after single-crystal | 35,000 batch-remove attempts (N=2..20): 0 accepts post-crystal |
+
+## Benchmark Results
+
+### Permutation Learning (add_only + crystal_end, overnight sweep)
+
+| V | Avg Score | Max | Edges (post-crystal) | Budget |
+|---|-----------|-----|---------------------|--------|
+| 16 | 99.7% | 99.9% | ~550 | 8K |
+| 32 | 98.9% | 99.9% | ~1400 | 16K |
+| 64 | 96.7% | 99.9% | ~3500 | 32K |
+| 128 | 92.4% | 95.6% | ~10K | 64K |
+
+### Grow-Crystal Cycle (V=64, 32K adds)
+
+| Schedule | Score | Edges |
+|----------|-------|-------|
+| No crystal | 95.05% | 4347 |
+| 1 crystal (halfway) | **99.91%** | 3553 |
+| 2 crystals | 99.96% | 3214 |
+
+### Crystal Pruning Statistics
+
+- Removes ~50% of edges across all scales
+- Score maintained or slightly improved after pruning
+- Post-crystal plateau is a TRUE local minimum (batch remove confirms 0 further removal possible)
+- Pass-based crystal outperforms random-pick crystal: more pruning, fewer attempts, zero parameters
+
+### Neighborhood Probe (exact, deterministic)
+
+Search efficiency at different training stages (V=16, seed=42):
+
+| Checkpoint | Improve Rate | Expected Trials | Actual Accept |
+|------------|-------------|-----------------|---------------|
+| 0 (init) | 48.3% | 2.1 | - |
+| 100 | 42.4% | 2.4 | 31% |
+| 500 | 18.5% | 5.4 | 19% |
+| 1000 | 8.4% | 11.9 | 2.6% |
+
+Key finding: landscape starts "soft" (~50% improving neighbors), hardens as training progresses. The gap between theoretical improve rate and actual accept rate comes from the mutation policy testing multi-edge changes when single-edge would suffice.
+
+## Methods
+
+### crystallize()
+
+```python
+def crystallize(self, evaluate_fn, eps=1e-6, verbose=False):
+    """Pass-based crystal pruning.
+    Shuffles alive edges, tries removing each exactly once per pass.
+    Repeats until full pass removes zero edges.
+    Returns total edges removed."""
+```
+
+- **Input:** evaluation function (callable, returns float score)
+- **Output:** number of edges removed
+- **Stop condition:** full pass with 0 removals
+- **Typical passes:** 6-15 (V=16), 10-32 (V=64)
+- **Cost:** ~1-5x growth time depending on V
+
+### Mutation Operators
+
+| Op | What | Accept Rate (early) | Accept Rate (late) |
+|----|------|--------------------|--------------------|
+| add | Random empty cell -> +/-DRIVE | 18-47% | 2-7% |
+| rewire | Move existing edge to new dest | 5-18% | 1-4% |
+| flip | Reverse edge sign | 0-8% | 0-1% |
+| remove | Delete edge | 1-13% | 2-7% |
+
+add_only is the canonical policy. Rewire is optional for V<32. Flip should not be used.
+
+## Theoretical Limits
+
+### Information-Theoretic Minimum
+
+A permutation of V elements requires log2(V!) bits. Each ternary edge carries log2(3) = 1.585 bits.
+
+| V | Min edges (theory) | Crystal plateau | Ratio |
+|---|-------------------|-----------------|-------|
+| 16 | 28 | ~548 | 20x |
+| 32 | 74 | ~850 | 11x |
+| 64 | 187 | ~3200 | 17x |
+
+The gap is structural: the network needs edges for signal propagation through ticks, not just information storage.
+
+### Scaling
+
+- Edges scale as ~O(V^1.19) (sub-quadratic)
+- Growth accept rate starts ~50%, independent of V
+- Improvement delta per edge scales as ~O(1/V) (vanishing delta at large V)
+- Forward pass: O(edges * ticks)
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `v4.2/model/graph.py` | Core: SelfWiringGraph class, train(), crystallize() |
+| `v4.2/model/graph_v3.c` | C port (sparse float, MT19937 PRNG) — split-I/O, needs PassiveIO update |
+| `v4.2/lib/utils.py` | Cyclic training support |
+| `v4.2/lib/data.py` | Data loading utilities |
+| `v4.2/tests/` | Unit tests + experimental probes |
+
+## Version History
+
+| Version | Date | Changes |
+|---------|------|---------|
+| v4.0 | 2026-02 | INSTNCT ring-buffer pointer network |
+| v4.1 | 2026-02 | Chain ensemble (tick-mixed), binary byte encoding |
+| v4.2 | 2026-03 | PassiveIO, drive parameter, 3-phase mutation |
+| v4.2 (v2.12.583) | 2026-03-15 | Branch merge: PassiveIO + ticks=6 + save/load |
+| v4.2 (v2.13.0) | 2026-03-20 | Crystal pruning, empty-start training, add_only policy |
+
+## Related
+
+- [[Diamond Code v3 Architecture]] — Previous architecture (gradient-based, LCX memory)
+- [[Proven Findings]] — Evidence-backed findings (mostly Diamond Code era)
+- [[Release Notes]] — Full version history

@@ -12,6 +12,27 @@ Curated work bundles are tracked as "Public Update" issues:
 
 ## Upcoming
 
+- **v2.13.0 — Crystal Pruning + Empty-Start Training Pipeline (2026-03-20)**
+  - Architecture: [[SWG v4.2 Architecture]] — Self-Wiring Graph, gradient-free
+  - BREAKING: Empty-start training replaces random init
+  - BREAKING: add_only policy replaces drive-based mutation
+  - New method: `crystallize()` — pass-based pruning, zero parameters, removes ~50% dead edges
+  - Overnight sweep: 455 trials, 24 configs, V=16/32/64/128
+  - Results: V=16 99.7%, V=32 98.9%, V=64 96.7%, V=128 92.4%
+  - Grow-crystal cycles: +4.6% on V=64 vs continuous growth
+  - Finding: flip harmful, drive harmful, rewire optional
+  - Finding: crystal plateau = true local minimum (batch remove 0/35000)
+  - Tag: https://github.com/VRAXION/VRAXION/releases/tag/v2.13.0
+  - Commits: `f5ece0b`, `4b7c747`
+
+- **v2.12.583 — PassiveIO + Branch Merge (2026-03-15)**
+  - PassiveIO architecture: W_in/W_out fixed random projections (+44pp)
+  - 3-phase mutation: drive parameter, forced rewire on stale
+  - ticks=6 (changed from 8)
+  - Save/load .npz persistence
+  - Merged 2 Claude Online branches (~60 commits)
+  - Tag: v2.12.583
+
 - **v3.3.000 — Codebase Consolidation (2026-02-18)**
   - Deep cleanup: 78 legacy files removed (-14,393 lines), repo ~90 tracked → ~25 tracked
   - Knowledge preserved: all probe/experiment findings → [[Probe Archive v3]] wiki page

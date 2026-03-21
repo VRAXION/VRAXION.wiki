@@ -2,7 +2,7 @@
 
 **Purpose:** Track the bottom-up consolidation of wiki pages into a minimal, authoritative set. This page is the live roadmap — updated each session as leaves get folded into hubs.
 
-**Target end state:** HOME + 5 hub pages + Glossary + Legacy Vault = ~8-9 total pages.
+**Target end state:** HOME + primary doctrine pages + secondary reference pages + historical stubs.
 
 **Current:** 30 pages (21 active + 9 archived stubs, down from 34). Waves 1–2 complete, Wave 3 partial.
 
@@ -54,9 +54,9 @@ HOME
 ├── Governance                   ← Wiki rules, versioning, IP
 │   [DONE] Created from: Wiki Policy + Versioning + Provenance + Wiki Consolidation + Wiki Templates
 │
-├── Roadmap & Status             ← Live progress, releases, session history
+├── Roadmap & Status             ← Live progress, timeline, releases
 │   ├─ (Ch11 Roadmap retired — historical stub only)
-│   ├─ (Release Notes remains the live public status surface)
+│   ├─ (Release Notes is the live primary timeline/status surface)
 │   ├─ (absorbs Session Log Feb 8-10)
 │   ├─ (absorbs Session Log Feb 14-16)
 │   ├─ (absorbs Session Log Feb 17)
@@ -65,8 +65,8 @@ HOME
 ├── Glossary                     ← Reference (standalone)
 │   [DONE] Cleaned: 12 obsolete terms removed, 4 updated, 4 new v3 terms added
 │
-└── Legacy Vault                 ← Archive (standalone)
-    [DONE] Updated: archive table added, Ch02/Ch03 entries recorded
+└── Legacy Vault                 ← Historical stub only
+    [DONE] Retired from the active browsing stack; historical links preserved
 ```
 
 ---
@@ -87,8 +87,10 @@ HOME
 | Diamond-Code-v3-Architecture.md | historical stub | Historical stub | RETIRED | Slug preserved; active architecture moved to INSTNCT |
 | Proven-Findings.md | 200+ | **Evidence** | ACTIVE | Absorb Research Intakes only; open hypotheses now live separately |
 | Chapter-11---Roadmap.md | historical stub | **Roadmap** | RETIRED | Slug preserved; live status moved to Release Notes |
+| Release-Notes.md | current | **Timeline / Status** | ACTIVE | Primary public timeline and current-status page |
 | Governance.md | ~230 | **Governance** | CREATED (Wave 1) | None — hub complete |
 | Engineering.md | ~185 | **Engineering** | CREATED (Wave 2) | None — hub complete |
+| Legacy-Vault.md | historical stub | Historical stub | RETIRED | Slug preserved; timeline/archive function moved to Release Notes |
 
 ### Tier 2: Leaf Pages
 
@@ -111,7 +113,7 @@ HOME
 | Page | Status | Notes |
 |------|--------|-------|
 | Glossary.md (was Chapter-12---Glossary.md) | CLEANED + RENAMED | 12 obsolete terms removed, 4 updated for LCX, 4 new v3 terms added. Renamed to match `[[Glossary]]` link target. |
-| Legacy-Vault.md (was Chapter-13---Legacy-Vault.md) | CLEANED + RENAMED | Archive table added with Ch02/Ch03 entries. Renamed to match `[[Legacy Vault]]` link target. |
+| Legacy-Vault.md (was Chapter-13---Legacy-Vault.md) | CLEANED + RENAMED | Later retired to a historical stub after the timeline/archive role moved into Release Notes. |
 
 **Merged into Engineering (Wave 2 — done):**
 | Page | Status | Merged Into |
@@ -149,7 +151,7 @@ HOME
 | Session-Log-Feb-22-2026.md | 80+ | Roadmap | STILL ACTIVE | Plateau investigation, LCX delegation |
 | Chapter-01---Vision-and-Scope.md | 127 | Historical stub | Merged into Home; slug preserved as redirect | Foundational |
 | Scaling-Protocol---Resolution-Over-Reshuffling-(v1).md | 202 | Architecture | NONE | Core scaling law |
-| Release-Notes.md | live tracker | Secondary reference | None | Active public status/progress page |
+| Release-Notes.md | live tracker | Primary public timeline | None | Active public status, historical timeline, and open-question page |
 
 ---
 
@@ -171,13 +173,13 @@ HOME
 
 **Wave 4 — Roadmap compression:**
 9. Compress Session Logs into summary sections in **Roadmap** hub
-10. Keep Release Notes as the live status surface; do not fold it back into the retired roadmap page
+10. Keep Release Notes as the live status/timeline surface; do not fold it back into the retired roadmap page
 
 **Wave 5 — Final assembly:**
 11. Fold Ch01 Vision & Scope + Scaling Protocol into **Architecture** hub
 12. Rewrite **Home** to reflect final hub structure
 13. Regenerate _Sidebar, _Footer, node map SVG
-14. Final audit: every page should be a hub, Glossary, Legacy Vault, or Home
+14. Final audit: every active page should be current doctrine/reference or a clearly labeled historical stub
 
 ---
 

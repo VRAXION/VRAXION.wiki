@@ -53,8 +53,8 @@ HOME
 │   [DONE] Created from: Wiki Policy + Versioning + Provenance + Wiki Consolidation + Wiki Templates
 │
 ├── Roadmap & Status             ← Live progress, releases, session history
-│   ├─ (absorbs Ch11 Roadmap — becomes the hub)
-│   ├─ (absorbs Release Notes)
+│   ├─ (Ch11 Roadmap retired — historical stub only)
+│   ├─ (Release Notes remains the live public status surface)
 │   ├─ (absorbs Session Log Feb 8-10)
 │   ├─ (absorbs Session Log Feb 14-16)
 │   ├─ (absorbs Session Log Feb 17)
@@ -83,7 +83,7 @@ HOME
 |------|-------|-----------|--------|----------|
 | Diamond-Code-v3-Architecture.md | 385+ | **Architecture** | ACTIVE | Absorb Ch01, Scaling Protocol |
 | Proven-Findings.md | 200+ | **Evidence** | ACTIVE | Absorb Research Intakes only; open hypotheses now live separately |
-| Chapter-11---Roadmap.md | 183 | **Roadmap** | ACTIVE | Absorb Release Notes, compress Session Logs |
+| Chapter-11---Roadmap.md | historical stub | **Roadmap** | RETIRED | Slug preserved; live status moved to Release Notes |
 | Governance.md | ~230 | **Governance** | CREATED (Wave 1) | None — hub complete |
 | Engineering.md | ~185 | **Engineering** | CREATED (Wave 2) | None — hub complete |
 
@@ -146,7 +146,7 @@ HOME
 | Session-Log-Feb-22-2026.md | 80+ | Roadmap | STILL ACTIVE | Plateau investigation, LCX delegation |
 | Chapter-01---Vision-and-Scope.md | 127 | Historical stub | Merged into Home; slug preserved as redirect | Foundational |
 | Scaling-Protocol---Resolution-Over-Reshuffling-(v1).md | 202 | Architecture | NONE | Core scaling law |
-| Release-Notes.md | 50 | Roadmap | Keep updating until merge | Version index |
+| Release-Notes.md | live tracker | Secondary reference | None | Active public status/progress page |
 
 ---
 
@@ -168,7 +168,7 @@ HOME
 
 **Wave 4 — Roadmap compression:**
 9. Compress Session Logs into summary sections in **Roadmap** hub
-10. Fold Release Notes into Roadmap hub
+10. Keep Release Notes as the live status surface; do not fold it back into the retired roadmap page
 
 **Wave 5 — Final assembly:**
 11. Fold Ch01 Vision & Scope + Scaling Protocol into **Architecture** hub

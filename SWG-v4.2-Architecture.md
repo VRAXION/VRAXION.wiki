@@ -1,6 +1,6 @@
 # SWG v4.2 Architecture — Self-Wiring Graph
 
-> **Version:** v2.13.0 (2026-03-20)
+> **Version:** v4.2.0 (2026-03-21)
 > **Status:** Active — gradient-free training via mutation + selection
 > **Code:** `v4.2/model/graph.py`
 
@@ -43,16 +43,19 @@ Output (V logits)
 | Decision | Value | Why |
 |----------|-------|-----|
 | PassiveIO | W_in/W_out fixed random | Halves learnable edges, +44pp accuracy (v4.2 finding) |
-| Mask values | Ternary {-DRIVE, 0, +DRIVE} | DRIVE = 0.6 (GAIN * CHARGE_RATE), baked in |
-| NV_RATIO | 3 | Hidden neurons per vocab unit (sweep validated) |
+| Mask values | Ternary {-DRIVE, 0, +DRIVE} | DRIVE = 0.6, only sign matters (float perturbation rejected, [#112](https://github.com/VRAXION/VRAXION/issues/112)) |
+| NV_RATIO | 4 | Hidden neurons per vocab unit (1024/256 for English) |
 | Ticks | 6 | Signal propagation steps per forward pass |
-| Threshold | 0.5 | Firing threshold for capacitor neurons |
-| Density | 4% init | Initial random edge density |
+| Threshold | 0.03 (per-neuron, learnable) | Sweep: theta=0.03 + scale=1.0 beats theta=0.1 + scale=3.0 ([#113](https://github.com/VRAXION/VRAXION/issues/113)) |
+| INJ_SCALE | 1.0 | Previous 3.0 hack removed — scale=1 + low theta is superior ([#113](https://github.com/VRAXION/VRAXION/issues/113)) |
+| Density | 4% init (or empty start) | Empty start preferred for English training |
 | DRIVE | 0.6 | Edge weight magnitude (GAIN=2 x CHARGE_RATE=0.3) |
 
 ### PassiveIO
 
-W_in and W_out are fixed random projections (unit-norm columns/rows, scaled by INJ_SCALE=3.0). They inject input into hidden space and read output from hidden space. They are NOT learned — only the hidden-to-hidden mask evolves.
+W_in and W_out are fixed random projections (unit-norm columns/rows, INJ_SCALE=1.0). They inject input into hidden space and read output from hidden space. They are NOT learned — only the hidden-to-hidden mask evolves.
+
+> **Note:** Earlier versions used INJ_SCALE=3.0 as a hack to overcome the default threshold (0.5). Sweep [#113](https://github.com/VRAXION/VRAXION/issues/113) showed that scale=1.0 + theta=0.03 outperforms scale=3.0 + theta=0.1. The hack is removed.
 
 This was the single biggest architectural improvement: +44pp accuracy at V=16 compared to the previous split-I/O architecture where input/output neurons were part of the mutable mask.
 
@@ -85,11 +88,23 @@ This was the single biggest architectural improvement: +44pp accuracy at V=16 co
    - Crystal frees space for better edges
 ```
 
+### What Works (2026-03-21 sweeps)
+
+| Approach | Finding | Evidence |
+|----------|---------|----------|
+| **Flip mutation** | **Best structural mutation** | +1.89% in 200 steps on English 1024n ([#112](https://github.com/VRAXION/VRAXION/issues/112)) |
+| **Scale=1.0 + theta=0.03** | Beats the old 3.0 hack | 12.91% vs 11.01% from empty ([#113](https://github.com/VRAXION/VRAXION/issues/113)) |
+| **Per-neuron theta** | Learnable threshold | Checkpoint theta converges to mean=0.33 with high variance |
+
+> **Flip reversal:** On small synthetic tasks (V=32), flip was harmful (-15.5%). On real English text with 1024 neurons, flip is the **single best mutation**. The difference: English has many "wrong-sign" edges from random init that flip corrects.
+
 ### What Does NOT Work
 
 | Approach | Finding | Evidence |
 |----------|---------|----------|
-| **Flip mutation** | Actively harmful | V=32: -15.5% when included (overnight sweep, 455 trials) |
+| **Weight perturbation (float)** | Noise, no benefit | ±0.1: -0.50%, ±0.3: -0.59% ([#112](https://github.com/VRAXION/VRAXION/issues/112)) |
+| **Theta blink (dark matter)** | Zero effect | Dark neurons have no edges → theta irrelevant ([#115](https://github.com/VRAXION/VRAXION/issues/115)) |
+| **INJ_SCALE=3.0** | Hack, inferior to scale=1 | scale=3: 11.01% vs scale=1: 12.91% ([#113](https://github.com/VRAXION/VRAXION/issues/113)) |
 | **Drive parameter** | Harmful, over-adds edges | Uniform random beats evolved drive by +13% on V=16 |
 | **Frequent crystal (budget-counted)** | Budget waste if crystal eats growth budget | Crystal every 1K steps with shared budget: -45% on V=64. But FREE crystal mid-training: +4.9% (see Grow-Crystal Cycle) |
 | **Random init** | Worse than empty start | Empty start consistently matches or beats seeded density |
@@ -186,14 +201,16 @@ def crystallize(self, evaluate_fn, eps=1e-6, verbose=False):
 
 ### Mutation Operators
 
-| Op | What | Accept Rate (early) | Accept Rate (late) |
-|----|------|--------------------|--------------------|
-| add | Random empty cell -> +/-DRIVE | 18-47% | 2-7% |
-| rewire | Move existing edge to new dest | 5-18% | 1-4% |
-| flip | Reverse edge sign | 0-8% | 0-1% |
-| remove | Delete edge | 1-13% | 2-7% |
+| Op | What | Accept Rate (synthetic) | Accept Rate (English 1024n) |
+|----|------|------------------------|---------------------------|
+| add | Random empty cell -> +/-DRIVE | 18-47% | 1% (threshold=0.001) |
+| flip | Reverse edge sign | 0-8% | **23%** (+1.89% delta) |
+| rewire | Move existing edge to new dest | 5-18% | TBD |
+| remove | Delete edge | 1-13% | TBD |
+| theta | Perturb neuron threshold ±0.05 | N/A | Low (theta stable) |
+| decay | Perturb neuron decay ±0.03 | N/A | Low |
 
-add_only is the canonical policy. Rewire is optional for V<32. Flip should not be used.
+**Current policy:** Mixed swarm with 18 parallel workers, 13 mutation types ([#114](https://github.com/VRAXION/VRAXION/issues/114)). Flip is the dominant improving mutation on English text. add_only was the previous canonical policy for synthetic tasks.
 
 ## Theoretical Limits
 
@@ -258,21 +275,55 @@ Crystal is a **deploy optimization for easy tasks**, not a universal pruning too
 - Each step: all workers try random add from same master, best accepted
 - Speculative execution model (not shared-memory mutation)
 
-## CRITICAL: Threshold Blocks Recurrent Dynamics
+## RESOLVED: Threshold + Scale Rebalancing
 
-With pattern encoding (256-dim random fingerprints), the signal entering the hidden layer via W_in peaks at **charge=0.35**. The fixed threshold of **0.5** means **nothing fires** — `act = max(charge - 0.5, 0) = 0` everywhere.
+> **Previously:** threshold=0.5 blocked all recurrent dynamics because W_in signal (~0.09) was far below threshold. INJ_SCALE=3.0 was added as a hack.
 
-Consequence: the 6 ticks do **nothing useful**. Tick 0 injects signal, ticks 1-5 just decay the charge via retention. The edges barely propagate signal. The network is effectively **linear**: `W_in -> charge -> W_out`.
+**Resolution (2026-03-21):** Per-neuron learnable theta (init=0.03) + INJ_SCALE=1.0 eliminates the problem. Sweep [#113](https://github.com/VRAXION/VRAXION/issues/113) confirmed scale=1 + low theta outperforms the hack. Checkpoint theta converges to mean=0.33 with std=0.29, showing neurons find diverse operating points through evolution.
 
-This is the primary bottleneck. The 31.5% accuracy comes entirely from the charge pattern (sub-threshold), not from recurrent computation.
+| Config | Scale | Theta | Eval% (100 steps, empty) |
+|--------|-------|-------|--------------------------|
+| Old hack | 3.0 | 0.1 (fixed) | 11.01% |
+| **New** | **1.0** | **0.03 (learnable)** | **12.91%** |
+| Aggressive | 5.0 | 0.1 | 11.71% |
+| Super-sensitive | 1.0 | 0.003 | 10.80% |
 
-**Next step**: adaptive threshold (learnable parameter, percentile-based, or threshold=0) to unlock recurrent dynamics. Prediction: with working recurrence, ticks become meaningful computation and accuracy should jump significantly.
+## Sweep Results (2026-03-21)
 
-| Approach | Description | Complexity |
-|----------|------------|------------|
-| threshold=0 | No threshold, all charge propagates | Trivial, test first |
-| Percentile | threshold = top K% of charge | Simple, adaptive |
-| Learnable | threshold co-evolves like loss_pct | Matches SWG philosophy |
+Three sweeps ran on English next-byte prediction (1024 neurons, 256 I/O, FineWeb-Edu 100MB):
+
+### Weight Mutation ([#112](https://github.com/VRAXION/VRAXION/issues/112))
+
+200 steps each, 18 workers, threshold=0.001, from pruned checkpoint (3771 edges, 16.62% baseline):
+
+| Config | Eval% | Delta | Accept rate |
+|--------|-------|-------|-------------|
+| Weight ±0.1 | 16.11% | -0.50% | 49% |
+| Weight ±0.3 | 16.03% | -0.59% | 48% |
+| **Weight FLIP** | **18.51%** | **+1.89%** | **23%** |
+| Baseline (add) | 16.16% | -0.45% | 1% |
+
+**Decision:** Ternary weights confirmed. Only sign matters (±0.6), float perturbation is noise.
+
+### INJ_SCALE ([#113](https://github.com/VRAXION/VRAXION/issues/113))
+
+100 steps each, empty start, fair comparison:
+
+| Config | Scale | Theta | Eval% |
+|--------|-------|-------|-------|
+| A (old hack) | 3.0 | 0.1 | 11.01% |
+| **B (winner)** | **1.0** | **0.03** | **12.91%** |
+| C | 1.0 (drive=1.0) | 0.03 | 11.36% |
+| D | 5.0 | 0.1 | 11.71% |
+| E | 1.0 | 0.003 | 10.80% |
+
+**Decision:** INJ_SCALE=3.0 removed. Scale=1.0 + theta=0.03 is the new default.
+
+### Theta Blink ([#115](https://github.com/VRAXION/VRAXION/issues/115))
+
+Tested oscillating theta for unconnected ("dark matter") neurons: fixed vs blink vs phi-rotation.
+
+**Result:** All configs produced identical results. Dark neurons have no incoming edges → charge ≈ 0 → theta is irrelevant. The bottleneck for inactive neurons is having no edges, not their threshold.
 
 ## Files
 
@@ -294,6 +345,8 @@ This is the primary bottleneck. The 31.5% accuracy comes entirely from the charg
 | v4.2 (v2.12.583) | 2026-03-15 | Branch merge: PassiveIO + ticks=6 + save/load |
 | v4.2 (v2.13.0) | 2026-03-20 | Crystal pruning, empty-start training, add_only policy |
 | v4.2 (v2.13.1) | 2026-03-20 | Sparse forward, parallel training, English next-byte probe |
+| v4.2.0 | 2026-03-16 | Release: fully optimized + pure C port (3.8× speedup) |
+| v4.2.0+ | 2026-03-21 | Weight flip wins (+1.89%), INJ_SCALE=1.0 discovery, theta blink disproved, issues cleanup |
 
 ## Related
 

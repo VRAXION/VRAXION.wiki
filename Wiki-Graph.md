@@ -40,7 +40,8 @@ HOME
 ├── Evidence & Findings          ← What we've proven, how we prove it
 │   ├─ (absorbs Proven Findings — becomes the hub)
 │   ├─ (Theory of Thought retired — historical stub only)
-│   ├─ (Hypotheses remains the live open-hypothesis layer)
+│   ├─ (Hypotheses retired — historical stub only)
+│   ├─ (Release Notes carries live public status + open questions)
 │   ├─ (absorbs 3× Research Intakes — distill findings, archive raw)
 │   ├─ (absorbs Diamond Code Sprint 2026-02-11)
 │   └─ (absorbs Ant Ratio Frontier VRA-78)
@@ -135,7 +136,7 @@ HOME
 | Page | Lines | Folds Into | Blocker | Notes |
 |------|-------|-----------|---------|-------|
 | Theory-of-Thought.md | historical stub | Historical stub | None | Retired; slug preserved for backlinks |
-| Hypotheses.md | live tracker | Secondary reference | None | Active open-hypothesis layer |
+| Hypotheses.md | historical stub | Historical stub | None | Retired; slug preserved for backlinks |
 
 **Active, compress later (Wave 4):**
 | Page | Lines | Folds Into | Blocker | Notes |
@@ -164,7 +165,7 @@ HOME
 5. Distill 3x Research Intakes → extract findings into Proven Findings → archive raw pages
 6. Distill Diamond Code Sprint + Ant Ratio Frontier → same treatment
 7. Retire Theory of Thought into a historical stub
-8. Keep Hypotheses as the live open-hypothesis layer and remove ToT from active nav
+8. Retire Hypotheses to a historical stub and keep Release Notes as the live open-question surface
 
 **Wave 4 — Roadmap compression:**
 9. Compress Session Logs into summary sections in **Roadmap** hub

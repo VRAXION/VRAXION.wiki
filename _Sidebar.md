@@ -1,7 +1,7 @@
 ## Core
 
 - [[Home]]
-- [[SWG v4.2 Architecture]] **NEW**
+- [[SWG v4.2 Architecture|INSTNCT — SWG v4.2]] **ACTIVE**
 - [[Diamond Code v3 Architecture]]
 - [[Governance]]
 - [[Proven Findings]]

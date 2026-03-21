@@ -1,4 +1,4 @@
-# SWG v4.2 Architecture — Self-Wiring Graph
+# INSTNCT — SWG v4.2 (Self-Wiring Graph)
 
 > **Version:** v4.2.0 (2026-03-21)
 > **Status:** Active — gradient-free training via mutation + selection
@@ -8,9 +8,9 @@
 
 ## Overview
 
-The Self-Wiring Graph (SWG) is a gradient-free neural network that learns via mutation + selection. Pure numpy + random, zero dependencies. No backpropagation, no optimizer, no GPU required.
+**INSTNCT** (formerly PRIME C-19) is a gradient-free neural network architecture. The current version, **SWG v4.2** (Self-Wiring Graph), learns via mutation + selection. Pure numpy + random, zero dependencies. No backpropagation, no optimizer, no GPU required.
 
-The network discovers its own wiring through evolutionary search: random edge mutations are tested, improvements kept, regressions undone. The architecture co-evolved from v4.0 (INSTNCT ring-buffer) through v4.1 (chain ensemble) to v4.2 (PassiveIO + crystal pruning).
+The network discovers its own wiring through evolutionary search: random edge mutations are tested, improvements kept, regressions undone. The architecture evolved from v4.0 (ring-buffer pointer network) through v4.1 (chain ensemble) to v4.2 (PassiveIO + crystal pruning).
 
 ## Architecture
 

@@ -1,3 +1,5 @@
+<!-- Canonical source for the mirrored GitHub wiki page. Sync with tools/sync_wiki_from_repo.py. -->
+
 # INSTNCT / SWG v4.2
 
 > **Status:** Active architecture line
@@ -12,7 +14,7 @@ This page describes the current architecture line behind VRAXION while keeping t
 - **Validated finding**: experiment-backed result not yet promoted into the canonical code path
 - **Experimental branch**: active target or prototype direction, not yet a live default
 
-If a setting is not present in `v4.2/model/graph.py`, it should not be described here as the current default.
+If a setting is not present in `v4.2/model/graph.py`, it should not be described here as the live default.
 
 ## What The Architecture Is
 
@@ -61,7 +63,7 @@ The strongest current validated findings are summarized canonically in [`VALIDAT
 
 - **Current next target:** [issue #114](https://github.com/VRAXION/VRAXION/issues/114)
 - **Label:** Experimental branch
-- **Meaning:** mixed 18-worker swarm is an active implementation target, not a current default recipe on `main`
+- **Meaning:** mixed 18-worker swarm is an active implementation target, not a live recipe on `main`
 
 ## How To Verify Quickly
 

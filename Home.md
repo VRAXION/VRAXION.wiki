@@ -1,3 +1,5 @@
+<!-- Canonical source for the mirrored GitHub wiki page. Sync with tools/sync_wiki_from_repo.py. -->
+
 # VRAXION Wiki
 
 VRAXION is building **INSTNCT / SWG v4.2**: a gradient-free self-wiring architecture that learns by changing its own directed graph instead of running backpropagation through a fixed topology.
@@ -41,7 +43,7 @@ For technical buyers, the important question is therefore not just benchmark sco
 - Architecture line: `INSTNCT / SWG v4.2`
 - Canonical public evidence summary: [`VALIDATED_FINDINGS.md`](https://github.com/VRAXION/VRAXION/blob/main/VALIDATED_FINDINGS.md)
 
-Anything not actually shipped in that code path must be labeled as a **Validated finding** or **Experimental branch**, not as a current default.
+Anything not actually shipped in that code path must be labeled as a **Validated finding** or **Experimental branch**, not as a live default.
 
 ## What Is Already Validated
 

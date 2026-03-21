@@ -1,48 +1,59 @@
+<!-- Canonical source for the mirrored GitHub wiki page. Sync with tools/sync_wiki_from_repo.py. -->
+
 # Glossary
 
-[![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg)](Governance) [![GUIDE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/guide.svg)](Governance)
+## What This Page Is
 
-**Stage:** Theory
+This page is a **secondary reference glossary** for the current VRAXION public stack. It defines the most important terms used across the active INSTNCT-era docs without turning terminology into doctrine.
 
-Short definitions for terms used across the wiki. Each definition points to the canonical page where the term is defined or used.
+## Current Terms
 
-## Terms (alphabetical)
+**Current mainline**
+What is actually shipped in code on `main`. If a public page and the code disagree about current behavior, the code wins.
+
+**Validated finding**
+An experiment-backed result that has not yet been promoted into the canonical code path.
+
+**Experimental branch**
+An active build target or design direction that is still under evaluation, not a live default.
+
+**INSTNCT**
+The current public architecture line for VRAXION: a self-wiring, gradient-free system where the learnable object is the evolving directed graph and its co-evolved neuron parameters.
 
 **Artifacts (run bundle)**
-The files required to treat a run as evidence: `run_cmd.txt`, `env.json`, `metrics.json`, `summary.md` (optional `metrics.csv`). See `## Evidence contract` on [[Home]] and [[Engineering]].
+The minimum files required to treat a run as evidence: `run_cmd.txt`, `env.json`, `metrics.json`, and `summary.md`. See [Engineering Protocol](Engineering).
 
-**Bottleneck projection (v3.2.000)**
-Learned compression layer that translates LCX read values from memory-space into the model's brain-space: `Lin(D→D/10) → C19 → Lin(D/10→D/10) → C19 → Lin(D/10→D)`, modulated by zoom_gate. Solves the raw-add problem where LCX reads were added directly to the hidden state with only a scalar gate. Mini-model probes: +7.1% average bit accuracy, C19+2x618 architecture locked. ~8.4M params (2% of model). Init: orthogonal, no LayerNorm, no residual. Applied at both input-time and think-tick integration points. See [[Diamond Code v3 Architecture]].
+**Fail gates**
+The hard invalidation conditions for a run, such as OOM, NaN/Inf, step-time explosion, heartbeat stall, or VRAM guard breach. See [Engineering Protocol](Engineering).
 
-**E0–E5 (evidence level)**
-Internal shorthand for how much evidence exists for a claim: E0 (speculation) → E5 (widely replicated). See [[Hypotheses]] and [[Governance]].
+**Engineering Protocol**
+The run and evidence contract for VRAXION experiments: how runs are executed, validated, and promoted into public truth. See [Engineering Protocol](Engineering).
 
-**Fail gates (hard gates)**
-Explicit conditions that invalidate a run: OOM, NaN/Inf, step-time explosion, heartbeat stall, VRAM guard breach. See [[Engineering]].
+**Release Notes**
+The live secondary public status page for milestone-level progress and current public targets. See [Release Notes](Release-Notes).
+
+## Legacy Terms and Historical Context
+
+These terms belong mainly to earlier architecture lines and remain useful only as historical context.
 
 **LCX (Latent Context Exchange)**
-The model's external hash-bucketed memory system. SimHash routing queries ~512 slots per read regardless of total slot count. Grows live via `resize_lcx()`. See [[Diamond Code v3 Architecture]].
-
-**Load imbalance / write heat skew**
-How concentrated memory access is into a small set of slots. Measured via write heat heatmaps and Score Margin in Grafana. Analogous to routing collapse but applied to LCX memory slots. See [[Diamond Code v3 Architecture]].
-
-**M0–M4 (maturity level)**
-Internal shorthand for maturity: M0 (captured) → M4 (production-stable). See [[Hypotheses]] and [[Governance]].
-
-**Routing collapse (zoom gate saturation)**
-Memory pathway becomes effectively closed — zoom_gate approaches 0 (model ignores LCX reads) or all reads converge to the same slots. Diagnose with Score Margin + zoom_gate telemetry in Grafana. Zoom gate init changed to 0.0 (sigmoid=0.5, balanced) in v3.2.000 — model must actively open the gate when memory is useful. Watch for gate < 0.2 during training as early warning. At old init of -2.0, gate fell to 0.09 and model gave up on memory. See [[Diamond Code v3 Architecture]].
-
-**Score Margin (routing quality)**
-Cosine similarity gap between the top-K winner slot and the first loser: `margin = cos_sim(query, slot_K) - cos_sim(query, slot_K+1)`. Higher margin = more confident slot selection. See [[Diamond Code v3 Architecture]] and [[Proven Findings]].
-
-**Telemetry**
-The measurements required to treat claims as evidence: objective scalar, stability gates, artifacts, system stats (VRAM, step-time). Primary stack: Grafana + InfluxDB. See [[Engineering]] and [[Diamond Code v3 Architecture]].
-
-**Traffic pressure / write heat**
-How unevenly workload hits the memory address space. Measured via write heat counters per slot. High skew indicates the model is over-writing a small region. See [[Diamond Code v3 Architecture]].
-
-**C19 activation**
-Periodic parabolic wave activation function (rho=4.0, linear tails beyond ±6π). Replaced GELU at all 6 processing sites in v3.2.000. Also used inside the bottleneck projection layers. Mini-model probes: C19 processing alone 90.7% vs GELU 86.5% bit accuracy. C19 shines specifically when paired with the bottleneck — without it, C19 slightly hurts. See [[Diamond Code v3 Architecture]].
+An earlier external memory system built around hash-bucketed memory slots. It belongs to the Diamond Code v3 era, not the current INSTNCT public line. See [Diamond Code v3 Architecture](https://github.com/VRAXION/VRAXION/wiki/Diamond-Code-v3-Architecture) or [Legacy Vault](https://github.com/VRAXION/VRAXION/wiki/Legacy-Vault).
 
 **Zoom gate**
-Learned sigmoid gate that controls how much LCX read content is blended into the hidden state. Init at 0.0 (sigmoid=0.5, balanced). The model opens it (gate rises) when memory is useful. See [[Diamond Code v3 Architecture]].
+A learned gate used in the earlier LCX memory pathway to control how much memory content was blended into the hidden state. Historical term only. See [Diamond Code v3 Architecture](https://github.com/VRAXION/VRAXION/wiki/Diamond-Code-v3-Architecture).
+
+**Bottleneck projection**
+An earlier compression block used to translate LCX reads into the model’s hidden-state space. Historical term only. See [Diamond Code v3 Architecture](https://github.com/VRAXION/VRAXION/wiki/Diamond-Code-v3-Architecture).
+
+**C19 activation**
+A periodic activation used in the Diamond Code v3 era. It is not part of the current INSTNCT public story and should be treated as legacy context unless explicitly discussed in historical pages.
+
+**Score Margin**
+A routing-quality metric from the Diamond Code v3 observability stack. It is useful historical context for older memory experiments, but it is not a core term in the current INSTNCT public layer.
+
+## Read Next
+
+- [Home](Home)
+- [VRAXION Architecture (INSTNCT)](SWG-v4.2-Architecture)
+- [Validated Findings](Validated-Findings)
+- [Legacy Vault](https://github.com/VRAXION/VRAXION/wiki/Legacy-Vault)

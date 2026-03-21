@@ -62,8 +62,8 @@ HOME
 │   ├─ (absorbs Session Log Feb 17)
 │   └─ (absorbs Session Log Feb 22)
 │
-├── Glossary                     ← Reference (standalone)
-│   [DONE] Cleaned: 12 obsolete terms removed, 4 updated, 4 new v3 terms added
+├── Glossary                     ← Historical stub only
+│   [DONE] Terminology moved into Release Notes; slug preserved for backlinks
 │
 └── Legacy Vault                 ← Historical stub only
     [DONE] Retired from the active browsing stack; historical links preserved
@@ -112,7 +112,7 @@ HOME
 **Cleaned up (Wave 1):**
 | Page | Status | Notes |
 |------|--------|-------|
-| Glossary.md (was Chapter-12---Glossary.md) | CLEANED + RENAMED | 12 obsolete terms removed, 4 updated for LCX, 4 new v3 terms added. Renamed to match `[[Glossary]]` link target. |
+| Glossary.md (was Chapter-12---Glossary.md) | CLEANED + RENAMED | Later retired to a historical stub after terminology moved into Release Notes. |
 | Legacy-Vault.md (was Chapter-13---Legacy-Vault.md) | CLEANED + RENAMED | Later retired to a historical stub after the timeline/archive role moved into Release Notes. |
 
 **Merged into Engineering (Wave 2 — done):**

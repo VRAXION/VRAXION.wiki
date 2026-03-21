@@ -9,8 +9,7 @@ Home
 ├── VRAXION Architecture (INSTNCT)
 ├── Validated Findings
 ├── Engineering Protocol
-├── Project Timeline
-└── Documentation Governance
+└── Project Timeline
 ```
 
 ## Role Split
@@ -22,20 +21,21 @@ Home
 | `Validated Findings` | evidence layer for reproducible non-promoted results |
 | `Engineering Protocol` | run contract, fail gates, artifact bundle, sweep discipline |
 | `Project Timeline` | current snapshot, chronology, retired-surface map, open promotion gates, key terms |
-| `Documentation Governance` | canonical-source rules, sync discipline, provenance, page placement |
 
 ## Historical Handling
 
 - History no longer lives in separate roadmap, glossary, theory, hypothesis, legacy-vault, or DCv3 wiki pages.
 - Those roles were consolidated into [Project Timeline](Release-Notes).
 - The only remaining repo-tracked historical redirect page is [Chapter 01 - Vision and Scope](Chapter-01---Vision-and-Scope), because its slug is still useful for old links and its durable content now lives in [Home](Home).
+- Contributor-facing docs governance now lives in [CONTRIBUTING.md](https://github.com/VRAXION/VRAXION/blob/main/CONTRIBUTING.md), not in a separate wiki page.
 
 ## Current Topology
 
 | Surface type | Pages |
 |---|---|
 | Primary | `Home`, `VRAXION Architecture (INSTNCT)`, `Validated Findings`, `Engineering Protocol`, `Project Timeline` |
-| Secondary | `Documentation Governance`, `Wiki Graph` |
+| Secondary | `Wiki Graph` |
+| Contributor policy outside the wiki | `CONTRIBUTING.md` |
 | Hidden redirect | `Chapter 01 - Vision and Scope` |
 | Historical detail outside the main stack | older session logs, archived probes, older research intakes, older sprint records |
 
@@ -48,4 +48,4 @@ Home
 | what is proven but not yet promoted | [Validated Findings](Validated-Findings) |
 | how runs are judged and promoted | [Engineering Protocol](Engineering) |
 | what changed, what was retired, and what replaced it | [Project Timeline](Release-Notes) |
-| how canonical docs and the wiki mirror are governed | [Documentation Governance](Governance) |
+| how canonical docs and the wiki mirror are governed | [CONTRIBUTING.md](https://github.com/VRAXION/VRAXION/blob/main/CONTRIBUTING.md) |

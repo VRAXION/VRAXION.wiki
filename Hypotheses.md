@@ -1,53 +1,49 @@
+<!-- Canonical source for the mirrored GitHub wiki page. Sync with tools/sync_wiki_from_repo.py. -->
+
 # Hypotheses
 
-![RESEARCH](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/research.svg) ![STATUS](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/status.svg) ![NOTE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/note.svg)
+## What This Page Is
 
-**Stage:** Hypotheses  
-This page is the exploratory layer. It is allowed to be wrong.
+This page tracks the **live open-hypothesis layer** for VRAXION. It is for present-tense research questions that are still unresolved and still relevant to the current INSTNCT direction.
 
-**Epistemic boundary:** Everything here is hypothesis unless backed by reproducible configs + artifacts.
+## Epistemic Boundary
 
-## TLDR
+Everything here is a hypothesis until it is backed by reproducible artifacts and either promoted into [Validated Findings](Validated-Findings) or shipped in code on `main`.
 
-Use this page to track testable predictions, kill conditions, and promotion readiness.  
-Do not use this page as a doctrine dump or status dashboard.
+Do not use this page as architecture doctrine, a status dashboard, or a historical archive.
 
-## Consolidated model
+## Active Hypotheses
 
-- [[Theory of Thought]] — one-page consolidated model with `TOT-H###` hypothesis records.
+| Topic | Prediction | What would count as evidence | Status |
+|---|---|---|---|
+| Mixed 18-worker swarm | A mixed worker policy beats the current single English recipe candidate under matched budgets and stays reproducible across reruns. | Matched-budget sweep bundle, reruns, and a summary showing better plateau accuracy without breaking determinism. | Active |
+| Voltage-aware schedule pressure | A schedule-pressure policy such as voltage medium leak, or a direct successor, beats the current `8`-tick decay-slot recipe on plateau accuracy instead of only producing a better peak. | Plateau comparison across matched seeds and budgets, plus artifact bundles showing the result survives confirmation runs. | Active |
+| Compact learnable schedule control | A low-parameter learnable policy such as the 3-angle decision tree can match or beat the best fixed schedule without collapsing into unstable control behavior. | Repeated runs showing equal or better plateau accuracy than fixed winners, with stable learned angles and no overflow failures. | Active |
+| Decay resample promotion | Single-neuron decay resample in `[0.01, 0.5]` remains better than local perturbation across reruns and deserves promotion into the current recipe. | Rerun bundle showing the resample policy wins across seeds or budgets and preserves differentiated per-neuron decay values. | Active |
+| Low-theta / low-scale generalization | `INJ_SCALE=1.0` with low theta stays better when tested against today’s stronger English recipe stack, not only the older baseline. | A fresh A/B on the current recipe candidate showing the low-scale setting still wins under matched budgets and gates. | Active |
 
-## Required record format
+## Record Format
 
-Each hypothesis entry MUST include:
-- Prediction
-- Falsifier (kill condition)
-- Minimum artifacts required
-- Tracking link (issue/roadmap/workbench page)
-- Status (`in progress`, `parked`, `blocked`, `supported`, `rejected`)
+Every hypothesis record should be specific enough to fail cleanly.
 
-If any field is missing, keep the item in Workbench/Hypotheses and do not promote.
+- `Prediction`: what should improve, remain stable, or generalize
+- `Evidence`: the minimum artifact bundle needed to call the result meaningful
+- `Status`: active, parked, supported, or retired
 
-## M/E tagging convention
+If a question cannot be phrased as a falsifiable prediction with evidence requirements, it does not belong here yet.
 
-Use inline tags for scanability when helpful:
-- Maturity: `M0` → `M4`
-- Evidence: `E0` → `E5`
-
-Example:
-
-<img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/hypothesis.svg" alt="HYPOTHESIS" height="18" />
-<img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/m1.svg" alt="M1" height="18" />
-<img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/e1.svg" alt="E1" height="18" />
-<img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/in_progress.svg" alt="IN PROGRESS" height="18" />
-
-## Intake links (raw exploration)
-
-- [Research Intake - VRA-43 Deep Web Research (2026-02-05)](Research-Intake---VRA-43-Deep-Web-Research-2026-02-05) — memory stability probes (partially relevant to dreaming phase)
-
-Archived intakes (swarm scaling, superseded by single-being Diamond Code v3): see [[Legacy Vault]].
-
-## Promotion rule
+## Promotion Rule
 
 Promotion path:
-- Hypotheses → [[Workbench - Consolidation Queue (v1)]]
-- Workbench → Theory (only after stable definitions + artifacts + confounds)
+
+- `Hypotheses` -> [Validated Findings](Validated-Findings) when a result is reproducible and useful
+- `Validated Findings` -> `Current mainline` only when the shipped code on `main` actually adopts it
+
+Historical theory ledgers and superseded hypothesis catalogs belong in the archive layer, not here.
+
+## Read Next
+
+- [Home](Home)
+- [VRAXION Architecture (INSTNCT)](SWG-v4.2-Architecture)
+- [Validated Findings](Validated-Findings)
+- [Engineering Protocol](Engineering)

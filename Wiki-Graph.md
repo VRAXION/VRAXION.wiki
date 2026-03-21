@@ -39,8 +39,8 @@ HOME
 │
 ├── Evidence & Findings          ← What we've proven, how we prove it
 │   ├─ (absorbs Proven Findings — becomes the hub)
-│   ├─ (absorbs Theory of Thought — hypothesis tracker folds in)
-│   ├─ (absorbs Hypotheses landing page)
+│   ├─ (Theory of Thought retired — historical stub only)
+│   ├─ (Hypotheses remains the live open-hypothesis layer)
 │   ├─ (absorbs 3× Research Intakes — distill findings, archive raw)
 │   ├─ (absorbs Diamond Code Sprint 2026-02-11)
 │   └─ (absorbs Ant Ratio Frontier VRA-78)
@@ -82,7 +82,7 @@ HOME
 | Page | Lines | Target Hub | Status | Blockers |
 |------|-------|-----------|--------|----------|
 | Diamond-Code-v3-Architecture.md | 385+ | **Architecture** | ACTIVE | Absorb Ch01, Scaling Protocol |
-| Proven-Findings.md | 200+ | **Evidence** | ACTIVE | Absorb ToT hypotheses, Research Intakes |
+| Proven-Findings.md | 200+ | **Evidence** | ACTIVE | Absorb Research Intakes only; open hypotheses now live separately |
 | Chapter-11---Roadmap.md | 183 | **Roadmap** | ACTIVE | Absorb Release Notes, compress Session Logs |
 | Governance.md | ~230 | **Governance** | CREATED (Wave 1) | None — hub complete |
 | Engineering.md | ~185 | **Engineering** | CREATED (Wave 2) | None — hub complete |
@@ -134,8 +134,8 @@ HOME
 **Needs hypothesis resolution (Wave 3):**
 | Page | Lines | Folds Into | Blocker | Notes |
 |------|-------|-----------|---------|-------|
-| Theory-of-Thought.md | 200+ | Evidence | TOT-H014/H015/H016 still open | Active hypothesis tracker |
-| Hypotheses.md | 54 | Evidence | Depends on ToT | Landing page |
+| Theory-of-Thought.md | historical stub | Historical stub | None | Retired; slug preserved for backlinks |
+| Hypotheses.md | live tracker | Secondary reference | None | Active open-hypothesis layer |
 
 **Active, compress later (Wave 4):**
 | Page | Lines | Folds Into | Blocker | Notes |
@@ -163,8 +163,8 @@ HOME
 **Wave 3 — Evidence distillation:**
 5. Distill 3x Research Intakes → extract findings into Proven Findings → archive raw pages
 6. Distill Diamond Code Sprint + Ant Ratio Frontier → same treatment
-7. Resolve or archive open hypotheses in Theory of Thought
-8. Fold Hypotheses + Theory of Thought into **Evidence** hub (Proven Findings becomes hub)
+7. Retire Theory of Thought into a historical stub
+8. Keep Hypotheses as the live open-hypothesis layer and remove ToT from active nav
 
 **Wave 4 — Roadmap compression:**
 9. Compress Session Logs into summary sections in **Roadmap** hub

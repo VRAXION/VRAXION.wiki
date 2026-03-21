@@ -144,7 +144,7 @@ HOME
 | Session-Log-Feb-14-16-2026.md | 100+ | Roadmap | Extract unproven findings first | Sprint record |
 | Session-Log-Feb-17-2026.md | 100+ | Roadmap | STILL ACTIVE | Current sprint |
 | Session-Log-Feb-22-2026.md | 80+ | Roadmap | STILL ACTIVE | Plateau investigation, LCX delegation |
-| Chapter-01---Vision-and-Scope.md | 127 | Architecture | Canonical — carefully merge | Foundational |
+| Chapter-01---Vision-and-Scope.md | 127 | Historical stub | Merged into Home; slug preserved as redirect | Foundational |
 | Scaling-Protocol---Resolution-Over-Reshuffling-(v1).md | 202 | Architecture | NONE | Core scaling law |
 | Release-Notes.md | 50 | Roadmap | Keep updating until merge | Version index |
 

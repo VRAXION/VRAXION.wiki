@@ -2,7 +2,7 @@
 
 - [[Home]]
 - [INSTNCT — SWG v4.2](SWG-v4.2-Architecture) **ACTIVE**
-- [[Diamond Code v3 Architecture]]
+- [Validated Findings](https://github.com/VRAXION/VRAXION/blob/main/VALIDATED_FINDINGS.md)
 - [[Governance]]
 - [[Proven Findings]]
 - [[Chapter 01 - Vision and Scope]]
@@ -26,6 +26,7 @@
 
 ## Reference
 
+- [[Diamond Code v3 Architecture]]
 - [[Glossary]]
 - [[Theme Training Data Format]]
 - [[Probe Archive v3]]

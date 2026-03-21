@@ -1,5 +1,5 @@
 ---
-Nav: [[Home]] | [[Diamond Code v3 Architecture]] | [[Governance]] | [Scaling Protocol](Scaling-Protocol---Resolution-Over-Reshuffling-(v1)) | [[Engineering]] | [[Hypotheses]] | [[Chapter 11 - Roadmap]] | [[Release Notes]] | [[Glossary]]
+Nav: [[Home]] | [INSTNCT / SWG v4.2](SWG-v4.2-Architecture) | [Validated Findings](https://github.com/VRAXION/VRAXION/blob/main/VALIDATED_FINDINGS.md) | [[Engineering]] | [[Governance]] | [[Chapter 11 - Roadmap]] | [[Release Notes]] | [[Glossary]]
 
 Public: [Pages](https://vraxion.github.io/VRAXION/) · [Repo](https://github.com/VRAXION/VRAXION) · [Roadmap](https://github.com/orgs/VRAXION/projects/4) · [Releases](https://github.com/VRAXION/VRAXION/releases)
 

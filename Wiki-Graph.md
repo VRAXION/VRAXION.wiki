@@ -32,7 +32,8 @@ See the Target Tree and Current Page Status tables below for the same informatio
 HOME
 ├── Architecture                 ← Vision, model design, scaling law
 │   ├─ (absorbs Ch01 Vision & Scope)
-│   ├─ (absorbs Diamond Code v3 Architecture — becomes the hub)
+│   ├─ (VRAXION Architecture (INSTNCT) is the active architecture page)
+│   ├─ (Diamond Code v3 Architecture retired — historical stub only)
 │   ├─ [DONE] Ch02 Architecture Overview — archived, content extracted
 │   ├─ [DONE] Ch03 Static Keyspace — archived, content extracted
 │   └─ (absorbs Scaling Protocol)
@@ -82,7 +83,8 @@ HOME
 ### Tier 1: Hub Pages
 | Page | Lines | Target Hub | Status | Blockers |
 |------|-------|-----------|--------|----------|
-| Diamond-Code-v3-Architecture.md | 385+ | **Architecture** | ACTIVE | Absorb Ch01, Scaling Protocol |
+| SWG-v4.2-Architecture.md | current | **Architecture** | ACTIVE | None — current architecture hub |
+| Diamond-Code-v3-Architecture.md | historical stub | Historical stub | RETIRED | Slug preserved; active architecture moved to INSTNCT |
 | Proven-Findings.md | 200+ | **Evidence** | ACTIVE | Absorb Research Intakes only; open hypotheses now live separately |
 | Chapter-11---Roadmap.md | historical stub | **Roadmap** | RETIRED | Slug preserved; live status moved to Release Notes |
 | Governance.md | ~230 | **Governance** | CREATED (Wave 1) | None — hub complete |
@@ -102,8 +104,8 @@ HOME
 **Archived (Wave 1 — content extracted, pages are stubs):**
 | Page | Status | Extracted To |
 |------|--------|-------------|
-| Chapter-02---Architecture-Overview.md | ARCHIVED | [[Diamond Code v3 Architecture]] (Design Principles) |
-| Chapter-03---Static-Keyspace-and-router_map.md | ARCHIVED | [[Diamond Code v3 Architecture]] (Design Principles) |
+| Chapter-02---Architecture-Overview.md | ARCHIVED | Historical architecture context only |
+| Chapter-03---Static-Keyspace-and-router_map.md | ARCHIVED | Historical architecture context only |
 
 **Cleaned up (Wave 1):**
 | Page | Status | Notes |
@@ -156,7 +158,7 @@ HOME
 **Wave 1 — Quick wins: COMPLETE**
 1. ~~Create **Governance** hub from: Wiki Policy + Versioning + Provenance + Templates + Wiki Consolidation~~ DONE
 2. ~~Clean up **Glossary** and **Legacy Vault**~~ DONE
-3. ~~Fold Ch02, Ch03 useful bits into Diamond Code v3 → archive Ch02/Ch03~~ DONE
+3. ~~Retire Ch02/Ch03 into historical architecture context~~ DONE
 
 **Wave 2 — Engineering hub: COMPLETE**
 4. ~~Create **Engineering** hub from: GPU Ch01 + Ch09 Evaluation + Ch10 Failure Modes + Ch08 Telemetry~~ DONE

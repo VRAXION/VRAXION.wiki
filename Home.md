@@ -3,7 +3,7 @@
 # VRAXION Wiki
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/vraxion-instnct-spiral.png" alt="INSTNCT spiral logo" width="360">
+  <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/logo.png" alt="INSTNCT spiral logo" width="360">
 </p>
 
 VRAXION is building **INSTNCT**: a gradient-free self-wiring architecture that learns by changing its own directed graph instead of running backpropagation through a fixed topology.

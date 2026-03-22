@@ -44,7 +44,7 @@ Home
 | If you want... | Use... |
 |---|---|
 | what is current right now | [Home](Home) and shipped code on `main` |
-| how the current system works | [VRAXION Architecture (INSTNCT)](SWG-v4.2-Architecture) |
+| how the current system works | [VRAXION Architecture (INSTNCT)](INSTNCT-Architecture) |
 | what is proven but not yet promoted | [Validated Findings](Validated-Findings) |
 | how runs are judged and promoted | [Engineering Protocol](Engineering) |
 | what changed, what was retired, and what replaced it | [Project Timeline](Release-Notes) |

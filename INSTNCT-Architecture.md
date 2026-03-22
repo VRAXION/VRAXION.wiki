@@ -14,7 +14,7 @@ This page explains the active technical line in plain terms: what the system is,
 
 ## At a Glance
 
-- **Current mainline:** [`v4.2/model/graph.py`](https://github.com/VRAXION/VRAXION/blob/main/v4.2/model/graph.py) is the canonical shipped code path.
+- **Current mainline:** [`instnct/model/graph.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/model/graph.py) is the canonical shipped code path.
 - The learnable object is the hidden directed graph plus co-evolved per-neuron `theta` / `decay`.
 - If a result is not yet shipped in code, it belongs under **Validated finding** or **Experimental branch**, not under a live default.
 
@@ -53,8 +53,8 @@ Mutation-selection loop at a glance:
 
 | Topic | Current state |
 |---|---|
-| Canonical code path | [`v4.2/model/graph.py`](https://github.com/VRAXION/VRAXION/blob/main/v4.2/model/graph.py) |
-| Current English recipe candidate on `main` | [`v4.2/english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/v4.2/english_1024n_18w.py) (`8` ticks, triangle-derived `2 add / 1 flip / 5 decay`) |
+| Canonical code path | [`instnct/model/graph.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/model/graph.py) |
+| Current English recipe candidate on `main` | [`instnct/recipes/english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/english_1024n_18w.py) (`8` ticks, triangle-derived `2 add / 1 flip / 5 decay`) |
 | Shipped constants on `main` | `THRESHOLD = 0.5`, `INJ_SCALE = 3.0`, `DRIVE = 0.6` |
 | Mainline runtime behavior | per-neuron `theta` / `decay` and nonnegative charge dynamics |
 
@@ -87,8 +87,8 @@ For the full evidence summary, use [Validated Findings](Validated-Findings).
 These checks verify both code health and public-truth alignment:
 
 ```bash
-python -m compileall v4.2 tools
-python v4.2/tests/test_model.py
+python -m compileall instnct tools
+python instnct/tests/test_model.py
 python tools/check_public_surface.py
 ```
 

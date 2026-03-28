@@ -10,6 +10,12 @@
 
 VRAXION is building **INSTNCT**: a gradient-free self-wiring architecture that learns by changing its own directed graph instead of running backpropagation through a fixed topology.
 
+> **Core thesis**
+>
+> **Inference emerges as the fixed point of destructive interference.**
+>
+> Signal enters a structured recurrent substrate, incompatible propagation paths cancel through destructive interference, and the surviving pattern — the fixed point — is read out as inference. This generalizes the older loop-era framing without claiming that every result on `main` has already proved the full thesis.
+
 This is the lean technical reference for the public stack. Use [Pages](https://vraxion.github.io/VRAXION/) for the polished front door, the repo [README.md](https://github.com/VRAXION/VRAXION/blob/main/README.md) for the code-facing front door, and this page for the fastest orientation to what is current. Repo-tracked docs are canonical and this wiki is their mirrored secondary surface.
 
 ## At a Glance
@@ -57,7 +63,7 @@ This is an ambition and a research direction, not a claim of achieved sentience.
 <p align="center">
   <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/long-horizon-mission.jpg" alt="Long-horizon mission illustration" width="592">
   <br>
-  <em>In a stable loop, structure emerges.</em>
+  <em>Through destructive topological interference, signal resolves into inference.</em>
 </p>
 
 ## Current Mainline
@@ -67,8 +73,8 @@ This is an ambition and a research direction, not a claim of achieved sentience.
 - Internal code path: [`instnct/`](https://github.com/VRAXION/VRAXION/tree/main/instnct) (repo path, not the public release label)
 - Canonical code path: [`instnct/model/graph.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/model/graph.py)
 - Architecture line: `INSTNCT`
-- Current first-class public recipe on `main`: [`instnct/recipes/english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/english_1024n_18w.py) (`8` ticks, triangle-derived `2 add / 1 flip / 5 decay`)
-- Current secondary validation recipe on `main`: [`instnct/recipes/train_wordpairs_ll.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_wordpairs_ll.py)
+- Current first-class public recipe on `main`: [`instnct/recipes/train_english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_english_1024n_18w.py) (`8` ticks, triangle-derived `2 add / 1 flip / 5 decay`)
+- Current secondary validation recipe on `main`: [`instnct/recipes/train_wordpairs_loglik.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_wordpairs_loglik.py)
 - Canonical public evidence summary: [Validated Findings](Validated-Findings)
 - Mainline implementation includes per-neuron `theta` / `decay` and nonnegative charge dynamics.
 
@@ -113,6 +119,7 @@ python tools/check_public_surface.py
 ## Start Here
 
 - [INSTNCT Architecture](INSTNCT-Architecture) — architecture line and public status
+- [Resonator Theory](Resonator-Theory) — computational theory and FlyWire validation
 - [Project Timeline](Release-Notes) — current snapshot, major turns, retirements, and key terms
 - [`README.md`](https://github.com/VRAXION/VRAXION/blob/main/README.md) — repo front door
 - [Validated Findings](Validated-Findings) — canonical evidence summary

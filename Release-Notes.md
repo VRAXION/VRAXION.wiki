@@ -15,14 +15,17 @@ This page is the single primary timeline and lookup surface for VRAXION. Use it 
 
 ## Current Snapshot
 
-- Version source of truth: [`VERSION.json`](https://github.com/VRAXION/VRAXION/blob/main/VERSION.json)
+- Version source of truth: [`docs/VERSION.json`](https://github.com/VRAXION/VRAXION/blob/main/docs/VERSION.json)
 - Current canonical public release: [`v4.2.0`](https://github.com/VRAXION/VRAXION/releases/tag/v4.2.0) (stable, published `2026-03-16`)
 - Internal code path remains [`instnct/`](https://github.com/VRAXION/VRAXION/tree/main/instnct); that repo path is not the public release label.
 - Current mainline code path: [`instnct/model/graph.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/model/graph.py)
 - Current strongest schedule result in the public evidence layer: voltage medium leak at `22.11%` peak / `21.46%` plateau
 - Current strongest compact learnable schedule result: the 3-angle decision-tree schedule at `20.05%`
-- Current English recipe candidate on `main`: [`instnct/recipes/english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/english_1024n_18w.py) with an `8`-tick triangle-derived `2 add / 1 flip / 5 decay` schedule; it still uses the existing float signed edge representation.
+- Current English recipe candidate on `main`: [`instnct/recipes/train_english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_english_1024n_18w.py) with an `8`-tick triangle-derived `2 add / 1 flip / 5 decay` schedule; it still uses the existing float signed edge representation.
 - Current strongest edge-representation quality result: sign+mag + magnitude resample reached `18.69%` at `155` edges (`q=0.121`), but it remains validated evidence rather than the current recipe candidate.
+- Current I/O architecture finding: tentacle I/O (4.7%) beats holographic projection (1.2%) by 3.9x — not yet promoted to mainline. 8-bit binary I/O (0.2%) rejected; high-dimensional spreading is load-bearing.
+- Current best input encoding: SDR_64 (sparse 20%, peak 7.3%) — baked into `graph.py` as `input_mode='sdr'` option.
+- Current best eval result: `20.0%` with out_dim=160, learnable theta, SDR_64 input, charge readout (H=256 test scale).
 - Current next public build target: context-dependent task learning, with input-window injection, evaluation-path changes, and associative-memory probes under active evaluation
 
 ## What Matters Now
@@ -39,7 +42,7 @@ This page is the single primary timeline and lookup surface for VRAXION. Use it 
 ### Already in place
 
 - [`v4.2.0`](https://github.com/VRAXION/VRAXION/releases/tag/v4.2.0) exists as the current latest stable GitHub release on `main`.
-- [`VERSION.json`](https://github.com/VRAXION/VRAXION/blob/main/VERSION.json) now anchors the public release identity in the repo-tracked source layer.
+- [`docs/VERSION.json`](https://github.com/VRAXION/VRAXION/blob/main/docs/VERSION.json) now anchors the public release identity in the repo-tracked source layer.
 - The README, Pages front door, and wiki Home surface now use the same explicit release framing for the current canon, the next milestone, and the internal code path.
 - CI already runs compile sanity, the reference stress test, public-surface checks, wiki mirror dry-run, and a tiny cyclic smoke test.
 - The active tracked surface is being narrowed so English remains the single first-class public lane while task-memory and GPU stay as secondary validation surfaces.
@@ -53,21 +56,70 @@ This page is the single primary timeline and lookup surface for VRAXION. Use it 
 
 ## Project Timeline
 
-| Date | Turn | Why it mattered | Where to go now |
-|---|---|---|---|
-| Early 2026 | Diamond Code / LCX dominated the public architecture story | The earlier line centered on external memory, dreaming, observability, and Goldilocks-style probes before INSTNCT became the active center. | [INSTNCT Architecture](INSTNCT-Architecture) |
-| 2026-02-17 | Engineering doctrine and contributor policy were split into stable homes | Reproducibility and provenance stopped depending on scattered theory leaves and lab notes. | [Engineering Protocol](Engineering), [`CONTRIBUTING.md`](https://github.com/VRAXION/VRAXION/blob/main/CONTRIBUTING.md) |
-| 2026-02-17 | Front-door terminology and architecture drift started getting cleaned out | Readers no longer needed a chain of legacy pages to understand the current system. | [VRAXION Home](Home), [INSTNCT Architecture](INSTNCT-Architecture) |
-| 2026-02-17 to 2026-02-22 | Evidence discipline hardened around findings instead of page-local claims | Schedule, depth, and mutation results moved into an explicit evidence layer instead of being implied as shipped defaults. | [Validated Findings](Validated-Findings) |
-| 2026-03-21 | Repo-tracked docs became canonical and the GitHub wiki became a mirror | Public truth stopped drifting between README, Pages, findings, and ad hoc wiki edits. | [VRAXION Home](Home), [`CONTRIBUTING.md`](https://github.com/VRAXION/VRAXION/blob/main/CONTRIBUTING.md) |
-| 2026-03-21 | Schedule-control work became the main live research frontier | `8` ticks, decay-aware scheduling, voltage/leak control, and compact learnable policies became the strongest present-tense recipe questions. | [Validated Findings](Validated-Findings) |
-| 2026-03-22 | Triangle convergence was distilled into the current fixed English recipe candidate | The current candidate on `main` now uses an `8`-tick, decay-dominant `2 add / 1 flip / 5 decay` schedule without changing the canonical `graph.py` defaults. | [Validated Findings](Validated-Findings) |
-| 2026-03-22 | Sign+mag edge representation with magnitude resample became the strongest compact edge-format line | The edge-format frontier gained a new quality-per-edge winner at `18.69%` and `155` edges (`q=0.121`), without yet displacing the current recipe candidate or the best raw-accuracy schedule line. | [Validated Findings](Validated-Findings) |
-| 2026-03-22 | Task-learning experiments displaced the older swarm line as the main active frontier | Window=2 input superposition, word-pair memory, and log-likelihood evaluation opened a more credible path for context-dependent tasks than the older mixed-swarm target. | [Validated Findings](Validated-Findings), [VRAXION Home](Home) |
-| 2026-03-22 | Explicit preparation for `v5.0.0 Public Beta` started | The public story is being reorganized around stable release identity, clearer onboarding, and higher outside traffic rather than only internal experiment cadence. | This page, [VRAXION Home](Home), and [`CONTRIBUTING.md`](https://github.com/VRAXION/VRAXION/blob/main/CONTRIBUTING.md) |
-| 2026-03-22 | The tracked Diamond Code era was extracted from `main` | The current self-wiring line no longer carries the older Diamond Code tree in the default branch; that era now lives on `archive/diamond-code-era-20260322`. | This page and [`ARCHIVE.md`](https://github.com/VRAXION/VRAXION/blob/main/ARCHIVE.md) |
-| 2026-03-22 | The pre-beta INSTNCT surface was frozen down to one first-class public lane | English remained the only first-class public lane on `main`, while bulky raw result dumps, sweeps, and retired exploratory probes moved off the default branch into `archive/instnct-surface-freeze-20260322`. | This page, [Validated Findings](Validated-Findings), and [`ARCHIVE.md`](https://github.com/VRAXION/VRAXION/blob/main/ARCHIVE.md) |
-| 2026-03-21 | Roadmap, theory, archive, glossary, and old architecture leaves were collapsed into one timeline surface | History, terminology, open questions, and retirement lookup now live in one place instead of multiple smaller pages. | This page |
+---
+
+### Early 2026 — Diamond Code Era
+
+- **Diamond Code / LCX** dominated the public architecture story. External memory, dreaming, observability, and Goldilocks-style probes before INSTNCT became the active center. See [INSTNCT Architecture](INSTNCT-Architecture).
+
+---
+
+### 2026-02-17 to 2026-02-22 — Foundation & Evidence Discipline
+
+- **Engineering doctrine** and contributor policy split into stable homes. See [Engineering Protocol](Engineering).
+- **Terminology cleanup** — readers no longer need legacy page chains.
+- **Evidence discipline** hardened — schedule, depth, and mutation results moved into explicit evidence layer. See [Validated Findings](Validated-Findings).
+
+---
+
+### 2026-03-21 — Canonical Docs & Schedule Research
+
+- **Repo-tracked docs became canonical**, GitHub wiki became mirror.
+- **Schedule-control work** became the main live research frontier: 8 ticks, decay-aware scheduling, voltage/leak control.
+- **Roadmap, theory, archive, glossary** collapsed into one timeline surface.
+
+---
+
+### 2026-03-22 — Recipe Consolidation & Surface Freeze
+
+- **Triangle convergence** distilled into current fixed English recipe: `2 add / 1 flip / 5 decay`.
+- **Sign+mag edge representation** — best quality-per-edge: `18.69%` at 155 edges (`q=0.121`).
+- **Task-learning experiments** displaced older swarm line: window=2 superposition (`21.8%`), word-pair memory (`23.8%`).
+- **v5.0.0 Public Beta** preparation started.
+- **Diamond Code era** extracted to `archive/diamond-code-era-20260322`.
+- **Pre-beta surface freeze** — English only first-class lane, bulky dumps moved to `archive/instnct-surface-freeze-20260322`.
+
+---
+
+### 2026-03-25 — Resonator Theory
+
+- **Resonator Chamber theory** formalized with FlyWire validation (139K neurons, 16.8M connections). 6 empirical findings: 10% hub-inhibitors, binary weights sufficient, ticks = diameter, log2(N) scaling. Core thesis: *Inference emerges as the fixed point of destructive interference.* See [Resonator Theory](Resonator-Theory).
+
+---
+
+### 2026-03-27 — I/O Architecture Overhaul (11 experiments)
+
+- **V5 forward-pass mismatch FIXED** — recipe had hardcoded v4.2 forward pass (wrong decay, C19, no hard reset). Now delegates to canonical `rollout_token()`. A/B smoke test: bit-identical.
+- **Tentacle I/O validated (A/B/C/D sweep)** — tentacle I/O `4.7%` beats holographic projection `1.2%` by 3.9x. Random init > structured resonator init. See [INSTNCT Architecture](INSTNCT-Architecture).
+- **8-bit binary I/O REJECTED** — `0.2%` vs random 64-dim `4.4%`. Too little signal richness.
+- **SDR input encoding VALIDATED** — SDR_64 `7.3%` > multiscale `7.1%` > random `4.4%` > Fourier `3.6%`. Sparse 20% activation wins. **Baked into `graph.py`** as `input_mode='sdr'`.
+- **Output encoding: random CONFIRMED** — SDR on output `3.4%` worse than random `7.3%`. Asymmetric I/O optimal: sparse in, dense out.
+- **Learnable theta: 14.1% NEW PEAK** — full resample [0,16] converges to ~6-7. Init from 1.0 recommended.
+- **Charge readout > state readout** — charge `14.1%` vs spike state `10.3%`. Continuous signal richer for 256-class prediction.
+- **8-bit binary I/O v2** — with learnable theta: 8-bit in + dense out = `9.1%`. Binary input viable but SDR superior.
+- **Unified visualization** shipped — replaces 7 scattered generators with single self-contained HTML.
+
+---
+
+### 2026-03-28 — Cross-validation & Gemini Collaboration
+
+- **Potential-aware fitness REJECTED** — Gemini's proposal: `score + w * target_logit`. Standard `14.1%` > potential w=0.05 `11.3%` > w=0.10 `8.3%`. False positives via 64-to-256 random projection. May work with direct 256 output.
+- **Zero-theta trap CONFIRMED** — cross-validated with Gemini. `THETA_INIT=0.0` nullifies C19 Soft-Wave. Already fixed by learnable theta.
+- **Claude vs Gemini graph.py A/B** — same params: Claude `14.1%` > Gemini `11.3%`. C19 clip and batch refractory are load-bearing. Gemini branch not merged.
+- **Output dim sweep: 20.0% NEW PEAK** — out_dim=160 (hidden=32) beats out_dim=64 (hidden=128, 14.1%). Richer readout matters more than hidden neuron count. Non-monotonic: dip at 128, peak at 160.
+- **Direct 256 output (H=384)** — `7.1%`, too slow and too few hidden. Random projection is more practical.
+- **8-bit / repeated binary output** — confirmed dead. Need 48+ random dims to separate 256 classes.
+- **Fine output dim sweep** — confirmed 160 as peak: 144=16.6%, 152=18.0%, **160=20.0%**, 168=19.6%, 176=18.0%. Clean peak, not noise. Multi-seed confirmation pending.
 
 ## Retired Surfaces and Replacements
 

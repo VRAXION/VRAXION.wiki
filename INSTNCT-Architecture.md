@@ -10,6 +10,12 @@
 
 VRAXION is building **INSTNCT**: a gradient-free self-wiring architecture that learns by changing its own graph instead of using backpropagation through a fixed layer stack.
 
+> **Core thesis**
+>
+> **Inference emerges as the fixed point of destructive interference.**
+>
+> Signal enters through fixed projections, propagates through a structured recurrent substrate, and competing paths are suppressed through destructive interference until a surviving pattern — the fixed point — is read out as inference. This is the active theoretical framing for the architecture line, not a claim that every sub-part of the thesis has already been promoted into shipped defaults.
+
 This page explains the active technical line in plain terms: what the system is, what is actually shipped on `main`, and what makes the current architecture different from a fixed-topology model.
 
 ## At a Glance
@@ -30,12 +36,44 @@ Most neural systems learn by adjusting lots of weights inside a fixed topology. 
 
 Input enters through fixed random projections, moves through a self-wiring hidden graph with a signed sparse edge mask, and is read out through another fixed projection. The graph changes by mutation + selection, while neurons keep charge/state across ticks. In short: the model learns structure and state dynamics, not just layer weights.
 
+Under the current thesis, that structure is not just storage. It acts as a filter on propagation. Incompatible paths cancel, compatible paths persist, and inference is read out from what survives.
+
+## Computational Theory
+
+INSTNCT is built on the **Resonator Chamber hypothesis**: the network acts as a wave-interference medium. Input signals enter through fixed projections, propagate as spike waves through the hidden graph, and destructive interference eliminates most paths. What survives at readout is the computation — the fixed point of the interference process.
+
+Key empirical findings (validated against the FlyWire fly brain connectome, 139K neurons):
+
+- **10% hub-inhibitors** with 2× fan-out is the optimal inhibitory architecture — not 40% uniform
+- **Binary weights are sufficient** — topology determines computation, not edge precision
+- **Optimal ticks ≈ network diameter** — signal needs exactly one full traversal
+- **Diameter scales as log₂(N)** — 86B neurons needs only ~43 ticks
+
+For the full technical treatment with toy model validation and biology cross-checks: [`instnct/RESONATOR_THEORY.md`](https://github.com/VRAXION/VRAXION/blob/main/instnct/RESONATOR_THEORY.md). For the public summary: [Resonator Theory](Resonator-Theory).
+
 ## Architecture In One Screen
 
+**Current mainline (holographic projection):**
 ```text
 input -> input_projection -> hidden signed graph -> output_projection -> output
               persistent charge/state across ticks
 ```
+
+**Validated alternative (tentacle I/O):**
+```text
+input -> first V neurons -> hidden graph -> last V neurons -> output
+         (1:1 inject)       (mask edges     (charge = logits)
+                             learn routing)
+```
+
+> **Tentacle I/O finding (2026-03-27):** A/B/C/D sweep showed tentacle I/O (4.7% peak) beats holographic projection (1.2% peak) by 3.9x. When I/O routing is part of the evolvable mask instead of frozen in random projections, the network learns which inputs to attend to and which outputs to drive. A biologically-informed "resonator init" (ring backbone + triangle seeding + inhibitory hubs from FlyWire data) peaked at only 2.4% — random init + evolution outperforms structured init at H=256. Not yet promoted to mainline. See `instnct/recipes/ab_projection_vs_tentacles.py`.
+>
+> | Mode | Init strategy | Peak eval |
+> |------|--------------|-----------|
+> | A HOLOGRAPHIC | Random 3%, fixed V×H projection | 1.2% |
+> | B TENTACLES_IO | Random 3% + structured I/O seeding | 4.4% |
+> | **C TENTACLES_RANDOM** | **Random 5% + BFS connectivity** | **4.7%** |
+> | D RESONATOR_INIT | Random 3% + ring/triangles/hubs | 2.4% |
 
 Mutation-selection loop at a glance:
 
@@ -54,21 +92,25 @@ Mutation-selection loop at a glance:
 | Topic | Current state |
 |---|---|
 | Canonical code path | [`instnct/model/graph.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/model/graph.py) |
-| Current first-class public recipe on `main` | [`instnct/recipes/english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/english_1024n_18w.py) (`8` ticks, triangle-derived `2 add / 1 flip / 5 decay`) |
-| Current secondary validation recipe on `main` | [`instnct/recipes/train_wordpairs_ll.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_wordpairs_ll.py) |
-| Shipped defaults on `main` | `DEFAULT_THETA = 0.1`, `DEFAULT_PROJECTION_SCALE = 3.0`, `DEFAULT_EDGE_MAGNITUDE = 0.6` |
+| Current first-class public recipe on `main` | [`instnct/recipes/train_english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_english_1024n_18w.py) (`8` ticks, triangle-derived `2 add / 1 flip / 5 decay`) |
+| Current secondary validation recipe on `main` | [`instnct/recipes/train_wordpairs_loglik.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_wordpairs_loglik.py) |
+| Shipped defaults on `main` | `DEFAULT_THETA = 15.0`, `DEFAULT_PROJECTION_SCALE = 3.0`, `DEFAULT_EDGE_MAGNITUDE = 1.0` |
 | Mainline runtime behavior | per-neuron `theta` / `decay` and nonnegative charge dynamics |
 
 ## What Is Fixed vs Learnable
 
 | Component | What it does |
 |---|---|
-| `input_projection` | Fixed random projection |
-| `output_projection` | Fixed random projection |
+| `input_projection` | Fixed random projection (current mainline). SDR validated: `input_mode='sdr'` uses sparse 20% activation (7.3% vs 4.4% random). |
+| `output_projection` | Fixed random projection (current mainline) |
 | Hidden-to-hidden mask | Learnable graph structure |
-| `theta` | Learnable per-neuron firing threshold |
+| `theta` | Learnable per-neuron firing threshold (validated: full resample [0,16] converges to ~6-7, init from 1.0 recommended) |
 | `decay` | Learnable per-neuron decay rate |
+| `polarity` | Per-neuron excitatory/inhibitory sign (+1/-1), co-evolved |
+| `freq`, `phase`, `rho` | Per-neuron Musical Gating / C19 Soft-Wave parameters, co-evolved |
 | Charge / state | Runtime state that changes while the model runs |
+
+> **Note:** The tentacle I/O validated finding replaces `input_projection` / `output_projection` with dedicated I/O neurons whose connectivity is part of the learnable mask. This is not yet shipped on mainline.
 
 ## Evidence Around This Line
 

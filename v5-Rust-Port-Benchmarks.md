@@ -97,7 +97,19 @@ Layer 2 (period 2, 4 cyc):   +  -  +  -  +  -  +  -
 
 **Key finding:** Walsh LUT matches cosine LUT speed exactly. Walsh inline (runtime bitmask without LUT) is 10-30% slower due to branching overhead. If Walsh is adopted, the LUT approach is mandatory.
 
-**Decision:** pending. Architecturally cleaner but requires accuracy validation (does Walsh produce same or better training accuracy as cosine?).
+### Accuracy test results (2026-04-03)
+
+| Config | Final accuracy | Best accuracy | Notes |
+|--------|---------------|---------------|-------|
+| **Cosine LUT (current)** | **12.9%** | **13.1%** | Smooth 0.70-1.30 gradient |
+| Walsh 3-bool (8 combos) | 5.9% | 7.5% | Binary 0.7/1.3 only |
+| Walsh 2-bool (4 combos) | 6.1% | 6.1% | Binary 0.7/1.3, fewer patterns |
+
+Test conditions: H=256, 1800 BUILD steps, 12 workers, identical init seed.
+
+**Decision: REJECTED.** Walsh binary amplitude (hard 0.7 or 1.3, no intermediate values) is too coarse. The cosine LUT's smooth gradient (0.70, 0.79, 1.00, 1.21, 1.30) provides finer temporal selectivity that the training loop relies on. Walsh-basis topology is elegant but the binary on/off threshold modulation destroys the smooth signal the network needs.
+
+If revisited: use Walsh layer membership to select cosine harmonics (smooth values), not binary majority voting.
 
 ## Forward Pass Performance Summary
 

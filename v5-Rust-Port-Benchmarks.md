@@ -58,11 +58,46 @@ Bitpacking forces unpacking all fields even when only one is needed.
 
 Renamed from "wave gating" to "phase gating" (2026-04-03) for precision: it is phase-shifted threshold modulation, not a generic "wave".
 
-**Mechanism:** Each neuron has a channel (1-8). A cosine LUT modulates the firing threshold per tick. Different channels prefer different ticks, creating temporal specialization.
+### Current implementation: Cosine LUT
+
+Each neuron has a channel (1-8). A cosine LUT modulates the firing threshold per tick. Different channels prefer different ticks, creating temporal specialization.
 
 **Fixed-point trick:** LUT stores `multiplier * 1000` as `u32`. Hot path is pure integer: `charge * 1000 >= threshold * phase_multiplier`. No float in the forward pass.
 
-**LUT dimensions:** `[[u32; 8]; 9]` — 9 channels (0=no gating) x 8 ticks per period. 288 bytes total, stack-allocated.
+**LUT dimensions:** `[[u32; 8]; 9]` — 9 channels (0=no gating) x 8 ticks per period. 288 bytes total.
+
+### Candidate: Walsh-basis boolean layers
+
+Benchmark date: 2026-04-03. Status: **under consideration**, not yet implemented.
+
+Instead of cosine-derived channel values, decompose the 8 channels into 3 independent boolean layers (Walsh basis):
+
+```
+8-tick period:              tick 0  1  2  3  4  5  6  7
+Layer 0 (period 8, 1 cyc):   +  +  +  +  -  -  -  -
+Layer 1 (period 4, 2 cyc):   +  +  -  -  +  +  -  -
+Layer 2 (period 2, 4 cyc):   +  -  +  -  +  -  +  -
+```
+
+3 bits per neuron select layer membership. 2^3 = 8 combinations = 8 channels. Precomputed into a `[8][8]` LUT for identical hot-path cost.
+
+**Advantages over cosine:**
+- Mathematically guaranteed orthogonal (Walsh basis), not approximate (cosine phase shift)
+- 3 independently evolvable bits instead of one opaque u8 channel number
+- Flipping 1 bit gives a neighboring pattern (smooth mutation landscape)
+- LUT built from bit logic, no float math even at construction time
+
+**Benchmark results (Cosine LUT vs Walsh LUT vs Walsh inline):**
+
+| H | Cosine LUT (current) | Walsh LUT | Walsh inline (no LUT) |
+|---|---------------------|-----------|----------------------|
+| 256 | 43.8 us | 45.8 us (+4.5%) | 56.9 us (+30%) |
+| 1024 | 696 us | 687 us (-1.4%) | 766 us (+10%) |
+| 4096 | 16.9 ms | 17.0 ms (+0.7%) | 17.3 ms (+2.2%) |
+
+**Key finding:** Walsh LUT matches cosine LUT speed exactly. Walsh inline (runtime bitmask without LUT) is 10-30% slower due to branching overhead. If Walsh is adopted, the LUT approach is mandatory.
+
+**Decision:** pending. Architecturally cleaner but requires accuracy validation (does Walsh produce same or better training accuracy as cosine?).
 
 ## Forward Pass Performance Summary
 

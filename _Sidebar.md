@@ -8,6 +8,10 @@
 - [Engineering Protocol](Engineering)
 - [Project Timeline](Release-Notes)
 
+## v5 Beta
+
+- [Rust Port Benchmarks](v5-Rust-Port-Benchmarks)
+
 ## Public
 
 - [Pages](https://vraxion.github.io/VRAXION/)

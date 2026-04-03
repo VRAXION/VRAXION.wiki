@@ -27,6 +27,7 @@ This page is the single primary timeline and lookup surface for VRAXION. Use it 
 - Current best input encoding: SDR_64 (sparse 20%, peak 7.3%) — baked into `graph.py` as `input_mode='sdr'` option.
 - Current best eval result: `22.4%` with phi overlap + freq-ordered output projection, learnable theta, charge readout (H=256 test scale).
 - Current next public build target: context-dependent task learning, with input-window injection, evaluation-path changes, and associative-memory probes under active evaluation
+- **v5.0.0-beta Rust port active** on branch `v5.0.0-beta`. `instnct-core` crate: integer-only forward pass, 27us/token at H=256. See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks).
 
 ## What Matters Now
 
@@ -164,6 +165,24 @@ This page is the single primary timeline and lookup surface for VRAXION. Use it 
 - **Binary split: phase is primary** — freq binary only=`11.7%`, phase binary only=`16.6%`, both binary=`21.4%`. Phase {0, π} creates anti-phase pairs; freq adds second orthogonal dimension. Both needed for 4 clean channels.
 - **Phase optimization: {0.32π, 0.83π} > {0, π}** — calculated orthogonality-optimal phase pair beats current {0, π} by +64% at H=64 (15.6% vs 9.5%). Anti-correlation ≠ orthogonality: perfect anti-phase (r=-1) is still correlated; near-zero correlation is true independence.
 - **Navigable infinity principle** — consistent finding across ALL layer optimizations: discrete/integer parameters beat continuous/float. theta: int4 > float32. rho: fix > float. decay: fix > learnable. wave: binary > uint8 > float. The mutation-selection loop cannot navigate continuous space — it needs structured, discrete search spaces with "handrails". Infinity = chaos; navigable infinity = structured chaos.
+
+### 2026-04-02 to 2026-04-03 — v5.0.0-beta Rust Port & Overnight Research
+
+- **v5.0.0-beta branch created** — clean Rust port target. `instnct-core` crate with `parameters`, `propagation`, `topology` modules. Integer-only forward pass, zero `unsafe`, `deny(missing_docs)`.
+- **Quaternary mask canonical (Python, main)** — 2-bit encoding (0=none, 1=fwd, 2=bwd, 3=bidir). 50% memory vs bool matrix, atomic flip mutations, O(edges^2) loop detection. Merged 2026-04-02.
+- **u32 > u8 by 2.5x** — benchmark confirmed zero-extend overhead on u8. u32 is the correct hot-path integer type, even on ARM (RPi).
+- **for > while by 2x** — LLVM auto-vectorizes `for i in 0..n` but not `while i < n`. Compiler needs provable trip count for SIMD.
+- **SoA > bitpacked by 8.5%** — bitpacking threshold+channel+polarity into u32 saves 1.42x memory but shift+mask overhead costs 8.5% speed at H=256. Memory savings irrelevant (everything fits L1). SoA layout kept.
+- **Phase gating renamed from wave gating** — more precise: it's phase-shifted threshold modulation. `GLOBAL_WAVE_*` → `GLOBAL_PHASE_*` across codebase.
+- **Parameter naming convention established** — `LIMIT_*` (hard bounds), `NEURON_*` (per-neuron init defaults), `GLOBAL_*` (network-wide). Units in names: `_TICKS`, `_PERMILLE`, `_PERCENT`.
+- **propagation.rs split into directory** — 1083-line file → `propagation/mod.rs` (430 lines runtime) + `propagation/tests.rs` (650 lines, 16 tests). Zero functional change.
+- **BUILD+CRYSTAL overnight run** — 5-cycle ratchet 0% → 21.4% at H=256. Crystal efficiency increases per cycle. Op acceptance rates: reverse=81, loop3=70, theta=106, channel=120, flip=66.
+- **GPT collaboration on same branch** — GPT hardened public API (input validation, PropagationError enum, compile-fail UI tests). Code review ping-pong between Claude and GPT on lib.rs polish.
+- **Contributor documentation added** — every section of every source file now has developer-facing `//` comments explaining the why, not just the what.
+
+See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) for detailed benchmark data and design decisions.
+
+---
 
 ## Retired Surfaces and Replacements
 

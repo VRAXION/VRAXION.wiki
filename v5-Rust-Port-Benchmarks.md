@@ -232,6 +232,20 @@ Can we improve accuracy by adding temporal selectivity beyond channel-based cosi
 
 **Decision: standard cosine phase gating (channel only) is optimal.** No damping, per-tick weights, or threshold multipliers needed. The 8-byte PHASE_BASE constant `[7,8,10,12,13,12,10,8]` + 3-bit channel per neuron is the complete phase gating system.
 
+### Self-evident naming pass (2026-04-04)
+
+Variable name length has zero runtime cost (compiler strips all names). Renamed for clarity:
+
+| Old | New | Reason |
+|-----|-----|--------|
+| `ensure_neuron_capacity()` | `ensure_neuron_count()` | Rust `capacity` means allocation size, but this resizes `len` |
+| `scratch` | `incoming_scratch` | Describes what the buffer accumulates |
+| `ticks` | `ticks_per_token` | Unit in name |
+| `input_duration` | `input_duration_ticks` | Unit in name |
+| `decay_period` | `decay_interval_ticks` | Unit in name |
+
+Also considered but rejected: narrowing `threshold: &[u32]` to `&[u8]` and `polarity: &[i32]` to `&[i8]`. Benchmarked earlier: **u8 is 2.5x slower than u32** due to CPU zero-extend overhead on every load. The stored range fits 4 bits logically, but u32 is the correct runtime type.
+
 ### Phase gating smoke test (2026-04-04)
 
 728/728 PASS. Verified: PHASE_BASE matches cosine formula, channel rotation peaks correct, u16 spike formula matches float, overflow-safe (max 150 vs 208), WAVE_LUT consistency.

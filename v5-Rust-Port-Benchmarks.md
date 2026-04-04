@@ -403,6 +403,29 @@ At H=1024, **identical code runs 2.8x slower the first time** — but within eac
 
 **Lesson:** Always measure noise floor before claiming small improvements. A scalar-vs-scalar control is mandatory for any benchmark claiming <10% differences.
 
+### Forward throughput benchmark hardened (2026-04-05)
+
+The standalone `forward_bench` no longer uses a single `Instant` window as a smoke-only snapshot. It now uses the same deterministic harness policy as `optimization_ab`:
+
+- core 0 pinning + `HIGH_PRIORITY_CLASS` on Windows
+- 7 repeated samples with warmup
+- median, standard deviation, `cv`, min/max reporting
+- scalar-vs-scalar control before each case to measure noise floor
+- explicit stability label: `stable`, `borderline`, or `noisy`
+
+Implementation-wise, the benchmark policy now lives in a shared bench-only helper module (`benches/common/mod.rs`) so the two benchmark programs cannot drift silently.
+
+**What changed in interpretation:** `forward_bench` can now be used as an authoritative throughput benchmark **only when the reported noise floor is low**. If the scalar-vs-scalar control is noisy, the benchmark prints that fact and the throughput number should be treated as a rough snapshot, not a claim.
+
+**First deterministic reruns on the target machine:**
+
+| Case | Rerun 1 | Rerun 2 | Noise floor verdict |
+|------|---------|---------|---------------------|
+| `propagate_h256_12ticks_i32` | 33.3 us | 29.8 us | stable / stable |
+| `propagate_h1024_16ticks_i32` | 240 us | 282 us | stable / borderline |
+
+The important win is not that the numbers became magically identical — it is that the benchmark now surfaces when a result is trustworthy and when it is not. That closes the previous review finding where `forward_bench` looked precise while hiding its own uncertainty.
+
 ## Optimization Verdict (2026-04-04, revised after deterministic harness)
 
 Four hot-path optimization candidates tested. The deterministic harness with noise floor control changed multiple verdicts:

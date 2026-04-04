@@ -196,7 +196,7 @@ See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) for detailed benchmark da
 - **H=1024 benchmark: 3.5x faster** — 820K → 237K ns/token. Cause: less cache pressure from removing 40KB redundant edge Vec. H=256 unchanged (~27K ns).
 - **Edge sort by target: REJECTED** — slower at all scales (H=256 +40%, H=4096 +74%). Source-read locality matters more than target-write locality.
 - **select_unpredictable spike: MIXED** — H=1024 -64%, H=4096 -25%, but H=2048 +12% slower. Size-dependent, not adopted. Clean re-benchmark after GPT caught methodology bug.
-- **AVX2 target_feature: CONFIRMED 5-7%** — clean isolated benchmark (same logic, only target_feature differs). H=256 -7%, H=2048 -5%, H=4096 -6%, H=1024 neutral. Initial 6-12% claim was confounded (GPT caught it).
+- **AVX2 target_feature: CONFIRMED 4-7%** — clean isolated benchmark (same logic, only target_feature differs). H=256 -7%, H=1024 -4%, H=2048 -5%, H=4096 -6%. All scales benefit. Initial H=1024 "neutral" was noise (retest with 2000 iter confirmed). Initial 6-12% claim was confounded (GPT caught methodology bug).
 
 ---
 

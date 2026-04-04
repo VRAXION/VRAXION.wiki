@@ -297,13 +297,11 @@ Hypothesis: `#[target_feature(enable = "avx2")]` lets LLVM auto-vectorize charge
 | H | Scalar (ns) | AVX2 (ns) | Change |
 |---|------------|-----------|--------|
 | 256 | 27,744 | 25,933 | **-7% faster** |
-| 1024 | 164,253 | 168,366 | ~same |
+| 1024 | 161,000 | 154,000 | **-4% faster** (retest, 2000 iter) |
 | 2048 | 380,986 | 361,544 | **-5% faster** |
 | 4096 | 1,763,280 | 1,665,078 | **-6% faster** |
 
-**Consistent 5-7% at H=256/2048/4096**, neutral at H=1024. Modest but real. The scatter-add loop cannot vectorize (random target writes), but charge accumulation and spike comparison loops have no loop-carried dependencies and benefit from 256-bit SIMD.
-
-Note: initial benchmark (before methodology fix) showed 6-12% — the confounded test was comparing different spike logic. Corrected numbers above are the authoritative result.
+**Consistent 4-7% at all scales.** Initial H=1024 run showed "neutral" but retest with 2000 iterations (vs 500) confirmed -4%. The scatter-add loop cannot vectorize (random target writes), but charge accumulation and spike comparison loops have no loop-carried dependencies and benefit from 256-bit SIMD.
 
 ### Phase gating smoke test (2026-04-04)
 

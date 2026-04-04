@@ -443,18 +443,87 @@ Note: The H=1024 improvement (820K→237K) comes from the topology refactor (rem
 
 Rust at H=1024 went from 2x slower to **almost on par** with the C forward pass scaling. The remaining gap at H=256 (27K vs 14K) is C's hand-tuned integer tricks (`(wave * 77) >> 8`).
 
-## Crate Structure (as of 2026-04-03)
+## Network Struct — Step 1 of Full Rust Port (2026-04-04)
+
+First user-facing "batteries-included" type. Owns topology, per-neuron parameters, and ephemeral state in one object. This is the foundation for the full Python `SelfWiringGraph` port.
+
+**What it replaces:** Previously callers had to manually allocate and pass 7 separate objects to `propagate_token`. Now:
+
+```rust
+let mut net = Network::new(256);
+net.graph_mut().add_edge(10, 42);
+net.propagate(&input, &PropagationConfig::default())?;
+```
+
+**Struct fields:**
+
+| Field | Type | Purpose |
+|-------|------|---------|
+| `graph` | `ConnectionGraph` | Sparse directed topology |
+| `threshold` | `Vec<u32>` | Stored [0,15], effective = stored+1 |
+| `channel` | `Vec<u8>` | Phase gating channel [1,8] |
+| `polarity` | `Vec<i32>` | +1 excitatory, -1 inhibitory |
+| `activation` | `Vec<i32>` | Tick state: +1, -1, or 0 |
+| `charge` | `Vec<u32>` | Tick state: [0, 15] |
+| `workspace` | `PropagationWorkspace` | Reusable scratch buffer |
+
+**16 public methods:** `new`, `propagate`, `reset`, `neuron_count`, `edge_count`, `graph`/`graph_mut`, `threshold`/`threshold_mut`, `channel`/`channel_mut`, `polarity`/`polarity_mut`, `activation`, `charge`.
+
+**Design decisions:**
+
+| Decision | Rationale |
+|----------|-----------|
+| Checked `propagate_token` (not unchecked) | `_mut()` accessors expose raw slices — users could set invalid values. GPT adversarial review caught this: checked path validates ranges every call. |
+| `NetworkError::Propagation(PropagationError)` | Wraps the full 13-variant validation error with `From` impl for `?` operator. |
+| Borrow splitting (7 disjoint fields) | `propagate()` borrows graph/threshold/channel/polarity immutably and activation/charge/workspace mutably simultaneously. Rust compiler allows this. No Cell/RefCell/unsafe. |
+| `#[derive(Debug)]` only | Not `Clone` (PropagationWorkspace doesn't impl Clone). Not `PartialEq` (no meaningful semantics for stateful object). |
+
+**Test suite: 16 deterministic tests.** Each uses hand-calculated expected output with explicit fixture configs. GPT review enforced: no weak "any activity" assertions, all deterministic with specific expected values. Key tests:
+
+- Excitatory chain: 0→1→2, 2 ticks — verifies activation[2]=1 (hand-traced)
+- Inhibitory comparison: same topology, exc vs inh — verifies polarity effect
+- Charge accumulation: high threshold, 2× propagate without reset — verifies charge carries over
+- Reset equivalence: propagate→reset→propagate == fresh propagate
+
+**What's NOT in step 1:** mutations, state snapshot/rollback, random init, I/O projections, crystallize, breeding, serialization, batch propagation, refractory, stamina, per-neuron decay.
+
+### parameters.rs dead code cleanup (2026-04-04)
+
+Removed 7 unused constants and `io_dimension()` function. 119 → 35 lines. Removed `#![allow(dead_code)]` module attribute.
+
+| Removed | Reason |
+|---------|--------|
+| `NEURON_INIT_THRESHOLD` | Python-only concept |
+| `NEURON_INHIBITORY_PERCENT` | Python-only concept |
+| `GLOBAL_PHASE_AMPLITUDE_PERMILLE` | "Reference only", baked into PHASE_BASE |
+| `GLOBAL_INITIAL_DENSITY_PERCENT` | Python-only concept |
+| `GLOBAL_PHI_NUMERATOR/DENOMINATOR` | Only used by `io_dimension()` |
+| `io_dimension()` | Not called anywhere in Rust |
+| `GLOBAL_SDR_ACTIVE_PERCENT` | Python-only concept |
+
+6 remaining constants all have verified usage in propagation/mod.rs and tests.
+
+### topology.rs doc(hidden) bench hooks (2026-04-04)
+
+`edge_endpoints_pub()` and `sort_edges_by_target()` — already feature-gated behind `benchmarks`, now also `#[doc(hidden)]` to keep them out of public documentation. Module doc updated: `sources()/targets()` reference corrected to `edge_endpoints()`.
+
+## Crate Structure (as of 2026-04-04)
 
 ```
 instnct-core/src/
-  lib.rs                — crate root, public API surface (8 exports)
-  parameters.rs         — hyperparameter registry (LIMIT_/NEURON_/GLOBAL_*)
+  lib.rs                — crate root, public API surface (10 exports)
+  network.rs            — Network struct (owned topology + params + state)
+  parameters.rs         — 6 constants (LIMIT_MAX_CHARGE, GLOBAL_PHASE_*, timing)
   topology.rs           — ConnectionGraph (edge list + HashSet)
   propagation/
-    mod.rs              — integer-only forward pass (~430 lines)
+    mod.rs              — integer-only forward pass (~420 lines)
     tests.rs            — 20 unit tests
 ```
+
+Public exports: `Network`, `NetworkError`, `ConnectionGraph`, `DirectedEdge`, `propagate_token`, `PropagationConfig`, `PropagationError`, `PropagationParameters`, `PropagationState`, `PropagationWorkspace`.
 
 All modules private, selectively re-exported via `pub use` at crate root.
 
 Lint policy: `#![forbid(unsafe_code)]`, `#![deny(missing_docs, unreachable_pub)]`.
+
+Test count: 58 total (52 unit + 3 integration + 3 doctest).

@@ -27,7 +27,7 @@ This page is the single primary timeline and lookup surface for VRAXION. Use it 
 - Current best input encoding: SDR_64 (sparse 20%, peak 7.3%) — baked into `graph.py` as `input_mode='sdr'` option.
 - Current best eval result: `22.4%` with phi overlap + freq-ordered output projection, learnable theta, charge readout (H=256 test scale).
 - Current next public build target: context-dependent task learning, with input-window injection, evaluation-path changes, and associative-memory probes under active evaluation
-- **v5.0.0-beta Rust port active** on branch `v5.0.0-beta`. `instnct-core` crate: integer-only forward pass, 27us/token at H=256. See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks).
+- **v5.0.0-beta Rust port active** on branch `v5.0.0-beta`. `instnct-core` crate: `Network` struct (owned topology + params + state), integer-only forward pass, 27us/token at H=256. 58 tests, clippy clean. See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks).
 
 ## What Matters Now
 
@@ -200,6 +200,9 @@ See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) for detailed benchmark da
 - **PGO via gnullvm** — `stable-x86_64-pc-windows-gnullvm` + `rust-lld` workaround (GPT found). Workflow validated but perf claims inconclusive after deterministic harness.
 - **Deterministic harness built** — core 0 pinned, HIGH priority, 7 runs, scalar-vs-scalar noise floor control. Exposed 2.8x run-ordering artifact at H=1024 that invalidated two prior "confirmed" results.
 - **Optimization verdict REVISED** — all 4 micro-optimization candidates rejected or inconclusive after deterministic testing. Edge sort (REJECTED, confirmed worse), select_unpredictable (REJECTED, initial win was artifact), AVX2 (REJECTED, was within noise), PGO (INCONCLUSIVE). Only code quality improvements remain: `chunks_exact(4)`, `saturating_add_signed`, topology cleanup.
+- **parameters.rs cleanup** — 7 unused constants + `io_dimension()` removed (119→35 lines). Removed `#![allow(dead_code)]`. All 6 remaining constants verified in use. `NEURON_*` prefix eliminated (Python-only concepts).
+- **topology.rs doc(hidden)** — bench-only `edge_endpoints_pub()` and `sort_edges_by_target()` hidden from public docs. Module doc corrected.
+- **Network struct (step 1 of full Rust port)** — new `network.rs` module. Owns topology + params + state in one object. 16 public methods, `NetworkError` wrapping `PropagationError`. Uses checked `propagate_token` (GPT review: raw `_mut()` accessors need validation). 16 deterministic tests with hand-calculated fixtures. 58 total tests pass, clippy clean.
 
 ---
 

@@ -161,6 +161,34 @@ How should the LUT modulate thresholds? Multiplicative vs additive, symmetric vs
 
 **Verdict:** ×10 rounding (0.788→8, 1.212→12) introduces ~1.5% error that degrades training. The Rust ×1000 scale (700,788,1000,1212,1300) is exact and already integer-only. Python stays float for now.
 
+### Theta convergence analysis (2026-04-04)
+
+**Theta=0 tests (always-fire and never-fire):** Both rejected. Always-fire adds noise, never-fire doesn't get used. Theta stays 1-15.
+
+**Theta+1 (0-15 stored, 1-16 effective):** Neutral accuracy (19.2% vs 19.8% baseline). The 16th value ("supergate", effective=16, fires only in easiest phase) gets used by ~5 neurons (2%) but doesn't improve accuracy. Not worth the complexity.
+
+**Random theta init:** REJECTED. Network needs theta=1 relay phase to bootstrap signal flow. Random init (mean=8) blocks signal propagation → 2.2% accuracy vs ~17% with all-1 init.
+
+**Theta acceptance analysis (600 steps instrumented):**
+- Step size does NOT correlate with acceptance rate (step=1: 0%, step=10: 12%)
+- 89% of neurons still at theta=1 after 600 steps — bottleneck is neuron selection, not step size
+- Converged distribution shows 3 zones: Relay(1-4)=44%, Compute(6-10)=30%, Gate(12-15)=13%
+- Valley at theta=5 and theta=11 (neurons avoid "neither here nor there" values)
+
+### Burst mutation discovery (2026-04-04)
+
+Apply N random mutations per evaluation step instead of 1. Same eval cost, N× more changes.
+
+| Burst size | Best accuracy | Total mutations | Mutations per % |
+|-----------|--------------|----------------|-----------------|
+| **1 (current)** | **9.5%** | 754 | — |
+| **3** | **21.8%** | 1923 | — |
+| 5 | 20.0% | 3829 | — |
+
+**Key finding: burst=3 doubles accuracy for free.** Same number of eval steps, 3× more mutations applied, 2.3× better result. Burst=5 applies even more mutations but accuracy drops — larger batches have higher chance of one bad mutation poisoning the batch.
+
+Sweet spot appears to be burst=3-4. Test with 3 seeds per config running to confirm.
+
 ## Forward Pass Performance Summary
 
 | Platform | H=256 ns/token | Language |

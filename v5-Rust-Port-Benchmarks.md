@@ -187,7 +187,9 @@ Apply N random mutations per evaluation step instead of 1. Same eval cost, N× m
 
 **Key finding: burst=3 doubles accuracy for free.** Same number of eval steps, 3× more mutations applied, 2.3× better result. Burst=5 applies even more mutations but accuracy drops — larger batches have higher chance of one bad mutation poisoning the batch.
 
-Sweet spot appears to be burst=3-4. Test with 3 seeds per config running to confirm.
+Initial single-seed result suggested burst=3 as sweet spot (21.8% vs 9.5% baseline). However, **3-seed retest showed massive seed variance**: burst=3 produced 9.5% (seed 42) and 19.8% (seed 123) — a 10% spread from seed alone. The burst=3 "21.8%" was an outlier seed, not a systematic improvement.
+
+**Decision: burst=1 (single mutation per eval) confirmed as cleanest signal.** Seed variance (~10%) dominates over any burst size optimization. The 1-mutation/1-eval paradigm gives evolution the clearest feedback about what each change does.
 
 ## Forward Pass Performance Summary
 

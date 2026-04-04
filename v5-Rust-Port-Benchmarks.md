@@ -111,6 +111,56 @@ Test conditions: H=256, 1800 BUILD steps, 12 workers, identical init seed.
 
 If revisited: use Walsh layer membership to select cosine harmonics (smooth values), not binary majority voting.
 
+### Rotation bucket test (2026-04-03)
+
+4 buckets per neuron (2 bits = rotation), cycled every 4 ticks: Primary(×2), Secondary(×1), Skip(×0), Invert(×-1).
+
+| Config | Best | Final | Notes |
+|--------|------|-------|-------|
+| **Cosine LUT baseline** | **20.6%** | **20.0%** | Smooth 5-level gradient |
+| Burst (no charge reset) | 17.0% | 14.3% | Biologically valid (doublet firing) |
+| Multiplicative ×2,×1,×0,×-1 | 16.6% | 10.1% | High rotation accept (225) but local optimum trap |
+
+**Decision: REJECTED.** Discrete ×2/×1/×0/×-1 values too coarse vs smooth cosine. However, burst firing (doublet) is biologically validated and came within 3.6% — may be worth combining with cosine in future.
+
+Key insight: rotation mutation acceptance was very high (225-273) but accuracy worse. Small discrete search space causes easy acceptance into local optima. Cosine's larger continuous space forces more selective mutations → better global result.
+
+### Cluster connect mutation test (2026-04-03)
+
+Macro-mutation: pick 2-3 neurons, add edges between all pairs in one step.
+
+| Config | Best | Final |
+|--------|------|-------|
+| **Heavy cluster (cluster3)** | **11.3%** | 6.9% |
+| Baseline (no cluster) | 9.3% | 6.5% |
+| Mild cluster (cluster2) | 8.1% | 5.7% |
+
+**Verdict:** cluster3 +2% over baseline. Worth adding to mutation schedule alongside existing ops.
+
+### Phase offset sweep (2026-04-04)
+
+How should the LUT modulate thresholds? Multiplicative vs additive, symmetric vs one-sided.
+
+| Config | Best | Final |
+|--------|------|-------|
+| **Multiplicative cosine (0.7..1.3)** | **14.3%** | **12.7%** |
+| Exponential offset (-4,0,+4) | 9.1% | 0.0% |
+| Additive symmetric (-3..+3) | 8.1% | 2.8% |
+| Additive positive only (0..+5) | 8.1% | 7.7% |
+| Additive negative only (-5..0) | 5.7% | 2.0% |
+| No gating (control) | 4.8% | 3.8% |
+
+**Decision: multiplicative confirmed.** Additive offset fails because ±3 is ±150% for theta=2 but only ±25% for theta=12. Multiplicative scales proportionally. Sub-findings: positive-only (making firing harder) > symmetric > negative-only (making firing easier). Threshold raising is more useful than threshold lowering.
+
+### Float vs integer cosine (2026-04-04)
+
+| Config | Best | Final |
+|--------|------|-------|
+| **Float cosine** | **10.1%** | **6.9%** |
+| Integer ×10 (7,8,10,12,13) | 9.1% | 2.8% |
+
+**Verdict:** ×10 rounding (0.788→8, 1.212→12) introduces ~1.5% error that degrades training. The Rust ×1000 scale (700,788,1000,1212,1300) is exact and already integer-only. Python stays float for now.
+
 ## Forward Pass Performance Summary
 
 | Platform | H=256 ns/token | Language |

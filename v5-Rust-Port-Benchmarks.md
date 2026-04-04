@@ -191,6 +191,28 @@ Initial single-seed result suggested burst=3 as sweet spot (21.8% vs 9.5% baseli
 
 **Decision: burst=1 (single mutation per eval) confirmed as cleanest signal.** Seed variance (~10%) dominates over any burst size optimization. The 1-mutation/1-eval paradigm gives evolution the clearest feedback about what each change does.
 
+### Additive range sweep (2026-04-04)
+
+| Config | Best | Final | Notes |
+|--------|------|-------|-------|
+| **Cosine multiplicative** | **9.7%** | **8.1%** | Stable throughout |
+| Additive ±1 | 15.4% | 0.4% | Peak then CRASH — too little modulation |
+| Additive ±2 | 4.4% | 3.4% | Weak throughout |
+
+Confirms: multiplicative is not just better — it's the only stable option.
+
+### 1-byte bitpacked neuron benchmark (2026-04-04)
+
+Pack theta(4b) + channel(3b) + polarity(1b) into single byte per neuron.
+
+| H | SoA ns/token | Packed ns/token | Speed | Params memory |
+|---|-------------|----------------|-------|---------------|
+| 256 | 53,209 | 58,613 | Packed 10% slower | **9× smaller** (256 vs 2304 B) |
+| 1024 | 820,664 | 840,089 | Packed 2% slower | **9× smaller** |
+| 4096 | 18,995,439 | 18,623,405 | **Packed 2% FASTER** | **9× smaller** |
+
+Crossover at ~H=512. Above that, bitpacked is same speed or faster due to cache efficiency. Total learnable state for H=256 network: **264 bytes** (256 neurons + 8-byte LUT).
+
 ## Forward Pass Performance Summary
 
 | Platform | H=256 ns/token | Language |

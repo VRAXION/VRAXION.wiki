@@ -277,31 +277,33 @@ Result: **slower at every scale.** Source-read locality matters more than target
 
 Why: the scatter-add reads `activation[source]` sequentially (prefetcher handles this) but writes `incoming[target]` randomly. Sorting by target helps writes but destroys source-read locality, which costs more.
 
-### select_unpredictable spike — INCONCLUSIVE (2026-04-04)
+### select_unpredictable spike — MIXED (2026-04-04)
 
-Hypothesis: branchless cmov via `core::hint::select_unpredictable` beats if/else for the spike decision (fire rate ~20%, unpredictable).
+Hypothesis: branchless cmov via `core::hint::select_unpredictable` beats if/else for the spike decision. Clean benchmark (same buffers, same logic, only spike decision differs):
 
 | H | Branching (ns) | Branchless (ns) | Change |
 |---|----------------|-----------------|--------|
-| 256 | 28,500 | 30,731 | +8% slower |
-| 1024 | 172,458 | 172,043 | ~same |
-| 2048 | 495,172 | 347,677 | **-30% faster** |
-| 4096 | 2,613,734 | 2,991,280 | +14% slower |
+| 256 | 30,032 | 29,027 | ~same |
+| 1024 | 476,059 | 169,512 | **-64% faster** |
+| 2048 | 349,065 | 390,991 | +12% slower |
+| 4096 | 2,371,734 | 1,772,684 | **-25% faster** |
 
-Only H=2048 benefits — the fire rate at that scale likely hits the "unpredictable" zone. At H=256/1024, branches predict well (~80% "no fire"). At H=4096, cmov overhead dominates the larger loop body. **Not worth adopting** as default — too size-dependent.
+Dramatic win at H=1024 and H=4096, but neutral at H=256 and harmful at H=2048. **Not adopted as default** — too size-dependent. May revisit with runtime dispatch per scale.
 
-### AVX2 target_feature — ADOPTED (2026-04-04)
+### AVX2 target_feature — CONFIRMED (2026-04-04)
 
-Hypothesis: `#[target_feature(enable = "avx2")]` lets LLVM auto-vectorize the charge accumulation and spike comparison loops (8-wide SIMD, no code changes needed).
+Hypothesis: `#[target_feature(enable = "avx2")]` lets LLVM auto-vectorize charge and spike loops. Clean benchmark (identical if/else logic, only `target_feature` annotation differs):
 
-| H | No-AVX2 (ns) | AVX2 (ns) | Change |
-|---|-------------|-----------|--------|
-| 256 | 30,687 | 27,087 | **-12% faster** |
-| 1024 | 177,168 | 158,947 | **-10% faster** |
-| 2048 | 548,162 | 513,122 | **-6% faster** |
-| 4096 | 2,379,580 | 2,097,840 | **-12% faster** |
+| H | Scalar (ns) | AVX2 (ns) | Change |
+|---|------------|-----------|--------|
+| 256 | 27,744 | 25,933 | **-7% faster** |
+| 1024 | 164,253 | 168,366 | ~same |
+| 2048 | 380,986 | 361,544 | **-5% faster** |
+| 4096 | 1,763,280 | 1,665,078 | **-6% faster** |
 
-**Consistent 6-12% improvement at all scales.** The only optimization that helps everywhere. Scatter-add cannot vectorize (random target writes), but the per-neuron charge and spike loops have no loop-carried dependencies and vectorize cleanly. Ryzen 3900X supports AVX2.
+**Consistent 5-7% at H=256/2048/4096**, neutral at H=1024. Modest but real. The scatter-add loop cannot vectorize (random target writes), but charge accumulation and spike comparison loops have no loop-carried dependencies and benefit from 256-bit SIMD.
+
+Note: initial benchmark (before methodology fix) showed 6-12% — the confounded test was comparing different spike logic. Corrected numbers above are the authoritative result.
 
 ### Phase gating smoke test (2026-04-04)
 

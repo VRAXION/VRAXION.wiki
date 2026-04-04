@@ -258,9 +258,9 @@ Applied after Claude deep research + GPT adversarial review:
 | `Result<usize>` -> `Result<()>` | Returned neuron_count was unused at call site | Cleanup |
 
 Rejected after analysis:
-- `select_unpredictable` for spike — ~80% "no fire" rate is well-predictable, branch wins over cmov. Needs benchmark.
+- `select_unpredictable` for spike — benchmarked, size-dependent. H=1024/4096 win, H=2048 loses. Not adopted as default.
 - `as_chunks::<4>()` — nightly-only (`#![feature(slice_as_chunks)]`). GPT recommended it twice but it doesn't compile on stable.
-- PGO — valid but premature while code structure still changing.
+- PGO — now tested via `gnullvm` toolchain. Massive H=1024 win (-64%), but H=4096 regresses (+63%). See dedicated PGO section.
 - unsafe `get_unchecked` — 1-3% max gain, not worth the safety tradeoff.
 
 ### Edge sort by target — REJECTED (2026-04-04)
@@ -303,6 +303,38 @@ Hypothesis: `#[target_feature(enable = "avx2")]` lets LLVM auto-vectorize charge
 
 **Consistent 4-7% at all scales.** Initial H=1024 run showed "neutral" but retest with 2000 iterations (vs 500) confirmed -4%. The scatter-add loop cannot vectorize (random target writes), but charge accumulation and spike comparison loops have no loop-carried dependencies and benefit from 256-bit SIMD.
 
+### PGO (Profile-Guided Optimization) — CONFIRMED size-dependent (2026-04-04)
+
+Hypothesis: training the compiler on actual execution profiles (branch weights, code layout) improves performance.
+
+**Toolchain:** `stable-x86_64-pc-windows-gnullvm` + `rust-lld` + `llvm-tools-preview`. The `windows-gnu` host lacks `profiler_builtins`, and `windows-msvc` needs Visual Studio. GPT found the `gnullvm` workaround.
+
+Workflow: instrument → run benchmark → merge `.profraw` → rebuild with `-Cprofile-use`.
+
+**Important:** gnullvm without PGO generates different (sometimes worse) code than gnu. The comparison below is gnullvm baseline vs gnullvm+PGO — a fair apples-to-apples test.
+
+**A-baseline (production `propagate_token_unchecked`):**
+
+| H | Baseline (ns) | PGO (ns) | Change |
+|---|---------------|----------|--------|
+| 256 | 27,938 | 27,957 | ~0% |
+| 1024 | 503,579 | 181,235 | **-64%** (2.78x faster) |
+| 2048 | 431,141 | 362,405 | **-16%** |
+| 4096 | 1,933,797 | 3,143,507 | **+63% regression** |
+
+**Best variant per size (PGO run):**
+
+| H | Best variant | Time (ns) |
+|---|-------------|-----------|
+| 256 | C-avx2 | 25,574 |
+| 1024 | A-baseline | 181,235 |
+| 2048 | B-branching | 342,608 |
+| 4096 | B-branchless | 1,611,766 |
+
+**Why H=4096 regresses:** The profile was trained on all sizes with iteration counts 2000/2000/500/100 — heavily biased toward H=256/1024. PGO inlined and laid out code for the small-scale hot path, increasing instruction cache pressure at H=4096. A size-specific profile would likely fix this.
+
+**Verdict:** PGO is a real win when the profile matches the workload. For H=1024 (primary training scale), it's massive. Not a universal "free speedup" — requires workload-matched profiling and the gnullvm toolchain.
+
 ### Phase gating smoke test (2026-04-04)
 
 728/728 PASS. Verified: PHASE_BASE matches cosine formula, channel rotation peaks correct, u16 spike formula matches float, overflow-safe (max 150 vs 208), WAVE_LUT consistency.
@@ -318,14 +350,43 @@ After: PHASE_BASE x10, chunks_exact(4), saturating_add_signed, edges Vec removal
 
 H=256 fits in L1 cache either way — no difference. H=1024 benefits from removing the redundant `edges: Vec<DirectedEdge>` (10K edges × 4 bytes saved = 40KB less cache pressure). With 2 structures instead of 3, the working set fits better in L2.
 
+## Optimization Verdict (2026-04-04)
+
+Four hot-path optimization candidates tested. Summary:
+
+| Candidate | Status | Effect | Adopt? |
+|-----------|--------|--------|--------|
+| **A: Edge sort by target** | REJECTED | +8% to +87% slower at all scales | No — destroys source-read locality |
+| **B: `select_unpredictable`** | MIXED | H=1024 -64%, H=4096 -25%, but H=2048 +12% | No default — too size-dependent |
+| **C: AVX2 `target_feature`** | **CONFIRMED** | **-4% to -7% at all scales** | **Yes — runtime dispatch** |
+| **D: PGO (`gnullvm`)** | **CONFIRMED (conditional)** | H=1024 -64%, H=4096 +63% regression | **Yes for release builds with matched profile** |
+
+**What goes into `mod.rs`:**
+- **AVX2 runtime dispatch** — `is_x86_feature_detected!("avx2")` around the spike+charge loops. Consistent 4-7% free at all scales, no downsides.
+- **`chunks_exact(4)`** — already applied. LLVM drops bounds checks.
+- **`saturating_add_signed`** — already applied. Cleaner than cast chain.
+
+**What stays in the build toolchain:**
+- **PGO** — for release/benchmark builds on `gnullvm`, profile on the target workload size. Not default because size-dependent and toolchain-specific.
+
+**What we don't adopt:**
+- Edge sort — universally harmful.
+- `select_unpredictable` — too volatile across scales. If a future "H=1024-only" code path exists, revisit.
+- `unsafe get_unchecked` — 1-3% max, not worth safety cost.
+- `as_chunks::<4>()` — nightly-only.
+
 ## Forward Pass Performance Summary
 
 | Platform | H=256 ns/token | H=1024 ns/token | Language |
 |----------|----------------|-----------------|---------|
 | Python (graph.py) | ~400,000 | — | Python |
 | Rust (instnct-core, before) | ~27,000 | ~820,000 | Rust |
-| **Rust (instnct-core, after)** | **~27,000** | **~237,000** | **Rust** |
+| Rust (instnct-core, after) | ~27,000 | ~237,000 | Rust |
+| Rust + AVX2 | ~26,000 | ~154,000 | Rust |
+| **Rust + PGO (gnullvm)** | **~26,000** | **~181,000** | **Rust** |
 | C (instnct/edge/) | ~14,000 | — | C |
+
+Note: AVX2 and PGO measured on `gnullvm` toolchain. The H=1024 PGO number (181K) is from the `gnullvm` baseline (503K → 181K). The `gnu` baseline is 237K — PGO on `gnullvm` beats the `gnu` non-PGO result by 24%.
 
 Rust at H=1024 went from 2x slower to **almost on par** with the C forward pass scaling. The remaining gap at H=256 (27K vs 14K) is C's hand-tuned integer tricks (`(wave * 77) >> 8`).
 

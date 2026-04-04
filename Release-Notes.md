@@ -197,6 +197,8 @@ See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) for detailed benchmark da
 - **Edge sort by target: REJECTED** — slower at all scales (H=256 +40%, H=4096 +74%). Source-read locality matters more than target-write locality.
 - **select_unpredictable spike: MIXED** — H=1024 -64%, H=4096 -25%, but H=2048 +12% slower. Size-dependent, not adopted. Clean re-benchmark after GPT caught methodology bug.
 - **AVX2 target_feature: CONFIRMED 4-7%** — clean isolated benchmark (same logic, only target_feature differs). H=256 -7%, H=1024 -4%, H=2048 -5%, H=4096 -6%. All scales benefit. Initial H=1024 "neutral" was noise (retest with 2000 iter confirmed). Initial 6-12% claim was confounded (GPT caught methodology bug).
+- **PGO via gnullvm: CONFIRMED size-dependent** — `stable-x86_64-pc-windows-gnullvm` + `rust-lld` workaround (GPT found, gnu lacks profiler_builtins, msvc lacks link.exe). H=1024 **-64%** (503K→181K), H=2048 -16%, but H=4096 **+63% regression** (profile biased toward small sizes). Adopt for release builds with workload-matched profile.
+- **Optimization verdict** — 4 candidates tested: edge sort (REJECTED), select_unpredictable (MIXED), AVX2 (ADOPTED), PGO (ADOPTED conditional). AVX2 goes into mod.rs via runtime dispatch. PGO stays in build toolchain.
 
 ---
 

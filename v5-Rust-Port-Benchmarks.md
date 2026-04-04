@@ -246,6 +246,23 @@ Variable name length has zero runtime cost (compiler strips all names). Renamed 
 
 Also considered but rejected: narrowing `threshold: &[u32]` to `&[u8]` and `polarity: &[i32]` to `&[i8]`. Benchmarked earlier: **u8 is 2.5x slower than u32** due to CPU zero-extend overhead on every load. The stored range fits 4 bits logically, but u32 is the correct runtime type.
 
+### Hot path polish (2026-04-04)
+
+Applied after Claude deep research + GPT adversarial review:
+
+| Change | Why | Source |
+|--------|-----|--------|
+| `chunks(4)` -> `chunks_exact(4)` | LLVM drops bounds checks on guaranteed-size chunks | Both AIs agree, Rust Performance Book |
+| `saturating_add_signed().min(MAX)` | Replaces `(charge as i32 + signal).clamp(0,15) as u32` cast chain | Both AIs agree, stable since 1.66 |
+| Value-range validation | threshold<=15, channel 1..=8, polarity ±1 — was only checking slice lengths | Both AIs agree |
+| `Result<usize>` -> `Result<()>` | Returned neuron_count was unused at call site | Cleanup |
+
+Rejected after analysis:
+- `select_unpredictable` for spike — ~80% "no fire" rate is well-predictable, branch wins over cmov. Needs benchmark.
+- `as_chunks::<4>()` — nightly-only (`#![feature(slice_as_chunks)]`). GPT recommended it twice but it doesn't compile on stable.
+- PGO — valid but premature while code structure still changing.
+- unsafe `get_unchecked` — 1-3% max gain, not worth the safety tradeoff.
+
 ### Phase gating smoke test (2026-04-04)
 
 728/728 PASS. Verified: PHASE_BASE matches cosine formula, channel rotation peaks correct, u16 spike formula matches float, overflow-safe (max 150 vs 208), WAVE_LUT consistency.

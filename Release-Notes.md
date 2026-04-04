@@ -190,6 +190,8 @@ See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) for detailed benchmark da
 - **Key insight: factorized search beats unfactorized** — channel (8 options) x damping (6 levels) = 48 combos/neuron. Per-tick multiplier = 7^8 = 5.7M combos. Evolution needs small search spaces.
 - **Self-evident naming pass** — renamed config fields to include units (`ticks_per_token`, `input_duration_ticks`, `decay_interval_ticks`), `scratch` to `incoming_scratch`, `ensure_neuron_capacity` to `ensure_neuron_count`. Variable name length has zero runtime cost.
 - **u8 field narrowing rejected** — `threshold: &[u32]` stays despite only needing 4 bits logically. u8 is 2.5x slower than u32 (CPU zero-extend overhead, benchmarked 2026-04-03).
+- **Hot path polish** — `chunks(4)` to `chunks_exact(4)` (LLVM drops bounds checks), `saturating_add_signed` (cleaner charge accumulation), value-range validation (threshold/channel/polarity), `Result<usize>` to `Result<()>`. 38/38 tests, clippy clean.
+- **Rejected after research**: `select_unpredictable` (needs benchmark — ~80% "no fire" is well-predictable), `as_chunks::<4>()` (nightly-only), PGO (later when code stable).
 
 ---
 

@@ -258,9 +258,10 @@ Applied after Claude deep research + GPT adversarial review:
 | `Result<usize>` -> `Result<()>` | Returned neuron_count was unused at call site | Cleanup |
 
 Rejected after analysis:
-- `select_unpredictable` for spike — benchmarked, size-dependent. H=1024/4096 win, H=2048 loses. Not adopted as default.
+- `select_unpredictable` for spike — deterministic retest: +6% slower at H=256, +21% slower at H=4096. Initial "H=1024 -64% win" was run-ordering artifact. REJECTED.
+- AVX2 `target_feature` — deterministic retest: neutral at H=256, +28% slower at H=4096. Initial "4-7% all scales" was within noise floor. REJECTED.
 - `as_chunks::<4>()` — nightly-only (`#![feature(slice_as_chunks)]`). GPT recommended it twice but it doesn't compile on stable.
-- PGO — now tested via `gnullvm` toolchain. Massive H=1024 win (-64%), but H=4096 regresses (+63%). See dedicated PGO section.
+- PGO via `gnullvm` — workflow validated, but H=1024 result overlaps with run-ordering artifact. INCONCLUSIVE.
 - unsafe `get_unchecked` — 1-3% max gain, not worth the safety tradeoff.
 
 ### Edge sort by target — REJECTED (2026-04-04)
@@ -277,31 +278,53 @@ Result: **slower at every scale.** Source-read locality matters more than target
 
 Why: the scatter-add reads `activation[source]` sequentially (prefetcher handles this) but writes `incoming[target]` randomly. Sorting by target helps writes but destroys source-read locality, which costs more.
 
-### select_unpredictable spike — MIXED (2026-04-04)
+### select_unpredictable spike — REJECTED (2026-04-04)
 
-Hypothesis: branchless cmov via `core::hint::select_unpredictable` beats if/else for the spike decision. Clean benchmark (same buffers, same logic, only spike decision differs):
+Hypothesis: branchless cmov via `core::hint::select_unpredictable` beats if/else for the spike decision.
+
+**Initial results (non-deterministic harness):**
 
 | H | Branching (ns) | Branchless (ns) | Change |
 |---|----------------|-----------------|--------|
 | 256 | 30,032 | 29,027 | ~same |
-| 1024 | 476,059 | 169,512 | **-64% faster** |
+| 1024 | 476,059 | 169,512 | -64% faster |
 | 2048 | 349,065 | 390,991 | +12% slower |
-| 4096 | 2,371,734 | 1,772,684 | **-25% faster** |
+| 4096 | 2,371,734 | 1,772,684 | -25% faster |
 
-Dramatic win at H=1024 and H=4096, but neutral at H=256 and harmful at H=2048. **Not adopted as default** — too size-dependent. May revisit with runtime dispatch per scale.
+**Deterministic retest (core 0 pinned, HIGH priority, 7 runs, noise floor control):**
 
-### AVX2 target_feature — CONFIRMED (2026-04-04)
+| H | Branching (ns) | Branchless (ns) | Change | Noise floor | Verdict |
+|---|----------------|-----------------|--------|-------------|---------|
+| 256 | 28,733 | 30,510 | +6.2% | 0.1% | **SIGNIFICANT — branchless slower** |
+| 1024 | 197,885 | 505,645 | +155% | 64.5% | ordering confounded |
+| 2048 | 390,734 | 378,563 | -3.1% | 29.4% | WITHIN NOISE |
+| 4096 | 1,448,659 | 1,757,095 | +21.3% | 5.6% | **SIGNIFICANT — branchless slower** |
 
-Hypothesis: `#[target_feature(enable = "avx2")]` lets LLVM auto-vectorize charge and spike loops. Clean benchmark (identical if/else logic, only `target_feature` annotation differs):
+**Decision: REJECTED.** The initial H=1024 "-64% win" was a run-ordering artifact (see Deterministic Harness section). At H=256 and H=4096 where noise is low, branchless is 6-21% slower. The ~80% "no fire" rate is well-predictable by the branch predictor — cmov adds overhead for no benefit.
+
+### AVX2 target_feature — REJECTED (2026-04-04)
+
+Hypothesis: `#[target_feature(enable = "avx2")]` lets LLVM auto-vectorize charge and spike loops.
+
+**Initial results (non-deterministic harness):**
 
 | H | Scalar (ns) | AVX2 (ns) | Change |
 |---|------------|-----------|--------|
-| 256 | 27,744 | 25,933 | **-7% faster** |
-| 1024 | 161,000 | 154,000 | **-4% faster** (retest, 2000 iter) |
-| 2048 | 380,986 | 361,544 | **-5% faster** |
-| 4096 | 1,763,280 | 1,665,078 | **-6% faster** |
+| 256 | 27,744 | 25,933 | -7% faster |
+| 1024 | 161,000 | 154,000 | -4% faster |
+| 2048 | 380,986 | 361,544 | -5% faster |
+| 4096 | 1,763,280 | 1,665,078 | -6% faster |
 
-**Consistent 4-7% at all scales.** Initial H=1024 run showed "neutral" but retest with 2000 iterations (vs 500) confirmed -4%. The scatter-add loop cannot vectorize (random target writes), but charge accumulation and spike comparison loops have no loop-carried dependencies and benefit from 256-bit SIMD.
+**Deterministic retest (core 0 pinned, HIGH priority, 7 runs, noise floor control):**
+
+| H | Scalar (ns) | AVX2 (ns) | Change | Noise floor | Verdict |
+|---|------------|-----------|--------|-------------|---------|
+| 256 | 28,920 | 29,246 | +1.1% | 0.1% | **neutral** (CV 1.8%/3.2%) |
+| 1024 | 183,426 | 177,651 | -3.1% | 64.5% | WITHIN NOISE |
+| 2048 | 363,270 | 380,669 | +4.8% | 29.4% | WITHIN NOISE |
+| 4096 | 1,488,162 | 1,912,034 | +28.5% | 5.6% | **SIGNIFICANT — AVX2 slower** |
+
+**Decision: REJECTED.** The initial "consistent 4-7%" was within the harness noise floor, which the deterministic retest exposed. At H=256, the +1.1% is below CV variance. At H=4096, AVX2 is **28.5% slower** — the `target_feature` annotation affects the entire function including the scatter-add loop, where wider registers may generate worse code for random-access patterns. No runtime dispatch needed.
 
 ### PGO (Profile-Guided Optimization) — CONFIRMED size-dependent (2026-04-04)
 
@@ -333,7 +356,9 @@ Workflow: instrument → run benchmark → merge `.profraw` → rebuild with `-C
 
 **Why H=4096 regresses:** The profile was trained on all sizes with iteration counts 2000/2000/500/100 — heavily biased toward H=256/1024. PGO inlined and laid out code for the small-scale hot path, increasing instruction cache pressure at H=4096. A size-specific profile would likely fix this.
 
-**Verdict:** PGO is a real win when the profile matches the workload. For H=1024 (primary training scale), it's massive. Not a universal "free speedup" — requires workload-matched profiling and the gnullvm toolchain.
+**Caveat:** The deterministic harness (see below) revealed a 2.8x run-ordering effect at H=1024 — CTRL-1 shows ~497K, CTRL-2 shows ~177K for identical code. The PGO "baseline" of 503K and "optimized" of 181K match this pattern suspiciously closely. The PGO test used separate processes (not back-to-back), so it's not the same artifact, but the coincidence warrants skepticism. PGO needs independent validation with the deterministic harness before any production commitment.
+
+**Verdict: INCONCLUSIVE.** The gnullvm workflow works and PGO builds run, but the H=1024 improvement may be confounded by the same ordering effect the deterministic harness exposed. Do not adopt without further isolated testing.
 
 ### Phase gating smoke test (2026-04-04)
 
@@ -350,43 +375,71 @@ After: PHASE_BASE x10, chunks_exact(4), saturating_add_signed, edges Vec removal
 
 H=256 fits in L1 cache either way — no difference. H=1024 benefits from removing the redundant `edges: Vec<DirectedEdge>` (10K edges × 4 bytes saved = 40KB less cache pressure). With 2 structures instead of 3, the working set fits better in L2.
 
-## Optimization Verdict (2026-04-04)
+### Deterministic harness & noise floor discovery (2026-04-04)
 
-Four hot-path optimization candidates tested. Summary:
+GPT adversarial review flagged that B-branching and C-scalar (identical code) produced different medians across runs — indicating the harness noise floor was too high for 4-7% claims. Built a deterministic harness with:
+- Windows `SetThreadAffinityMask` (pin to core 0)
+- `SetPriorityClass` (HIGH_PRIORITY_CLASS)
+- 7 runs per test (was 3)
+- **Scalar-vs-scalar control** (same code twice) to measure noise floor
+- Automatic significance assessment (>3× noise = SIGNIFICANT, 1-3× = borderline, <1× = WITHIN NOISE)
 
-| Candidate | Status | Effect | Adopt? |
-|-----------|--------|--------|--------|
-| **A: Edge sort by target** | REJECTED | +8% to +87% slower at all scales | No — destroys source-read locality |
-| **B: `select_unpredictable`** | MIXED | H=1024 -64%, H=4096 -25%, but H=2048 +12% | No default — too size-dependent |
-| **C: AVX2 `target_feature`** | **CONFIRMED** | **-4% to -7% at all scales** | **Yes — runtime dispatch** |
-| **D: PGO (`gnullvm`)** | **CONFIRMED (conditional)** | H=1024 -64%, H=4096 +63% regression | **Yes for release builds with matched profile** |
+**Critical finding — run-ordering effect at H=1024:**
 
-**What goes into `mod.rs`:**
-- **AVX2 runtime dispatch** — `is_x86_feature_detected!("avx2")` around the spike+charge loops. Consistent 4-7% free at all scales, no downsides.
-- **`chunks_exact(4)`** — already applied. LLVM drops bounds checks.
-- **`saturating_add_signed`** — already applied. Cleaner than cast chain.
+| H | CTRL-1 (ns) | CTRL-2 (ns) | Noise floor | Within-run CV |
+|---|-------------|-------------|-------------|---------------|
+| 256 | 28,691 | 28,671 | **0.1%** | 0.6% |
+| 1024 | 497,207 | 176,723 | **64.5%** | 2.2% |
+| 2048 | 544,019 | 383,856 | **29.4%** | 1.2% |
+| 4096 | 1,742,532 | 1,645,387 | **5.6%** | 3.1% |
 
-**What stays in the build toolchain:**
-- **PGO** — for release/benchmark builds on `gnullvm`, profile on the target workload size. Not default because size-dependent and toolchain-specific.
+At H=1024, **identical code runs 2.8x slower the first time** — but within each run, the CV is only 2.2% (very stable). This is a systematic one-time cost (likely L3 cache warming + branch predictor training at this working set size).
+
+**Impact on prior results:**
+- The "select_unpredictable -64% win at H=1024" was an ordering artifact — the branching variant ran first (slow), branchless ran second (fast)
+- The "AVX2 consistent 4-7%" was within the noise floor at H=1024/2048
+- Only H=256 (0.1% noise) and H=4096 (5.6% noise) give reliable small-difference measurements
+- The topology refactor 820K→237K improvement at H=1024 was measured in separate processes (different cargo bench runs), so it's not the same artifact — but the 3.5x magnitude overlaps suspiciously with the 2.8x ordering effect
+
+**Lesson:** Always measure noise floor before claiming small improvements. A scalar-vs-scalar control is mandatory for any benchmark claiming <10% differences.
+
+## Optimization Verdict (2026-04-04, revised after deterministic harness)
+
+Four hot-path optimization candidates tested. The deterministic harness with noise floor control changed multiple verdicts:
+
+| Candidate | Initial claim | Deterministic result | Final status |
+|-----------|--------------|---------------------|--------------|
+| **A: Edge sort by target** | +40-87% slower | +50-77% slower | **REJECTED** — confirmed |
+| **B: `select_unpredictable`** | mixed, H=1024 -64% | H=256 +6%, H=4096 +21% slower | **REJECTED** — initial "win" was ordering artifact |
+| **C: AVX2 `target_feature`** | -4% to -7% all scales | H=256 neutral, H=4096 +28% slower | **REJECTED** — was within noise floor |
+| **D: PGO (`gnullvm`)** | H=1024 -64% | suspicious overlap with ordering effect | **INCONCLUSIVE** — needs isolated retest |
+
+**What stays in `mod.rs` (code quality, not micro-optimization):**
+- **`chunks_exact(4)`** — LLVM drops bounds checks. Zero-cost correctness.
+- **`saturating_add_signed`** — cleaner charge accumulation, stable since 1.66.
+- **Value-range validation** — threshold/channel/polarity checks at API boundary.
+- **Topology cleanup** — 2 structures instead of 3, `iter_edges()` zero-alloc API.
 
 **What we don't adopt:**
-- Edge sort — universally harmful.
-- `select_unpredictable` — too volatile across scales. If a future "H=1024-only" code path exists, revisit.
+- Edge sort — universally harmful, confirmed by deterministic harness.
+- `select_unpredictable` — branch predictor handles ~80% "no fire" better than cmov.
+- AVX2 `target_feature` — neutral at best, harmful at H=4096. No runtime dispatch needed.
+- PGO — workflow validated (gnullvm + rust-lld), but perf claims inconclusive.
 - `unsafe get_unchecked` — 1-3% max, not worth safety cost.
 - `as_chunks::<4>()` — nightly-only.
+
+**Key lesson:** Micro-benchmarks without noise floor control are unreliable for <10% claims. The scalar-vs-scalar control exposed a 2.8x run-ordering effect at H=1024 that invalidated two previous "confirmed" results.
 
 ## Forward Pass Performance Summary
 
 | Platform | H=256 ns/token | H=1024 ns/token | Language |
 |----------|----------------|-----------------|---------|
 | Python (graph.py) | ~400,000 | — | Python |
-| Rust (instnct-core, before) | ~27,000 | ~820,000 | Rust |
-| Rust (instnct-core, after) | ~27,000 | ~237,000 | Rust |
-| Rust + AVX2 | ~26,000 | ~154,000 | Rust |
-| **Rust + PGO (gnullvm)** | **~26,000** | **~181,000** | **Rust** |
+| Rust (instnct-core, before refactor) | ~27,000 | ~820,000 | Rust |
+| **Rust (instnct-core, after refactor)** | **~27,000** | **~237,000** | **Rust** |
 | C (instnct/edge/) | ~14,000 | — | C |
 
-Note: AVX2 and PGO measured on `gnullvm` toolchain. The H=1024 PGO number (181K) is from the `gnullvm` baseline (503K → 181K). The `gnu` baseline is 237K — PGO on `gnullvm` beats the `gnu` non-PGO result by 24%.
+Note: The H=1024 improvement (820K→237K) comes from the topology refactor (removing redundant edges Vec, ~40KB less cache pressure). The deterministic harness revealed a 2.8x run-ordering effect at H=1024, so the exact speedup magnitude is uncertain, but the direction is real (less memory = less cache pressure). AVX2 and PGO rows removed — neither survived deterministic validation. H=256 is reliable (0.1% noise floor).
 
 Rust at H=1024 went from 2x slower to **almost on par** with the C forward pass scaling. The remaining gap at H=256 (27K vs 14K) is C's hand-tuned integer tricks (`(wave * 77) >> 8`).
 

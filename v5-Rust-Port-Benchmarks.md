@@ -277,6 +277,19 @@ Result: **slower at every scale.** Source-read locality matters more than target
 
 Why: the scatter-add reads `activation[source]` sequentially (prefetcher handles this) but writes `incoming[target]` randomly. Sorting by target helps writes but destroys source-read locality, which costs more.
 
+### select_unpredictable spike — INCONCLUSIVE (2026-04-04)
+
+Hypothesis: branchless cmov via `core::hint::select_unpredictable` beats if/else for the spike decision (fire rate ~20%, unpredictable).
+
+| H | Branching (ns) | Branchless (ns) | Change |
+|---|----------------|-----------------|--------|
+| 256 | 28,500 | 30,731 | +8% slower |
+| 1024 | 172,458 | 172,043 | ~same |
+| 2048 | 495,172 | 347,677 | **-30% faster** |
+| 4096 | 2,613,734 | 2,991,280 | +14% slower |
+
+Only H=2048 benefits — the fire rate at that scale likely hits the "unpredictable" zone. At H=256/1024, branches predict well (~80% "no fire"). At H=4096, cmov overhead dominates the larger loop body. **Not worth adopting** as default — too size-dependent.
+
 ### Phase gating smoke test (2026-04-04)
 
 728/728 PASS. Verified: PHASE_BASE matches cosine formula, channel rotation peaks correct, u16 spike formula matches float, overflow-safe (max 150 vs 208), WAVE_LUT consistency.

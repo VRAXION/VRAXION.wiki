@@ -194,6 +194,8 @@ See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) for detailed benchmark da
 - **Rejected after research**: `select_unpredictable` (needs benchmark — ~80% "no fire" is well-predictable), `as_chunks::<4>()` (nightly-only), PGO (later when code stable).
 - **topology.rs: edges Vec removed** — 3 structures to 2. `iter_edges()` zero-alloc iterator API. `debug_assert_invariants()` on all mutations. GPT+Claude co-authored.
 - **H=1024 benchmark: 3.5x faster** — 820K → 237K ns/token. Cause: less cache pressure from removing 40KB redundant edge Vec. H=256 unchanged (~27K ns).
+- **Edge sort by target: REJECTED** — slower at all scales (H=256 +40%, H=4096 +74%). Source-read locality matters more than target-write locality.
+- **select_unpredictable spike: INCONCLUSIVE** — only H=2048 benefits (-30%), H=256/1024/4096 same or worse. Not adopted as default.
 
 ---
 

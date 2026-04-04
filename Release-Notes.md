@@ -188,6 +188,8 @@ See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) for detailed benchmark da
 - **Phase gating finalized** — 8-byte `PHASE_BASE = [7,8,10,12,13,12,10,8]` + 3-bit channel per neuron is the complete system. Rust simplified from x1000 computed table to x10 static constant. 35/35 Rust tests pass, 728/728 Python smoke test pass.
 - **Spike stage simplified** — `charge * 10 >= (theta+1) * PHASE_BASE[(tick+9-ch)&7]`. Max values 150/208 fit u8, kept u16 for safety.
 - **Key insight: factorized search beats unfactorized** — channel (8 options) x damping (6 levels) = 48 combos/neuron. Per-tick multiplier = 7^8 = 5.7M combos. Evolution needs small search spaces.
+- **Self-evident naming pass** — renamed config fields to include units (`ticks_per_token`, `input_duration_ticks`, `decay_interval_ticks`), `scratch` to `incoming_scratch`, `ensure_neuron_capacity` to `ensure_neuron_count`. Variable name length has zero runtime cost.
+- **u8 field narrowing rejected** — `threshold: &[u32]` stays despite only needing 4 bits logically. u8 is 2.5x slower than u32 (CPU zero-extend overhead, benchmarked 2026-04-03).
 
 ---
 

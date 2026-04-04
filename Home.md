@@ -2,6 +2,8 @@
 
 # VRAXION Wiki
 
+> **VRAXION** /vræk.ʃən/ ("VRAK-shun") — **INSTNCT** /ˈɪnstɪŋkt/ ("instinct")
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/vraxion-home-hero.jpg" alt="VRAXION front-door illustration" width="740">
   <br>

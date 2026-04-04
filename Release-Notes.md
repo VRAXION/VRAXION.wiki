@@ -256,8 +256,11 @@ An experiment-backed result that has not yet been promoted into the canonical co
 **Experimental branch**
 An active build target or design direction that is still under evaluation, not a live default.
 
-**INSTNCT**
+**INSTNCT** /ˈɪnstɪŋkt/ ("instinct")
 The current public architecture line for VRAXION: a self-wiring, gradient-free system where the learnable object is the evolving directed graph and its co-evolved neuron parameters.
+
+**VRAXION** /vræk.ʃən/ ("VRAK-shun")
+The project name. Rhymes with "traction."
 
 **Artifacts (run bundle)**
 The minimum files required to treat a run as evidence: `run_cmd.txt`, `env.json`, `metrics.json`, and `summary.md`.

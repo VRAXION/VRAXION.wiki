@@ -213,6 +213,7 @@ See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) for detailed benchmark da
 - **NetworkSnapshot (step 2 of Rust port)** — `save_state()` / `restore_state()` for evolution rollback. Separate type from Network (no workspace, can't propagate). `clone_from` on graph reuses allocations (GPT review). `#[must_use]` on save. 13 new tests, 77 total pass.
 - **Theory of Thought wiki page** — new page with Structured Chaos, Navigable Infinity, Destructive Interference. Added to sidebar.
 - **Pronunciation guides** — VRAXION /vræk.ʃən/ ("VRAK-shun"), INSTNCT /ˈɪnstɪŋkt/ ("instinct"). Added to Home, Release-Notes, INSTNCT Architecture.
+- **mutate_add_edge (step 3 begins)** — first mutation method. Random source/target, deterministic tests with fixed seed. Minimal evolution loop now possible. 77 unit tests pass.
 
 ---
 

@@ -522,6 +522,21 @@ if !improved { net.restore_state(&snapshot); }  // rollback (borrows, not consum
 
 **Design:** Separate type from Network (no workspace allocation, can't propagate). `save_state()` clones all fields. `restore_state()` uses `clone_from` on graph (reuses allocations in hot evolution loop, GPT review). Panics on neuron_count mismatch (programming error). 13 tests including mixed rollback (graph + params + state all modified then restored).
 
+### Mutation API — Step 3 begins (2026-04-05)
+
+First mutation method: `mutate_add_edge(rng)`. Picks random source/target, delegates to `ConnectionGraph::add_edge` (rejects self-loops and duplicates). Minimal evolution loop now possible:
+
+```rust
+let mut rng = StdRng::seed_from_u64(42);
+let snapshot = net.save_state();
+net.mutate_add_edge(&mut rng);
+if !improved { net.restore_state(&snapshot); }
+```
+
+6 deterministic tests (fixed seed=42 → exactly 4 edges: 5→3, 0→3, 1→0, 7→4). Saturation test: 4-neuron graph fills to 12/12 edges. 77 total tests pass.
+
+**Remaining mutations (not yet implemented):** remove_edge, rewire, theta, channel, polarity, add_loop, add_affinity, mutate() schedule.
+
 ### parameters.rs dead code cleanup (2026-04-04)
 
 Removed 7 unused constants and `io_dimension()` function. 119 → 35 lines. Removed `#![allow(dead_code)]` module attribute.
@@ -561,4 +576,4 @@ All modules private, selectively re-exported via `pub use` at crate root.
 
 Lint policy: `#![forbid(unsafe_code)]`, `#![deny(missing_docs, unreachable_pub)]`.
 
-Test count: 77 total (71 unit + 3 integration + 3 doctest).
+Test count: 83 total (77 unit + 3 integration + 3 doctest).

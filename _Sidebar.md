@@ -3,6 +3,7 @@
 ## Primary
 
 - [VRAXION Home](Home)
+- [Theory of Thought](Theory-of-Thought)
 - [INSTNCT Architecture](INSTNCT-Architecture)
 - [Validated Findings](Validated-Findings)
 - [Engineering Protocol](Engineering)

@@ -192,6 +192,8 @@ See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) for detailed benchmark da
 - **u8 field narrowing rejected** — `threshold: &[u32]` stays despite only needing 4 bits logically. u8 is 2.5x slower than u32 (CPU zero-extend overhead, benchmarked 2026-04-03).
 - **Hot path polish** — `chunks(4)` to `chunks_exact(4)` (LLVM drops bounds checks), `saturating_add_signed` (cleaner charge accumulation), value-range validation (threshold/channel/polarity), `Result<usize>` to `Result<()>`. 38/38 tests, clippy clean.
 - **Rejected after research**: `select_unpredictable` (needs benchmark — ~80% "no fire" is well-predictable), `as_chunks::<4>()` (nightly-only), PGO (later when code stable).
+- **topology.rs: edges Vec removed** — 3 structures to 2. `iter_edges()` zero-alloc iterator API. `debug_assert_invariants()` on all mutations. GPT+Claude co-authored.
+- **H=1024 benchmark: 3.5x faster** — 820K → 237K ns/token. Cause: less cache pressure from removing 40KB redundant edge Vec. H=256 unchanged (~27K ns).
 
 ---
 

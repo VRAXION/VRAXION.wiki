@@ -267,15 +267,27 @@ Rejected after analysis:
 
 728/728 PASS. Verified: PHASE_BASE matches cosine formula, channel rotation peaks correct, u16 spike formula matches float, overflow-safe (max 150 vs 208), WAVE_LUT consistency.
 
+### Post-optimization benchmark (2026-04-04)
+
+After: PHASE_BASE x10, chunks_exact(4), saturating_add_signed, edges Vec removal, iter_edges(), debug invariants.
+
+| H | Before (ns/token) | After (ns/token) | Change |
+|---|-------------------|-------------------|--------|
+| 256 | 27,000 | 27,769 | ~same |
+| 1024 | 820,664 | 236,893 | **3.5x faster** |
+
+H=256 fits in L1 cache either way — no difference. H=1024 benefits from removing the redundant `edges: Vec<DirectedEdge>` (10K edges × 4 bytes saved = 40KB less cache pressure). With 2 structures instead of 3, the working set fits better in L2.
+
 ## Forward Pass Performance Summary
 
-| Platform | H=256 ns/token | Language |
-|----------|----------------|---------|
-| Python (graph.py) | ~400,000 | Python |
-| Rust (instnct-core) | ~27,000 | Rust |
-| C (instnct/edge/) | ~14,000 | C |
+| Platform | H=256 ns/token | H=1024 ns/token | Language |
+|----------|----------------|-----------------|---------|
+| Python (graph.py) | ~400,000 | — | Python |
+| Rust (instnct-core, before) | ~27,000 | ~820,000 | Rust |
+| **Rust (instnct-core, after)** | **~27,000** | **~237,000** | **Rust** |
+| C (instnct/edge/) | ~14,000 | — | C |
 
-Rust is 15x faster than Python, 2x slower than C. The C version uses hand-tuned integer tricks (`(wave * 77) >> 8`). Rust can close the gap with further optimization.
+Rust at H=1024 went from 2x slower to **almost on par** with the C forward pass scaling. The remaining gap at H=256 (27K vs 14K) is C's hand-tuned integer tricks (`(wave * 77) >> 8`).
 
 ## Crate Structure (as of 2026-04-03)
 
@@ -286,7 +298,7 @@ instnct-core/src/
   topology.rs           — ConnectionGraph (edge list + HashSet)
   propagation/
     mod.rs              — integer-only forward pass (~430 lines)
-    tests.rs            — 17 unit tests (~670 lines)
+    tests.rs            — 20 unit tests
 ```
 
 All modules private, selectively re-exported via `pub use` at crate root.

@@ -263,6 +263,20 @@ Rejected after analysis:
 - PGO — valid but premature while code structure still changing.
 - unsafe `get_unchecked` — 1-3% max gain, not worth the safety tradeoff.
 
+### Edge sort by target — REJECTED (2026-04-04)
+
+Hypothesis: sorting edges by target index improves scatter-add write locality.
+Result: **slower at every scale.** Source-read locality matters more than target-write locality.
+
+| H | Edges | Unsorted (ns) | Sorted (ns) | Change |
+|---|-------|---------------|-------------|--------|
+| 256 | 3,264 | 30,191 | 42,058 | +40% slower |
+| 1024 | 21,012 | 160,113 | 299,122 | +87% slower |
+| 2048 | 42,131 | 551,793 | 594,204 | +8% slower |
+| 4096 | 167,991 | 1,488,074 | 2,596,168 | +74% slower |
+
+Why: the scatter-add reads `activation[source]` sequentially (prefetcher handles this) but writes `incoming[target]` randomly. Sorting by target helps writes but destroys source-read locality, which costs more.
+
 ### Phase gating smoke test (2026-04-04)
 
 728/728 PASS. Verified: PHASE_BASE matches cosine formula, channel rotation peaks correct, u16 spike formula matches float, overflow-safe (max 150 vs 208), WAVE_LUT consistency.

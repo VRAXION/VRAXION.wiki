@@ -508,7 +508,19 @@ net.propagate(&input, &PropagationConfig::default())?;
 - Charge accumulation: high threshold, 2× propagate without reset — verifies charge carries over
 - Reset equivalence: propagate→reset→propagate == fresh propagate
 
-**What's NOT in step 1:** mutations, state snapshot/rollback, random init, I/O projections, crystallize, breeding, serialization, batch propagation, refractory, stamina, per-neuron decay.
+**What's NOT in step 1:** mutations, random init, I/O projections, crystallize, breeding, serialization, batch propagation, refractory, stamina, per-neuron decay.
+
+### NetworkSnapshot — Step 2: State Rollback (2026-04-05)
+
+`NetworkSnapshot` captures topology + parameters + state for evolution rollback. The core pattern:
+
+```rust
+let snapshot = net.save_state();   // #[must_use]
+net.graph_mut().add_edge(5, 10);   // mutate
+if !improved { net.restore_state(&snapshot); }  // rollback (borrows, not consumes)
+```
+
+**Design:** Separate type from Network (no workspace allocation, can't propagate). `save_state()` clones all fields. `restore_state()` uses `clone_from` on graph (reuses allocations in hot evolution loop, GPT review). Panics on neuron_count mismatch (programming error). 13 tests including mixed rollback (graph + params + state all modified then restored).
 
 ### parameters.rs dead code cleanup (2026-04-04)
 
@@ -543,10 +555,10 @@ instnct-core/src/
     tests.rs            — 20 unit tests
 ```
 
-Public exports: `Network`, `NetworkError`, `ConnectionGraph`, `DirectedEdge`, `propagate_token`, `PropagationConfig`, `PropagationError`, `PropagationParameters`, `PropagationState`, `PropagationWorkspace`.
+Public exports: `Network`, `NetworkError`, `NetworkSnapshot`, `ConnectionGraph`, `DirectedEdge`, `propagate_token`, `PropagationConfig`, `PropagationError`, `PropagationParameters`, `PropagationState`, `PropagationWorkspace`.
 
 All modules private, selectively re-exported via `pub use` at crate root.
 
 Lint policy: `#![forbid(unsafe_code)]`, `#![deny(missing_docs, unreachable_pub)]`.
 
-Test count: 58 total (52 unit + 3 integration + 3 doctest).
+Test count: 77 total (71 unit + 3 integration + 3 doctest).

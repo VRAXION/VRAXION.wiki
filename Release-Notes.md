@@ -210,6 +210,9 @@ See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) for detailed benchmark da
 - **Scalar-vs-scalar control added** — each case now prints its own noise floor before the throughput result. Low-noise runs can support performance claims; noisy runs are explicitly labeled as such.
 - **Shared bench helper extracted** — `benches/common/mod.rs` now holds the common benchmark policy (`build_graph`, harness header, timing loop), so the benchmark programs cannot drift silently.
 - **Current practical reading:** `H=256` usually measures cleanly; `H=1024` can still be stable or borderline depending on run conditions. The important change is that the benchmark now exposes this uncertainty instead of pretending every single-run snapshot is precise.
+- **NetworkSnapshot (step 2 of Rust port)** — `save_state()` / `restore_state()` for evolution rollback. Separate type from Network (no workspace, can't propagate). `clone_from` on graph reuses allocations (GPT review). `#[must_use]` on save. 13 new tests, 77 total pass.
+- **Theory of Thought wiki page** — new page with Structured Chaos, Navigable Infinity, Destructive Interference. Added to sidebar.
+- **Pronunciation guides** — VRAXION /vræk.ʃən/ ("VRAK-shun"), INSTNCT /ˈɪnstɪŋkt/ ("instinct"). Added to Home, Release-Notes, INSTNCT Architecture.
 
 ---
 

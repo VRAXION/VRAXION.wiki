@@ -213,6 +213,29 @@ Pack theta(4b) + channel(3b) + polarity(1b) into single byte per neuron.
 
 Crossover at ~H=512. Above that, bitpacked is same speed or faster due to cache efficiency. Total learnable state for H=256 network: **264 bytes** (256 neurons + 8-byte LUT).
 
+### Damping / Per-tick experiments (2026-04-04)
+
+Can we improve accuracy by adding temporal selectivity beyond channel-based cosine gating?
+
+| Config | Best | Final | Description |
+|--------|------|-------|-------------|
+| B: Damping score | 16.8% | 12.5% | 1 int/neuron (0-13), blocks ticks where cosine LUT <= cutoff |
+| C: Per-tick signed | 13.9% | 13.1% | int8/neuron/tick (-8..+1), charge x mult >= theta+1 |
+| D: Per-tick threshold | 8.5% | 4.2% | uint8/neuron/tick (7-13), charge x 10 >= (theta+1) x mult |
+| Standard cosine (baseline) | ~13.5% | ~13.5% | Channel 1-8 + WAVE_LUT, no damping |
+
+**Key findings:**
+- B peaked at step 100 (16.8%) then plateaued/declined — the 16.8% came from topology, not damping
+- C's formula was broken: all negative values (-8..-1) equivalent to block (no gradient)
+- D's gradient was correct but search space too large: 7^8 = 5.7M combos/neuron vs 48 combos for channel+damping
+- Accept rates: B=73%, C=33%, D=21% — more parameters = noisier fitness landscape
+
+**Decision: standard cosine phase gating (channel only) is optimal.** No damping, per-tick weights, or threshold multipliers needed. The 8-byte PHASE_BASE constant `[7,8,10,12,13,12,10,8]` + 3-bit channel per neuron is the complete phase gating system.
+
+### Phase gating smoke test (2026-04-04)
+
+728/728 PASS. Verified: PHASE_BASE matches cosine formula, channel rotation peaks correct, u16 spike formula matches float, overflow-safe (max 150 vs 208), WAVE_LUT consistency.
+
 ## Forward Pass Performance Summary
 
 | Platform | H=256 ns/token | Language |
@@ -232,7 +255,7 @@ instnct-core/src/
   topology.rs           — ConnectionGraph (edge list + HashSet)
   propagation/
     mod.rs              — integer-only forward pass (~430 lines)
-    tests.rs            — 16 unit tests (~650 lines)
+    tests.rs            — 17 unit tests (~670 lines)
 ```
 
 All modules private, selectively re-exported via `pub use` at crate root.

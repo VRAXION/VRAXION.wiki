@@ -182,6 +182,13 @@ This page is the single primary timeline and lookup surface for VRAXION. Use it 
 
 See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) for detailed benchmark data and design decisions.
 
+### 2026-04-04 — Damping experiments, phase gating finalized
+
+- **Damping experiment series (B/C/D)** — tested 3 approaches to temporal selectivity beyond channel-based cosine gating. All rejected: damping score (16.8% peak but topology-driven), per-tick signed (13.9%, broken formula), per-tick threshold (8.5%, search space too large). Standard cosine wins.
+- **Phase gating finalized** — 8-byte `PHASE_BASE = [7,8,10,12,13,12,10,8]` + 3-bit channel per neuron is the complete system. Rust simplified from x1000 computed table to x10 static constant. 35/35 Rust tests pass, 728/728 Python smoke test pass.
+- **Spike stage simplified** — `charge * 10 >= (theta+1) * PHASE_BASE[(tick+9-ch)&7]`. Max values 150/208 fit u8, kept u16 for safety.
+- **Key insight: factorized search beats unfactorized** — channel (8 options) x damping (6 levels) = 48 combos/neuron. Per-tick multiplier = 7^8 = 5.7M combos. Evolution needs small search spaces.
+
 ---
 
 ## Retired Surfaces and Replacements

@@ -290,6 +290,19 @@ Hypothesis: branchless cmov via `core::hint::select_unpredictable` beats if/else
 
 Only H=2048 benefits — the fire rate at that scale likely hits the "unpredictable" zone. At H=256/1024, branches predict well (~80% "no fire"). At H=4096, cmov overhead dominates the larger loop body. **Not worth adopting** as default — too size-dependent.
 
+### AVX2 target_feature — ADOPTED (2026-04-04)
+
+Hypothesis: `#[target_feature(enable = "avx2")]` lets LLVM auto-vectorize the charge accumulation and spike comparison loops (8-wide SIMD, no code changes needed).
+
+| H | No-AVX2 (ns) | AVX2 (ns) | Change |
+|---|-------------|-----------|--------|
+| 256 | 30,687 | 27,087 | **-12% faster** |
+| 1024 | 177,168 | 158,947 | **-10% faster** |
+| 2048 | 548,162 | 513,122 | **-6% faster** |
+| 4096 | 2,379,580 | 2,097,840 | **-12% faster** |
+
+**Consistent 6-12% improvement at all scales.** The only optimization that helps everywhere. Scatter-add cannot vectorize (random target writes), but the per-neuron charge and spike loops have no loop-carried dependencies and vectorize cleanly. Ryzen 3900X supports AVX2.
+
 ### Phase gating smoke test (2026-04-04)
 
 728/728 PASS. Verified: PHASE_BASE matches cosine formula, channel rotation peaks correct, u16 spike formula matches float, overflow-safe (max 150 vs 208), WAVE_LUT consistency.

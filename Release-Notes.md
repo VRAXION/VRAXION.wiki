@@ -196,6 +196,7 @@ See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) for detailed benchmark da
 - **H=1024 benchmark: 3.5x faster** — 820K → 237K ns/token. Cause: less cache pressure from removing 40KB redundant edge Vec. H=256 unchanged (~27K ns).
 - **Edge sort by target: REJECTED** — slower at all scales (H=256 +40%, H=4096 +74%). Source-read locality matters more than target-write locality.
 - **select_unpredictable spike: INCONCLUSIVE** — only H=2048 benefits (-30%), H=256/1024/4096 same or worse. Not adopted as default.
+- **AVX2 target_feature: ADOPTED** — 6-12% faster at all scales (H=256 through H=4096). LLVM auto-vectorizes charge + spike loops with `#[target_feature(enable = "avx2")]`. First optimization that helps universally.
 
 ---
 

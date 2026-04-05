@@ -1,13 +1,13 @@
-<!-- Canonical source for the mirrored GitHub wiki page. Sync with tools/sync_wiki_from_repo.py. -->
-
 # Validated Findings
 
-This page is the public evidence board for VRAXION. Use it for the strongest reproducible results, whether they are already **Current mainline**, still a **Validated finding**, or still only an **Experimental branch**.
+This page is the public evidence board for VRAXION. Use it when the question is: which results are actually backed by evidence, and what is their current promotion status?
 
-## Best Current Evidence
+This is not the theory page and not the chronology page. Use [INSTNCT Architecture](INSTNCT-Architecture) for the implementation-facing surface, [Theory of Thought](Theory-of-Thought) for the framing, and [Timeline & Archive](Timeline-Archive) for the bug-fix and discovery chain.
 
-- **Current mainline reference point:** [`instnct/model/graph.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/model/graph.py) now ships explicit per-instance defaults `DEFAULT_THETA = 15.0`, `DEFAULT_PROJECTION_SCALE = 3.0`, `DEFAULT_EDGE_MAGNITUDE = 1.0`, plus per-neuron `theta` / `decay` and nonnegative charge dynamics.
-- **Current recipe candidate on `main`:** [`instnct/recipes/train_english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_english_1024n_18w.py) now uses `8` ticks with a triangle-derived `2 add / 1 flip / 5 decay` schedule; it still uses the existing float signed edge mask.
+## Board Snapshot
+
+- **Current mainline reference point:** [`instnct/model/graph.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/model/graph.py) is still the canonical shipped code path on `main`, with nonnegative charge and compact co-evolved neuron controls.
+- **Current recipe candidate on `main`:** [`instnct/recipes/train_english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_english_1024n_18w.py) currently carries the strongest public English recipe candidate.
 - **Strongest schedule result so far:** voltage medium leak reached `22.11%` peak / `21.46%` plateau.
 - **Best compact learnable control policy so far:** the 3-angle decision-tree schedule reached `20.05%` at `156` edges.
 - **Best edge-representation quality result so far:** sign+mag + magnitude resample reached `18.69%` at `155` edges (`q=0.121`), but it is not promoted into the current recipe candidate or `graph.py` defaults.
@@ -20,6 +20,15 @@ This page is the public evidence board for VRAXION. Use it for the strongest rep
 - you want the strongest evidence first
 - you want to know which results are shipped, reproducible-but-unpromoted, or still active targets
 - you need one page instead of issue archaeology
+
+<details>
+<summary>Status taxonomy</summary>
+
+- **Current mainline** = already shipped in the active code path.
+- **Validated finding** = backed by experiment, but not promoted into the shipped default.
+- **Experimental branch** = active target or beta line, not current public default.
+
+</details>
 
 ## Evidence Table
 
@@ -62,7 +71,7 @@ This page is the public evidence board for VRAXION. Use it for the strongest rep
 | Breed + crystallize: 24.4% new peak | Validated finding | Consensus breed from 2 trained checkpoints + crystallize pruning = `24.4%`. Beats fix schedule (`23.8%`). 2006 consensus edges (62% agreement). Crystallize removed 189/300 edges -- fewer = cleaner = better. | `breed_from_checkpoints.py` |
 | Big ReLU controller: 23.6% | Validated finding | 33K param controller learns phase transitions: flip->remove->reverse(75%). Nearly matches fix schedule. Prunable to 64 hidden (9K params). | `run_big_relu_ctrl.py` |
 | C edge port: 29.4x speedup | Validated finding | Pure integer C: 95K tokens/sec (vs Python 3.2K). 24KB footprint. Arduino-ready. ReLU controller int8 ported. | `instnct/edge/` |
-| Navigable infinity principle | Validated finding | Across ALL layer optimizations, discrete/integer beats continuous/float: theta int4>`15.6%` vs float`13.5%`, rho fix>`14.5%` vs float`14.1%`, channel int3>`23.8%` vs float`16.2%`. Mutation-selection cannot navigate continuous space — discrete provides structural "handrails" for evolutionary search. Infinity=chaos; navigable infinity=structured chaos. | All sweep recipes |
+| Navigable infinity principle | Validated finding | Across the core parameter sweeps tested so far, compact discrete/fixed controls beat wider continuous alternatives: theta int4>`15.6%` vs float`13.5%`, rho fix>`14.5%` vs float`14.1%`, channel int3>`23.8%` vs float`16.2%`. Mutation-selection navigates compact parameter spaces more reliably than wide continuous ones. | All sweep recipes |
 | Theta: int4 > float32 | Validated finding | Int4 `15.6%` > float32 `13.5%`. Smaller search space helps. Peak: theta=1 (relay, 25%) + theta=6 (compute, 8%). | `ab_theta_int4.py` |
 | Theta Pareto (15 configs) | Validated finding | 3 winners: binary[1,15]=`10.1%`/1bit, quad[1,5,10,15]=`12.7%`/2bit, int4[1-15]=`15.6%`/4bit. Float32 DOMINATED. Int8 lazy (96% dead). Value 15 critical. Natural R/C/G zones. | `sweep_theta_bits.py` |
 | Control Neurons / Binary Toggles | Validated finding | Meta-learning mutation strategy fails: linear ctrl `15.8%`, binary toggles `14.9%` (never converged), all < fix schedule `22.4%`. | `test_control_neurons.py`, `test_binary_control.py` |
@@ -79,7 +88,7 @@ This page is the public evidence board for VRAXION. Use it for the strongest rep
 | Learnable int8 W beats fixed W (Rust v5) | Validated finding | Sequential next-char on 100MB Fineweb EDU corpus, H=256. Learnable int8 projection > fixed random W (+1.7pp). After projection rollback bugfix: 3-seed mean **16.7%**, spread **0.6pp** (seed 42: 17.0%, seed 123: 16.4%, seed 7: 16.8%). Near frequency baseline (16.9%), reproducible across seeds. int8 (255 values) sufficient for projection (Navigable Infinity confirmed). The earlier 9.6%/10.7pp result was caused by a rollback bug corrupting W on rejected mutations. | `instnct-core/examples/evolve_language.rs` |
 | Stable multi-window seed audit (Rust v5, GPT Check 1) | Experimental branch | 24-seed audit using a local harness that mirrored `evolve_language.rs` but ranked seeds by a **5-window stable mean** instead of a single random 5K final score. Result: stable mean **14.2%**, range **6.2%-17.1%**, spread **10.9pp**. Component ablation showed projection and SDR seeds are secondary; the dominant drivers are the **init/mutation RNG** and the **eval-window RNG**. Implication: single-window scores can mis-rank seeds; use stable multi-window reranking before best-seed selection or breed. | Local GPT audit harness (`seed_sweep_audit`), based on current `instnct-core/examples/evolve_language.rs` logic |
 
-Raw run dumps, archived sweeps, and retired exploratory probes now live on `archive/instnct-surface-freeze-20260322`, not on active `main`.
+Historical raw sweeps, archived probes, and retired exploratory surfaces now live as hidden archive pages linked from [Timeline & Archive](Timeline-Archive), not as active mainline doctrine.
 
 <details>
 <summary>Historical Context</summary>

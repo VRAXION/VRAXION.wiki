@@ -1,5 +1,7 @@
 # Research Intake — v4 Parameter Sweeps (2026-02-24)
 
+> **Hidden raw archive page.** This page preserves ticket, hardware, config, and sweep context that is too detailed for canon prose. Use [Timeline & Archive](Timeline-Archive) for chronology and [Validated Findings](Validated-Findings) for promoted results.
+
 **Source:** Empirical sweeps on INSTNCT v4 (echo + delay_echo + denoise tasks)
 **Hardware:** RTX 4070 Ti SUPER, 17GB VRAM
 **Ticket:** [#106](https://github.com/VRAXION/VRAXION/issues/106)

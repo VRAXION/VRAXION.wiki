@@ -431,6 +431,13 @@ spread   = 17.2pp
 | Research intake surfaces | Locked research intake pages with ticket, hardware, source, and configuration context that still exceed summary-only treatment. | [Research Intake — v4 Parameter Sweeps](Research-Intake---v4-Parameter-Sweeps-2026-02-24) |
 | Legacy chapter stubs | Archived stubs from the older chapter system; durable doctrine has already been promoted into canon pages such as `Engineering` and `INSTNCT Architecture`. | [Engineering](Engineering) |
 
+## Hidden Archive Policy
+
+- Keep a raw page only if it still carries unique config, ticket, source, script, or long-form result detail that is not safely compressed into canon prose.
+- Demote raw pages out of the primary stack and point back to the canon replacement surface.
+- Delete only stub pages or pages whose durable content has already been migrated.
+- If a hidden archive page and a canon page disagree, the canon page wins.
+
 ## Update Rule
 
 When a new important finding lands, update this page in this order:

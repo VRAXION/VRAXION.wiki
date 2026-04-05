@@ -1,6 +1,6 @@
-<!-- Canonical source for the mirrored GitHub wiki page. Sync with tools/sync_wiki_from_repo.py. -->
-
 # AI Logic Flowchart
+
+> **Hidden draft/meta page.** This page is not part of the primary public canon. Use [Home](Home), [INSTNCT Architecture](INSTNCT-Architecture), and [Timeline & Archive](Timeline-Archive) for the current public truth surface.
 
 This is a draft side page for the full logical flowchart of the current VRAXION AI line. It stays out of the primary nav until the visual system is stable enough to serve as a public explainer instead of a moving sketchpad.
 

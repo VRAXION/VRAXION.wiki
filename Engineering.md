@@ -1,10 +1,8 @@
-<!-- Canonical source for the mirrored GitHub wiki page. Sync with tools/sync_wiki_from_repo.py. -->
-
 # Engineering Protocol
 
 This page defines the run contract behind VRAXION results: how experiments are described, checked, and accepted as public evidence.
 
-Audience: contributors, evaluators, and readers who need reproducible proof rather than qualitative claims. Docs-source and sync rules live in [`CONTRIBUTING.md`](https://github.com/VRAXION/VRAXION/blob/main/CONTRIBUTING.md).
+Audience: contributors, evaluators, and readers who need reproducible proof rather than qualitative claims. For chronology or retired doctrine stubs, use [Timeline & Archive](Timeline-Archive) instead of older chapter-era pages.
 
 ## At a Glance
 

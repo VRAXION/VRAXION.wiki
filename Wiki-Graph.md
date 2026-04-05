@@ -1,5 +1,7 @@
 # Wiki Graph
 
+> **Hidden maintainer/meta page.** This page is for structure/orientation of the wiki itself, not for public chronology or theory. Use [Home](Home) for orientation and [Timeline & Archive](Timeline-Archive) for project history.
+
 This page is the **meta map** for the public wiki structure after the consolidation work. It is not the human-facing history page. Use [Timeline & Archive](Timeline-Archive) when the question is what changed and when.
 
 ## Active Public Stack

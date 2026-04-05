@@ -1,5 +1,7 @@
 # Session Log - Feb 2026 Sprint
 
+> **Hidden raw archive page.** The canon chronology now lives on [Timeline & Archive](Timeline-Archive). This page remains only as a source log for the Feb 8-10 sprint and should not be read as evergreen doctrine.
+
 ![NOTE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/note.svg) ![STATUS](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/status.svg)
 
 **Stage:** Hypotheses (time-stamped record, not evergreen doctrine)
@@ -8,7 +10,7 @@
 
 34 conversation sessions across Feb 8-10, 2026 covering AI training diagnostics, swarm architecture, visualization, and release validation. This sprint produced the AGC diagnostic campaign (TOT-H007 E3), confirmed the architecture migration from GRU to think_proj, established dashboard logging as mandatory protocol, and advanced the Platinum Code consolidation to ~95%.
 
-All 34 sessions have been retired. This page is the canonical record of what was discovered, decided, and left open.
+All 34 sessions have been retired. This page is the retained raw source log for what was discovered, decided, and left open during that sprint.
 
 ## Day-by-day timeline
 

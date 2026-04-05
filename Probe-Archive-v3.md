@@ -1,5 +1,7 @@
 # Probe Archive v3
 
+> **Hidden raw archive page.** Preserved for source lookup and historical probe detail. Canon replacements: [Timeline & Archive](Timeline-Archive), [Validated Findings](Validated-Findings), and [Engineering Protocol](Engineering).
+
 > **Purpose:** Knowledge preservation from 30+ research probes and legacy analysis scripts, extracted ahead of the v3.3.000 codebase consolidation. All probe scripts moved to `tools/_archive/probes_v3/` (local, .gitignored). This page is the permanent record.
 
 ---

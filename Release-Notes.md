@@ -218,7 +218,13 @@ See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) for detailed benchmark da
 - **Mutation A/B test finding** — simple topology-only mutations (add 70% / remove 30%) score 16.0/16 avg on toy 16-token task. Full 10-op schedule scores 15.6/16. Parameter mutations waste eval budget on simple discrimination tasks. Confirms: topology is primary, parameters matter for harder tasks.
 - **Time breakdown analysis** — evaluation is 85.3% of the evolution loop. Scatter-add (edge propagation) is the dominant phase within evaluation. `save_state` ~10% (clone all slices), `restore_state` ~0% (only runs on reject).
 - **Language evolution attempt** — trigram distribution loss + SDR input + cross-entropy. Predicted distribution uses `|activation| + 0.5 * charge` with Laplace smoothing. Hit fundamental limitation: binary activation (+1/-1/0) cannot represent probability distributions. 117/128 neurons saturated, smoothing dominates, loss stuck at uniform baseline (~3.258). **Root cause: need float output projection** (H×26 matrix) to convert binary spikes to smooth logits. This is step 5 of the Rust port roadmap.
-- **105 unit tests total** (69 network + 20 propagation + 16 topology). 1785 lines in `network.rs`. 11 public exports. Clippy clean.
+- **Projection rollback bugfix** — `mutate_projection()` generated its own random index but the caller backed up a different index. On rejection, the wrong weight was restored. Fix: +7.1pp mean accuracy (9.6% → 16.7%), seed variance 10.7pp → 0.6pp.
+- **Circuit trace verification** — 7 isolated component tests with hand-computed expected values (SDR, scatter, chain delay, decay, phase gating, prediction, snapshot/restore). All PASS. Confirms forward pass is correct.
+- **Refractory period** — optional 1-tick cooldown after firing (`use_refractory` flag in `PropagationConfig`). Matches Python `graph.py:478-482`. Off by default (hurts at 15K step budget).
+- **Genome persistence** — `save_genome()` / `load_genome()` with private wire DTOs (`NetworkDiskV1`), full validation on load (edge bounds, duplicates, self-loops, param ranges), atomic writes. 6 tests.
+- **Rayon parallel evolution** — 12 seeds on 12 cores in 1m57s. Best seed 8042: **18.5%** (above frequency baseline 16.9%). Seed variance is structural (bad seeds don't recover at 60K steps).
+- **Rust is 23x faster** than Python (numpy) at H=256 forward pass.
+- **121 unit tests total**. Clippy clean. All inline comments adversarially verified.
 
 ---
 

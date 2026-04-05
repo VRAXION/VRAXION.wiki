@@ -29,7 +29,7 @@ This is the lean technical reference for the public stack. Use [Pages](https://v
 - **Public lane policy:** English is the only first-class public lane on `main`; task-memory and GPU remain secondary validation surfaces.
 - **Best validated evidence right now:** voltage medium leak remains the strongest schedule result at `22.11%` peak / `21.46%` plateau.
 - **Current next target:** context-dependent task learning is now the main active build target, especially windowed input injection and word-pair memory probes.
-- **v5.0.0-beta Rust port:** `instnct-core` crate with `Network` struct, 10 mutation operators, CSR skip-inactive (8.7x speedup), evolution loop, 105 tests. Next: float I/O projection. See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks).
+- **v5.0.0-beta Rust port:** `instnct-core` crate — 10 mutations, CSR skip-inactive (8.7x), refractory, genome save/load, rayon 12-seed parallel (23x faster than Python). Best: **18.5%** next-char accuracy. 121 tests. See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks).
 
 ## Use This Page When
 

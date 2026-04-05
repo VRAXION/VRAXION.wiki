@@ -1,6 +1,4 @@
-<!-- Canonical source for the mirrored GitHub wiki page. Sync with tools/sync_wiki_from_repo.py. -->
-
-# VRAXION Architecture
+# INSTNCT Architecture
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/vraxion-instnct-spiral.png" alt="INSTNCT spiral logo" width="320">
@@ -8,72 +6,66 @@
 
 **Architecture line:** `INSTNCT` /ˈɪnstɪŋkt/ ("instinct")
 
-VRAXION /vræk.ʃən/ is building **INSTNCT**: a gradient-free self-wiring architecture that learns by changing its own graph instead of using backpropagation through a fixed layer stack.
+VRAXION /vræk.ʃən/ is building **INSTNCT**: a gradient-free self-wiring architecture that learns by changing its own graph instead of training a fixed layer stack with backpropagation.
 
 > **Core thesis**
 >
 > **Inference emerges as the fixed point of destructive interference.**
 >
-> Signal enters through fixed projections, propagates through a structured recurrent substrate, and competing paths are suppressed through destructive interference until a surviving pattern — the fixed point — is read out as inference. This is the active theoretical framing for the architecture line, not a claim that every sub-part of the thesis has already been promoted into shipped defaults.
+> Signal enters a recurrent substrate, competing paths suppress one another through destructive interference, and the surviving pattern is read out as inference. This is the active framing for the architecture line, not a claim that every sub-part of the thesis is already shipped or fully proved.
 
-This page explains the active technical line in plain terms: what the system is, what is actually shipped on `main`, and what makes the current architecture different from a fixed-topology model.
+This page is the implementation-facing architecture surface: what the current line is, what is fixed, what is learnable, and which alternatives are validated but not yet promoted. For the broader theory line, see [Theory of Thought](Theory-of-Thought). For promoted evidence, see [Validated Findings](Validated-Findings). For chronology, reversals, and bug-fix history, see [Timeline & Archive](Timeline-Archive).
 
 ## At a Glance
 
 - **Current mainline:** [`instnct/model/graph.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/model/graph.py) is the canonical shipped code path.
-- The learnable object is the hidden directed graph plus co-evolved per-neuron `theta` / `decay`.
-- If a result is not yet shipped in code, it belongs under **Validated finding** or **Experimental branch**, not under a live default.
+- **Main learnable object:** the hidden directed graph plus compact per-neuron parameters such as `theta`, `channel`, and `decay`/timing behavior.
+- **Current mainline I/O:** fixed projection-style input/output interfaces.
+- **Validated alternative:** tentacle I/O exists as a validated direction, but is not yet promoted into the shipped mainline.
+- **Status rule:** if something is not shipped in code, it belongs under **Validated finding** or **Experimental branch**, not as a live default.
 
 ## Use This Page When
 
 - you need the current architecture in one screen
 - you need to know what is fixed, what is learnable, and what persists across ticks
-- you need the shipped facts before reading experimental evidence
+- you need the shipped facts before reading the experiment chronology
 
 ## What Makes INSTNCT Different
 
-Most neural systems learn by adjusting lots of weights inside a fixed topology. INSTNCT changes that. Here, the thing being learned is the hidden graph itself.
+Most neural systems learn by adjusting many weights inside a fixed topology. INSTNCT changes the learnable object itself: the hidden graph can be rewired, compact neuron parameters can change, and runtime state persists across ticks.
 
-Input enters through fixed random projections, moves through a self-wiring hidden graph with a signed sparse edge mask, and is read out through another fixed projection. The graph changes by mutation + selection, while neurons keep charge/state across ticks. In short: the model learns structure and state dynamics, not just layer weights.
+Current mainline in one sentence:
 
-Under the current thesis, that structure is not just storage. It acts as a filter on propagation. Incompatible paths cancel, compatible paths persist, and inference is read out from what survives.
+> fixed I/O projections + self-wiring hidden graph + persistent state + mutation-selection training
 
-## Computational Theory
+In practice that means:
 
-INSTNCT is built on the **Resonator Chamber hypothesis**: the network acts as a wave-interference medium. Input signals enter through fixed projections, propagate as spike waves through the hidden graph, and destructive interference eliminates most paths. What survives at readout is the computation — the fixed point of the interference process.
+- input is injected through a fixed interface
+- signal propagates through a sparse signed recurrent graph
+- neurons keep charge/state across ticks instead of resetting after one pass
+- topology and compact neuron parameters are mutated and selected
+- inference is read out from the resulting state pattern, not from a fixed feedforward stack
 
-Key empirical findings (validated against the FlyWire fly brain connectome, 139K neurons):
-
-- **10% hub-inhibitors** with 2× fan-out is the optimal inhibitory architecture — not 40% uniform
-- **Binary weights are sufficient** — topology determines computation, not edge precision
-- **Optimal ticks ≈ network diameter** — signal needs exactly one full traversal
-- **Diameter scales as log₂(N)** — 86B neurons needs only ~43 ticks
-
-For the full technical treatment with toy model validation and biology cross-checks: [`instnct/RESONATOR_THEORY.md`](https://github.com/VRAXION/VRAXION/blob/main/instnct/RESONATOR_THEORY.md). For the public summary: [Resonator Theory](Resonator-Theory).
+Under the current thesis, that recurrent structure is not just storage. It is a filter on propagation: incompatible paths cancel, compatible paths persist, and the residue is what gets read out.
 
 ## Architecture In One Screen
 
-**Current mainline (holographic projection):**
+**Current mainline (projection-style I/O):**
+
 ```text
 input -> input_projection -> hidden signed graph -> output_projection -> output
               persistent charge/state across ticks
 ```
 
 **Validated alternative (tentacle I/O):**
+
 ```text
 input -> first V neurons -> hidden graph -> last V neurons -> output
          (1:1 inject)       (mask edges     (charge = logits)
                              learn routing)
 ```
 
-> **Tentacle I/O finding (2026-03-27):** A/B/C/D sweep showed tentacle I/O (4.7% peak) beats holographic projection (1.2% peak) by 3.9x. When I/O routing is part of the evolvable mask instead of frozen in random projections, the network learns which inputs to attend to and which outputs to drive. A biologically-informed "resonator init" (ring backbone + triangle seeding + inhibitory hubs from FlyWire data) peaked at only 2.4% — random init + evolution outperforms structured init at H=256. Not yet promoted to mainline. See `instnct/recipes/ab_projection_vs_tentacles.py`.
->
-> | Mode | Init strategy | Peak eval |
-> |------|--------------|-----------|
-> | A HOLOGRAPHIC | Random 3%, fixed V×H projection | 1.2% |
-> | B TENTACLES_IO | Random 3% + structured I/O seeding | 4.4% |
-> | **C TENTACLES_RANDOM** | **Random 5% + BFS connectivity** | **4.7%** |
-> | D RESONATOR_INIT | Random 3% + ring/triangles/hubs | 2.4% |
+The tentacle line matters because it moves I/O routing from frozen projections into the evolvable mask itself. In the tested H=256 sweep, that direction beat the older holographic/projection baseline, but it is still a validated alternative rather than the shipped default. Use [Validated Findings](Validated-Findings) and [Timeline & Archive](Timeline-Archive) for the exact run history and current status.
 
 Mutation-selection loop at a glance:
 
@@ -81,66 +73,67 @@ Mutation-selection loop at a glance:
   <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/instnct-at-a-glance-training.png" alt="Mutation-selection training loop at a glance" width="740">
 </p>
 
-- `input_projection` and `output_projection` are fixed random projections.
-- The hidden graph is directed, uses a signed sparse edge mask, and can rewire itself over time.
-- Per-neuron `theta` and `decay` are co-evolved with the graph.
-- Charge/state persists across ticks instead of resetting after one pass.
-- Training happens by mutation + selection, not backpropagation through the graph.
-
 ## Current Shipped Facts
 
 | Topic | Current state |
 |---|---|
 | Canonical code path | [`instnct/model/graph.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/model/graph.py) |
-| Current first-class public recipe on `main` | [`instnct/recipes/train_english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_english_1024n_18w.py) (`8` ticks, triangle-derived `2 add / 1 flip / 5 decay`) |
+| Current first-class public recipe on `main` | [`instnct/recipes/train_english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_english_1024n_18w.py) |
 | Current secondary validation recipe on `main` | [`instnct/recipes/train_wordpairs_loglik.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_wordpairs_loglik.py) |
-| Shipped defaults on `main` | `DEFAULT_THETA = 6` (uint8 int4), `DEFAULT_DECAY = 0.16` (fix, int mode: -1 every 6th tick), `DEFAULT_RHO = 0.3` (fix, C port: ×77>>8), `DEFAULT_PROJECTION_SCALE = 3.0`, `DEFAULT_EDGE_MAGNITUDE = 1.0` |
-| Mainline runtime behavior | per-neuron `theta` (int4 [1-15]) / nonnegative charge / C19 Soft-Wave modulation |
+| Mainline runtime behavior | per-neuron `theta`, persistent charge/state across ticks, nonnegative charge, temporal modulation |
+| Canonical evidence board | [Validated Findings](Validated-Findings) |
+| Canonical chronology surface | [Timeline & Archive](Timeline-Archive) |
 
 ## What Is Fixed vs Learnable
 
-| Component | What it does |
+| Component | Current status |
 |---|---|
-| `input_projection` | Fixed random projection (current mainline). SDR validated: `input_mode='sdr'` uses sparse 20% activation (7.3% vs 4.4% random). |
-| `output_projection` | Fixed random projection (current mainline) |
-| Hidden-to-hidden mask | Learnable graph structure |
-| `theta` | Learnable per-neuron firing threshold. **uint8 int4 [1-15]**, converges ~6. 15 configs tested: int4 beats float32 (15.6% vs 13.5%). Natural zones: relay(1-4), compute(6-10), gate(12-15). |
-| `decay` | **Fix constant 0.16** (phi/10). Int mode: subtract 1 every 6th tick. Validated: fix 19.4% vs learnable 20.8% (-1.4%). 0 bytes, 0 schedule cost. |
-| `polarity` | Per-neuron excitatory/inhibitory sign (+1/-1), co-evolved |
-| `channel` | Per-neuron temporal channel. **uint8 [0-7], learnable**. Each channel = tick specialization via cos-shaped 8×8 LUT. Learnable(23.8%) > sin binary(21.4%) > uint8 frozen(16.2%) > none(6.7%). Zero sin() at runtime: `WAVE_LUT[channel][tick]`. 3 bit effective, baked into graph.py. |
-| `rho` | C19 wave modulation depth. **Baked into WAVE_LUT** as ±0.3 range [0.7, 1.3]. No longer a separate parameter. |
-| Charge / state | Runtime state that changes while the model runs |
+| `input_projection` | Fixed projection-style input interface on current mainline. Tentacle/SDR-heavy alternatives exist as validated findings, not shipped defaults. |
+| `output_projection` | Fixed projection-style output interface on current mainline. Output alternatives are tracked as evidence, not promoted defaults. |
+| Hidden graph / mask | Learnable recurrent structure. This is the main object evolution changes. |
+| `theta` | Learnable per-neuron firing/selectivity control on mainline. |
+| `channel` | Learnable per-neuron temporal lane on mainline. |
+| `polarity` | Learnable excitatory/inhibitory sign. |
+| `decay` / timing behavior | Mainline uses a baked compact runtime form; broader variants belong on the evidence board. |
+| Charge / state | Runtime state that changes while the model runs and persists across ticks. |
 
-> **Note:** The tentacle I/O validated finding replaces `input_projection` / `output_projection` with dedicated I/O neurons whose connectivity is part of the learnable mask. This is not yet shipped on mainline.
+The architecture rule of thumb is simple:
+
+> keep the recurrent structure and compact neuron roles learnable; keep the public surface explicit about what is fixed, what is validated, and what is still experimental.
+
+## Related Theory
+
+The architecture page and the theory page are intentionally different:
+
+- [Theory of Thought](Theory-of-Thought) explains the framing: structured chaos, navigable infinity, and destructive interference.
+- This page explains the implementation-facing architecture line.
+- [Validated Findings](Validated-Findings) decides which claims are actually evidence-backed.
+
+If the theory page and the evidence board ever feel misaligned, the evidence board wins for promotion status.
 
 ## Evidence Around This Line
 
 | Topic | Why it matters | Status |
 |---|---|---|
-| Charge ReLU | Nonnegative charge now ships in the mainline forward path | Current mainline |
-| triangle-derived `2 add / 1 flip / 5 decay` schedule | The current English recipe candidate already uses the winning fixed schedule line | Validated finding |
-| sign+mag + magnitude resample | Best edge-format quality result so far: `18.69%` at `155` edges (`q=0.121`), but still unpromoted | Validated finding |
-| voltage medium leak schedule | Strongest schedule result so far: `22.11%` peak / `21.46%` plateau | Validated finding |
-| window=2 input superposition | Strongest current task-learning injection result so far: `21.8%`, but still unpromoted | Validated finding |
-| context-dependent task learning | Current next build target: windowed input injection, word-pair memory, and stronger evaluation for nontrivial tasks | Experimental branch |
+| Charge ReLU / nonnegative charge | Current forward path already uses nonnegative charge dynamics | Current mainline |
+| triangle-derived fixed schedule line | Current public English recipe already rides the strongest fixed schedule branch | Validated finding |
+| voltage medium leak schedule | Strongest schedule result in the older mainline evaluation line | Validated finding |
+| window=2 input superposition | Strongest current task-learning injection result so far | Validated finding |
+| tentacle I/O | Moves routing into the learnable mask and beat the older projection baseline in tested sweeps | Validated finding |
+| context-dependent task learning | Main active build target for stronger nontrivial tasks | Experimental branch |
 
-For the full evidence summary, use [Validated Findings](Validated-Findings).
+For exact numbers, promotion notes, and recipe links, use [Validated Findings](Validated-Findings).
 
-Raw sweep dumps and retired exploratory surfaces no longer live on active `main`; they are preserved on `archive/instnct-surface-freeze-20260322`.
+## Current Verification Surfaces
 
-## How To Verify Quickly
-
-These checks verify both code health and public-truth alignment:
-
-```bash
-python -m compileall instnct tools
-python instnct/tests/test_model.py
-python tools/check_public_surface.py
-```
+- [Validated Findings](Validated-Findings) — canonical evidence board and promotion status
+- [Timeline & Archive](Timeline-Archive) — chronology, fixes, reversals, and archive trail
+- [Engineering Protocol](Engineering) — evidence discipline and run contract
+- [`README.md`](https://github.com/VRAXION/VRAXION/blob/main/README.md) — code-facing repo front door
 
 ## Read Next
 
 - [VRAXION Home](Home)
+- [Theory of Thought](Theory-of-Thought)
 - [Validated Findings](Validated-Findings)
-- [Engineering Protocol](Engineering)
-- [`README.md`](https://github.com/VRAXION/VRAXION/blob/main/README.md)
+- [Timeline & Archive](Timeline-Archive)

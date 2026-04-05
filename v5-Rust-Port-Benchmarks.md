@@ -1118,10 +1118,54 @@ Ran best seed (8042) and worst seed (10042) for 60K steps (4× longer):
 
 **Implication:** Always run many seeds in parallel. Use breed or best-seed selection to handle variance. Single-seed results are unreliable.
 
+### Mutation profile (100K steps, seed=42, no edge cap, 2026-04-05)
+
+Per-operator analysis over 100K evolution steps. No edge cap → edges grow freely (4561 → 10087).
+
+**Accuracy trajectory:**
+
+| Step | Accuracy | Edges | Silent neurons |
+|------|----------|-------|----------------|
+| 10K | 14.2% | 4561 | 145/256 |
+| 30K | 17.2% | 6126 | 130/256 |
+| **50K** | **24.2%** | 7694 | 116/256 |
+| 70K | 16.4% | 9090 | 96/256 |
+| 90K | 18.0% | 10087 | 111/256 |
+
+Peak 24.2% at step 50K, then regression from edge bloat (no cap in this run).
+
+**Cumulative per-operator stats (100K steps):**
+
+| Mutation | Accept% | Avg delta | Attempts |
+|----------|---------|-----------|----------|
+| reverse | **40.6%** | +2.34pp | 15190 |
+| theta | **40.7%** | +2.47pp | 5039 |
+| polarity | **40.6%** | +2.44pp | 4904 |
+| rewire | 39.9% | +2.32pp | 9961 |
+| channel | 39.8% | +2.33pp | 4973 |
+| remove_edge | 38.9% | +2.23pp | 14872 |
+| add_edge | 38.5% | +2.28pp | 25267 |
+| enhance | 38.5% | +2.30pp | 8049 |
+| mirror | 38.6% | +2.21pp | 6825 |
+| **projection** | **10.3%** | **+0.15pp** | 4920 |
+
+**Key findings:**
+1. **Projection mutation nearly useless** — 10.3% accept, +0.15pp delta (topology ops are 4× more effective)
+2. **No operator clearly dominates** — all topology ops 38-41% accept, ~2.3pp delta
+3. **Parameter mutations surprisingly strong** — theta/polarity/channel at 40%+ accept
+4. **~40% of neurons permanently silent** — unused capacity, candidates for activity-driven mutations
+5. **Edge bloat kills accuracy** — peak 24.2% at 7694 edges, then regression as edges grow to 10K+
+
+**Implication for adaptive schedule:**
+- Reduce projection mutation budget (from 10% to ~2%)
+- Consider activity-driven mutations targeting the 40% silent neurons
+- Edge cap is essential — without it, accuracy collapses after peak
+
 **Next steps for the user to consider:**
 1. **Breed** — merge consensus edges from top seeds. This is the Python 24.4% mechanism.
 2. **Batch crystallize** — score edges by importance (not sequential trial removal), prune bottom N%.
-3. **H=512** — more capacity, but requires benchmarking forward pass at that scale.
+3. **Adaptive mutation schedule** — weight operators by rolling accept rate, reduce projection budget.
+4. **Activity-driven mutations** — target silent neurons with new connections or threshold reduction.
 
 ### parameters.rs dead code cleanup (2026-04-04)
 

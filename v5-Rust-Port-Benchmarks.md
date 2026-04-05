@@ -1161,6 +1161,25 @@ Peak 24.2% at step 50K, then regression from edge bloat (no cap in this run).
 - Consider activity-driven mutations targeting the 40% silent neurons
 - Edge cap is essential — without it, accuracy collapses after peak
 
+### Deep tune experiment: 50 param steps per topology change (REJECTED, 2026-04-05)
+
+Hypothesis: deep parameter tuning between topology changes should improve accuracy.
+
+**Setup:** 50 parameter mutations (theta/channel/polarity/projection) per 1 topology mutation. 2000 cycles = 102K total steps. Seed=42.
+
+| Cycle | Step | Accuracy | Edges |
+|-------|------|----------|-------|
+| 200 | 10K | 6.1% | 3306 |
+| 600 | 30K | 6.4% | 3381 |
+| 1000 | 51K | 2.6% | 3459 |
+| 2000 | 102K | **3.0%** | 3589 |
+
+**Result: FAILED.** 3.0% final (near random). For comparison, normal schedule at 100K: peak 24.2%.
+
+Param accept rate was high (65%) but accuracy didn't improve because **topology is the dominant factor**. With only 2000 topology steps across 102K total, the network structure barely evolved (3280→3589 edges vs 4561→10087 in normal run).
+
+**Conclusion:** Parameters are secondary to topology. Deep tuning params without adequate topology exploration wastes budget. The normal mixed schedule (90% topo / 10% projection) is far more effective than 2% topo / 98% param.
+
 **Next steps for the user to consider:**
 1. **Breed** — merge consensus edges from top seeds. This is the Python 24.4% mechanism.
 2. **Batch crystallize** — score edges by importance (not sequential trial removal), prune bottom N%.

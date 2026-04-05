@@ -1,5 +1,7 @@
 # Session Log — Feb 18, 2026
 
+> **Hidden raw archive page.** The canon chronology now lives on [Timeline & Archive](Timeline-Archive). This page remains only as a retained day log for the Goldilocks Nano split and related probes, not as evergreen doctrine.
+
 > **Version:** v3.2.002 (Goldilocks Nano, binary-bits encoding, vectorized data loader)
 > **Key outcome:** Two-model strategy established. Goldilocks Nano (31.2M params, CPU edge) launched alongside Goldilocks Ant (101M params, GPU research). Binary-bits encoding validated as 25x more parameter-efficient than byte-token. Data loader vectorized from 9.3s→2.4ms (3,837x speedup). Golden ratio fractal applied at ALL architectural dimensions. Three proven findings published (PF-012 strengthened, PF-013, PF-014).
 

@@ -1,5 +1,7 @@
 # Session Log -- Feb 21, 2026
 
+> **Hidden raw archive page.** The canon chronology now lives on [Timeline & Archive](Timeline-Archive). This page remains only as a retained day log for the first English GPU training run and LCX failure diagnosis.
+
 > **Version:** v3.2.002 (NaN filter patch)
 > **Key outcome:** First real GPU training on English text (fineweb_edu). Alpha (no LCX) proven at 77.8% bit_acc in 300 steps. Beta (LCX ON) caused catastrophic gradient explosion at D=6180 -- root cause identified as zoom_gate_init=0.0 (sigmoid=0.5) pumping 50% noise through bottleneck. Fix planned: zoom_gate_init=-5.0. Sharp-wave ripple biological parallel discovered for double-buffer architecture.
 

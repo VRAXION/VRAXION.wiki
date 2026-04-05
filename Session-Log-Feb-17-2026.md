@@ -1,5 +1,7 @@
 # Session Log — Feb 17, 2026
 
+> **Hidden raw archive page.** The canon chronology now lives on [Timeline & Archive](Timeline-Archive). This page remains only as a retained day log for the LCX bottleneck sprint and should not be read as evergreen doctrine.
+
 > **Version:** v3.2.000 (all 10 levers locked, dreaming phase added)
 > **Key outcome:** LCX bottleneck projection design locked (all 10 levers), C19 activation implemented, GPU-validated. Architecture PROVEN: +13.3% bit accuracy over baseline with LCX tt=1. Dreaming phase implemented and launched — biological sleep/wake cycle mapped to training (consolidation + rehearsal modes). Three new hypotheses filed (TOT-H014, H015, H016).
 

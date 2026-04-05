@@ -1,8 +1,10 @@
 # Scaling Protocol --- Resolution Over Reshuffling (v1)
 
-![CANONICAL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/canonical.svg) ![PROTOCOL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/protocol.svg) ![SCALING](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/scaling.svg)
+> **Hidden secondary protocol page.** This page preserves an older scaling doctrine surface whose durable ideas now live across [INSTNCT Architecture](INSTNCT-Architecture), [Engineering](Engineering), and [Timeline & Archive](Timeline-Archive). It remains for historical protocol context, not as the primary public canon.
 
-**Stage:** Theory
+![NOTE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/note.svg) ![PROTOCOL](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/protocol.svg) ![SCALING](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/scaling.svg)
+
+**Stage:** Secondary protocol / historical doctrine
 
 This page codifies a **normative protocol** for how VRAXION should scale and how agents should recover state deterministically.
 

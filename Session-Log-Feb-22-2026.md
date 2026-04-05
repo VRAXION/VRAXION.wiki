@@ -1,5 +1,7 @@
 # Session Log — Feb 22, 2026
 
+> **Hidden raw archive page.** The canon chronology now lives on [Timeline & Archive](Timeline-Archive). This page remains only as a retained day log for the plateau probe campaign and related hypotheses.
+
 ## Plateau Investigation & Probe Session
 
 **Summary:** GPU training plateaued at ~79% eval bit_acc (step 2210). Ran extensive eval probes to understand why D=2000 longrun (NO LCX) reached 84.4% while both GPU (D=6180) and CPU Beta (D=618) plateau at ~79%.

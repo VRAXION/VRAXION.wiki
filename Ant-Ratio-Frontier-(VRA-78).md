@@ -1,5 +1,7 @@
 # Ant Ratio Frontier (VRA-78)
 
+> **Hidden raw archive page.** This is a retained external results surface from the swarm-era ant-ratio exploration. It is no longer part of the primary wiki canon and remains only as a source artifact linked from historical session material.
+
 Last updated: 2026-02-08 UTC
 
 ## Live surfaces

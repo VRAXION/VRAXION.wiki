@@ -429,6 +429,7 @@ spread   = 17.2pp
 | Historical session summaries | The February sprint and Diamond Code era are now summarized in `Older Timeline`; the raw day logs remain hidden archive pages for source lookup only. | [Older Timeline](#older-timeline) |
 | Probe result surfaces | Narrow historical probe leaves with raw configs, scripts, and task-specific result tables. These remain hidden raw archive until their signal is either promoted or fully retired. | [Probe Archive v3](Probe-Archive-v3) |
 | Research intake surfaces | Locked research intake pages with ticket, hardware, source, and configuration context that still exceed summary-only treatment. | [Research Intake — v4 Parameter Sweeps](Research-Intake---v4-Parameter-Sweeps-2026-02-24) |
+| Legacy protocol and format surfaces | Older scaling doctrine, format specs, and external result leaves that still carry historical detail but are no longer part of the main public stack. | [Scaling Protocol](Scaling-Protocol---Resolution-Over-Reshuffling-(v1)) |
 | Legacy chapter stubs | Archived stubs from the older chapter system; durable doctrine has already been promoted into canon pages such as `Engineering` and `INSTNCT Architecture`. | [Engineering](Engineering) |
 
 ## Hidden Archive Policy

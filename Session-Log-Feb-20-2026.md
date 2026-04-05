@@ -1,5 +1,7 @@
 # Session Log -- Feb 20, 2026
 
+> **Hidden raw archive page.** The canon chronology now lives on [Timeline & Archive](Timeline-Archive). This page remains only as a retained day log for the LCX contamination investigation and double-buffer design work.
+
 > **Version:** v3.2.002 (unchanged)
 > **Key outcome:** Cross-batch contamination identified as the root cause of LCX whiteboard underperformance. Five probes run systematically to isolate the problem. Double-buffer architecture (golden read + scratch write + sleep cycles) designed and under test. One new proven finding (PF-015), one new hypothesis (TOT-H022).
 

@@ -1,5 +1,7 @@
 # Session Log — Feb 14-16, 2026
 
+> **Hidden raw archive page.** The canon chronology now lives on [Timeline & Archive](Timeline-Archive). This page remains only as a retained day log for the Diamond Code v3 consolidation sprint and should not be read as evergreen doctrine.
+
 > **Version progression:** v2.10.580 → v3.0.000 → v3.0.001
 > **Branch:** nightly → merged to main
 > **Key outcome:** Diamond Code v3 consolidation, LCX one-HD-level architecture decision, Grafana observability fixes, dashboard reorganization, Score Margin telemetry, tt=2 experiment

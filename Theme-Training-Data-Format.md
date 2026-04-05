@@ -1,5 +1,7 @@
 # Theme Training Data Format
 
+> **Hidden legacy format page.** This schema belongs to the Diamond Code dialogue-era data pipeline. It remains as retained source format documentation, not as part of the current public canon. Use [Timeline & Archive](Timeline-Archive) for chronology and [INSTNCT Architecture](INSTNCT-Architecture) for the active line.
+
 > **Version:** 1.0 (2026-02-18)
 > **Status:** Implemented in `traindat_loader.py` (ThemeLoader class)
 

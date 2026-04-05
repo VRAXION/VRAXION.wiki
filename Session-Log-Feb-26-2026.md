@@ -1,5 +1,7 @@
 # Session Log — Feb 26, 2026
 
+> **Hidden raw archive page.** The canon chronology now lives on [Timeline & Archive](Timeline-Archive). This page remains only as a retained day log for the v4 precompute and hidden/slot split sprint.
+
 ## v4 Architecture Sprint: Precompute + Hidden/Slot Split
 
 **Summary:** Analyzed Training Run #1 (echo, D=256, N=6, 650 steps, 45.5% peak accuracy). Identified 6 GPU bottlenecks in the forward loop. Implemented two major optimizations: precompute attention weights (40% speedup) and hidden_dim/slot_dim split (128x VRAM reduction on ring clones). All 82 tests pass. New config ready for first split-architecture training run.

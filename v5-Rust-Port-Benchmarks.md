@@ -1105,6 +1105,38 @@ This means "good seed" currently means **good mutation path + good evaluation pa
 
 **Practical implication:** before breed or best-seed selection, rank candidates with a **stable multi-window eval**, not with a single random 5K final score.
 
+### GPT Seed Sweep Check 2 (standard base seeds 1..100 quick map, 2026-04-05)
+
+To see whether the current standard seed path has any visible structure at all, GPT ran a **quick standard base-seed sweep** outside the main repo:
+
+- current normal `evolve_language` setup
+- **base seeds `1..100`**
+- `2000` evolution steps per seed
+- `stable_final` = mean of **3 fixed 2000-char windows**
+- standard derived streams kept intact:
+  - projection seed = `seed + 200`
+  - SDR seed = `seed + 100`
+  - eval seed = `seed + 1000`
+
+![GPT Seed Sweep Check 2](seed-sweep-check-2.svg)
+
+| Metric | Result |
+|---|---|
+| Stable mean across 100 seeds | **9.1%** |
+| Best seed | **17.5%** (`seed 17`) |
+| Worst seed | **0.3%** (`seed 24`) |
+| Spread | **17.2pp** |
+| Frequency baseline | **16.9%** |
+
+**What the quick map shows:**
+
+1. The standard seed landscape is still **rugged**, not smooth.
+2. There is a visible **dead zone around seeds `41..60`** in this quick run.
+3. After about **`61+`**, near-baseline hits become **denser**, but the region is still mixed with failures (`65`, `72`, `77`, `82`, `92`, `97`).
+4. There is **no simple numeric seed rule**. This does not look like parity or monotonic growth; it looks like a lumpy landscape with good spikes and bad pits.
+
+**Interpretation:** this quick sweep does **not** prove a magical seed formula. What it does show is that the current standard base-seed path has local good/bad regions, so a lightweight seed sweep is worth doing before stable rerank or breed.
+
 ### Seed variance is permanent (60K step ablation)
 
 Ran best seed (8042) and worst seed (10042) for 60K steps (4× longer):

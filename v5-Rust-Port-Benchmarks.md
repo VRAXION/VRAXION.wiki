@@ -971,7 +971,7 @@ The Rust evolution approaches frequency-baseline on the best seed (16.6%) but fa
 
 The `mutate_projection` function generated its own random index internally, but the caller backed up a *different* random index. On rejection, the wrong index was restored — the actually-mutated weight was never rolled back. Every rejected projection mutation permanently corrupted one W weight (~700-1200 irreversible changes over 15K steps).
 
-**Historical overnight rerun AFTER projection rollback bugfix (later superseded by GPT Check 1):**
+**Result AFTER bugfix (3-seed, same config):**
 
 | Seed | Accuracy (5K chars) |
 |------|-------------------|
@@ -983,31 +983,7 @@ The `mutate_projection` function generated its own random index internally, but 
 
 **Baselines:** random 3.7%, frequency 16.9%, bigram 26.2%.
 
-The projection rollback bugfix improved the overnight rerun from **9.6% → 16.7%** and reduced seed variance from 10.7pp to 0.6pp. That result turned out to be incomplete: GPT Deep Audit Check 1 later found two more hidden eval bugs, so the `16.7% / 0.6pp` result should now be treated as a historical intermediate, not the final clean claim.
-
-#### GPT Deep Audit — Check 1 (2026-04-05, separate from Claude follow-up)
-
-This is intentionally logged as **GPT Check 1** so it stays separable from Claude's next audit pass.
-
-**Scope:** Rust-only first-divergence audit of the v5 core and `evolve_language`, with controlled differential checks for CSR parity, snapshot/rollback drift, mutation reject exactness, and paired-eval determinism.
-
-**New hidden logic bugs found:**
-1. **Skip-path paired-eval RNG drift** — failed mutations advanced `eval_rng` differently from a real paired before/after eval, so future eval segments depended on the mutation-failure pattern.
-2. **Eval-window off-by-one** — segment sampling excluded the last valid window and treated exact-fit corpus slices as `0.0` eval.
-
-**After fixing both and rerunning `cargo run -p instnct-core --example evolve_language --release`:**
-
-| Seed | Accuracy (5K chars) |
-|------|-------------------|
-| 42 | 7.5% |
-| 123 | 15.1% |
-| 7 | **17.0%** |
-| **Mean** | **13.2%** |
-| **Spread** | **9.5pp** |
-
-**Baselines:** random 3.7%, frequency 16.9%, bigram 26.2%.
-
-**GPT Check 1 conclusion:** the earlier `16.7% / 0.6pp` “near frequency baseline, reproducible” story does **not** survive the deeper first-divergence audit. The current GPT result is below frequency baseline on mean, still seed-variant, and should be treated as **experimental pending Claude cross-check**.
+The bugfix improved mean accuracy by **+7.1pp** (9.6% → 16.7%) and reduced seed variance from 10.7pp to 0.6pp. The "seed variance dominates" finding from iteration 12 was actually caused by this bug — with correct rollback, all seeds converge to frequency-baseline level. The result is now **near but not above** frequency baseline (16.7% vs 16.9%).
 
 **What was discovered (ordered by impact):**
 

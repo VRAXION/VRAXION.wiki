@@ -1,5 +1,3 @@
-<!-- Canonical source for the mirrored GitHub wiki page. Sync with tools/sync_wiki_from_repo.py. -->
-
 # VRAXION Wiki
 
 > **VRAXION** /vræk.ʃən/ ("VRAK-shun") — **INSTNCT** /ˈɪnstɪŋkt/ ("instinct")
@@ -18,7 +16,9 @@ VRAXION is building **INSTNCT**: a gradient-free self-wiring architecture that l
 >
 > Signal enters a structured recurrent substrate, incompatible propagation paths cancel through destructive interference, and the surviving pattern — the fixed point — is read out as inference. This generalizes the older loop-era framing without claiming that every result on `main` has already proved the full thesis.
 
-This is the lean technical reference for the public stack. Use [Pages](https://vraxion.github.io/VRAXION/) for the polished front door, the repo [README.md](https://github.com/VRAXION/VRAXION/blob/main/README.md) for the code-facing front door, and this page for the fastest orientation to what is current. Repo-tracked docs are canonical and this wiki is their mirrored secondary surface.
+This is the lean technical reference for the public stack. Use [Pages](https://vraxion.github.io/VRAXION/) for the polished front door, the repo [README.md](https://github.com/VRAXION/VRAXION/blob/main/README.md) for the code-facing front door, and this wiki for the fastest orientation to what is current.
+
+For the canon chronology, latest findings, and inline evidence trail, start with [Timeline & Archive](Timeline-Archive).
 
 ## At a Glance
 
@@ -29,7 +29,8 @@ This is the lean technical reference for the public stack. Use [Pages](https://v
 - **Public lane policy:** English is the only first-class public lane on `main`; task-memory and GPU remain secondary validation surfaces.
 - **Best validated evidence right now:** voltage medium leak remains the strongest schedule result at `22.11%` peak / `21.46%` plateau.
 - **Current next target:** context-dependent task learning is now the main active build target, especially windowed input injection and word-pair memory probes.
-- **v5.0.0-beta Rust port:** `instnct-core` crate — 10 mutations, CSR skip-inactive (8.7x), refractory, genome save/load, rayon 12-seed parallel (23x faster than Python). Best: **18.5%** next-char accuracy. 121 tests. See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks).
+- **Current chronology surface:** [Timeline & Archive](Timeline-Archive) is the latest-first canon history and inline evidence surface.
+- **Rust/v5 lane:** `instnct-core` now covers the core mutation/evolution infrastructure; benchmark and validation details live on [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks).
 
 ## Use This Page When
 
@@ -69,21 +70,16 @@ This is an ambition and a research direction, not a claim of achieved sentience.
   <em>Through destructive topological interference, signal resolves into inference.</em>
 </p>
 
-## Current Mainline
+## Current Public Stack
 
-- Current canonical public release: [`v4.2.0`](https://github.com/VRAXION/VRAXION/releases/tag/v4.2.0)
-- Next public milestone: preparation toward `v5.0.0 Public Beta`
-- Internal code path: [`instnct/`](https://github.com/VRAXION/VRAXION/tree/main/instnct) (repo path, not the public release label)
-- Canonical code path: [`instnct/model/graph.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/model/graph.py)
 - Architecture line: `INSTNCT`
 - Current first-class public recipe on `main`: [`instnct/recipes/train_english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_english_1024n_18w.py) (`8` ticks, triangle-derived `2 add / 1 flip / 5 decay`)
 - Current secondary validation recipe on `main`: [`instnct/recipes/train_wordpairs_loglik.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_wordpairs_loglik.py)
 - Canonical public evidence summary: [Validated Findings](Validated-Findings)
 - Mainline implementation includes per-neuron `theta` / `decay` and nonnegative charge dynamics.
+- Retired exploratory surfaces and bulky raw dumps are tracked through [Timeline & Archive](Timeline-Archive), not active `main`.
 
-Anything not actually shipped in that code path must be labeled as a **Validated finding** or **Experimental branch**, not as a live default.
-
-Bulky raw run dumps and retired exploratory surfaces now live on `archive/instnct-surface-freeze-20260322`, not on active `main`.
+Anything not actually shipped in the canonical code path must be labeled as a **Validated finding** or **Experimental branch**, not as a live default.
 
 ## Strongest Current Signals
 
@@ -111,15 +107,13 @@ If code and docs disagree, **code wins for Current mainline**.
 
 </details>
 
-## 5-Minute Proof
+## Current Verification Surfaces
 
-Run the same checks used to keep the public repo aligned with the code:
-
-```bash
-python -m compileall instnct tools
-python instnct/tests/test_model.py
-python tools/check_public_surface.py
-```
+- [Validated Findings](Validated-Findings) — canonical evidence board and promotion status
+- [Timeline & Archive](Timeline-Archive) — latest-first chronology, bug/fix chain, and inline evidence
+- [Engineering Protocol](Engineering) — evidence discipline and run contract
+- [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) — Rust lane performance, parity, and benchmark details
+- [`README.md`](https://github.com/VRAXION/VRAXION/blob/main/README.md) — code-facing entry point for the current repo surface
 
 ## Start Here
 

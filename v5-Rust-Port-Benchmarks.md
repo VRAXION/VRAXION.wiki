@@ -1118,7 +1118,7 @@ To see whether the current standard seed path has any visible structure at all, 
   - SDR seed = `seed + 100`
   - eval seed = `seed + 1000`
 
-![GPT Seed Sweep Check 2](seed-sweep-check-2.svg)
+![GPT Seed Sweep Check 2](seed-sweep-check-2.png)
 
 | Metric | Result |
 |---|---|

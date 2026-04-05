@@ -98,4 +98,4 @@ One comparison. Four learned parameters. A binary output: fire or stay silent. T
 - [Validated Findings](Validated-Findings) — full evidence table with recipe links
 - [INSTNCT Architecture](INSTNCT-Architecture) — the active implementation
 - [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) — integer-only forward pass performance
-- [Project Timeline](Release-Notes) — chronological discovery log
+- [Timeline & Archive](Timeline-Archive) — chronological discovery log

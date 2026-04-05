@@ -48,8 +48,8 @@ This page is the new dual-mode chronology surface for VRAXION. It is designed to
 
 | Era / jump | What changed | Where to read deeper |
 |---|---|---|
-| Early 2026 — Diamond Code era | Public story still centered on LCX / swarm / external-memory framing before INSTNCT became the active center. | [Project Timeline](Release-Notes), [INSTNCT Architecture](INSTNCT-Architecture) |
-| 2026-03-22 — Surface freeze | Canonical docs hardened, archive branches cut, and the active public surface narrowed around English + evidence discipline. | [Project Timeline](Release-Notes), [Validated Findings](Validated-Findings) |
+| Early 2026 — Diamond Code era | Public story still centered on LCX / swarm / external-memory framing before INSTNCT became the active center. | This page, [INSTNCT Architecture](INSTNCT-Architecture) |
+| 2026-03-22 — Surface freeze | Canonical docs hardened, archive branches cut, and the active public surface narrowed around English + evidence discipline. | This page, [Validated Findings](Validated-Findings) |
 | 2026-03-27 to 2026-03-29 — I/O and schedule breakthrough | Tentacle I/O, SDR input, phi overlap, and compact learnable channel results clarified the current public architecture line. | [INSTNCT Architecture](INSTNCT-Architecture), [Validated Findings](Validated-Findings) |
 | 2026-04-02 to 2026-04-05 — Rust v5 beta foundation | `instnct-core` became a real evolution substrate: owned `Network`, snapshots, full mutation API, CSR acceleration, genome persistence, and multi-seed parallel search. | [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) |
 | Current frontier | Language evaluation robustness, seed variance management, and context-dependent task learning. | [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks), [Validated Findings](Validated-Findings) |
@@ -133,7 +133,6 @@ spread   = 17.2pp
 
 - [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks)
 - [Validated Findings](Validated-Findings)
-- [Project Timeline](Release-Notes)
 
 ---
 
@@ -202,7 +201,6 @@ spread   = 17.2pp
 
 - [Validated Findings](Validated-Findings)
 - [INSTNCT Architecture](INSTNCT-Architecture)
-- [Project Timeline](Release-Notes)
 
 ---
 
@@ -275,12 +273,91 @@ spread   = 17.2pp
 
 ## Older Timeline
 
-- **Early 2026 — Diamond Code / LCX era:** public architecture language still orbited swarm, external-memory, and observability-first framing before INSTNCT became the active center.
-- **2026-02-17 to 2026-02-22 — Foundation & evidence discipline:** engineering doctrine stabilized, terminology cleanup happened, and findings began to be separated from live defaults.
-- **2026-03-21 — Canonical docs shift:** repo-tracked docs became canonical and the wiki became a mirror surface.
-- **2026-03-22 — Surface freeze:** archive branches captured pre-beta exploratory bulk so the active public stack could stay narrower and clearer.
+### Early 2026 — Diamond Code Era
 
-Use [Project Timeline](Release-Notes) for the full historical prose while this newer page continues to absorb the archive function.
+**Status:** Archived
+
+**What changed**
+
+- Diamond Code / LCX dominated the public architecture story before INSTNCT became the active center.
+- External memory, dreaming, observability, and Goldilocks-style probes were still the visible front line.
+
+**Why it mattered**
+
+- This is the historical substrate that the later INSTNCT line replaced rather than a current public recommendation.
+
+### 2026-02-17 to 2026-02-22 — Foundation & Evidence Discipline
+
+**Status:** Archived
+
+**What changed**
+
+- Engineering doctrine and contributor policy split into stable homes.
+- Terminology cleanup reduced the need for legacy page chains.
+- Schedule, depth, and mutation results began moving into an explicit evidence layer.
+
+**Why it mattered**
+
+- This is the period where the public stack started separating proof from story.
+
+### 2026-03-21 — Canonical Docs & Schedule Research
+
+**Status:** Archived
+
+**What changed**
+
+- Repo-tracked docs became canonical and the GitHub wiki became the mirror surface.
+- Schedule-control work became the main live research frontier.
+- Roadmap, theory, archive, and glossary roles collapsed into a single timeline-style public surface.
+
+**Why it mattered**
+
+- This was the documentation governance pivot that made later consolidation possible.
+
+### 2026-03-22 — Recipe Consolidation & Surface Freeze
+
+**Status:** Archived
+
+**What changed**
+
+- Triangle convergence distilled into the fixed English recipe: `2 add / 1 flip / 5 decay`.
+- Sign+mag edge representation became the best quality-per-edge evidence line of that phase.
+- Task-learning experiments started displacing the older swarm line.
+- Surface freeze and archive branches were cut ahead of the public beta push.
+
+**Why it mattered**
+
+- This narrowed the tracked public surface and made archive discipline a first-class rule.
+
+### 2026-03-25 — Resonator Theory
+
+**Status:** Archived
+
+**What changed**
+
+- Resonator Chamber theory was formalized with FlyWire validation.
+- The public theory framing locked onto destructive interference as the fixed-point mechanism.
+
+**Why it mattered**
+
+- This is the major theory milestone connecting the public architecture line to biological-scale evidence.
+
+## Retired Surfaces and Replacements
+
+<details>
+<summary>Open retired surface map</summary>
+
+| Retired surface | What it was | Why it was retired | Replacement |
+|---|---|---|---|
+| `Glossary` | Standalone terminology page | The useful live terms were short enough to live inline with the canon chronology surface. | `Key Terms` on this page |
+| `Legacy Vault` | Archive index / historical directory | The archive index role was more useful as a curated timeline than as a standalone vault page. | This page |
+| `Hypotheses` | Open-question tracker | Active public open questions were already coupled to current status and promotion gates. | `Open Proof Gates` on this page |
+| `Theory of Thought` (original) | Legacy theory / hypothesis ledger | The original was retired as it no longer described the active architecture. | [Theory of Thought](Theory-of-Thought) |
+| `Chapter 11 - Roadmap` | Public roadmap/status page | The project needed one canon chronology surface, not a separate roadmap page. | This page |
+| `Diamond Code v3 Architecture` | Earlier architecture hub | It no longer described the active VRAXION architecture line. | [INSTNCT Architecture](INSTNCT-Architecture) and this page |
+| `Proven Findings` | Earlier evidence hub | The active evidence layer now lives in one explicit findings page for the INSTNCT-era stack. | [Validated Findings](Validated-Findings) |
+
+</details>
 
 ## Public Beta Checklist
 
@@ -304,7 +381,7 @@ Use [Project Timeline](Release-Notes) for the full historical prose while this n
 |---|---|---|
 | Seed variance evidence | Quick base-seed map `1..100`, chart, metrics, and full table are now embedded directly on this page. | [This page](Timeline-Archive) |
 | Rust beta benchmark ledger | Performance claims, design decisions, and overnight language-eval evidence | [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) |
-| Historical session logs | Detailed February sprint and day logs not yet fully migrated into latest-first entries | [Session Log — Feb 2026 Sprint](Session-Log---Feb-2026-Sprint), [Session Log Feb 17 2026](Session-Log-Feb-17-2026) |
+| Historical session logs | Detailed February sprint and day logs that still sit below the canon summary level | [Session Log — Feb 2026 Sprint](Session-Log---Feb-2026-Sprint), [Session Log Feb 17 2026](Session-Log-Feb-17-2026) |
 | Older probe archive | Historical result buckets and narrower probe leaves | [Probe Archive v3](Probe-Archive-v3) |
 
 ## Update Rule
@@ -364,4 +441,4 @@ The public evidence suggests a transition period rather than a single headline d
 
 ### Archive migration still incomplete
 
-February session logs, several probe leaves, and some benchmark-era raw dumps still live as separate historical pages instead of being absorbed into latest-first entries. They remain usable, but this page should gradually become the main chronology and archive index over time.
+February session logs, several probe leaves, and some benchmark-era raw dumps still live as separate historical pages instead of being absorbed into latest-first entries. They remain usable, but this page is now the canon chronology surface and should absorb only the signal-level summaries, not every raw dump wholesale.

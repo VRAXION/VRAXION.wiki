@@ -1,6 +1,6 @@
 # Wiki Graph
 
-This page is the **meta map** for the public wiki structure after the consolidation work. It is not the human-facing history page. Use [Project Timeline](Release-Notes) when the question is what changed and when.
+This page is the **meta map** for the public wiki structure after the consolidation work. It is not the human-facing history page. Use [Timeline & Archive](Timeline-Archive) when the question is what changed and when.
 
 ## Active Public Stack
 
@@ -9,7 +9,7 @@ Home
 ├── VRAXION Architecture (INSTNCT)
 ├── Validated Findings
 ├── Engineering Protocol
-└── Project Timeline
+└── Timeline & Archive
 ```
 
 ## Role Split
@@ -20,12 +20,12 @@ Home
 | `VRAXION Architecture (INSTNCT)` | active technical line |
 | `Validated Findings` | evidence layer for reproducible non-promoted results |
 | `Engineering Protocol` | run contract, fail gates, artifact bundle, sweep discipline |
-| `Project Timeline` | current snapshot, chronology, retired-surface map, open promotion gates, key terms |
+| `Timeline & Archive` | current snapshot, chronology, archive index, proof gates, and key terms |
 
 ## Historical Handling
 
 - History no longer lives in separate roadmap, glossary, theory, hypothesis, legacy-vault, or DCv3 wiki pages.
-- Those roles were consolidated into [Project Timeline](Release-Notes).
+- Those roles were consolidated into [Timeline & Archive](Timeline-Archive).
 - The only remaining repo-tracked historical redirect page is [Chapter 01 - Vision and Scope](Chapter-01---Vision-and-Scope), because its slug is still useful for old links and its durable content now lives in [Home](Home).
 - Contributor-facing docs governance now lives in [CONTRIBUTING.md](https://github.com/VRAXION/VRAXION/blob/main/CONTRIBUTING.md), not in a separate wiki page.
 
@@ -33,7 +33,7 @@ Home
 
 | Surface type | Pages |
 |---|---|
-| Primary | `Home`, `VRAXION Architecture (INSTNCT)`, `Validated Findings`, `Engineering Protocol`, `Project Timeline` |
+| Primary | `Home`, `VRAXION Architecture (INSTNCT)`, `Validated Findings`, `Engineering Protocol`, `Timeline & Archive` |
 | Secondary | `Wiki Graph` |
 | Contributor policy outside the wiki | `CONTRIBUTING.md` |
 | Hidden redirect | `Chapter 01 - Vision and Scope` |
@@ -47,5 +47,5 @@ Home
 | how the current system works | [VRAXION Architecture (INSTNCT)](INSTNCT-Architecture) |
 | what is proven but not yet promoted | [Validated Findings](Validated-Findings) |
 | how runs are judged and promoted | [Engineering Protocol](Engineering) |
-| what changed, what was retired, and what replaced it | [Project Timeline](Release-Notes) |
+| what changed, what was retired, and what replaced it | [Timeline & Archive](Timeline-Archive) |
 | how canonical docs and the wiki mirror are governed | [CONTRIBUTING.md](https://github.com/VRAXION/VRAXION/blob/main/CONTRIBUTING.md) |

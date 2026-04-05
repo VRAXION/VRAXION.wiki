@@ -100,5 +100,5 @@ Those historical findings are useful context, not current mainline claims.
 - [VRAXION Home](Home)
 - [INSTNCT Architecture](INSTNCT-Architecture)
 - [Engineering Protocol](Engineering)
-- [Project Timeline](Release-Notes)
+- [Timeline & Archive](Timeline-Archive)
 - [README.md](https://github.com/VRAXION/VRAXION/blob/main/README.md)

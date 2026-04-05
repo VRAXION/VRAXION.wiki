@@ -126,7 +126,6 @@ python tools/check_public_surface.py
 - [INSTNCT Architecture](INSTNCT-Architecture) — architecture line and public status
 - [Resonator Theory](Resonator-Theory) — computational theory and FlyWire validation
 - [Timeline & Archive](Timeline-Archive) — new latest-first chronology plus inline evidence and stable archive leaves
-- [Project Timeline](Release-Notes) — current snapshot, major turns, retirements, and key terms
 - [`README.md`](https://github.com/VRAXION/VRAXION/blob/main/README.md) — repo front door
 - [Validated Findings](Validated-Findings) — canonical evidence summary
 - [Engineering Protocol](Engineering) — run contract and evidence discipline

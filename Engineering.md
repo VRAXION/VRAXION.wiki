@@ -75,4 +75,4 @@ Use those labels consistently across the repo front door, the architecture page,
 - [VRAXION Home](Home)
 - [INSTNCT Architecture](INSTNCT-Architecture)
 - [Validated Findings](Validated-Findings)
-- [Project Timeline](Release-Notes)
+- [Timeline & Archive](Timeline-Archive)

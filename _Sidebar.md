@@ -8,7 +8,6 @@
 - [Validated Findings](Validated-Findings)
 - [Engineering Protocol](Engineering)
 - [Timeline & Archive](Timeline-Archive)
-- [Project Timeline](Release-Notes)
 
 ## v5 Beta
 

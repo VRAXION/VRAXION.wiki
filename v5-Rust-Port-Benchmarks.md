@@ -1043,6 +1043,68 @@ The bugfix improved mean accuracy by **+7.1pp** (9.6% → 16.7%) and reduced see
 
 9 of 12 seeds (75%) reach >14%. 3 seeds stuck below 8% — these are "dead zone" starts.
 
+### GPT Seed Sweep Check 1 (stable multi-window audit, 2026-04-05)
+
+Local GPT audit harness mirrored the current `evolve_language.rs` logic but added a second metric beyond the usual single random 5K final score:
+
+- `reported` = current one-window random 5K eval
+- `stable` = mean of **5 fixed 5K windows** on the same trained network
+
+This was run on **24 seeds**: `42 + i * 1000`, same H=256 / 15K-step config.
+
+**Main finding:** the seed effect is real, and the usual one-window final score can overstate or mis-rank a seed.
+
+| Metric | Result |
+|---|---|
+| Stable mean across 24 seeds | **14.2%** |
+| Stable range | **6.2% .. 17.1%** |
+| Stable spread | **10.9pp** |
+| Best stable seeds | `42`, `1042`, `7042`, `11042`, `14042`, `20042`, `22042` |
+| Worst stable seed | `16042` (`6.2%`) |
+
+**Important adversarial observation:** a strong one-window score is not always a strong seed.
+
+- `seed 17042`: `reported = 18.6%`, but `stable = 16.9%`
+- `seed 8042`: wiki one-window winner earlier, but in this stable audit only `8.0%`
+
+So the current single random final eval is useful for a quick read, but **not sufficient for seed ranking**.
+
+#### Component ablation: what makes a seed "good"?
+
+Best stable seed in the audit: `42` (`17.1%`)  
+Worst stable seed in the audit: `16042` (`6.2%`)
+
+The seed was split into four roles:
+
+- init/mutation RNG
+- SDR seed
+- projection-weight init seed
+- eval-window RNG
+
+Results:
+
+| Composition | Stable result |
+|---|---|
+| `best-all-42` | **17.1%** |
+| `worst-all-16042` | **6.2%** |
+| `worst-init_mut + best-aux` | **17.9%** |
+| `best + worst-projection` | **17.1%** |
+| `best + worst-sdr` | **16.8%** |
+| `best-init_mut + worst-aux` | **16.8%** |
+| `best + worst-eval` | **10.1%** |
+
+**Interpretation:**
+
+1. Projection init is **not** the main source of seed quality.
+2. SDR init is also **secondary**.
+3. The big drivers are:
+   - the **init/mutation trajectory RNG**
+   - the **eval-window RNG**
+
+This means "good seed" currently means **good mutation path + good evaluation path**, not simply "lucky projection matrix".
+
+**Practical implication:** before breed or best-seed selection, rank candidates with a **stable multi-window eval**, not with a single random 5K final score.
+
 ### Seed variance is permanent (60K step ablation)
 
 Ran best seed (8042) and worst seed (10042) for 60K steps (4× longer):

@@ -223,6 +223,7 @@ See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) for detailed benchmark da
 - **Refractory period** — optional 1-tick cooldown after firing (`use_refractory` flag in `PropagationConfig`). Matches Python `graph.py:478-482`. Off by default (hurts at 15K step budget).
 - **Genome persistence** — `save_genome()` / `load_genome()` with private wire DTOs (`NetworkDiskV1`), full validation on load (edge bounds, duplicates, self-loops, param ranges), atomic writes. 6 tests.
 - **Rayon parallel evolution** — 12 seeds on 12 cores in 1m57s. Best seed 8042: **18.5%** (above frequency baseline 16.9%). Seed variance is structural (bad seeds don't recover at 60K steps).
+- **GPT stable seed sweep audit** — separate 24-seed audit (`42 + i*1000`) re-ranked trained networks with a **5-window stable mean** instead of a single random 5K final score. Stable mean came out **14.2%**, range **6.2%-17.1%**, spread **10.9pp**. Key result: seed quality is driven mainly by the **init/mutation trajectory RNG** and the **eval-window RNG**; projection and SDR seeds are secondary. Practical consequence: rank seeds for breed/best-of-N using stable multi-window eval, not a single final sample.
 - **Rust is 23x faster** than Python (numpy) at H=256 forward pass.
 - **121 unit tests total**. Clippy clean. All inline comments adversarially verified.
 

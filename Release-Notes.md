@@ -4,14 +4,14 @@
 
 ## What This Page Is
 
-This page is the single primary timeline and lookup surface for VRAXION. Use it to see what is current, what changed, what got retired, and what still blocks promotion.
+This page is the historical prose timeline for VRAXION. The newer latest-first canon chronology now lives on [Timeline & Archive](Timeline-Archive), while this page remains the long-form historical bridge.
 
 New dual-mode preview: [Timeline & Archive](Timeline-Archive) is the newer latest-first chronology plus archive surface being built to replace this page over time.
 
 ## Current Transition
 
-- `Release-Notes` remains the full historical prose timeline.
-- [Timeline & Archive](Timeline-Archive) is the new latest-first page for inline evidence, archive leaves, and future migration of recent entries.
+- [Timeline & Archive](Timeline-Archive) is now the preferred current chronology surface.
+- `Release-Notes` remains the long-form historical prose timeline and bridge page while migration continues.
 
 ## How To Read It
 

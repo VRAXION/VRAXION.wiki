@@ -2,7 +2,7 @@
 
 # VRAXION Timeline & Archive
 
-This page is the new dual-mode chronology surface for VRAXION. It is designed to be readable as a latest-first timeline while also serving as a stable archive index for logs, charts, screenshots, and raw evidence leaves.
+This page is the new dual-mode chronology surface for VRAXION. It is designed to be readable as a latest-first timeline while also serving as a stable archive index for logs, charts, screenshots, and raw evidence. The goal is for this page to become the canonical current chronology surface while larger raw artifacts remain optional secondary storage, not required reading.
 
 ## Current Snapshot
 
@@ -21,7 +21,28 @@ This page is the new dual-mode chronology surface for VRAXION. It is designed to
 - **Inferred** means the span is reconstructed from surrounding evidence and is marked as such on purpose.
 - **Archived** means the item is historical context, not the live default.
 - **Latest Entries** are newest-first and should be the default reading path.
-- **Archive Index** links to stable evidence leaves so raw artifacts do not have to live inline forever.
+- Large tables and raw evidence can live inside collapsed `<details>` blocks on this page when that keeps the canon surface self-contained.
+
+## Quick Index
+
+- [Current Snapshot](#current-snapshot)
+- [What Matters Now](#what-matters-now)
+- [Milestone Rail](#milestone-rail)
+- [Latest Entries](#latest-entries)
+- [Public Beta Checklist](#public-beta-checklist)
+- [Open Proof Gates](#open-proof-gates)
+- [Older Timeline](#older-timeline)
+- [Archive Index](#archive-index)
+- [Key Terms](#key-terms)
+- [Open Gaps / Inferred Spans](#open-gaps--inferred-spans)
+
+## What Matters Now
+
+- The active public architecture line is [INSTNCT Architecture](INSTNCT-Architecture); older architecture lines are historical context only.
+- The strongest schedule, mutation, and representation results stay in [Validated Findings](Validated-Findings) until code on `main` actually adopts them.
+- The Rust `v5.0.0-beta` line is now substantial enough to deserve chronology treatment alongside the Python mainline, but it is still a beta branch rather than the shipped public default.
+- Context-dependent task learning, language-eval stability, and seed-variance management remain the biggest unresolved lines before stronger promotion claims.
+- The point of this page is to keep canon, chronology, and evidence discoverable in one place instead of spreading them across prose history, benchmark pages, and orphaned log dumps.
 
 ## Milestone Rail
 
@@ -65,7 +86,7 @@ This page is the new dual-mode chronology surface for VRAXION. It is designed to
 
 ![GPT Seed Sweep Check 2](seed-sweep-check-2.png)
 
-Short excerpt from the archived seed map:
+Short excerpt from the seed map:
 
 ```text
 baseline = 16.9%
@@ -75,7 +96,33 @@ worst    = 0.3%  @ seed 24
 spread   = 17.2pp
 ```
 
-Full evidence leaf: [Archive — 2026-04-05 Seed Sweep 1..100](Archive-2026-04-05---Seed-Sweep-1-100)
+<details>
+<summary>Open full quick seed table (1..100)</summary>
+
+| Seed | Score | Seed | Score | Seed | Score | Seed | Score | Seed | Score |
+|---|---:|---|---:|---|---:|---|---:|---|---:|
+| 1 | 16.4% | 21 | 7.1% | 41 | 6.3% | 61 | 16.9% | 81 | 16.5% |
+| 2 | 10.7% | 22 | 14.1% | 42 | 9.7% | 62 | 12.1% | 82 | 1.0% |
+| 3 | 9.1% | 23 | 7.1% | 43 | 4.5% | 63 | 6.7% | 83 | 7.7% |
+| 4 | 4.1% | 24 | 0.3% | 44 | 3.7% | 64 | 14.8% | 84 | 16.9% |
+| 5 | 7.2% | 25 | 3.8% | 45 | 4.5% | 65 | 2.0% | 85 | 8.6% |
+| 6 | 4.5% | 26 | 9.1% | 46 | 7.7% | 66 | 3.8% | 86 | 7.5% |
+| 7 | 1.1% | 27 | 12.9% | 47 | 3.4% | 67 | 6.7% | 87 | 6.9% |
+| 8 | 16.9% | 28 | 7.1% | 48 | 4.6% | 68 | 16.9% | 88 | 16.9% |
+| 9 | 6.6% | 29 | 17.0% | 49 | 5.7% | 69 | 16.3% | 89 | 16.9% |
+| 10 | 11.8% | 30 | 16.9% | 50 | 7.2% | 70 | 7.2% | 90 | 13.4% |
+| 11 | 6.6% | 31 | 3.4% | 51 | 5.7% | 71 | 16.9% | 91 | 16.1% |
+| 12 | 15.2% | 32 | 7.6% | 52 | 3.0% | 72 | 6.3% | 92 | 5.3% |
+| 13 | 9.3% | 33 | 14.6% | 53 | 0.8% | 73 | 6.1% | 93 | 16.9% |
+| 14 | 16.1% | 34 | 8.5% | 54 | 5.3% | 74 | 16.9% | 94 | 7.2% |
+| 15 | 6.7% | 35 | 7.2% | 55 | 7.6% | 75 | 9.1% | 95 | 7.6% |
+| 16 | 7.5% | 36 | 16.4% | 56 | 7.5% | 76 | 16.9% | 96 | 6.2% |
+| 17 | 17.5% | 37 | 7.7% | 57 | 7.2% | 77 | 3.2% | 97 | 1.2% |
+| 18 | 3.3% | 38 | 16.9% | 58 | 2.8% | 78 | 10.4% | 98 | 16.8% |
+| 19 | 4.5% | 39 | 1.5% | 59 | 10.1% | 79 | 16.9% | 99 | 5.8% |
+| 20 | 15.3% | 40 | 4.5% | 60 | 7.2% | 80 | 5.9% | 100 | 14.8% |
+
+</details>
 
 **Promotions / Rejections**
 
@@ -235,11 +282,27 @@ Full evidence leaf: [Archive — 2026-04-05 Seed Sweep 1..100](Archive-2026-04-0
 
 Use [Project Timeline](Release-Notes) for the full historical prose while this newer page continues to absorb the archive function.
 
+## Public Beta Checklist
+
+### Already in place
+
+- [`v4.2.0`](https://github.com/VRAXION/VRAXION/releases/tag/v4.2.0) exists as the current latest stable GitHub release on `main`.
+- Repo front door, wiki Home, and the public framing already separate current canon from the next public milestone.
+- CI and public-surface checks already exist.
+- The public surface has already been narrowed so English remains the first-class lane while task-memory and GPU stay secondary.
+- Contributor and safety posture already exist through the repo’s policy documents and reporting paths.
+
+### Still planned before Public Beta
+
+- Tighten the newcomer path with a beta-grade quickstart and explicit known-limitations language.
+- Improve public intake so bug reports, usage questions, and security reports route cleanly under higher traffic.
+- Keep canonical code, validated evidence, and experimental work visibly separated as outside traffic increases.
+
 ## Archive Index
 
 | Category | What lives there now | Link |
 |---|---|---|
-| Seed variance evidence | Quick base-seed map `1..100`, chart, metrics, full table | [Archive — 2026-04-05 Seed Sweep 1..100](Archive-2026-04-05---Seed-Sweep-1-100) |
+| Seed variance evidence | Quick base-seed map `1..100`, chart, metrics, and full table are now embedded directly on this page. | [This page](Timeline-Archive) |
 | Rust beta benchmark ledger | Performance claims, design decisions, and overnight language-eval evidence | [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) |
 | Historical session logs | Detailed February sprint and day logs not yet fully migrated into latest-first entries | [Session Log — Feb 2026 Sprint](Session-Log---Feb-2026-Sprint), [Session Log Feb 17 2026](Session-Log-Feb-17-2026) |
 | Older probe archive | Historical result buckets and narrower probe leaves | [Probe Archive v3](Probe-Archive-v3) |
@@ -255,6 +318,43 @@ When a new important finding lands, update this page in this order:
 5. If the raw artifact is bigger than the entry, create or update a dedicated archive leaf and link it.
 6. If the finding changes canon, say so explicitly under `Promotions / Rejections`.
 7. If it stays experimental, say that explicitly too.
+
+## Open Proof Gates
+
+| Topic | What still must be proven | What promotion would mean | Current status |
+|---|---|---|---|
+| Context-dependent task learning | Show that word-pair memory, framed tasks, and windowed input gains hold under reruns and stronger evaluation without collapsing back to context-free behavior. | Promote the task-learning line from active frontier to validated finding, and make it the next serious architecture-update candidate. | Active |
+| Input-window promotion | Show that `w=2` superposition keeps winning across reruns and task families without creating unstable overflow or masking effects. | Promote a windowed injection policy from evidence into the current recipe discussion. | Active |
+| Voltage-aware schedule pressure | Show that a voltage-style schedule policy wins on plateau accuracy under confirmation reruns, not only on isolated peaks. | Promote the policy from interesting schedule evidence to a stronger recipe candidate. | Active |
+| Compact learnable schedule control | Show that a low-parameter learnable controller, such as the 3-angle tree, can match or beat the best fixed schedules without unstable drift or overflow. | Promote the controller from exploratory mechanism to validated schedule candidate. | Active |
+| Edge representation promotion | Show matched-budget reruns that sign+mag + magnitude resample keeps its quality-per-edge advantage and justifies changing the current English candidate. | Promote a new edge format / mutation policy into the current recipe line instead of leaving sign+mag as evidence only. | Active |
+| Decay resample promotion | Show that single-neuron decay resample in `[0.01, 0.5]` keeps winning over local perturbation across reruns and budgets. | Promote the resample mutation policy into the current recipe line. | Active |
+| Low-theta / low-scale generalization | Re-run `INJ_SCALE=1.0` with low theta against the stronger current English recipe stack instead of the older baseline only. | Promote the low-scale line from older validated evidence into the current recipe discussion. | Active |
+
+## Key Terms
+
+<details>
+<summary>Open key terms</summary>
+
+**Current mainline**
+What is actually shipped in code on `main`. If a public page and the code disagree about current behavior, the code wins.
+
+**Validated finding**
+An experiment-backed result that has not yet been promoted into the canonical shipped code path.
+
+**Experimental branch**
+An active build target, design direction, or beta line that is not the live public default.
+
+**Confirmed**
+Backed by direct evidence such as logs, code, charts, releases, or a reproduced run.
+
+**Inferred**
+Reconstructed from surrounding evidence; useful, but explicitly not first-hand proof.
+
+**Archived**
+Historical context preserved for lookup, not a current default or active public recommendation.
+
+</details>
 
 ## Open Gaps / Inferred Spans
 

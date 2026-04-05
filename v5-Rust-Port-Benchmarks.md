@@ -996,7 +996,7 @@ The bugfix improved mean accuracy by **+7.1pp** (9.6% → 16.7%) and reduced see
 | 5 | **theta=0 saturates network** | Must init theta>0 for input differentiation | diagnostic |
 | 6 | **Eval noise = implicit annealing** | Longer/multi-segment eval kills evolution (too greedy) | 2-3 |
 | 7 | **Sequential crystallize is destructive** | Cascading edge removal, worse with longer eval | 8-10 |
-| 8 | ~~**Seed variance dominates**~~ | Was caused by projection rollback bug, not inherent | 11-12 |
+| 8 | **Seed variance is structural** | 12-seed parallel run: 3.4%-18.5% (15pp spread). Bad seeds don't recover even at 60K steps (6.1% vs 16.7%). The rollback bug amplified it, but the underlying variance is real and inherent to 1+1 ES on a rugged landscape. Breed is the fix. | 12-seed rayon, 60K ablation |
 | 9 | **Ticks=12 neutral** | Context retention not the bottleneck at H=256 | 6 |
 
 **What was tested and rejected:**
@@ -1014,12 +1014,52 @@ The bugfix improved mean accuracy by **+7.1pp** (9.6% → 16.7%) and reduced see
 
 **Code state:** `evolve_language.rs` is clean — single `run_evolution()` function, zero dead code, clippy clean, multi-seed by default.
 
+### Rayon parallel multi-seed (2026-04-05)
+
+12 seeds running in parallel on Ryzen 9 3900X (12 core / 24 thread).
+
+**Result (12 seeds × 15K steps, parallel):**
+
+| Seed | Accuracy | Edges | Accept |
+|------|----------|-------|--------|
+| 42 | 17.0% | 4586 | 84% |
+| 1042 | 6.7% | 4590 | 80% |
+| 2042 | 16.9% | 4589 | 75% |
+| 3042 | 7.4% | 4617 | 42% |
+| 4042 | **18.2%** | 4592 | 80% |
+| 5042 | 15.8% | 4623 | 51% |
+| 6042 | 16.0% | 4600 | 61% |
+| 7042 | 16.5% | 4586 | 83% |
+| 8042 | **18.5%** | 4591 | 71% |
+| 9042 | 17.1% | 4626 | 42% |
+| 10042 | 3.4% | 4612 | 52% |
+| 11042 | 14.5% | 4586 | 85% |
+| **Mean** | **14.0%** | | |
+| **Best** | **18.5%** (seed 8042) | | |
+
+**Timing:** 12 seeds in **1m57s** (vs 2m26s for 3 seeds sequential). ~4× throughput improvement.
+
+**Seed 8042 = 18.5%** — first Rust result **above frequency baseline** (16.9%).
+
+9 of 12 seeds (75%) reach >14%. 3 seeds stuck below 8% — these are "dead zone" starts.
+
+### Seed variance is permanent (60K step ablation)
+
+Ran best seed (8042) and worst seed (10042) for 60K steps (4× longer):
+
+| Seed | 15K | 60K | Delta |
+|------|-----|-----|-------|
+| 8042 (best) | 18.5% | 16.7% | Stable/slight decline |
+| 10042 (worst) | 3.4% | 6.1% | Barely improved |
+
+**The bad seed does NOT catch up.** After 4× more steps, it's still 10pp behind. The 1+1 evolutionary strategy cannot escape a bad basin in the fitness landscape. This is structural, not a bug.
+
+**Implication:** Always run many seeds in parallel. Use breed or best-seed selection to handle variance. Single-seed results are unreliable.
+
 **Next steps for the user to consider:**
-1. **Breed** — train 5+ seeds independently, merge by consensus edges. This is the Python 24.4% mechanism.
+1. **Breed** — merge consensus edges from top seeds. This is the Python 24.4% mechanism.
 2. **Batch crystallize** — score edges by importance (not sequential trial removal), prune bottom N%.
 3. **H=512** — more capacity, but requires benchmarking forward pass at that scale.
-4. **Wider projection** — 158→160 intermediate dims (Python setup).
-5. **Review with GPT** — the paired eval fix and seed variance finding are worth cross-validating.
 
 ### parameters.rs dead code cleanup (2026-04-04)
 

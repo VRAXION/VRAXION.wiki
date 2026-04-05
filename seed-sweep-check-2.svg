@@ -153,7 +153,7 @@
 <text x="24" y="355.0" transform="rotate(-90 24 355.0)" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#222">Stable final accuracy</text>
 <rect x="925" y="86" width="235" height="126" rx="10" fill="#fafafa" stroke="#ddd"/>
 <circle cx="941" cy="110" r="5" fill="#0b8f3a"/>
-<text x="955" y="114" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#333">>= 16.5% near/above baseline</text>
+<text x="955" y="114" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#333">&gt;= 16.5% near/above baseline</text>
 <circle cx="941" cy="130" r="5" fill="#c47b00"/>
 <text x="955" y="134" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#333">13.0% .. 16.4% strong</text>
 <circle cx="941" cy="150" r="5" fill="#2f74c0"/>
@@ -161,6 +161,6 @@
 <circle cx="941" cy="170" r="5" fill="#7a5ccf"/>
 <text x="955" y="174" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#333">5.0% .. 8.9% weak</text>
 <circle cx="941" cy="190" r="5" fill="#c23b3b"/>
-<text x="955" y="194" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#333">< 5.0% dead zone</text>
+<text x="955" y="194" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#333">&lt; 5.0% dead zone</text>
 <text x="80" y="676" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#444">Quick-sweep summary: mean 9.1%, best 17.5% @ seed 17, worst 0.3% @ seed 24, visible dead zone around seeds 41..60, denser near-baseline hits after 61.</text>
 </svg>

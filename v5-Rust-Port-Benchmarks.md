@@ -653,11 +653,11 @@ Switched from trigram table to sequential next-char prediction on Fineweb EDU 10
 
 1. **B starts slower** (9.2% vs 13.4% at step 1K) because int8 init is noisier than float
 2. **B overtakes A at step ~2K** and keeps climbing — the co-evolution of W + topology works
-3. **B peaks at 17.3-17.8%** in full eval — this **beats the frequency baseline** (16.9%)
+3. **B peaks at 17.3-17.8%** in full eval — near frequency baseline (16.9%). ⚠️ *This single-seed result was not reproduced in the clean 3-seed rewrite (see Phase 17).*
 4. **A plateaus at ~13.5%** and stops improving — the fixed W caps evolution
 5. Both acceptance rates drop to ~0% by step 8K — need longer eval or different strategy for further progress
 
-**Significance:** This is the first Rust evolution result that exceeds the frequency baseline on real English text. The learnable projection is load-bearing — it converts the discrete integer spike pattern into a meaningful readout that evolution can optimize.
+**Significance:** This is the first Rust evolution result near the frequency baseline on real English text. ⚠️ *The 17.8% peak came from a single seed in a code path that was later rewritten; the clean 3-seed result (mean 9.6%, best 16.6%) is below frequency baseline (16.9%). See Phase 17.* The learnable projection is load-bearing — it converts the discrete integer spike pattern into a meaningful readout that evolution can optimize.
 
 **What int8 W confirms:** Navigable Infinity principle holds for the projection too — int8 (255 values) is sufficient, float32 not needed. Total learnable state: 256 neurons × (threshold + channel + polarity) + 4,266 int8 projection weights.
 
@@ -736,7 +736,7 @@ The learning curve: 3.5% (step 2K) → 8.1% (3K) → 14.1% (6K) → 16.2% (9K) �
  Step 30K:  1.3%   edges=9,242   (dead)
 ```
 
-**20.3% is the new Rust best** — beats frequency baseline (16.9%), approaching bigram (26.2%).
+**20.3% was the transient Rust peak** — above frequency baseline (16.9%), but collapsed immediately after. ⚠️ *This came from a pre-cleanup code path; the clean 3-seed rewrite does not reproduce it. See Phase 17.*
 
 **Root cause of collapse:** 97% acceptance rate is too permissive. The `>=` criterion accepts all neutral mutations (ties on 100-char segments). Edges grew 3,276 → 9,242 (2.8×), accumulating structural drift until the network broke. The same failure mode as the Python "evolution farm" finding: immature breeding from unrestricted growth produces dead networks.
 
@@ -796,7 +796,7 @@ The most impactful discoveries were:
 2. **Paired eval** (+2.4pp over unpaired) — the apples-to-oranges bug was the main bottleneck
 3. **Strict `>` acceptance** prevents drift collapse while maintaining clean signal
 
-Current best sustained: **17.4%** (beats frequency 16.9%). Peak transient: **20.3%**. Target: bigram 26.2%.
+Best single-seed sustained: **17.4%** (near frequency 16.9%, from pre-cleanup code path). Peak transient: **20.3%** (collapsed). Clean 3-seed mean: **9.6%**. Target: bigram 26.2%. ⚠️ *Earlier numbers from different code paths — not comparable with clean rewrite results.*
 
 #### Phase 11: Ticks ablation — context retention not the bottleneck (2026-04-05 overnight)
 
@@ -895,7 +895,7 @@ Longer crystallize eval was WORSE — cycle 4 removed 89% of edges (catastrophic
 
 ### Overnight session 2 conclusions (9 iterations, 2026-04-05)
 
-**Best sustained result: 17.4%** (strict `>` paired eval, learnable int8 W, single BUILD).
+**Best sustained result: 17.4%** (strict `>` paired eval, learnable int8 W, single BUILD, single seed — pre-cleanup code path, not reproduced in clean rewrite).
 
 **The ~17% ceiling** is the convergence point for single-threaded H=256 evolution with 27-class sequential prediction. Breaking through requires:
 1. **Better crystallize** — longer/multi-segment eval to avoid context-specific pruning
@@ -923,7 +923,7 @@ Longer crystallize eval was WORSE — cycle 4 removed 89% of edges (catastrophic
 
 ### Final overnight conclusions (11 iterations)
 
-**Best single-seed result: 17.4%** (seed=42, density-capped `>=` paired eval, learnable int8 W).
+**Best single-seed result: 17.4%** (seed=42, density-capped `>=` paired eval, learnable int8 W — pre-cleanup code path). ⚠️ *Same seed in clean rewrite: 6.4%. See Phase 17.*
 
 #### Phase 17: Definitive multi-seed (clean code, density-capped `>=`) (2026-04-05 overnight)
 
@@ -942,14 +942,14 @@ Clean rewrite of `evolve_language.rs` — single `run_evolution()` function, no 
 **Important caveat about earlier results:** The 17.4% result from Phase 9 (seed=42) came from a different code path with different RNG consumption order. The same seed in the clean rewrite gives 6.4%. RNG flow structure matters — function call order changes which random numbers go to which operations. This means individual seed results from different code paths are NOT comparable.
 
 **Reliable conclusions (code-path independent):**
-1. The network CAN learn next-char prediction above frequency baseline (seed 123: 16.6%)
+1. The network CAN learn next-char prediction near frequency baseline (best seed 16.6% vs freq 16.9% — close but not above)
 2. Seed variance (~10pp) is the dominant factor — larger than any hyperparameter change
 3. The density-capped `>=` paired eval is the best acceptance strategy
 4. Learnable int8 W is necessary (fixed W caps at ~13%)
 
 **Baselines: random 3.7%, frequency 16.9%, bigram 26.2%.**
 
-The Rust evolution reaches frequency-level performance on good seeds but is highly seed-dependent. Closing the gap to bigram (26.2%) requires: breed (consensus from multiple seeds), proper batch crystallize, or H=512.
+The Rust evolution approaches frequency-baseline on the best seed (16.6%) but falls short of it (16.9%), and the 3-seed mean (9.6%) is far below. The earlier 17.4%/17.8% results came from pre-cleanup code paths with different RNG flow and are not comparable. Closing the gap to bigram (26.2%) requires: breed (consensus from multiple seeds), proper batch crystallize, or H=512.
 
 ### Overnight research master summary (12 iterations, 2026-04-05 to 2026-04-06)
 
@@ -957,7 +957,7 @@ The Rust evolution reaches frequency-level performance on good seeds but is high
 
 **Setup:** H=256, phi overlap I/O (input 0..158, output 98..256), SDR 20% input, learnable int8 projection W (158x27), 8-op mutation schedule + 10% projection mutations.
 
-**Definitive result (3-seed, clean code):**
+**Definitive result (3-seed, clean code, BEFORE projection rollback bugfix):**
 
 | Seed | Accuracy (5K chars) |
 |------|-------------------|
@@ -967,20 +967,36 @@ The Rust evolution reaches frequency-level performance on good seeds but is high
 | **Mean** | **9.6%** |
 | **Spread** | **10.7pp** |
 
+**⚠️ Post-overnight bugfix: projection rollback was broken (2026-04-05)**
+
+The `mutate_projection` function generated its own random index internally, but the caller backed up a *different* random index. On rejection, the wrong index was restored — the actually-mutated weight was never rolled back. Every rejected projection mutation permanently corrupted one W weight (~700-1200 irreversible changes over 15K steps).
+
+**Result AFTER bugfix (3-seed, same config):**
+
+| Seed | Accuracy (5K chars) |
+|------|-------------------|
+| 42 | **17.0%** |
+| 123 | **16.4%** |
+| 7 | **16.8%** |
+| **Mean** | **16.7%** |
+| **Spread** | **0.6pp** |
+
 **Baselines:** random 3.7%, frequency 16.9%, bigram 26.2%.
+
+The bugfix improved mean accuracy by **+7.1pp** (9.6% → 16.7%) and reduced seed variance from 10.7pp to 0.6pp. The "seed variance dominates" finding from iteration 12 was actually caused by this bug — with correct rollback, all seeds converge to frequency-baseline level. The result is now **near but not above** frequency baseline (16.7% vs 16.9%).
 
 **What was discovered (ordered by impact):**
 
 | # | Finding | Effect | Iteration |
 |---|---------|--------|-----------|
-| 1 | **Paired eval** (clone eval_rng for before/after) | Fixed apples-to-oranges comparison bug | 4 |
-| 2 | **Seed variance dominates** (10.7pp spread) | Larger than any hyperparameter change | 11-12 |
+| 1 | **Projection rollback bug** (mutate_projection used wrong index) | +7.1pp mean, seed variance eliminated | post-overnight |
+| 2 | **Paired eval** (clone eval_rng for before/after) | Fixed apples-to-oranges comparison bug | 4 |
 | 3 | **Learnable int8 W** projection | Necessary for learning (fixed W caps at ~13%) | 1 |
 | 4 | **Density-capped `>=`** acceptance | Balances exploration (tie acceptance) vs bloat prevention | 5 |
 | 5 | **theta=0 saturates network** | Must init theta>0 for input differentiation | diagnostic |
 | 6 | **Eval noise = implicit annealing** | Longer/multi-segment eval kills evolution (too greedy) | 2-3 |
 | 7 | **Sequential crystallize is destructive** | Cascading edge removal, worse with longer eval | 8-10 |
-| 8 | **RNG flow structure matters** | Same seed + different code path = different results | 12 |
+| 8 | ~~**Seed variance dominates**~~ | Was caused by projection rollback bug, not inherent | 11-12 |
 | 9 | **Ticks=12 neutral** | Context retention not the bottleneck at H=256 | 6 |
 
 **What was tested and rejected:**

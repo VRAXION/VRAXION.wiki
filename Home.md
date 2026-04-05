@@ -29,6 +29,7 @@ This is the lean technical reference for the public stack. Use [Pages](https://v
 - **Public lane policy:** English is the only first-class public lane on `main`; task-memory and GPU remain secondary validation surfaces.
 - **Best validated evidence right now:** voltage medium leak remains the strongest schedule result at `22.11%` peak / `21.46%` plateau.
 - **Current next target:** context-dependent task learning is now the main active build target, especially windowed input injection and word-pair memory probes.
+- **v5.0.0-beta Rust port:** `instnct-core` crate with `Network` struct, 10 mutation operators, CSR skip-inactive (8.7x speedup), evolution loop, 105 tests. Next: float I/O projection. See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks).
 
 ## Use This Page When
 
@@ -94,6 +95,8 @@ Bulky raw run dumps and retired exploratory surfaces now live on `archive/instnc
 | voltage medium leak schedule | Validated finding | Strongest schedule result so far |
 | window=2 input superposition | Validated finding | Strongest current task-learning input result so far; not yet promoted into the canonical recipe |
 | context-dependent task learning | Experimental branch | Main active build target now, not current mainline |
+| CSR skip-inactive (Rust v5) | Validated finding | 8.7x speedup at H=256, 19x at H=512 — evaluation is no longer the bottleneck |
+| 10 mutation operators (Rust v5) | Validated finding | Full Python parity — evolution loop runs in Rust end-to-end |
 
 See [Validated Findings](Validated-Findings) for the full evidence board.
 

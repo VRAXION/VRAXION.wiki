@@ -27,7 +27,7 @@ This page is the single primary timeline and lookup surface for VRAXION. Use it 
 - Current best input encoding: SDR_64 (sparse 20%, peak 7.3%) — baked into `graph.py` as `input_mode='sdr'` option.
 - Current best eval result: `22.4%` with phi overlap + freq-ordered output projection, learnable theta, charge readout (H=256 test scale).
 - Current next public build target: context-dependent task learning, with input-window injection, evaluation-path changes, and associative-memory probes under active evaluation
-- **v5.0.0-beta Rust port active** on branch `v5.0.0-beta`. `instnct-core` crate: `Network` struct (owned topology + params + state), integer-only forward pass, deterministic forward-throughput benchmark, 58 tests, clippy clean. See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks).
+- **v5.0.0-beta Rust port active** on branch `v5.0.0-beta`. `instnct-core` crate: `Network` struct (owned topology + params + state + CSR cache), 10 mutation operators (full Python parity), integer-only forward pass with CSR skip-inactive (8.7x speedup at H=256), save/restore for evolution rollback, 8 example programs, 105 unit tests, clippy clean. Next: float I/O projection for distributional readout. See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks).
 
 ## What Matters Now
 
@@ -204,16 +204,21 @@ See [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) for detailed benchmark da
 - **topology.rs doc(hidden)** — bench-only `edge_endpoints_pub()` and `sort_edges_by_target()` hidden from public docs. Module doc corrected.
 - **Network struct (step 1 of full Rust port)** — new `network.rs` module. Owns topology + params + state in one object. 16 public methods, `NetworkError` wrapping `PropagationError`. Uses checked `propagate_token` (GPT review: raw `_mut()` accessors need validation). 16 deterministic tests with hand-calculated fixtures. 58 total tests pass, clippy clean.
 
-### 2026-04-05 — forward_bench deterministic hardening
+### 2026-04-05 — Full Mutation API, CSR Optimization, Evolution Loop, Language Experiment
 
 - **`forward_bench` upgraded from smoke snapshot to deterministic throughput harness** — same policy as `optimization_ab`: core 0 pinned, `HIGH_PRIORITY_CLASS`, warmup, 7 repeated runs, median + stddev + `cv` + min/max.
 - **Scalar-vs-scalar control added** — each case now prints its own noise floor before the throughput result. Low-noise runs can support performance claims; noisy runs are explicitly labeled as such.
 - **Shared bench helper extracted** — `benches/common/mod.rs` now holds the common benchmark policy (`build_graph`, harness header, timing loop), so the benchmark programs cannot drift silently.
-- **Current practical reading:** `H=256` usually measures cleanly; `H=1024` can still be stable or borderline depending on run conditions. The important change is that the benchmark now exposes this uncertainty instead of pretending every single-run snapshot is precise.
-- **NetworkSnapshot (step 2 of Rust port)** — `save_state()` / `restore_state()` for evolution rollback. Separate type from Network (no workspace, can't propagate). `clone_from` on graph reuses allocations (GPT review). `#[must_use]` on save. 13 new tests, 77 total pass.
+- **NetworkSnapshot (step 2 of Rust port)** — `save_state()` / `restore_state()` for evolution rollback. Separate type from Network (no workspace, can't propagate). `clone_from` on graph reuses allocations (GPT review). `#[must_use]` on save. 13 new tests.
 - **Theory of Thought wiki page** — new page with Structured Chaos, Navigable Infinity, Destructive Interference. Added to sidebar.
 - **Pronunciation guides** — VRAXION /vræk.ʃən/ ("VRAK-shun"), INSTNCT /ˈɪnstɪŋkt/ ("instinct"). Added to Home, Release-Notes, INSTNCT Architecture.
-- **mutate_add_edge (step 3 begins)** — first mutation method. Random source/target, deterministic tests with fixed seed. Minimal evolution loop now possible. 77 unit tests pass.
+- **Full mutation API (step 3 complete)** — all 10 Python `SelfWiringGraph` mutation operators ported: `mutate_add_edge`, `remove_edge`, `rewire`, `reverse`, `mirror`, `enhance`, `add_affinity`, `theta`, `channel`, `polarity`. Each returns `bool`, sets `csr_dirty`. 69 deterministic tests in `network.rs`.
+- **CSR skip-inactive: 8.7x speedup at H=256** — lazy-built Compressed Sparse Row index + skip neurons with zero activation. At H=512: **19x** speedup. At H=4096: **4.8x**. The single biggest optimization of the v5 port. Evaluation dropped from ~85% of loop time. Zero external API change.
+- **Evolution loop examples** — 8 example programs: `evolve_minimal` (H=64, 16/16 in 500 steps), `evolve_ab_test` (multi-seed A/B, 5 seeds), `evolve_language` (trigram cross-entropy, WIP), `csr_benchmark`, `time_breakdown`, `loop_breakdown`, `size_sweep`, `bottleneck`.
+- **Mutation A/B test finding** — simple topology-only mutations (add 70% / remove 30%) score 16.0/16 avg on toy 16-token task. Full 10-op schedule scores 15.6/16. Parameter mutations waste eval budget on simple discrimination tasks. Confirms: topology is primary, parameters matter for harder tasks.
+- **Time breakdown analysis** — evaluation is 85.3% of the evolution loop. Scatter-add (edge propagation) is the dominant phase within evaluation. `save_state` ~10% (clone all slices), `restore_state` ~0% (only runs on reject).
+- **Language evolution attempt** — trigram distribution loss + SDR input + cross-entropy. Predicted distribution uses `|activation| + 0.5 * charge` with Laplace smoothing. Hit fundamental limitation: binary activation (+1/-1/0) cannot represent probability distributions. 117/128 neurons saturated, smoothing dominates, loss stuck at uniform baseline (~3.258). **Root cause: need float output projection** (H×26 matrix) to convert binary spikes to smooth logits. This is step 5 of the Rust port roadmap.
+- **105 unit tests total** (69 network + 20 propagation + 16 topology). 1785 lines in `network.rs`. 11 public exports. Clippy clean.
 
 ---
 

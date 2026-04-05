@@ -489,8 +489,11 @@ net.propagate(&input, &PropagationConfig::default())?;
 | `activation` | `Vec<i32>` | Tick state: +1, -1, or 0 |
 | `charge` | `Vec<u32>` | Tick state: [0, 15] |
 | `workspace` | `PropagationWorkspace` | Reusable scratch buffer |
+| `csr_offsets` | `Vec<u32>` | CSR: per-neuron edge start index |
+| `csr_targets` | `Vec<u16>` | CSR: compact target indices |
+| `csr_dirty` | `bool` | True when graph changed since last CSR rebuild |
 
-**16 public methods:** `new`, `propagate`, `reset`, `neuron_count`, `edge_count`, `graph`/`graph_mut`, `threshold`/`threshold_mut`, `channel`/`channel_mut`, `polarity`/`polarity_mut`, `activation`, `charge`.
+**26+ public methods:** `new`, `propagate`, `reset`, `neuron_count`, `edge_count`, `graph`/`graph_mut`, `threshold`/`threshold_mut`, `channel`/`channel_mut`, `polarity`/`polarity_mut`, `activation`, `charge`, `save_state`, `restore_state`, plus 10 `mutate_*` methods.
 
 **Design decisions:**
 
@@ -499,7 +502,7 @@ net.propagate(&input, &PropagationConfig::default())?;
 | Checked `propagate_token` (not unchecked) | `_mut()` accessors expose raw slices — users could set invalid values. GPT adversarial review caught this: checked path validates ranges every call. |
 | `NetworkError::Propagation(PropagationError)` | Wraps the full 13-variant validation error with `From` impl for `?` operator. |
 | Borrow splitting (7 disjoint fields) | `propagate()` borrows graph/threshold/channel/polarity immutably and activation/charge/workspace mutably simultaneously. Rust compiler allows this. No Cell/RefCell/unsafe. |
-| `#[derive(Debug)]` only | Not `Clone` (PropagationWorkspace doesn't impl Clone). Not `PartialEq` (no meaningful semantics for stateful object). |
+| `#[derive(Clone, Debug)]` | Clone needed for snapshot/rollback. Not `PartialEq` (no meaningful semantics for stateful object). |
 
 **Test suite: 16 deterministic tests.** Each uses hand-calculated expected output with explicit fixture configs. GPT review enforced: no weak "any activity" assertions, all deterministic with specific expected values. Key tests:
 
@@ -522,20 +525,113 @@ if !improved { net.restore_state(&snapshot); }  // rollback (borrows, not consum
 
 **Design:** Separate type from Network (no workspace allocation, can't propagate). `save_state()` clones all fields. `restore_state()` uses `clone_from` on graph (reuses allocations in hot evolution loop, GPT review). Panics on neuron_count mismatch (programming error). 13 tests including mixed rollback (graph + params + state all modified then restored).
 
-### Mutation API — Step 3 begins (2026-04-05)
+### Mutation API — Step 3 complete (2026-04-05)
 
-First mutation method: `mutate_add_edge(rng)`. Picks random source/target, delegates to `ConnectionGraph::add_edge` (rejects self-loops and duplicates). Minimal evolution loop now possible:
+All 10 Python `SelfWiringGraph` mutation operators ported to Rust. Each takes `&mut self, rng: &mut impl Rng`, returns `bool` (true = mutation applied), and sets `csr_dirty` flag for lazy CSR rebuild.
 
 ```rust
 let mut rng = StdRng::seed_from_u64(42);
 let snapshot = net.save_state();
-net.mutate_add_edge(&mut rng);
+net.mutate_add_edge(&mut rng);      // or any of the 10 operators
 if !improved { net.restore_state(&snapshot); }
 ```
 
-6 deterministic tests (fixed seed=42 → exactly 4 edges: 5→3, 0→3, 1→0, 7→4). Saturation test: 4-neuron graph fills to 12/12 edges. 77 total tests pass.
+**Full operator table:**
 
-**Remaining mutations (not yet implemented):** remove_edge, rewire, theta, channel, polarity, add_loop, add_affinity, mutate() schedule.
+| Method | What it does | Python equivalent |
+|--------|-------------|-------------------|
+| `mutate_add_edge` | Random src→tgt edge (rejects self-loop + duplicate) | `_add()` |
+| `mutate_remove_edge` | Remove random existing edge | `_remove()` |
+| `mutate_rewire` | Move one endpoint of a random edge | `_rewire()` |
+| `mutate_reverse` | Flip direction of a random edge (A→B becomes B→A) | `_reverse()` |
+| `mutate_mirror` | Add reciprocal edge with flipped polarity | `_mirror()` |
+| `mutate_enhance` | Add edge from random neighbor of a high-degree hub | `_enhance()` |
+| `mutate_add_affinity` | Close a 2-hop path (A→B→C adds A→C) | `_add_affinity()` |
+| `mutate_theta` | Resample one neuron's threshold to random [0,15] | `_theta()` |
+| `mutate_channel` | Resample one neuron's channel to random [1,8] | `_channel()` |
+| `mutate_polarity` | Flip one neuron's polarity (+1↔-1) | `_flip()` |
+
+69 deterministic tests in network.rs (fixed seeds, hand-verified expected values). Saturation test: 4-neuron graph fills to 12/12 edges with `mutate_add_edge`. Cross-mutation rollback tested (graph + params modified, then restored).
+
+### CSR Skip-Inactive Optimization (2026-04-05)
+
+The single biggest optimization of the v5 port. Instead of scanning all edges every tick, build a CSR (Compressed Sparse Row) index and skip edges from neurons that didn't fire (~80% of neurons are silent on any given tick).
+
+**How it works:**
+1. On first `propagate()` after graph mutation, rebuild CSR from edge list (lazy, `csr_dirty` flag)
+2. CSR stores `offsets[H+1]` (u32) + `targets[E]` (u16) — compact, cache-friendly
+3. Inner loop: iterate neurons, skip if `activation[neuron] == 0`, otherwise scatter to targets
+
+**Benchmark results (vs scan-all-edges baseline):**
+
+| H | Edges | Scan-all (ns) | Skip-inactive (ns) | Speedup |
+|---|-------|--------------|---------------------|---------|
+| 256 | 3,264 | 26,946 | 3,096 | **8.7x** |
+| 512 | 13,107 | 136,099 | 7,163 | **19x** |
+| 1024 | 20,951 | 829,948 | 111,990 | **7.4x** |
+| 2048 | 41,902 | 2,497,665 | 405,399 | **6.2x** |
+| 4096 | 167,772 | 4,891,449 | 1,020,802 | **4.8x** |
+
+The speedup is largest at H=512 (19x!) where edge data fits L2 but activation sparsity is highest. At H=4096 the speedup drops to 4.8x because cache misses dominate even with skip.
+
+**Memory overhead:** `(H+1) * 4 + E * 2` bytes. At H=256: 1.03 KB + 6.5 KB = 7.5 KB. Negligible vs the edge list it replaces.
+
+**Implementation:** CSR fields live inside `Network` struct (`csr_offsets`, `csr_targets`, `csr_dirty`). All mutations and `graph_mut()` set `csr_dirty = true`. `propagate()` calls `rebuild_csr()` if dirty. Zero external API change — the optimization is invisible to callers.
+
+### Evolution Examples (2026-04-05)
+
+8 example programs demonstrate the evolution loop and performance characteristics.
+
+**`evolve_minimal`** — Minimal evolution loop. H=64, 16 tokens, 500 steps. Achieves 16/16 (100%) consistently. Demonstrates the core save→mutate→evaluate→accept/reject pattern.
+
+**`evolve_ab_test`** — Multi-seed A/B test framework (5 seeds). Compares mutation strategies:
+
+| Strategy | Mean score | Seeds |
+|----------|-----------|-------|
+| simple-70/30 (add 70%, remove 30%) | **16.0/16** | 5 |
+| add+rem+rewire (40/20/40) | 15.8/16 | 5 |
+| full-phased (all 10 ops, phased) | 15.8/16 | 5 |
+| full-schedule (weighted 10 ops) | 15.6/16 | 5 |
+
+**Key finding:** On the toy 16-token discrimination task, simple topology-only mutations dominate. Parameter mutations (theta, channel, polarity) waste eval budget because the task doesn't require temporal specialization. This is expected — parameter ops matter for harder tasks (language, multi-token).
+
+**`evolve_language`** — Trigram distribution loss with cross-entropy. Builds trigram table from embedded English corpus (952 chars, 128 active contexts). Uses SDR input encoding (20% of neurons active per character). Status: **WIP — hits fundamental limitation** (see Language Evolution Findings below).
+
+**`csr_benchmark`** — A/B comparison of scan-all vs CSR skip-inactive at 5 network sizes.
+
+**`time_breakdown`** — Measures each forward pass phase (decay, scatter-add, spike decision) separately.
+
+**`loop_breakdown`** — Measures each evolution loop phase (save, mutate, evaluate, restore).
+
+**`size_sweep`** / **`bottleneck`** — Performance scaling analysis across network sizes.
+
+### Language Evolution Findings (2026-04-05)
+
+Attempted trigram-based cross-entropy loss for language learning in Rust. The setup:
+
+1. Build trigram table from English corpus: for each 2-char context (e.g. "th"), compute target probability distribution over next letter
+2. SDR input encoding: each of 27 characters (a-z + space) mapped to a sparse random pattern (20% of neurons active)
+3. Two propagations per context (prev2, prev1), read output as `|activation| + 0.5 * charge` per output neuron
+4. Laplace smoothing (alpha=1.0) on predicted signal, normalize to distribution
+5. Cross-entropy loss between smoothed target (beta=0.5) and predicted distribution
+
+**Result: loss barely moves from baseline.** After 2000 evolution steps at H=128:
+
+```
+Output charges for context "th": A=3 B=2 I=2 N=3  (4/26 non-zero)
+Output activations: 22/26 neurons active (saturated)
+Total active: 117/128 neurons
+Final loss: ~3.258 (vs uniform baseline: ~3.258)
+Improvement vs uniform: ~0%
+```
+
+**Root cause: binary activation cannot represent probability distributions.**
+
+The network's activation is +1/-1/0 (fire excitatory, fire inhibitory, or silent). After 12 ticks of propagation, most neurons are active (117/128 = 91%). The output signal is essentially binary — either a neuron fired or it didn't. Laplace smoothing (alpha=1.0) then dominates over the tiny 0/1 charge differences, making the output distribution nearly uniform regardless of input.
+
+**The Python version solves this with a float output projection matrix** (H x output_dim). The matrix multiplies the binary spike pattern by learned float weights, producing smooth logits that can represent arbitrary distributions. The Rust version currently lacks this projection.
+
+**What this means for the Rust port:** Float I/O projection (step 5 of the port roadmap) is required before language-level evaluation tasks can work. The integer-only forward pass is correct and fast, but needs a float readout layer at the boundary to convert binary spikes into distributional outputs. This is consistent with the Python findings: "input benefits from sparsity (SDR), output benefits from dense random mixing" — the asymmetric I/O principle.
 
 ### parameters.rs dead code cleanup (2026-04-04)
 
@@ -557,17 +653,27 @@ Removed 7 unused constants and `io_dimension()` function. 119 → 35 lines. Remo
 
 `edge_endpoints_pub()` and `sort_edges_by_target()` — already feature-gated behind `benchmarks`, now also `#[doc(hidden)]` to keep them out of public documentation. Module doc updated: `sources()/targets()` reference corrected to `edge_endpoints()`.
 
-## Crate Structure (as of 2026-04-04)
+## Crate Structure (as of 2026-04-05)
 
 ```
 instnct-core/src/
-  lib.rs                — crate root, public API surface (10 exports)
-  network.rs            — Network struct (owned topology + params + state)
+  lib.rs                — crate root, public API surface (11 exports)
+  network.rs            — Network struct, snapshot, 10 mutations, CSR cache (1785 lines)
   parameters.rs         — 6 constants (LIMIT_MAX_CHARGE, GLOBAL_PHASE_*, timing)
   topology.rs           — ConnectionGraph (edge list + HashSet)
   propagation/
-    mod.rs              — integer-only forward pass (~420 lines)
+    mod.rs              — integer-only forward pass (~430 lines)
     tests.rs            — 20 unit tests
+
+instnct-core/examples/
+  evolve_minimal.rs     — minimal evolution loop (H=64, 16 tokens)
+  evolve_ab_test.rs     — multi-seed A/B mutation strategy comparison
+  evolve_language.rs    — trigram cross-entropy loss (WIP, needs float I/O)
+  csr_benchmark.rs      — CSR skip-inactive vs scan-all benchmark
+  time_breakdown.rs     — per-phase forward pass timing
+  loop_breakdown.rs     — per-phase evolution loop timing
+  size_sweep.rs         — network size scaling analysis
+  bottleneck.rs         — cache hierarchy bottleneck analysis
 ```
 
 Public exports: `Network`, `NetworkError`, `NetworkSnapshot`, `ConnectionGraph`, `DirectedEdge`, `propagate_token`, `PropagationConfig`, `PropagationError`, `PropagationParameters`, `PropagationState`, `PropagationWorkspace`.
@@ -576,4 +682,17 @@ All modules private, selectively re-exported via `pub use` at crate root.
 
 Lint policy: `#![forbid(unsafe_code)]`, `#![deny(missing_docs, unreachable_pub)]`.
 
-Test count: 83 total (77 unit + 3 integration + 3 doctest).
+Test count: 105 unit tests (69 network + 20 propagation + 16 topology).
+
+## Rust Port Roadmap Status (as of 2026-04-05)
+
+| Step | Status | What |
+|------|--------|------|
+| 1. Network struct | **Done** | Owned topology + params + state |
+| 2. NetworkSnapshot | **Done** | save_state / restore_state for rollback |
+| 3. Mutation API | **Done** | All 10 Python operators ported |
+| 4. Evolution loop | **Done** | save→mutate→eval→accept/reject (examples) |
+| 5. Float I/O projection | **Next** | H×out_dim float matrix for distributional readout |
+| 6. Crystallize / Breed | Planned | Edge pruning + consensus merge |
+| 7. Full English recipe | Planned | Port `train_english_1024n_18w.py` to Rust |
+| 8. Serialization | Planned | Save/load trained networks |

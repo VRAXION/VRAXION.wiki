@@ -1,5 +1,7 @@
 # Probe Results: Depth Sweep — Cold Brain (Level 2)
 
+> **Hidden raw archive page.** This probe is preserved for source lookup and historical result detail. Canon replacements: [Timeline & Archive](Timeline-Archive), [Validated Findings](Validated-Findings), and [Engineering](Engineering).
+
 **Date:** 2026-02-19  
 **Issue:** #100 (Probe Ladder Level 2)  
 **Script:** `tools/_scratch/probe_depth_cold.py`  

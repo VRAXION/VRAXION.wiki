@@ -285,6 +285,21 @@ spread   = 17.2pp
 
 - This is the historical substrate that the later INSTNCT line replaced rather than a current public recommendation.
 
+### Early Feb 2026 — Research intake wave around swarm scaling, memory stability, and dimensionality
+
+**Status:** Archived
+
+**What changed**
+
+- Early intake pages gathered swarm scaling postmortems, memory stability research, and biological dimensionality arguments while the public architecture line was still unsettled.
+- The swarm/bus postmortem had already started collapsing “more beings / wider bus” into later bounded-bandwidth and stable-semantics doctrine.
+- VRA-43 and dimensionality notes kept the theory pressure alive even before the architecture surface was clean enough to promote durable claims.
+
+**Why it mattered**
+
+- This was an intake layer underneath later doctrine, not doctrine itself.
+- It explains why a small number of research pages still remain as hidden archive despite no longer being part of the canon stack.
+
 ### 2026-02-08 to 2026-02-10 — Swarm sprint, AGC diagnostics, and pre-INTSNCT consolidation
 
 **Status:** Archived
@@ -315,15 +330,30 @@ spread   = 17.2pp
 - This is the bridge between the older LCX-heavy story and the later insistence on compact, testable, architecture-facing claims.
 - Several later doctrine pages inherited their evidence discipline from this consolidation window even though the architecture itself was later superseded.
 
-### 2026-02-20 to 2026-02-22 — Plateau investigation, LCX contamination diagnosis, and first English training
+### 2026-02-19 — Probe ladder and cold-brain sweep burst
 
 **Status:** Archived
 
 **What changed**
 
-- LCX whiteboard underperformance was traced to cross-batch contamination and weak write-selection signal.
-- The first real GPU English-text training run on FineWeb-Edu reached the high-70s bit-accuracy regime, but LCX-on variants exposed catastrophic instability.
-- Plateau probes on radius, sequence length, LCX toggles, and think ticks showed that several intuitive eval-time changes were answering the wrong question.
+- A dense probe burst tested cold-brain activation, depth, learning rate, attention temperature, state EMA, jump tau, LCX tau, top-k, and undetach behavior on small deterministic harnesses.
+- The cold-brain ladder mostly closed obvious low-cost hyperparameter questions instead of revealing a single dominating fix.
+- The output of this day became a pile of narrow probe leaves rather than durable doctrine.
+
+**Why it mattered**
+
+- This is the clearest example of why raw probes now live as hidden archive pages instead of canon surfaces.
+- The useful signal was mostly eliminative: which knobs were flat, which fixes were overclaimed, and which bottlenecks were probably elsewhere.
+
+### 2026-02-20 to 2026-02-22 — LCX bottleneck, contamination, and plateau diagnosis
+
+**Status:** Archived
+
+**What changed**
+
+- BN width, D ablation, depth, bootstrap, LCX write-strategy, catastrophic-forgetting, and plateau probes converged on a harsher picture of memory-side behavior.
+- LCX whiteboard underperformance was traced to cross-batch contamination and weak write-selection signal rather than a clean universal scaling win.
+- The first real GPU English-text training run on FineWeb-Edu still showed the brain could learn, but LCX-on variants and eval-time sweeps exposed how fragile the story was.
 
 **Why it mattered**
 
@@ -427,8 +457,8 @@ spread   = 17.2pp
 | Seed variance evidence | Quick base-seed map `1..100`, chart, metrics, and full table are now embedded directly on this page. | [This page](Timeline-Archive) |
 | Rust beta benchmark ledger | Performance claims, design decisions, and overnight language-eval evidence | [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) |
 | Historical session summaries | The February sprint and Diamond Code era are now summarized in `Older Timeline`; the raw day logs remain hidden archive pages for source lookup only. | [Older Timeline](#older-timeline) |
-| Probe result surfaces | Narrow historical probe leaves with raw configs, scripts, and task-specific result tables. These remain hidden raw archive until their signal is either promoted or fully retired. | [Probe Archive v3](Probe-Archive-v3) |
-| Research intake surfaces | Locked research intake pages with ticket, hardware, source, and configuration context that still exceed summary-only treatment. | [Research Intake — v4 Parameter Sweeps](Research-Intake---v4-Parameter-Sweeps-2026-02-24) |
+| Probe result surfaces | Narrow historical probe leaves from the Feb 19 cold-brain burst and the Feb 20-22 LCX diagnosis window. They remain hidden raw archive until their signal is either promoted or fully retired. | [Probe Archive v3](Probe-Archive-v3) |
+| Research intake surfaces | Early-Feb research notes plus the later v4 parameter sweep context. The chronology lives here; only the pages with unique source/config detail remain as hidden archive. | [Research Intake — v4 Parameter Sweeps](Research-Intake---v4-Parameter-Sweeps-2026-02-24) |
 | Legacy protocol and format surfaces | Older scaling doctrine, format specs, and external result leaves that still carry historical detail but are no longer part of the main public stack. | [Scaling Protocol](Scaling-Protocol---Resolution-Over-Reshuffling-(v1)) |
 | Legacy chapter stubs | Archived stubs from the older chapter system; durable doctrine has already been promoted into canon pages such as `Engineering` and `INSTNCT Architecture`. | [Engineering](Engineering) |
 

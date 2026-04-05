@@ -1,5 +1,7 @@
 # Probe Results: LCX Value Write Gradient (un-detach #97)
 
+> **Hidden raw archive page.** This probe is preserved for source lookup and historical result detail. Canon replacements: [Timeline & Archive](Timeline-Archive), [Validated Findings](Validated-Findings), and [Engineering](Engineering).
+
 **Date:** 2026-02-19
 **Issue:** [#97](https://github.com/VRAXION/VRAXION/issues/97)
 **Scripts:** `tools/_scratch/test_undetach_grad.py`, `tools/_scratch/probe_undetach.py`, `tools/_scratch/probe_undetach_v2.py`

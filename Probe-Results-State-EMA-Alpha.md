@@ -1,5 +1,7 @@
 # Probe Results: STATE_EMA_ALPHA (v1-v2)
 
+> **Hidden raw archive page.** This probe is preserved for source lookup and historical result detail. Canon replacements: [Timeline & Archive](Timeline-Archive), [Validated Findings](Validated-Findings), and [Engineering](Engineering).
+
 **Date:** 2026-02-19
 **Scripts:** `tools/_scratch/probe_ema_alpha.py`, `probe_ema_alpha_v2.py`
 **Model:** SwarmByteRingModel D=128, depth=4, LCX OFF, mean-pool attention, r=8

@@ -1,5 +1,7 @@
 # Probe Results: LCX Write Strategy Investigation
 
+> **Hidden raw archive page.** This probe is preserved for source lookup and historical result detail. Canon replacements: [Timeline & Archive](Timeline-Archive), [Validated Findings](Validated-Findings), and [Engineering](Engineering).
+
 > **Date:** 2026-02-20
 > **Scripts:** `tools/_scratch/probe_evo_whiteboard_cpu.py`, `probe_evo_whiteboard_fixedbatch.py`, `probe_lcx_snapshot_tournament.py`, `probe_evo_raw_writes.py`, `probe_double_buffer.py`
 > **Status:** In progress (double-buffer probe running)

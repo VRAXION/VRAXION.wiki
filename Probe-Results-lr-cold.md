@@ -1,5 +1,7 @@
 # Probe Results: LR Sweep — Cold Brain (Level 3)
 
+> **Hidden raw archive page.** This probe is preserved for source lookup and historical result detail. Canon replacements: [Timeline & Archive](Timeline-Archive), [Validated Findings](Validated-Findings), and [Engineering](Engineering).
+
 **Date:** 2026-02-19  
 **Issue:** #100 (Probe Ladder Level 3)  
 **Script:** `tools/_scratch/probe_lr_cold.py`  

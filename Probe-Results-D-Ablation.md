@@ -1,5 +1,7 @@
 # Probe Results: D (Embedding Dimension) Ablation
 
+> **Hidden raw archive page.** This probe is preserved for source lookup and historical result detail. Canon replacements: [Timeline & Archive](Timeline-Archive), [Validated Findings](Validated-Findings), and [Engineering](Engineering).
+
 **Date:** 2026-02-20
 **Status:** COMPLETE — **D_CLEARED** (spread 0.3%, keep D=6180 golden ratio)
 **Scripts:** `tools/_scratch/probe_d_ablation.py` (v1, underpowered), `tools/_scratch/probe_d_stressed.py` (v2, stressed bottleneck)

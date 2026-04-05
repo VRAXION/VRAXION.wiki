@@ -1,5 +1,7 @@
 # Probe Results: Attention Radius + Temperature (v1-v3)
 
+> **Hidden raw archive page.** This probe is preserved for source lookup and historical result detail. Canon replacements: [Timeline & Archive](Timeline-Archive), [Validated Findings](Validated-Findings), and [Engineering](Engineering).
+
 **Date:** 2026-02-19  
 **Scripts:** `tools/_scratch/probe_attention.py`, `probe_attention_v2.py`, `probe_attention_v3.py`  
 **Model:** SwarmByteRingModel D=128, depth=4, LCX OFF  

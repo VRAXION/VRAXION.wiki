@@ -1,5 +1,7 @@
 # Research Intake — Dimensionality and Hebbian Dynamics
 
+> **Hidden raw archive page.** This page preserves theory-side research framing and source context that is too specific for canon prose. Use [Timeline & Archive](Timeline-Archive) for chronology and [Theory of Thought](Theory-of-Thought) or [Validated Findings](Validated-Findings) for promoted claims.
+
 > *Date: 2026-02-20*
 > *Subject: The Theoretical Floor of 'D' (Embedding Dimension) vs Biological Intrinsic Dimensionality*
 

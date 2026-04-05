@@ -1,5 +1,7 @@
 # Probe Results: echo256 — does LCX help on a task that NEEDS memory?
 
+> **Hidden raw archive page.** This probe is preserved for source lookup and historical result detail. Canon replacements: [Timeline & Archive](Timeline-Archive), [Validated Findings](Validated-Findings), and [Engineering](Engineering).
+
 **Date:** 2026-02-19
 **Issue:** [#92](https://github.com/VRAXION/VRAXION/issues/92)
 **Script:** `tools/_scratch/probe_echo256.py`

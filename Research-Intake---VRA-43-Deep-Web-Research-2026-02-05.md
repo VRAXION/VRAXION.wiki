@@ -1,5 +1,7 @@
 # Research Intake - VRA-43 Deep Web Research (2026-02-05)
 
+> **Hidden raw archive page.** This page preserves memory-stability intake detail and source-integrity notes that are too specific for canon prose. Use [Timeline & Archive](Timeline-Archive) for chronology and [Theory of Thought](Theory-of-Thought) or [Validated Findings](Validated-Findings) for promoted claims.
+
 ![RESEARCH](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/research.svg) ![NOTE](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/note.svg) ![DRAFT](https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/badges/v2/draft.svg)
 
 **Stage:** Hypotheses

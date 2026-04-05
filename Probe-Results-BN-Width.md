@@ -1,5 +1,7 @@
 # Probe Results: Bottleneck Width Series
 
+> **Hidden raw archive page.** This probe is preserved for source lookup and historical result detail. Canon replacements: [Timeline & Archive](Timeline-Archive), [Validated Findings](Validated-Findings), and [Engineering](Engineering).
+
 **Date:** 2026-02-20
 **Issue:** [#105](https://github.com/VRAXION/VRAXION/issues/105)
 **Status:** COMPLETE — **BN_ESSENTIAL + RATIO_2:1_SWEET_SPOT + SQUEEZE_MATTERS**

@@ -1,5 +1,7 @@
 # Probe Results: Processing Depth
 
+> **Hidden raw archive page.** This probe is preserved for source lookup and historical result detail. Canon replacements: [Timeline & Archive](Timeline-Archive), [Validated Findings](Validated-Findings), and [Engineering](Engineering).
+
 **Date:** 2026-02-20
 **Status:** LOCKED at depth=2
 **Scripts:** `tools/_scratch/probe_depth.py` (v1), `tools/_scratch/probe_depth_v2.py` (v2a/v2b/v2c)

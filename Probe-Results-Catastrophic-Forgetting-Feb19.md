@@ -1,5 +1,7 @@
 # Probe Results: Catastrophic Forgetting during Curriculum Transition
 
+> **Hidden raw archive page.** This probe is preserved for source lookup and historical result detail. Canon replacements: [Timeline & Archive](Timeline-Archive), [Validated Findings](Validated-Findings), and [Engineering](Engineering).
+
 **Date:** 2026-02-19
 **Issues:** [#101](https://github.com/VRAXION/VRAXION/issues/101) (bug), [#102](https://github.com/VRAXION/VRAXION/issues/102) (TOT-H020), [#103](https://github.com/VRAXION/VRAXION/issues/103) (TOT-H021), [#104](https://github.com/VRAXION/VRAXION/issues/104) (text baseline)
 **Status:** ~~ROOT CAUSE CONFIRMED~~ ~~**REVISED**~~ **ROOT CAUSE IDENTIFIED** — Three-factor stack confirmed: LR too low (-19.9%), LCX noise from random init (-12.8%), architecture overhead (-6.4%). Total explained ~39%.

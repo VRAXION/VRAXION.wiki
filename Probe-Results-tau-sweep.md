@@ -1,5 +1,7 @@
 # Probe Results: LCX Softmax Temperature (tau) Sweep
 
+> **Hidden raw archive page.** This probe is preserved for source lookup and historical result detail. Canon replacements: [Timeline & Archive](Timeline-Archive), [Validated Findings](Validated-Findings), and [Engineering](Engineering).
+
 **Date:** 2026-02-19
 **Issue:** [#93](https://github.com/VRAXION/VRAXION/issues/93)
 **Script:** `tools/_scratch/probe_tau.py`

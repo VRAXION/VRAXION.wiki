@@ -1,5 +1,7 @@
 # Probe Results: JUMP_SIGMOID_TAU (v1-v2)
 
+> **Hidden raw archive page.** This probe is preserved for source lookup and historical result detail. Canon replacements: [Timeline & Archive](Timeline-Archive), [Validated Findings](Validated-Findings), and [Engineering](Engineering).
+
 **Date:** 2026-02-19  
 **Scripts:** `tools/_scratch/probe_jump_tau.py`, `probe_jump_tau_v2.py`  
 **Model:** SwarmByteRingModel D=128, depth=4, LCX OFF, mean-pool attention, r=8  

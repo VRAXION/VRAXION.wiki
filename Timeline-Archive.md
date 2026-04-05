@@ -1,5 +1,3 @@
-<!-- Canonical source for the mirrored GitHub wiki page. Sync with tools/sync_wiki_from_repo.py. -->
-
 # VRAXION Timeline & Archive
 
 This page is the new dual-mode chronology surface for VRAXION. It is designed to be readable as a latest-first timeline while also serving as a stable archive index for logs, charts, screenshots, and raw evidence. The goal is for this page to become the canonical current chronology surface while larger raw artifacts remain optional secondary storage, not required reading.
@@ -281,24 +279,71 @@ spread   = 17.2pp
 
 - Diamond Code / LCX dominated the public architecture story before INSTNCT became the active center.
 - External memory, dreaming, observability, and Goldilocks-style probes were still the visible front line.
+- The surviving signal from that phase now lives here as chronology, not as a current architecture recommendation.
 
 **Why it mattered**
 
 - This is the historical substrate that the later INSTNCT line replaced rather than a current public recommendation.
 
-### 2026-02-17 to 2026-02-22 — Foundation & Evidence Discipline
+### 2026-02-08 to 2026-02-10 — Swarm sprint, AGC diagnostics, and pre-INTSNCT consolidation
 
 **Status:** Archived
 
 **What changed**
 
-- Engineering doctrine and contributor policy split into stable homes.
-- Terminology cleanup reduced the need for legacy page chains.
-- Schedule, depth, and mutation results began moving into an explicit evidence layer.
+- A 34-session sprint established the AGC diagnostic campaign, pushed the architecture away from older GRU-style framing toward `think_proj`, and made dashboard-style observability mandatory.
+- Swarm topology, ant-ratio exploration, GPU scaling, and visualization concepts were still first-class workstreams.
+- Platinum-code-era consolidation reached the point where several older concepts were already being triaged into keep / discard / migrate buckets.
 
 **Why it mattered**
 
-- This is the period where the public stack started separating proof from story.
+- This was the last dense burst before the wiki and architecture surfaces started splitting proof, doctrine, and raw sprint logs into cleaner layers.
+- It also explains why several older swarm/LCX pages still exist as historical raw material even though they are no longer in the canon stack.
+
+### 2026-02-14 to 2026-02-18 — Diamond Code v3 consolidation and bottleneck redesign
+
+**Status:** Archived
+
+**What changed**
+
+- VRAM leak bugs, detach mistakes, and observability gaps were identified and fixed during the Diamond Code v3 consolidation sprint.
+- Score-margin telemetry, LCX bottleneck design, and one-level LCX architecture decisions were hardened during this period.
+- Goldilocks Nano / Goldilocks Ant, binary-bits encoding, and the first major parameter-efficiency push became the dominant direction by 2026-02-18.
+
+**Why it mattered**
+
+- This is the bridge between the older LCX-heavy story and the later insistence on compact, testable, architecture-facing claims.
+- Several later doctrine pages inherited their evidence discipline from this consolidation window even though the architecture itself was later superseded.
+
+### 2026-02-20 to 2026-02-22 — Plateau investigation, LCX contamination diagnosis, and first English training
+
+**Status:** Archived
+
+**What changed**
+
+- LCX whiteboard underperformance was traced to cross-batch contamination and weak write-selection signal.
+- The first real GPU English-text training run on FineWeb-Edu reached the high-70s bit-accuracy regime, but LCX-on variants exposed catastrophic instability.
+- Plateau probes on radius, sequence length, LCX toggles, and think ticks showed that several intuitive eval-time changes were answering the wrong question.
+
+**Why it mattered**
+
+- This window explains the shift from “LCX as obvious scaling win” to a much more adversarial attitude toward memory-side claims.
+- It also marks the last major English-training result in the pre-INSTNCT architecture family before the public center moved elsewhere.
+
+### 2026-02-26 — Hidden/slot split and v4 precompute sprint
+
+**Status:** Archived
+
+**What changed**
+
+- Training-run analysis turned up major GPU bottlenecks in the v4 line.
+- Two optimizations landed: precomputed attention weights and the hidden_dim / slot_dim split.
+- The split architecture dramatically reduced ring-clone VRAM pressure and reset the next training configuration around a more explicit capacity model.
+
+**Why it mattered**
+
+- This was the point where raw GPU systems work started feeding into cleaner architecture budgeting rather than ad hoc scaling.
+- The result belongs to the historical pre-INSTNCT line, but it is still part of the path that produced the later evidence discipline.
 
 ### 2026-03-21 — Canonical Docs & Schedule Research
 
@@ -381,8 +426,10 @@ spread   = 17.2pp
 |---|---|---|
 | Seed variance evidence | Quick base-seed map `1..100`, chart, metrics, and full table are now embedded directly on this page. | [This page](Timeline-Archive) |
 | Rust beta benchmark ledger | Performance claims, design decisions, and overnight language-eval evidence | [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) |
-| Historical session logs | Detailed February sprint and day logs that still sit below the canon summary level | [Session Log — Feb 2026 Sprint](Session-Log---Feb-2026-Sprint), [Session Log Feb 17 2026](Session-Log-Feb-17-2026) |
-| Older probe archive | Historical result buckets and narrower probe leaves | [Probe Archive v3](Probe-Archive-v3) |
+| Historical session summaries | The February sprint and Diamond Code era are now summarized in `Older Timeline`; the raw day logs remain hidden archive pages for source lookup only. | [Older Timeline](#older-timeline) |
+| Probe result surfaces | Narrow historical probe leaves with raw configs, scripts, and task-specific result tables. These remain hidden raw archive until their signal is either promoted or fully retired. | [Probe Archive v3](Probe-Archive-v3) |
+| Research intake surfaces | Locked research intake pages with ticket, hardware, source, and configuration context that still exceed summary-only treatment. | [Research Intake — v4 Parameter Sweeps](Research-Intake---v4-Parameter-Sweeps-2026-02-24) |
+| Legacy chapter stubs | Archived stubs from the older chapter system; durable doctrine has already been promoted into canon pages such as `Engineering` and `INSTNCT Architecture`. | [Engineering](Engineering) |
 
 ## Update Rule
 
@@ -441,4 +488,4 @@ The public evidence suggests a transition period rather than a single headline d
 
 ### Archive migration still incomplete
 
-February session logs, several probe leaves, and some benchmark-era raw dumps still live as separate historical pages instead of being absorbed into latest-first entries. They remain usable, but this page is now the canon chronology surface and should absorb only the signal-level summaries, not every raw dump wholesale.
+Several probe leaves, research-intake pages, workbench-era notes, and benchmark-era raw dumps still live as separate historical pages instead of being fully summarized or retired. This page is the canon chronology surface and should keep absorbing signal-level summaries, but the raw source pages should only disappear once their unique ticket/config/source value is safely captured elsewhere.

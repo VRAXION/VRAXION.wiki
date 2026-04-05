@@ -6,6 +6,13 @@
 
 This page is the single primary timeline and lookup surface for VRAXION. Use it to see what is current, what changed, what got retired, and what still blocks promotion.
 
+New dual-mode preview: [Timeline & Archive](Timeline-Archive) is the newer latest-first chronology plus archive surface being built to replace this page over time.
+
+## Current Transition
+
+- `Release-Notes` remains the full historical prose timeline.
+- [Timeline & Archive](Timeline-Archive) is the new latest-first page for inline evidence, archive leaves, and future migration of recent entries.
+
 ## How To Read It
 
 - Start with `Current Snapshot` if the question is what is live right now.

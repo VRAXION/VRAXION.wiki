@@ -6,7 +6,7 @@
 **Hardware:** RTX 4070 Ti SUPER, 17GB VRAM
 **Ticket:** [#106](https://github.com/VRAXION/VRAXION/issues/106)
 **Status:** LOCKED — all params validated, config final
-**Update 2026-02-26:** Hidden/slot split implemented. See [#108](https://github.com/VRAXION/VRAXION/issues/108) and [[Session-Log-Feb-26-2026]].
+**Update 2026-02-26:** Hidden/slot split implemented. See [#108](https://github.com/VRAXION/VRAXION/issues/108) and [Timeline & Archive](Timeline-Archive).
 
 ---
 

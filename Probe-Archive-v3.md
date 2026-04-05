@@ -333,4 +333,4 @@ Reports: VRAM comparison (ES uses less -- no activation graph), speed comparison
 
 This page was created during the v3.3.000 codebase consolidation (2026-02-18). All probe scripts preserved locally at `tools/_archive/probes_v3/`. The knowledge above is the canonical record -- the scripts are reference only.
 
-See also: [[Proven Findings]], [[Diamond Code v3 Architecture]], [[Session-Log-Feb-18-2026]]
+See also: [[Proven Findings]], [[Diamond Code v3 Architecture]], [[Timeline-Archive]]

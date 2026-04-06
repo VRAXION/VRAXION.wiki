@@ -4,7 +4,6 @@
 
 - [Vraxion Home](Home)
 - [INSTNCT Architecture](INSTNCT-Architecture)
-- [Validated Findings](Validated-Findings)
 - [Engineering Protocol](Engineering)
 - [Timeline & Archive](Timeline-Archive)
 
@@ -14,7 +13,7 @@
 
 ## v5.0 Public Beta Prep
 
-- [Rust Port Benchmarks](v5-Rust-Port-Benchmarks)
+- [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks)
 
 ## Public Links
 

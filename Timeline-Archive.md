@@ -37,7 +37,7 @@ This page is the new dual-mode chronology surface for VRAXION. It is designed to
 ## What Matters Now
 
 - The active public architecture line is [INSTNCT Architecture](INSTNCT-Architecture); older architecture lines are historical context only.
-- The strongest schedule, mutation, and representation results stay in [Validated Findings](Validated-Findings) until code on `main` actually adopts them.
+- The strongest current public signals now split on purpose: [Vraxion Home](Home) carries the lean summary, [INSTNCT Architecture](INSTNCT-Architecture) carries implementation-facing status, and this page keeps the historical carry-over.
 - The Rust `v5.0.0-beta` line is now substantial enough to deserve chronology treatment alongside the Python mainline, but it is still a beta branch rather than the shipped public default.
 - Context-dependent task learning, language-eval stability, and seed-variance management remain the biggest unresolved lines before stronger promotion claims.
 - The point of this page is to keep canon, chronology, and evidence discoverable in one place instead of spreading them across prose history, benchmark pages, and orphaned log dumps.
@@ -47,10 +47,10 @@ This page is the new dual-mode chronology surface for VRAXION. It is designed to
 | Era / jump | What changed | Where to read deeper |
 |---|---|---|
 | Early 2026 — Diamond Code era | Public story still centered on LCX / swarm / external-memory framing before INSTNCT became the active center. | This page, [INSTNCT Architecture](INSTNCT-Architecture) |
-| 2026-03-22 — Surface freeze | Canonical docs hardened, archive branches cut, and the active public surface narrowed around English + evidence discipline. | This page, [Validated Findings](Validated-Findings) |
-| 2026-03-27 to 2026-03-29 — I/O and schedule breakthrough | Tentacle I/O, SDR input, phi overlap, and compact learnable channel results clarified the current public architecture line. | [INSTNCT Architecture](INSTNCT-Architecture), [Validated Findings](Validated-Findings) |
+| 2026-03-22 — Surface freeze | Canonical docs hardened, archive branches cut, and the active public surface narrowed around English + evidence discipline. | This page, [Vraxion Home](Home) |
+| 2026-03-27 to 2026-03-29 — I/O and schedule breakthrough | Tentacle I/O, SDR input, phi overlap, and compact learnable channel results clarified the current public architecture line. | [INSTNCT Architecture](INSTNCT-Architecture), [Vraxion Home](Home) |
 | 2026-04-02 to 2026-04-05 — Rust v5 beta foundation | `instnct-core` became a real evolution substrate: owned `Network`, snapshots, full mutation API, CSR acceleration, genome persistence, and multi-seed parallel search. | [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) |
-| Current frontier | Language evaluation robustness, seed variance management, and context-dependent task learning. | [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks), [Validated Findings](Validated-Findings) |
+| Current frontier | Language evaluation robustness, seed variance management, and context-dependent task learning. | [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
 
 ## Latest Entries
 
@@ -130,7 +130,7 @@ spread   = 17.2pp
 **Related pages**
 
 - [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks)
-- [Validated Findings](Validated-Findings)
+- [Vraxion Home](Home)
 
 ---
 
@@ -223,8 +223,8 @@ spread   = 17.2pp
 
 **Related pages**
 
-- [Validated Findings](Validated-Findings)
 - [INSTNCT Architecture](INSTNCT-Architecture)
+- [Vraxion Home](Home)
 
 ---
 
@@ -272,7 +272,7 @@ spread   = 17.2pp
 **Related pages**
 
 - [INSTNCT Architecture](INSTNCT-Architecture)
-- [Validated Findings](Validated-Findings)
+- [Vraxion Home](Home)
 
 ---
 
@@ -323,7 +323,51 @@ spread   = 17.2pp
 **Related pages**
 
 - [INSTNCT Architecture](INSTNCT-Architecture)
-- [Validated Findings](Validated-Findings)
+- [Vraxion Home](Home)
+
+---
+
+### 2026-03-22 to 2026-03-26 — English evidence board hardens around schedules, controls, and edge format
+
+**Status:** Archived
+
+**What changed**
+
+- The English line settled around a conservative public recipe while multiple side branches competed on schedules, mutation rules, decay handling, and edge representation.
+- Voltage medium leak, decision-tree control, and sign+mag magnitude resample became the strongest historical schedule/control/edge-quality results of that phase.
+- Several side probes clarified what not to over-promote: potential-aware fitness, controller-heavy alternatives, and codepath variants could score locally without displacing the simpler public line.
+
+**Why it mattered**
+
+- This was the last phase where a separate evidence-board page still made sense; the surviving signal now lives here as chronology instead of as a standalone hub.
+- It explains why the public English line stayed relatively conservative even while stronger-looking local variants kept appearing around it.
+
+<details>
+<summary>English schedule and mutation carry-over</summary>
+
+| Finding | Signal |
+|---|---|
+| Flip mutation | `+1.89%` over float weight perturbation on English 1024n |
+| Low theta + `INJ_SCALE=1.0` | `12.91%` vs `11.01%`; smaller scale and lower theta beat the harsher baseline |
+| 8 ticks + current English candidate schedule | `8` ticks beat `6`, and the line settled on `2 add / 1 flip / 5 decay` for the public English recipe candidate |
+| Decay resample mutation | full single-neuron resample in `[0.01, 0.5]` beat local perturbation and produced differentiated decay bands |
+| Voltage medium leak schedule | strongest historical schedule result at `22.11%` peak / `21.46%` plateau |
+| Decision-tree schedule | `20.05%` at `156` edges, the strongest compact learnable control policy of that phase |
+| Sign+mag + magnitude resample | `18.69%` at `155` edges (`q=0.121`), the best quality-per-edge result in the edge-format sweep |
+
+</details>
+
+<details>
+<summary>Legacy architecture side branches and negative controls</summary>
+
+| Finding | Signal |
+|---|---|
+| Potential-aware fitness | standard `14.1%` beat both weighted variants (`11.3%`, `8.3%`); false positives through the projection surface made the idea too brittle |
+| Claude vs Gemini `graph.py` A/B | Claude `14.1%` beat Gemini `11.3%`; C19 clip and batch refractory remained load-bearing |
+| Control neurons / binary toggles | `15.8%` / `14.9%`; controller-heavy meta-learning still lost to the simpler fixed schedule line |
+| C edge port | `95K` tokens/sec vs Python `3.2K` — a `29.4x` speedup, but as an edge-side branch rather than the public default |
+
+</details>
 
 ## Older Timeline
 
@@ -715,7 +759,7 @@ spread   = 17.2pp
 | `Theory of Thought` (original) | Legacy theory / hypothesis ledger | The original was retired as it no longer described the active architecture. | [Theory of Thought](Theory-of-Thought) |
 | `Chapter 11 - Roadmap` | Public roadmap/status page | The project needed one canon chronology surface, not a separate roadmap page. | This page |
 | `Diamond Code v3 Architecture` | Earlier architecture hub | It no longer described the active VRAXION architecture line. | [INSTNCT Architecture](INSTNCT-Architecture) and this page |
-| `Proven Findings` | Earlier evidence hub | The active evidence layer now lives in one explicit findings page for the INSTNCT-era stack. | [Validated Findings](Validated-Findings) |
+| `Proven Findings` | Earlier evidence hub | Its current-summary role was split between the front door, the architecture page, and the chronology carry-over. | [Vraxion Home](Home), [INSTNCT Architecture](INSTNCT-Architecture), and this page |
 
 </details>
 

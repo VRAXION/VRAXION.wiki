@@ -26,8 +26,11 @@ For the canon chronology, latest findings, and inline evidence trail, start with
 - **Next public milestone:** preparation toward `v5.0.0 Public Beta`
 - **Internal code path:** [`instnct/`](https://github.com/VRAXION/VRAXION/tree/main/instnct) (repo path, not the release label)
 - **Current mainline:** [`instnct/model/graph.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/model/graph.py) is the canonical shipped code path on `main`.
+- **Current recipe candidate on `main`:** [`instnct/recipes/train_english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_english_1024n_18w.py) is still the strongest public English recipe candidate.
 - **Public lane policy:** English is the only first-class public lane on `main`; task-memory and GPU remain secondary validation surfaces.
 - **Best validated evidence right now:** voltage medium leak remains the strongest schedule result at `22.11%` peak / `21.46%` plateau.
+- **Best edge-quality signal right now:** sign+mag + magnitude resample reached `18.69%` at `155` edges (`q=0.121`), but is still unpromoted.
+- **Best task-memory signal right now:** word-pair log-likelihood eval reached `23.8%`, beating bigram cosine at `18.8%`.
 - **Current next target:** context-dependent task learning is now the main active build target, especially windowed input injection and word-pair memory probes.
 - **Current chronology surface:** [Timeline & Archive](Timeline-Archive) is the latest-first canon history and inline evidence surface.
 - **Rust/v5 lane:** `instnct-core` now covers the core mutation/evolution infrastructure; benchmark and validation details live on [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks).
@@ -75,7 +78,7 @@ This is an ambition and a research direction, not a claim of achieved sentience.
 - Architecture line: `INSTNCT`
 - Current first-class public recipe on `main`: [`instnct/recipes/train_english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_english_1024n_18w.py) (`8` ticks, triangle-derived `2 add / 1 flip / 5 decay`)
 - Current secondary validation recipe on `main`: [`instnct/recipes/train_wordpairs_loglik.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_wordpairs_loglik.py)
-- Canonical public evidence summary: [Validated Findings](Validated-Findings)
+- Current public evidence summary lives here on `Home`, with implementation-facing promotion status on [INSTNCT Architecture](INSTNCT-Architecture).
 - Mainline implementation includes per-neuron `theta` / `decay` and nonnegative charge dynamics.
 - Retired exploratory surfaces and bulky raw dumps are tracked through [Timeline & Archive](Timeline-Archive), not active `main`.
 
@@ -90,11 +93,12 @@ Anything not actually shipped in the canonical code path must be labeled as a **
 | sign+mag + magnitude resample | Validated finding | Best edge-quality result in the current edge-format sweep; not yet promoted into the current recipe candidate |
 | voltage medium leak schedule | Validated finding | Strongest schedule result so far |
 | window=2 input superposition | Validated finding | Strongest current task-learning input result so far; not yet promoted into the canonical recipe |
+| word-pair log-likelihood eval | Validated finding | Strongest current task-memory evaluation surface so far; not yet promoted into the canonical mainline |
 | context-dependent task learning | Experimental branch | Main active build target now, not current mainline |
 | CSR skip-inactive (Rust v5) | Validated finding | 8.7x speedup at H=256, 19x at H=512 — evaluation is no longer the bottleneck |
-| 10 mutation operators (Rust v5) | Validated finding | Full Python parity — evolution loop runs in Rust end-to-end |
+| learnable int8 W beats fixed W (Rust v5) | Validated finding | 3-seed mean `16.7%` with `0.6pp` spread — the Rust language lane now has a reproducible projection result |
 
-See [Validated Findings](Validated-Findings) for the full evidence board.
+Use [INSTNCT Architecture](INSTNCT-Architecture) for implementation-facing promotion status, [Timeline & Archive](Timeline-Archive) for historical carry-over, and [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) for Rust validation history.
 
 <details>
 <summary>Status Taxonomy</summary>
@@ -109,7 +113,7 @@ If code and docs disagree, **code wins for Current mainline**.
 
 ## Current Verification Surfaces
 
-- [Validated Findings](Validated-Findings) — canonical evidence board and promotion status
+- [INSTNCT Architecture](INSTNCT-Architecture) — implementation-facing shipped / validated / experimental status
 - [Timeline & Archive](Timeline-Archive) — latest-first chronology, bug/fix chain, and inline evidence
 - [Engineering Protocol](Engineering) — evidence discipline and run contract
 - [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) — Rust lane performance, parity, and benchmark details
@@ -121,5 +125,4 @@ If code and docs disagree, **code wins for Current mainline**.
 - [Theory of Thought](Theory-of-Thought) — computational theory, destructive interference, and resonator framing
 - [Timeline & Archive](Timeline-Archive) — new latest-first chronology plus inline evidence and stable archive leaves
 - [`README.md`](https://github.com/VRAXION/VRAXION/blob/main/README.md) — repo front door
-- [Validated Findings](Validated-Findings) — canonical evidence summary
 - [Engineering Protocol](Engineering) — run contract and evidence discipline

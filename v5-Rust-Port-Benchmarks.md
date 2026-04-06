@@ -2,6 +2,28 @@
 
 This page records the performance benchmarks and design decisions made during the v5.0.0-beta Rust port of the INSTNCT forward pass. Every claim here has been measured on the target hardware (Ryzen 3900X, Windows 11).
 
+## Public Rust Validation Checkpoints
+
+This page is the Rust-specific validation surface for the `v5.0.0-beta` lane. The summary below carries the public Rust findings that used to live on the general evidence board; the deeper benchmark and design history continues below.
+
+| Topic | Label | Why it matters |
+|---|---|---|
+| CSR skip-inactive | Validated finding | `8.7x` at H=256, `19x` at H=512, and `4.8x` at H=4096 proved that evaluation no longer has to scan every silent neuron |
+| Mutation A/B: topology > parameters | Validated finding | Simple add/remove matched or beat the full 10-op schedule on the easy discrimination task, showing what the Rust lane actually needed first |
+| Binary activation cannot represent distributions | Validated finding | Trigram loss stayed near uniform, confirming that language readout still needs a learnable projection surface rather than pure binary voting |
+| Theta=0 saturates network | Validated finding | Relay-floor theta values remain essential; zero-theta networks collapse into identical activation patterns |
+| Learnable int8 W beats fixed W | Validated finding | After the rollback fix, the Rust language lane reached a reproducible `16.7%` 3-seed mean with only `0.6pp` spread |
+| Stable multi-window seed audit | Experimental branch | Stable 5-window reranking showed that single-window seed picks can mis-rank the landscape even when the top-line score looks clean |
+
+<details>
+<summary>How to read the Rust validation layer</summary>
+
+- The validated rows above are the public Rust takeaways.
+- The benchmark and design sections below are the deeper measurement trail behind those takeaways.
+- The main unresolved Rust line is no longer raw forward speed; it is robust language-eval and seed-stability discipline.
+
+</details>
+
 ## Integer Type Selection
 
 | Type | H=256 ns/token | Relative | Why |

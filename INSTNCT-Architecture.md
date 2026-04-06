@@ -14,7 +14,7 @@ VRAXION /vræk.ʃən/ is building **INSTNCT**: a gradient-free self-wiring archi
 >
 > Signal enters a recurrent substrate, competing paths suppress one another through destructive interference, and the surviving pattern is read out as inference. This is the active framing for the architecture line, not a claim that every sub-part of the thesis is already shipped or fully proved.
 
-This page is the implementation-facing architecture surface: what the current line is, what is fixed, what is learnable, and which alternatives are validated but not yet promoted. For the broader theory line, see [Theory of Thought](Theory-of-Thought). For promoted evidence, see [Validated Findings](Validated-Findings). For chronology, reversals, and bug-fix history, see [Timeline & Archive](Timeline-Archive).
+This page is the implementation-facing architecture surface: what the current line is, what is fixed, what is learnable, and which alternatives are validated but not yet promoted. For the broader theory line, see [Theory of Thought](Theory-of-Thought). For the current public summary, see [Vraxion Home](Home). For chronology, reversals, and bug-fix history, see [Timeline & Archive](Timeline-Archive).
 
 ## At a Glance
 
@@ -65,7 +65,7 @@ input -> first V neurons -> hidden graph -> last V neurons -> output
                              learn routing)
 ```
 
-The tentacle line matters because it moves I/O routing from frozen projections into the evolvable mask itself. In the tested H=256 sweep, that direction beat the older holographic/projection baseline, but it is still a validated alternative rather than the shipped default. Use [Validated Findings](Validated-Findings) and [Timeline & Archive](Timeline-Archive) for the exact run history and current status.
+The tentacle line matters because it moves I/O routing from frozen projections into the evolvable mask itself. In the tested H=256 sweep, that direction beat the older holographic/projection baseline, but it is still a validated alternative rather than the shipped default. Use [Vraxion Home](Home) for the current public summary and [Timeline & Archive](Timeline-Archive) for the exact run history and status trail.
 
 Mutation-selection loop at a glance:
 
@@ -81,7 +81,7 @@ Mutation-selection loop at a glance:
 | Current first-class public recipe on `main` | [`instnct/recipes/train_english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_english_1024n_18w.py) |
 | Current secondary validation recipe on `main` | [`instnct/recipes/train_wordpairs_loglik.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_wordpairs_loglik.py) |
 | Mainline runtime behavior | per-neuron `theta`, persistent charge/state across ticks, nonnegative charge, temporal modulation |
-| Canonical evidence board | [Validated Findings](Validated-Findings) |
+| Current public evidence summary | [Vraxion Home](Home) |
 | Canonical chronology surface | [Timeline & Archive](Timeline-Archive) |
 
 ## What Is Fixed vs Learnable
@@ -107,33 +107,42 @@ The architecture page and the theory page are intentionally different:
 
 - [Theory of Thought](Theory-of-Thought) explains the framing: structured chaos, navigable infinity, and destructive interference.
 - This page explains the implementation-facing architecture line.
-- [Validated Findings](Validated-Findings) decides which claims are actually evidence-backed.
+- [Vraxion Home](Home) summarizes the current public evidence surface.
+- [Timeline & Archive](Timeline-Archive) carries the chronology and older validated carry-over.
 
-If the theory page and the evidence board ever feel misaligned, the evidence board wins for promotion status.
+If the theory page and the current implementation or chronology surfaces ever feel misaligned, the implementation-facing surface and chronology win for promotion status.
 
 ## Evidence Around This Line
 
 | Topic | Why it matters | Status |
 |---|---|---|
 | Charge ReLU / nonnegative charge | Current forward path already uses nonnegative charge dynamics | Current mainline |
+| Binary Mask / multiply-free path | Binary `{0, 1}` mask already ships in the multiply-free forward path | Current mainline |
 | triangle-derived fixed schedule line | Current public English recipe already rides the strongest fixed schedule branch | Validated finding |
 | voltage medium leak schedule | Strongest schedule result in the older mainline evaluation line | Validated finding |
-| window=2 input superposition | Strongest current task-learning injection result so far | Validated finding |
+| V5 forward-pass mismatch fix | The current English recipe now delegates to the canonical rollout path instead of a divergent local forward pass | Validated finding |
+| Hub-inhibitor architecture — FlyWire validation | Matches FlyWire inhibitory ratio and 2x fan-out pattern at the tested scales | Validated finding |
+| Binary weight sufficiency — FlyWire validation | Topology dominated edge precision at the tested scales | Validated finding |
+| Tick = diameter rule | Tick budget tracks graph diameter rather than arbitrary depth | Validated finding |
 | tentacle I/O | Moves routing into the learnable mask and beat the older projection baseline in tested sweeps | Validated finding |
+| window=2 input superposition | Strongest current task-learning injection result so far | Validated finding |
+| word-pair log-likelihood eval | Strongest current task-memory evaluation surface so far | Validated finding |
+| Zero-Theta Trap | Relay-floor theta remains load-bearing; zero blocks useful propagation | Validated finding |
 | context-dependent task learning | Main active build target for stronger nontrivial tasks | Experimental branch |
 
-For exact numbers, promotion notes, and recipe links, use [Validated Findings](Validated-Findings).
+For chronology, archived sweep carry-over, and reversals, use [Timeline & Archive](Timeline-Archive). For Rust-lane parity and benchmark evidence, use [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks).
 
 ## Current Verification Surfaces
 
-- [Validated Findings](Validated-Findings) — canonical evidence board and promotion status
+- [Vraxion Home](Home) — current public evidence summary and surface policy
 - [Timeline & Archive](Timeline-Archive) — chronology, fixes, reversals, and archive trail
 - [Engineering Protocol](Engineering) — evidence discipline and run contract
+- [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) — Rust lane parity, performance, and validation checkpoints
 - [`README.md`](https://github.com/VRAXION/VRAXION/blob/main/README.md) — code-facing repo front door
 
 ## Read Next
 
 - [VRAXION Home](Home)
 - [Theory of Thought](Theory-of-Thought)
-- [Validated Findings](Validated-Findings)
 - [Timeline & Archive](Timeline-Archive)
+- [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks)

@@ -66,11 +66,11 @@ These gates apply to probes, sweeps, and training runs alike.
 - **Validated finding** means the result is reproducible, but not yet promoted into the canonical code path.
 - **Experimental branch** means the direction is active, but should not be described as a default.
 
-Use those labels consistently across the repo front door, the architecture page, and the findings page. If code and docs disagree about **Current mainline**, the code wins.
+Use those labels consistently across the repo front door, the architecture page, the chronology carry-over, and the Rust benchmark surface. If code and docs disagree about **Current mainline**, the code wins.
 
 ## Read Next
 
 - [VRAXION Home](Home)
 - [INSTNCT Architecture](INSTNCT-Architecture)
-- [Validated Findings](Validated-Findings)
 - [Timeline & Archive](Timeline-Archive)
+- [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks)

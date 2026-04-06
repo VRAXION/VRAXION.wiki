@@ -194,6 +194,7 @@ Three factors explain the gap between Python (`24.4%`) and Rust (`21.7%`):
 | Seed stability | Jackpot reduces variance (5/6 seeds > 20%) but one seed (8042) still underperforms | Longer runs, warm restarts, or breed across seeds |
 | Addition learning | seq_5x5 (0-4 + 0-4) = **70% mean, 80% peak** from empty start (87 avg edges). Prefilled (3400 edges) only reaches 53% mean. | Scale to larger digits, multi-step arithmetic, curriculum transfer to language |
 | Empty start >> prefilled | **Fundamental finding**: 0-edge start builds targeted circuits (80%, 83 edges) vs random prefill noise (64%, 3400 edges). Sparse = better gradient signal for evolution. | Empty start should become default init for all evolution tasks |
+| Pocket pair (smooth+jackpot) | Prefilled pocket pair: **22.2% peak** (best seed). Crystal-first inconsistent — works when crystallize succeeds (19.1% with 47 edges) but fails when Male pocket doesn't crystallize. | Pocket pair needs guaranteed connectivity; crystallize is too aggressive for Male pocket. |
 | Beyond Python parity | Architecture matched; further gains need new capabilities | Deeper pockets, breed/crystallize on jackpot-evolved networks, longer context eval |
 
 ## Archived Rust Research

@@ -112,12 +112,54 @@ The page-level theory claim is not that this exact formula is eternal. The claim
 
 ---
 
+## Resonator Framing
+
+The resonator idea is the shortest intuitive picture for the destructive-interference thesis.
+
+Instead of imagining INSTNCT as a fixed feedforward stack, the resonator framing treats it as a structured medium:
+
+- signal enters the recurrent substrate
+- paths spread, collide, reinforce, or cancel
+- timing and inhibition shape which paths survive
+- the surviving residue is what gets read out as inference
+
+No quantum claim is needed here. The intended picture is classical interference inside a discrete, spike-style medium.
+
+### The Resonator Metaphor
+
+One way to picture the system is as a room:
+
+- input neurons are the speakers
+- excitatory paths are the reflective surfaces
+- inhibitory paths are the dampeners
+- reciprocal loops are tuned filters
+- ticks are how long the signal is allowed to bounce
+- readout is where you place the microphone
+
+The point of the metaphor is simple: topology is not just storage. Topology shapes what survives.
+
+### What The Current Line Actually Borrows
+
+The active architecture does not need every strong version of resonator theory to be proved in order to use the framing productively.
+
+What the current public line actually borrows from it:
+
+- destructive interference is a useful explanation for cancellation-style computation
+- compact recurrent structure matters more than dense weight precision
+- timing, gating, and sparse routing are first-class computational ingredients
+- topology can be treated as part of the learnable object, not just the container
+
+This section is an explanatory lens, not a separate evidence surface. If the metaphor and the promoted evidence diverge, the evidence board wins.
+
+---
+
 ## What This Page Does Not Claim
 
 - It does **not** claim that every sub-part of the theory has already been promoted into the shipped mainline.
 - It does **not** claim that random initialization always wins in every future regime; it claims that random/chaotic starts beat the tested structured starts so far.
 - It does **not** claim that all continuous parameters are useless forever; it claims that they have underperformed in the mutation-selection sweeps run so far.
 - It does **not** replace the evidence board. If a claim here and [Validated Findings](Validated-Findings) disagree, the evidence page wins.
+- It does **not** claim that every biology-aligned or FlyWire-aligned resonator prediction is already promoted into shipped defaults.
 
 ---
 

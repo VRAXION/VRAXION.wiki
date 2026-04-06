@@ -118,7 +118,7 @@ If code and docs disagree, **code wins for Current mainline**.
 ## Start Here
 
 - [INSTNCT Architecture](INSTNCT-Architecture) — architecture line and public status
-- [Resonator Theory](Resonator-Theory) — computational theory and FlyWire validation
+- [Theory of Thought](Theory-of-Thought) — computational theory, destructive interference, and resonator framing
 - [Timeline & Archive](Timeline-Archive) — new latest-first chronology plus inline evidence and stable archive leaves
 - [`README.md`](https://github.com/VRAXION/VRAXION/blob/main/README.md) — repo front door
 - [Validated Findings](Validated-Findings) — canonical evidence summary

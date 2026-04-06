@@ -13,7 +13,7 @@
 
 - [Rust Port Benchmarks](v5-Rust-Port-Benchmarks)
 
-## Public
+## Public Links
 
-- [Pages](https://vraxion.github.io/VRAXION/)
-- [Repo](https://github.com/VRAXION/VRAXION)
+- [VRAXION Website](https://vraxion.github.io/VRAXION/)
+- [VRAXION Repository](https://github.com/VRAXION/VRAXION)

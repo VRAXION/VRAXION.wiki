@@ -21,6 +21,7 @@ This page is the public Rust-facing surface for the `instnct-core` lane: current
 | Learnable int8 `W` | Current mainline | After the rollback fix, the Rust language lane reached a reproducible `16.7%` 3-seed mean with only `0.6pp` spread |
 | Smooth cosine-bigram fitness | **Current mainline** | Broke the `17-18%` ceiling: `21.7%` peak with 1+1 ES, `24.6%` peak with 1+9 jackpot. Now the default fitness in `evolve_language.rs`. |
 | 1+9 jackpot selection | **Current mainline** | 9 candidate mutations per step, best wins. `24.6%` peak vs `21.2%` for 1+1. `evolution_step_jackpot()` added to library. Python parity achieved. |
+| Addition learning (seq_5x5) | **Validated finding** | Network learns 0-4 + 0-4 addition: `53%` mean, `64%` peak (freq baseline `20%`). First proof the spiking network performs real computation, not just frequency matching. |
 | Stable multi-window seed audit | Experimental branch | Five-window reranking showed that single-window winners can mis-rank the landscape even when a top-line score looks clean |
 
 The Rust lane is already solid on core runtime shape, persistence, and the need for a learnable readout. What remains open is not whether the port works at all, but how to push language evolution beyond the stable band that the current search regime keeps rediscovering. Recent pocket-pair, shared-female, and small-world-init tests all converged back into the same regime, which makes the unresolved problem look more like exploration/eval capacity than missing topology variety.
@@ -191,6 +192,7 @@ Three factors explain the gap between Python (`24.4%`) and Rust (`21.7%`):
 | Search regime | 1+9 jackpot + smooth fitness = `24.6%` peak — Python parity | Higher N (25, 50), population-based methods (CMA-ES, MAP-Elites) |
 | Readout surface | W co-evolution confirmed unhelpful (0% accept rate in adaptive test) | Fixed W with bigram-aware init (Python uses frequency-ordered projection) |
 | Seed stability | Jackpot reduces variance (5/6 seeds > 20%) but one seed (8042) still underperforms | Longer runs, warm restarts, or breed across seeds |
+| Addition learning | seq_5x5 (0-4 + 0-4) = **53% mean, 64% peak** across 6 seeds (freq baseline 20%). First proof of real computation. | Scale to larger digits, multi-step arithmetic, curriculum transfer to language |
 | Beyond Python parity | Architecture matched; further gains need new capabilities | Deeper pockets, breed/crystallize on jackpot-evolved networks, longer context eval |
 
 ## Archived Rust Research

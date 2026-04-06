@@ -15,5 +15,5 @@
 
 ## Public Links
 
-- [VRAXION Website](https://vraxion.github.io/VRAXION/)
-- [VRAXION Repository](https://github.com/VRAXION/VRAXION)
+- [Vraxion Website](https://vraxion.github.io/VRAXION/)
+- [Vraxion Repository](https://github.com/VRAXION/VRAXION)

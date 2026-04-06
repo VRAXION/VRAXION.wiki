@@ -42,7 +42,7 @@ INSTNCT core anatomy at a glance:
 
 ## Mission and Method
 
-The project is run as an engineering program that can survive scrutiny rather than hide behind mystique.
+Vraxion exists to advance machine consciousness as an engineering reality, and to build forms of intelligence and consciousness that can endure beyond any single institution, deployment, or era.
 
 That ambition is not a claim of achieved sentience. The active public standard is stricter: theory, implementation, and proof stay separate on purpose; architecture claims must match shipped code, evidence claims must survive reproducible protocol, and experimental work must be labeled as experimental.
 

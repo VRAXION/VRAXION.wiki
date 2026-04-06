@@ -6,7 +6,8 @@ This page is the public Rust-facing surface for the `instnct-core` lane: current
 
 - Rust is now a serious parallel implementation lane for **INSTNCT**, not just a forward-pass port.
 - The core systems substrate is in place: owned `Network`, rollback snapshots, mutation API, CSR acceleration, learnable int8 readout, SDR table, and checkpoint persistence.
-- Systems work is no longer the main uncertainty. The main unresolved frontier is robust language evaluation, seed stability, and breaking the stable `17-18%` convergence band of the tested 1+1 ES setup.
+- Systems work is no longer the main uncertainty. The main unresolved frontier is robust language evaluation, seed stability, and breaking the stable `17-18%` convergence band of the tested 1+1 ES setup; transient `19.1-19.6%` peaks have not yet survived into a new repeatable regime.
+- Recent pocket-pair, shared-female, and Watts-Strogatz tests narrowed the problem rather than broadening it: the next move looks more like exploration/eval change than another simple init or merge tweak.
 - Detailed chronology, reversals, and cross-surface context live on [Research Process & Archive](Timeline-Archive). For the public website snapshot of this lane, see [Website: Rust](https://vraxion.github.io/VRAXION/rust/).
 
 ## Public Rust Validation Checkpoints
@@ -20,7 +21,7 @@ This page is the public Rust-facing surface for the `instnct-core` lane: current
 | Learnable int8 `W` | Current mainline | After the rollback fix, the Rust language lane reached a reproducible `16.7%` 3-seed mean with only `0.6pp` spread |
 | Stable multi-window seed audit | Experimental branch | Five-window reranking showed that single-window winners can mis-rank the landscape even when a top-line score looks clean |
 
-The Rust lane is already solid on core runtime shape, persistence, and the need for a learnable readout. What remains open is not whether the port works at all, but how to push language evolution beyond the stable band that the current search regime keeps rediscovering.
+The Rust lane is already solid on core runtime shape, persistence, and the need for a learnable readout. What remains open is not whether the port works at all, but how to push language evolution beyond the stable band that the current search regime keeps rediscovering. Recent pocket-pair, shared-female, and small-world-init tests all converged back into the same regime, which makes the unresolved problem look more like exploration/eval capacity than missing topology variety.
 
 ## Implementation Status
 
@@ -32,12 +33,12 @@ The Rust lane is already solid on core runtime shape, persistence, and the need 
 | Rollback and mutation API | Done | Snapshot restore plus all 10 Python mutation operators ported |
 | Readout and input surfaces | Done | Learnable int8 projection plus validated `SdrTable` |
 | Persistence | Done | Genome save/load plus bundled checkpoint format |
-| Init strategies | Done | Highway sweep completed; chain-50 is the best default, forest was rejected |
-| Crystallize / breed | Partial | Iterative crystallize works; breed attempts have not produced a breakthrough |
-| Pocket chains / depth lines | Active experimental branch | Pocket pair (2×H=256 via charge transfer) reached 19.6% peak; pocket-level breeding next |
+| Init strategies | Done | Highway sweep completed; chain-50 remains the best public default, forest was rejected, and WS small-world init did not beat the ceiling on an edge-efficient basis |
+| Crystallize / breed | Partial | Iterative crystallize compresses networks, but breed and overlay merges still have not produced a breakthrough |
+| Pocket chains / depth lines | Active experimental branch | Pocket pair (2×H=256 via charge transfer) reached 19.6% peak at parity, but shared-interface tests did not produce a mergeable breakout path |
 | Full English recipe parity | Planned | Port the strongest Python English recipe into the Rust library lane |
 
-The remaining work for full English parity is not basic plumbing. It is recipe-level convergence: better exploration, stronger depth lines, and a stable Rust recipe that can challenge the current Python English lane.
+The remaining work for full English parity is not basic plumbing. It is recipe-level convergence: better exploration, stronger evaluation discipline, and only then deeper lines that earn another pass against the current Python English lane.
 
 <details>
 <summary>Crate structure</summary>
@@ -139,16 +140,16 @@ The important systems result is no longer "Rust can be made fast in theory." It 
 
 ## Language Evolution Frontier
 
-The Rust language lane now has the right structural ingredients: a learnable int8 readout, paired evaluation, seed-discipline checks, and a full library substrate around the network. The main question is no longer whether the lane can learn, but why the tested 1+1 ES recipe keeps converging into the same narrow band.
+The Rust language lane now has the right structural ingredients: a learnable int8 readout, paired evaluation, seed-discipline checks, and a full library substrate around the network. Recent pocket-pair, shared-female, and small-world-init tests make the frontier clearer rather than broader: different topologies can still converge onto almost the same predictor, and the tested 1+1 ES recipe keeps rediscovering the same narrow band.
 
 | Area | What is settled | What remains open |
 |---|---|---|
 | Readout surface | Pure binary voting is not enough; a learnable projection is load-bearing | Better co-evolution between projection and topology |
-| Eval discipline | Paired eval and multi-window audits are required for believable comparisons | A cheaper but still trustworthy public eval contract |
-| Convergence band | Stable `17-18%` is the current repeatable band; pocket-pair peak `19.6%` is the highest depth result | Breaking the band with pocket breeding, crystallize, and deeper chains |
-| Active search lines | Pocket pair (2×H=256 charge-chained) is the active depth line; breed and crystallize next | Pocket-level breeding from the top-5 survivors, then deeper chains |
+| Eval discipline | Paired eval and multi-window audits are required for believable comparisons | A cheaper but still trustworthy public eval contract and harder regime tests |
+| Convergence band | Stable `17-18%` is the current repeatable band; transient `19.1%` flat peaks and `19.6%` pocket-pair peaks are not stable breakthroughs | Breaking the band with a stronger exploration/eval regime than the current 1+1 ES setup |
+| Active search lines | Pocket pair, shared-female, and WS-init probes all narrowed the search space: depth is possible, but mergeability and small-world init did not create a new regime | Broader exploration strategies, harder task/eval design, and full English recipe parity; depth remains experimental rather than the default breakout bet |
 
-This is why the Rust frontier now looks structural rather than cosmetic. The remaining gap is not "another small hyperparameter sweep." It is depth, exploration, and recipe design.
+This is why the Rust frontier now looks structural rather than cosmetic. The remaining gap is not another small hyperparameter sweep or a simple topology swap. It looks increasingly like exploration, evaluation, and recipe design.
 
 ## Archived Rust Research
 
@@ -324,6 +325,7 @@ This cluster matters because it removed multiple easy explanations. The Rust cei
 |---|---|
 | Ensemble oracle | Corrected top-4 oracle = `17.2%`; predictions are highly correlated |
 | Breed v1 / v2 | Failed to create a breakthrough |
+| Shared-female mergeability | Refuted; same function still emerged from different wiring, and merge did not recover complementary information |
 | Simulated annealing | Did not beat the existing noisy-eval behavior |
 | Ratchet + iterative crystallize | Improved edge efficiency by about `10.8x`, but did not break the ceiling |
 
@@ -365,7 +367,27 @@ Architecture change: instead of one Network(H=452) with spatial constraints, use
 
 Mean: 12.5%. Top-5 mean: 16.4%. **Peak: 19.6% (EM).** Runtime: 417s (10 units parallel).
 
-This confirms that the charge-transfer chain works at parity with the single-network baseline, with EM reaching 19.6% peak — the highest pocket result so far. Each pocket is a standard H=256 phi-overlap network, making them independently swappable for breeding.
+This confirms that the charge-transfer chain works at parity with the single-network baseline, with EM reaching 19.6% peak but BM finishing strongest at 18.1%. The result kept depth alive as an experiment, but it did not justify promoting pocket breeding as the next default bet.
+
+**Shared-female critical test**
+
+| Signal | Result |
+|---|---|
+| Male Jaccard overlap | `2.5-3.6%` |
+| Prediction agreement among top males | `88-98.5%` |
+| Top-5 oracle | `15.8%` vs best single `17.0%` |
+| Overlay merge | `5.6%` after merge |
+
+This refuted the hope that one shared upstream Female would force compatible downstream Male pockets. The Males learned nearly identical predictions through almost completely different edge sets, so topology diversity still did not create complementary information to combine.
+
+**Watts-Strogatz small-world init**
+
+| Init | Mean | Peak | Edges | Reading |
+|---|---|---|---|---|
+| chain-50 | `14.3%` | `19.1%` | 3,601 | Better edge-efficiency baseline |
+| WS k=20 / 40 | `16.7%` | `19.1%` | 5,117-10,240 | Mean lift came with much denser graphs |
+
+The small-world line improved mean quality only by spending far more edges. It did not produce a new peak regime, so chain-50 remained the better public default.
 
 </details>
 

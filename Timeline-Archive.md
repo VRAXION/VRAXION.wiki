@@ -65,15 +65,15 @@ If code and docs disagree about **Current mainline**, the code wins.
 | 2026-03-22 — Canon consolidation | Canonical docs hardened, archive branches were cut back, and the public line narrowed around English + evidence discipline. | [Vraxion Home](Home), entries below |
 | 2026-03-27 to 2026-03-29 — I/O and schedule breakthrough | Tentacle I/O, SDR input, phi overlap, and compact learnable channel results clarified the current public architecture line. | [INSTNCT Architecture](INSTNCT-Architecture), [Vraxion Home](Home) |
 | 2026-04-02 to 2026-04-05 — Rust v5 beta foundation | `instnct-core` became a real evolution substrate: owned `Network`, snapshots, full mutation API, CSR acceleration, genome persistence, and multi-seed parallel search. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
-| 2026-04-06 — Hyperparameter exhaustion and pocket-chain exploration | 11 tuning and strategy axes failed to lift the stable 17-18% band. Pocket-chain depth stayed alive as an experimental line. Rust library hardened around checkpoint persistence plus separated edge-cap/quality logic. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
-| 2026-04-06 (continued) — Pocket pair architecture | Two separate H=256 pockets chained via direct charge transfer (no learned projection between them). End-to-end training reached **19.6% peak** — highest pocket result. Pocket-level breeding from top-5 survivors is next. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
-| Current frontier | Pocket-level breeding (merge + crystallize the top survivors), then deeper chains beyond 2 pockets. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
+| 2026-04-06 — Hyperparameter exhaustion and frontier narrowing | 11 tuning and strategy axes failed to lift the stable 17-18% band. Pocket-pair depth, shared-interface merge tests, and Watts-Strogatz init all clarified what does not create a new regime, while Rust library hardening continued around checkpoint persistence plus separated edge-cap/quality logic. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| 2026-04-06 (continued) — Pocket pair parity, shared-female refutation, and WS falsification | Two H=256 charge-chained pockets reached **19.6% peak** at parity only; shared-female tests kept male Jaccard near `3%` despite `88-98.5%` prediction agreement; Watts-Strogatz init matched the same ceiling with worse edge efficiency. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| Current frontier | Better exploration and evaluation regimes, not more blind topology/init tweaks. Depth remains experimental, but no longer carries the default breakout claim. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
 
 ## Latest Entries
 
 ---
 
-### 2026-04-06 — Hyperparameter exhaustion, pocket-chain exploration, and library hardening
+### 2026-04-06 — Hyperparameter exhaustion, topology falsification, and library hardening
 
 **Status:** Confirmed
 
@@ -82,13 +82,16 @@ If code and docs disagree about **Current mainline**, the code wins.
 - 11 independent tuning and strategy axes were pushed through overnight sweeps, including edge cap, chain init, polarity, topology constraints, butterfly scaling, breed v1/v2, simulated annealing, ratchet, projection dimension, ensemble oracle, and SDR rate. None lifted the stable 17-18% next-char band, even though several sweeps still produced transient 19.1% peaks.
 - A corrected oracle check clarified the stronger claim: top-4 oracle = 17.2% vs best single = 17.0% on the good-seed ensemble, even though the networks shared only about 4% Jaccard edge overlap. Within the tested 1+1 ES setup, different topologies were still converging onto near-identical predictions.
 - Pocket-chain exploration split cleanly: a 2-pocket network (H=452) reached 17.5% peak inside one spatially constrained model, while post-hoc chaining of separately trained pockets failed at 6.1% because the I/O modalities did not compose.
+- A separate two-pocket charge-transfer line pushed the depth test further: two independent H=256 pockets reached **19.6% peak**, but only at parity with the familiar band. Male-overlay merge plus continuation peaked at 17.45% and 18.85%, then drifted back down instead of stabilizing into a stronger recipe.
+- The shared-female critical test refuted the strongest merge hypothesis: even with one frozen upstream Female, the Males still shared only `2.5-3.6%` Jaccard overlap while reaching `88-98.5%` prediction agreement. Merge collapsed to `5.6%`, which means topology diversity was not creating complementary information under this regime.
+- Watts-Strogatz small-world init also failed to create a new regime. It matched the same `19.1%` peak as chain-50, and its higher means only arrived with `1.5-3x` more edges. Chain-50 therefore stayed the more edge-efficient public default.
 - `EvolutionConfig` was refactored so edge cap (hard topology limit) and quality gating (`accept_ties`) became independent. The default moved to strict no-tie acceptance after a 6-seed sweep showed a +4.2pp mean advantage.
 - Checkpoint persistence landed as an atomic bundle for Network + Projection + metadata, with 7 adversarial round-trip and functional-match tests passing.
 
 **Why it mattered**
 
-- This substantially closes the single-network tuning line: the remaining problem no longer looks like edge cap, polarity, annealing, or SDR-rate tweaking, but like a limit of the current 1+1 ES search regime.
-- It also kept depth alive without over-promoting it. Pocket chains survived the first prototype, but only as a serious experimental direction rather than a promoted replacement for the flat line.
+- This substantially closes the single-network tuning line: the remaining problem no longer looks like edge cap, polarity, annealing, simple breed overlays, or small-world init tweaks. It looks increasingly like a limit of the current 1+1 ES exploration and evaluation regime.
+- It also narrowed the depth story instead of promoting it. Pocket pair stayed alive as evidence that charge-chained pockets can run at parity, but the shared-female and merge results cut against the idea that pocket breeding is the immediate breakout path.
 - Library hardening mattered because longer and more adversarial runs now need strict acceptance logic, resumable state, and atomic checkpointing instead of one-shot benchmark scripts.
 
 **Evidence**
@@ -97,9 +100,9 @@ If code and docs disagree about **Current mainline**, the code wins.
 |---|---|
 | Tuning and strategy axes tested | 11 |
 | Good-seed oracle vs best single | 17.2% vs 17.0% |
-| Repeated transient peak | 19.1% |
-| Pocket chain 2-pocket | 17.5% peak (H=452) |
-| Accept sweep (strict vs permissive) | 16.6% vs 12.4% mean |
+| Shared-female male Jaccard / agreement | 2.5-3.6% / 88-98.5% |
+| Pocket pair | 19.6% peak / 18.1% best final |
+| WS init vs chain-50 | Same 19.1% peak; higher mean only with 1.5-3x more edges |
 | Checkpoint round-trip tests | 7/7 passing |
 
 <details>
@@ -109,16 +112,17 @@ If code and docs disagree about **Current mainline**, the code wins.
 |---|---|
 | Edge cap | no ceiling break; `19.1%` peak appeared at all tested caps |
 | Chain + polarity ablation | polarity mutation was catastrophic on mean quality and caused edge bloat |
-| Breed v1 / v2 | consensus AND and OR+crystallize both failed to beat the control parent |
-| Simulated annealing | no peak gain; worse mean stability than the control regime |
-| Pocket chain | 2-pocket kept the depth idea alive; deeper chains still need edge caps, scaled step counts, and flat controls |
+| Breed v1 / v2 + male overlay merge | no breakthrough; merged descendants peaked below the best individual and stayed unstable |
+| Shared female | refuted the interface-convergence hypothesis; high prediction agreement still came with ~`3%` topology overlap |
+| Watts-Strogatz init | no ceiling break; the mean lift came from denser graphs, not a new structural regime |
+| Pocket pair | parity-level depth result; useful evidence, but not a promoted breakout line |
 
 </details>
 
 **Promotions / Rejections**
 
-- Promoted: strict acceptance (no ties) as default, checkpoint persistence, and pocket-chain depth as an active experimental line.
-- Rejected: polarity mutation on the main library loop, post-hoc pocket chaining, and the idea that more hyperparameter tuning alone will break the stable 17-18% band of the tested 1+1 ES setup.
+- Promoted: strict acceptance (no ties) as default, checkpoint persistence, and the reading that the stable Rust band now looks like a property of the tested exploration/evaluation regime rather than one missing scalar fix.
+- Rejected or downgraded: polarity mutation on the main library loop, post-hoc pocket chaining, pocket-level breeding as the immediate breakout claim, shared-interface convergence as a merge strategy, and Watts-Strogatz init as a ceiling-breaking fix.
 
 ---
 

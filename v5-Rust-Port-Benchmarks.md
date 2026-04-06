@@ -140,16 +140,18 @@ The important systems result is no longer "Rust can be made fast in theory." It 
 
 ## Language Evolution Frontier
 
-The Rust language lane now has the right structural ingredients: a learnable int8 readout, paired evaluation, seed-discipline checks, and a full library substrate around the network. Recent pocket-pair, shared-female, and small-world-init tests make the frontier clearer rather than broader: different topologies can still converge onto almost the same predictor, and the tested 1+1 ES recipe keeps rediscovering the same narrow band.
+The Rust language lane now has the right structural ingredients: a learnable int8 readout, paired evaluation, seed-discipline checks, and a full library substrate around the network. Extensive probing — pocket-pair, shared-female, small-world init, burst mutations (1-8× per step), and coordinated loop mutations (loop-2 through loop-8) — all converge into the same `17-18%` band, including empty-start networks that build topology from scratch.
+
+The W projection alone (with zero network edges) achieves `16%` — frequency-level prediction without any topology. This means the current search regime produces networks whose topology is essentially decorative: the W carries the prediction, and the 1+1 ES cannot push past the unigram attractor regardless of mutation operator, burst size, or structural coordination.
 
 | Area | What is settled | What remains open |
 |---|---|---|
-| Readout surface | Pure binary voting is not enough; a learnable projection is load-bearing | Better co-evolution between projection and topology |
-| Eval discipline | Paired eval and multi-window audits are required for believable comparisons | A cheaper but still trustworthy public eval contract and harder regime tests |
-| Convergence band | Stable `17-18%` is the current repeatable band; transient `19.1%` flat peaks and `19.6%` pocket-pair peaks are not stable breakthroughs | Breaking the band with a stronger exploration/eval regime than the current 1+1 ES setup |
-| Active search lines | Pocket pair, shared-female, and WS-init probes all narrowed the search space: depth is possible, but mergeability and small-world init did not create a new regime | Broader exploration strategies, harder task/eval design, and full English recipe parity; depth remains experimental rather than the default breakout bet |
+| Readout surface | The learnable W projection is load-bearing — and carries the entire frequency prediction even with zero edges | Whether topology can be made to contribute above what W alone provides |
+| Eval discipline | Paired eval and multi-window audits are required for believable comparisons | Harder regime tests: multi-objective, curriculum, or longer-context evaluation |
+| Convergence band | Stable `17-18%` is definitive across all tested mutation types, burst sizes, loop structures, init strategies, pocket architectures, and breed/merge attempts | Breaking the band requires changing the search regime (multi-worker, population-based, or qualitatively different evaluation), not another mutation variant |
+| Mutation exhaustion | Single edge, burst-N, coordinated loop-N, per-operator isolation — all produce the same ceiling | Multi-worker jackpot (Python proven at 24.4%), CMA-ES, novelty search, or MAP-Elites on topology features |
 
-This is why the Rust frontier now looks structural rather than cosmetic. The remaining gap is not another small hyperparameter sweep or a simple topology swap. It looks increasingly like exploration, evaluation, and recipe design.
+The remaining gap is not mutation design, topology structure, or initialization. It is the search and evaluation regime itself.
 
 ## Archived Rust Research
 

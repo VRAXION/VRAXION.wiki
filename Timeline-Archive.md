@@ -397,6 +397,8 @@ spread   = 17.2pp
 - The depth result sharpened the interpretation that LCX carried the real integration burden while the processing stack mostly acted as translation/plumbing.
 - Write-strategy probes showed that the whiteboard mechanism could help when reads stayed relevant, but random-batch training turned it into a contamination channel rather than a reliable memory boost.
 - Evolutionary selection and raw-overwrite variants failed to rescue the effect, shifting attention from "how do we write?" to "how do we preserve read relevance across batches?"
+- The curriculum-transition failure was eventually traced away from simple replay lore toward a three-factor optimization stack: too-low LR, LCX noise from random init, and the extra overhead of the full SwarmByteRingModel.
+- The early offset-selectivity theory was investigated hard, but later probes showed echo256 was learnable without explicit position encoding; the real failure mode was optimization and interference, not a hard architectural impossibility.
 - The first real GPU English-text training run on FineWeb-Edu still showed the brain could learn, but LCX-on variants and eval-time sweeps exposed how fragile the story was.
 
 **Why it mattered**
@@ -410,6 +412,8 @@ spread   = 17.2pp
 - It turned a vague architecture hunch into a concrete resource win: fewer params, less VRAM, and slightly better quality by making the stack shallower instead of deeper.
 - It also gave the clearest mechanistic explanation for why LCX-on variants kept underdelivering in practice: the issue was read-side relevance across batches, not just the write formula.
 - That diagnosis is what made later sleep / double-buffer style consolidation ideas feel like engineering follow-through instead of pure metaphor.
+- It also prevented the project from overfitting to the wrong story: the event looked like pure catastrophic forgetting, but the actual stack mixed negative transfer, slow learning, and LCX-induced noise.
+- That revision tightened later curriculum doctrine: test learnability and optimization first, then talk about replay, distillation, or anti-forgetting machinery.
 
 <details>
 <summary>Processing depth mini table</summary>
@@ -436,6 +440,38 @@ spread   = 17.2pp
 
 - Key takeaway: `D >= 4096` beat `D=2048` clearly, but `D=4096 / 6180 / 8192` stayed statistically close at the tail.
 - This kept `D=6180` as a historical operating point inside the safe band rather than a decisive empirical knockout.
+
+</details>
+
+<details>
+<summary>Catastrophic-forgetting root-cause stack</summary>
+
+| Factor | Impact | Reading |
+|---|---|---|
+| LR too low | -19.9% | strong contributor, but not fatal alone |
+| LCX noise from random init | -12.8% | major interference source |
+| Architecture overhead | -6.4% | real but smaller tax |
+| **Total explained** | **~39%** | layered optimization/interference failure |
+
+</details>
+
+<details>
+<summary>Why the first offset-selectivity theory was revised</summary>
+
+- Early inspection made the failure look like an architectural position/offset problem.
+- That hypothesis was useful as a probe generator, but later position-encoding tests showed echo256 could be learned without explicit positional machinery.
+- The mini model learned the task cleanly; the full model failed mainly because optimization and LCX-side interference buried the signal.
+- The final diagnosis therefore moved from "architecturally impossible" to "learnable, but easy to sabotage with bad training conditions."
+
+</details>
+
+<details>
+<summary>Supporting probes</summary>
+
+- Position encoding: no meaningful gain on the mini probe.
+- LR ablation: a major contributor, but not the whole failure.
+- Real-model ablation: the architecture cleared; LCX added substantial noise from random init.
+- Weight decay: effectively irrelevant on this task.
 
 </details>
 

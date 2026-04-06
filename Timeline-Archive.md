@@ -343,12 +343,27 @@ spread   = 17.2pp
 
 - A dense probe burst tested cold-brain activation, depth, learning rate, attention temperature, state EMA, jump tau, LCX tau, top-k, and undetach behavior on small deterministic harnesses.
 - The cold-brain ladder mostly closed obvious low-cost hyperparameter questions instead of revealing a single dominating fix.
+- A dedicated LCX bootstrap probe showed that LCX slightly hurts cold training on tasks the brain can already solve alone, while still bootstrapping routing behavior in parallel.
+- Slot count made no meaningful difference to bootstrap speed or accuracy in the cold regime, so the real issue was when to enable LCX, not how many slots to expose.
 - The output of this day became a pile of narrow probe leaves rather than durable doctrine.
 
 **Why it mattered**
 
 - This is the clearest example of why raw probes now live as hidden archive pages instead of canon surfaces.
 - The useful signal was mostly eliminative: which knobs were flat, which fixes were overclaimed, and which bottlenecks were probably elsewhere.
+- It was also one of the clearest arguments for progressive training: let the brain learn first, then switch LCX on after the base path is stable.
+- It explained why several earlier CPU probes looked inconclusive: the harness was testing LCX before the model had a chance to bootstrap cleanly.
+
+<details>
+<summary>LCX bootstrap mini table</summary>
+
+| Config | mean_tail | Reading |
+|---|---|---|
+| `tt0_noLCX` | **1.0000** | perfect on the trivial baseline task |
+| `tt1_50slots` | 0.9935 | slight LCX drag, routing still bootstraps |
+| `tt1_500slots` | 0.9932 | same story; slot count did not matter |
+
+</details>
 
 ### 2026-02-20 to 2026-02-22 — LCX bottleneck, contamination, and plateau diagnosis
 

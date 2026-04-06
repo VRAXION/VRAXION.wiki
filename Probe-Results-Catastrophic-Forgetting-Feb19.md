@@ -451,5 +451,5 @@ Tests Adam(WD=0) vs AdamW(WD=0.01/0.001/0.1) on MiniPhiRNN echo256.
 - [#103](https://github.com/VRAXION/VRAXION/issues/103) — TOT-H021: Anti-forgetting mechanisms
 - [#104](https://github.com/VRAXION/VRAXION/issues/104) — Text prediction baseline
 - [#94](https://github.com/VRAXION/VRAXION/issues/94) — Curriculum research
-- [[Probe-Results-lcx-bootstrap]] — Previous probe establishing binary bits + copy_echo256 harness
+- [Timeline & Archive](Timeline-Archive) — Previous LCX bootstrap probe establishing the binary-bits + copy_echo256 harness
 - [[Theory-of-Thought]] — TOT-H019 (task curriculum), TOT-H020 (offset selectivity), TOT-H021 (anti-forgetting)

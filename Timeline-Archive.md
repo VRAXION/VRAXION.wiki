@@ -190,6 +190,32 @@ spread   = 17.2pp
 | Breed + crystallize | **24.4%** |
 | Reverse-heavy schedule | `20.8%` and strong structural role |
 
+<details>
+<summary>Compact parameter stack carry-over</summary>
+
+| Finding | Signal |
+|---|---|
+| Theta int4 | `15.6%` vs float `13.5%`; compact discrete theta beat float search |
+| Theta Pareto | 1-bit `10.1%`, 2-bit `12.7%`, 4-bit `15.6%`; float32 was dominated |
+| Rho fix | fixed `0.3` hit `14.5%`, close to int4 `15.2%` and ahead of float `14.1%` |
+| Decay fix | fixed `0.16` held `19.4%` vs learnable `20.8%`, showing small fixed tradeoffs could buy huge simplicity |
+| Binary wave | `21.4%`; 2-bit wave types outperformed heavier temporal parameterizations |
+| Learnable channel | `23.8%`; one compact `channel` byte beat the older freq/phase stack |
+| Reverse-heavy schedule | `20.8%`; `enhance/reverse/mirror` made topology shaping visibly stronger |
+| Breed + crystallize | `24.4%`; consensus structure plus pruning beat the best single-line fixed schedule |
+| Big ReLU controller | `23.6%`; learned phase transitions got close to the fixed schedule line but did not clearly replace it |
+
+</details>
+
+<details>
+<summary>Negative controls and doctrine carry-over</summary>
+
+- `Tree-Wired Scaffold Init` reached `15.6%` versus random 5% prefill at `22.4%`; structured beauty kept losing to evolvable chaos.
+- `Learnable Schedule (empty start)` reached `14.9%` with only `89` edges; quality-per-edge was impressive, but the line still trailed the stronger prefill schedule family.
+- The `Navigable infinity principle` hardened here: compact discrete or fixed controls consistently beat wider continuous alternatives on the core sweeps of that phase.
+
+</details>
+
 **Promotions / Rejections**
 
 - Promoted: compact channel-centric temporal specialization as a serious architecture line.
@@ -222,6 +248,21 @@ spread   = 17.2pp
 - Output dim sweep found **20.0%** at `out_dim=160`.
 - Phi overlap reached **20.8%**.
 - Multi-seed confirmation and scale sweep made the result harder to dismiss as a one-off.
+
+<details>
+<summary>Overlap and output carry-over</summary>
+
+| Finding | Signal |
+|---|---|
+| Output-dim sweep | `out_dim=160` peaked at `20.0%`; multi-seed mean `18.2%` with `0.6%` std |
+| Scale sweep | `0.625` output ratio held across H=`128/192/256/384`, keeping the phi-style downshift alive beyond one size |
+| Phi overlap | `20.8%` at H=256 with in=out=158 and overlap=60; zero dedicated hidden neurons were needed |
+| Language-aware output projection | `FREQ_ORDER=22.4%` beat `BIGRAM_SVD=21.8%` and random `20.8%`; output topology had to respect target distribution |
+| Full overlap | `14.7%` vs phi overlap `20.8%`; too much overlap added noise instead of signal |
+| Direct 256 output | `7.1%`; slow, too few accepts, and worse than projection-based readout |
+| Later input confirmation | SDR phi overlap stayed best at `22.4%`, ahead of FREQ `12.3%` and one-hot `9.5%` |
+
+</details>
 
 **Promotions / Rejections**
 
@@ -258,6 +299,21 @@ spread   = 17.2pp
 | SDR input | **7.3%** |
 | Learnable theta | **14.1%** |
 | Charge readout vs state | `14.1%` vs `10.3%` |
+
+<details>
+<summary>I/O sweep carry-over</summary>
+
+| Finding | Signal |
+|---|---|
+| Tentacle I/O vs holographic | `4.7%` vs `1.2%`; random 5% prefill + BFS tentacles beat both holographic projection and structured resonator init |
+| 8-bit binary I/O baseline | `0.2%` vs `4.4%` for 64-dim projection; compact binary I/O starved the architecture of signal richness |
+| SDR input | `7.3%` vs random `4.4%`; sparse distributed input cleaned up the routing problem enough to become the live Python default |
+| Random vs SDR output | random 64-dim out `7.3%` vs SDR out `3.4%`; sparse-in / dense-out became the winning asymmetry |
+| Learnable theta | `14.1%` vs fixed theta `7.3%`; low-start full-resample theta clearly beat fixed thresholds |
+| Charge readout | `14.1%` vs state `10.3%`; charge stayed the richer readout surface even though spikes remained load-bearing internally |
+| 8-bit I/O v2 | 8-bit in + random 64 out reached `9.1%`, but SDR input still won cleanly and 8-bit in + 8-bit out stayed dead at `0.0%` |
+
+</details>
 
 **Promotions / Rejections**
 

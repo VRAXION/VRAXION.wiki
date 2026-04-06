@@ -17,4 +17,7 @@
 ## Public Links
 
 - [Vraxion Website](https://vraxion.github.io/VRAXION/)
+- [Website: INSTNCT](https://vraxion.github.io/VRAXION/instnct/)
+- [Website: Research](https://vraxion.github.io/VRAXION/research/)
+- [Website: Rust](https://vraxion.github.io/VRAXION/rust/)
 - [Vraxion Repository](https://github.com/VRAXION/VRAXION)

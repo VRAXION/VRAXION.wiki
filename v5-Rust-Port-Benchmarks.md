@@ -7,7 +7,7 @@ This page is the public Rust-facing surface for the `instnct-core` lane: current
 - Rust is now a serious parallel implementation lane for **INSTNCT**, not just a forward-pass port.
 - The core systems substrate is in place: owned `Network`, rollback snapshots, mutation API, CSR acceleration, learnable int8 readout, SDR table, and checkpoint persistence.
 - Systems work is no longer the main uncertainty. The main unresolved frontier is robust language evaluation, seed stability, and breaking the stable `17-18%` convergence band of the tested 1+1 ES setup.
-- Detailed chronology, reversals, and cross-surface context live on [Research Process & Archive](Timeline-Archive).
+- Detailed chronology, reversals, and cross-surface context live on [Research Process & Archive](Timeline-Archive). For the public website snapshot of this lane, see [Website: Rust](https://vraxion.github.io/VRAXION/rust/).
 
 ## Public Rust Validation Checkpoints
 

@@ -14,7 +14,7 @@ Vraxion is building **INSTNCT**: a gradient-free self-wiring architecture that c
 >
 > Signal enters a recurrent substrate, competing paths suppress one another through destructive interference, and the surviving pattern is read out as inference.
 
-This page explains the current architecture line: the shipped structure, the strongest validated alternative, and the boundary between fixed interfaces and learnable internals. It is not the theory page, and it is not the chronology or proof trail.
+This page explains the current architecture line: the shipped structure, the strongest validated alternative, and the boundary between fixed interfaces and learnable internals. It is not the theory page, and it is not the chronology or proof trail. For the public website summary, see [Website: INSTNCT](https://vraxion.github.io/VRAXION/instnct/).
 
 For theory, see [Theory of Thought](Theory-of-Thought). For chronology, reversals, and research protocol, see [Research Process & Archive](Timeline-Archive).
 

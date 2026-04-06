@@ -7,7 +7,7 @@ This page is the canon research record for Vraxion: the run contract behind publ
 - The stable public release is still [`v4.2.0`](https://github.com/VRAXION/VRAXION/releases/tag/v4.2.0), while the active architecture line is [INSTNCT Architecture](INSTNCT-Architecture).
 - The Rust `v5.0.0-beta` lane is now substantial enough to deserve rich chronology here, but it is still a beta implementation surface rather than the shipped default.
 - The biggest unresolved pressure is no longer basic trainability; it is whether language evaluation, seed variance, and context-dependent task learning can survive repeated, adversarial reruns.
-- [Vraxion Home](Home) is the mission-first front door, [INSTNCT Architecture](INSTNCT-Architecture) is the implementation explainer, and [Rust Implementation Surface](v5-Rust-Port-Benchmarks) carries detailed Rust validation. This page keeps the protocol, chronology, and retained research record in one place.
+- [Vraxion Home](Home) is the mission-first front door, [INSTNCT Architecture](INSTNCT-Architecture) is the implementation explainer, [Website: Research](https://vraxion.github.io/VRAXION/research/) is the public website snapshot, and [Rust Implementation Surface](v5-Rust-Port-Benchmarks) carries detailed Rust validation. This page keeps the protocol, chronology, and retained research record in one place.
 - `Confirmed` means backed by direct logs, code, charts, releases, or rerunnable evidence. `Inferred` means reconstructed from surrounding evidence. `Archived` means historically retained, not the live default.
 
 ## Research Protocol

@@ -373,12 +373,28 @@ spread   = 17.2pp
 
 - BN width, D ablation, depth, bootstrap, LCX write-strategy, catastrophic-forgetting, and plateau probes converged on a harsher picture of memory-side behavior.
 - LCX whiteboard underperformance was traced to cross-batch contamination and weak write-selection signal rather than a clean universal scaling win.
+- A full-scale depth probe showed that shallower stacks beat deeper ones across both easy and hard tasks, locking `depth=2` and killing the older golden-ratio depth aesthetic.
+- The depth result sharpened the interpretation that LCX carried the real integration burden while the processing stack mostly acted as translation/plumbing.
 - The first real GPU English-text training run on FineWeb-Edu still showed the brain could learn, but LCX-on variants and eval-time sweeps exposed how fragile the story was.
 
 **Why it mattered**
 
 - This window explains the shift from “LCX as obvious scaling win” to a much more adversarial attitude toward memory-side claims.
 - It also marks the last major English-training result in the pre-INSTNCT architecture family before the public center moved elsewhere.
+- It turned a vague architecture hunch into a concrete resource win: fewer params, less VRAM, and slightly better quality by making the stack shallower instead of deeper.
+
+<details>
+<summary>Processing depth mini table</summary>
+
+| Depth | Params | VRAM | Final acc | Reading |
+|---|---|---|---|---|
+| 1 | 12M | 1.3G | 53.6% | converged fast but chosen as too minimal |
+| **2** | **50M** | **2.0G** | **53.2%** | locked compromise |
+| 6 | 203M | 4.6G | 52.1% | slower, larger, and worse |
+
+- Reported savings versus `depth=6`: roughly 153M fewer params, 2.6G less VRAM, and about 23% faster throughput.
+
+</details>
 
 ### 2026-02-26 — Hidden/slot split and v4 precompute sprint
 

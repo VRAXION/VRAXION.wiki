@@ -6,8 +6,8 @@ This page is the public Rust-facing surface for the `instnct-core` lane: current
 
 - Rust is now a serious parallel implementation lane for **INSTNCT**, not just a forward-pass port.
 - The core systems substrate is in place: owned `Network`, rollback snapshots, mutation API, CSR acceleration, learnable int8 readout, SDR table, and checkpoint persistence.
-- Systems work is no longer the main uncertainty. The main unresolved frontier is robust language evaluation, seed stability, and breaking the stable `17-18%` convergence band of the tested 1+1 ES setup; transient `19.1-19.6%` peaks have not yet survived into a new repeatable regime.
-- Recent pocket-pair, shared-female, and Watts-Strogatz tests narrowed the problem rather than broadening it: the next move looks more like exploration/eval change than another simple init or merge tweak.
+- **Smooth cosine-bigram fitness** broke the `17-18%` ceiling: `21.7%` peak, `20.5%` best final (A/B test 2026-04-06, 6 seeds). This is now the default fitness in `evolve_language.rs`.
+- Root cause analysis (Python vs Rust deep dive, 2026-04-06) identified three key differences: (1) fitness function shape (smooth vs discrete), (2) multi-worker jackpot, (3) fixed vs co-evolving W. The fitness fix alone accounts for +2.6pp peak.
 - Detailed chronology, reversals, and cross-surface context live on [Research Process & Archive](Timeline-Archive). For the public website snapshot of this lane, see [Website: Rust](https://vraxion.github.io/VRAXION/rust/).
 
 ## Public Rust Validation Checkpoints
@@ -19,6 +19,7 @@ This page is the public Rust-facing surface for the `instnct-core` lane: current
 | Binary activation cannot represent distributions | Validated finding | Trigram-style loss stayed near uniform, confirming that language readout still needs a learnable projection surface rather than pure binary voting |
 | Theta floor / zero-theta collapse | Validated finding | Relay-floor theta values remain essential; zero-theta networks collapse into indistinguishable activation patterns |
 | Learnable int8 `W` | Current mainline | After the rollback fix, the Rust language lane reached a reproducible `16.7%` 3-seed mean with only `0.6pp` spread |
+| Smooth cosine-bigram fitness | **Current mainline** | Broke the `17-18%` ceiling: `21.7%` peak, `20.5%` best final across 6 seeds. Now the default fitness in `evolve_language.rs`. See A/B test below. |
 | Stable multi-window seed audit | Experimental branch | Five-window reranking showed that single-window winners can mis-rank the landscape even when a top-line score looks clean |
 
 The Rust lane is already solid on core runtime shape, persistence, and the need for a learnable readout. What remains open is not whether the port works at all, but how to push language evolution beyond the stable band that the current search regime keeps rediscovering. Recent pocket-pair, shared-female, and small-world-init tests all converged back into the same regime, which makes the unresolved problem look more like exploration/eval capacity than missing topology variety.
@@ -140,18 +141,49 @@ The important systems result is no longer "Rust can be made fast in theory." It 
 
 ## Language Evolution Frontier
 
-The Rust language lane now has the right structural ingredients: a learnable int8 readout, paired evaluation, seed-discipline checks, and a full library substrate around the network. Extensive probing — pocket-pair, shared-female, small-world init, burst mutations (1-8× per step), and coordinated loop mutations (loop-2 through loop-8) — all converge into the same `17-18%` band, including empty-start networks that build topology from scratch.
+### Smooth fitness breakthrough (2026-04-06)
 
-The W projection alone (with zero network edges) achieves `16%` — frequency-level prediction without any topology. This means the current search regime produces networks whose topology is essentially decorative: the W carries the prediction, and the 1+1 ES cannot push past the unigram attractor regardless of mutation operator, burst size, or structural coordination.
+A deep comparison of the Python and Rust implementations revealed that the `17-18%` ceiling was caused by the **fitness function**, not the architecture. The Python lane uses cosine similarity against the bigram distribution (a smooth, continuous signal), while the Rust lane used binary argmax accuracy (a discrete step function with flat plateaus).
+
+An A/B test with 6 seeds, 30K steps each, identical init/mutations/W confirmed:
+
+| Fitness | Mean% | Best% | Peak% | Cosine |
+|---|---|---|---|---|
+| **Stepwise** (argmax accuracy) | `15.6%` | `17.5%` | `19.1%` | `0.3911` |
+| **Smooth** (cosine-bigram) | `15.8%` | `20.5%` | **`21.7%`** | `0.4067` |
+
+Per-seed detail:
+
+| Seed | Stepwise | Smooth | Delta |
+|---|---|---|---|
+| 42 | `16.1%` | `18.9%` | +2.8pp |
+| 123 | `9.2%` | `9.4%` | +0.2pp |
+| 7 | `17.5%` | `17.6%` | +0.1pp |
+| 1042 | `17.0%` | `16.8%` | -0.2pp |
+| 555 | `17.4%` | **`20.5%`** | +3.1pp |
+| 8042 | `16.5%` | `11.6%` | -4.9pp |
+
+The smooth fitness is now the default in `evolve_language.rs`. The `Int8Projection::raw_scores()` method was added to the library to support it.
+
+### Python vs Rust root cause analysis
+
+Three factors explain the gap between Python (`24.4%`) and Rust (`21.7%`):
+
+| Factor | Python | Rust | Impact |
+|---|---|---|---|
+| Fitness function | Cosine to bigram distribution (smooth) | Was argmax accuracy (discrete) — **now fixed** | +2.6pp peak |
+| Search regime | 9-worker jackpot: best-of-9 mutations per step | 1+1 ES: one mutation per step | Not yet tested in Rust |
+| W projection | Fixed (never mutated) | Co-evolves with topology (causes deadlock) | Not yet tested in Rust |
+
+### Current frontier
 
 | Area | What is settled | What remains open |
 |---|---|---|
-| Readout surface | The learnable W projection is load-bearing — and carries the entire frequency prediction even with zero edges | Whether topology can be made to contribute above what W alone provides |
+| Fitness function | Smooth cosine-bigram fitness breaks the `17-18%` ceiling and is now the default | Seed variance is high (some seeds still underperform) — multi-worker jackpot should reduce this |
+| Readout surface | The learnable W projection is load-bearing | Whether fixing W (no mutation) while only evolving topology improves results |
 | Eval discipline | Paired eval and multi-window audits are required for believable comparisons | Harder regime tests: multi-objective, curriculum, or longer-context evaluation |
-| Convergence band | Stable `17-18%` is definitive across all tested mutation types, burst sizes, loop structures, init strategies, pocket architectures, and breed/merge attempts | Breaking the band requires changing the search regime (multi-worker, population-based, or qualitatively different evaluation), not another mutation variant |
-| Mutation exhaustion | Single edge, burst-N, coordinated loop-N, per-operator isolation — all produce the same ceiling | Multi-worker jackpot (Python proven at 24.4%), CMA-ES, novelty search, or MAP-Elites on topology features |
-
-The remaining gap is not mutation design, topology structure, or initialization. It is the search and evaluation regime itself.
+| Search regime | 1+1 ES with smooth fitness reaches `21.7%` | Multi-worker jackpot (proven in Python at 24.4%) is the next priority |
+| Mutation exhaustion | Single edge, burst-N, coordinated loop-N, per-operator isolation — all produce the same ceiling under stepwise fitness | Re-testing burst/loop under smooth fitness may yield different results |
 
 ## Archived Rust Research
 

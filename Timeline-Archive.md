@@ -308,12 +308,13 @@ spread   = 17.2pp
 
 - A 34-session sprint established the AGC diagnostic campaign, pushed the architecture away from older GRU-style framing toward `think_proj`, and made dashboard-style observability mandatory.
 - Swarm topology, ant-ratio exploration, GPU scaling, and visualization concepts were still first-class workstreams.
+- VRA-78 frontier scans explicitly separated GPU "biomass" pressure from expert-count "brain mass", ranking swarm-era expert layouts against device-fit limits rather than treating head count as a free scaling knob.
 - Platinum-code-era consolidation reached the point where several older concepts were already being triaged into keep / discard / migrate buckets.
 
 **Why it mattered**
 
 - This was the last dense burst before the wiki and architecture surfaces started splitting proof, doctrine, and raw sprint logs into cleaner layers.
-- It also explains why several older swarm/LCX pages still exist as historical raw material even though they are no longer in the canon stack.
+- It also marks one of the earliest explicit capacity-budget framings later inherited by cleaner architecture budgeting, even though the swarm-era artifact pages themselves were retired.
 
 ### 2026-02-14 to 2026-02-18 — Diamond Code v3 consolidation and bottleneck redesign
 

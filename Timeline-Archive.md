@@ -49,8 +49,8 @@ This page is the new dual-mode chronology surface for VRAXION. It is designed to
 | Early 2026 — Diamond Code era | Public story still centered on LCX / swarm / external-memory framing before INSTNCT became the active center. | This page, [INSTNCT Architecture](INSTNCT-Architecture) |
 | 2026-03-22 — Surface freeze | Canonical docs hardened, archive branches cut, and the active public surface narrowed around English + evidence discipline. | This page, [Vraxion Home](Home) |
 | 2026-03-27 to 2026-03-29 — I/O and schedule breakthrough | Tentacle I/O, SDR input, phi overlap, and compact learnable channel results clarified the current public architecture line. | [INSTNCT Architecture](INSTNCT-Architecture), [Vraxion Home](Home) |
-| 2026-04-02 to 2026-04-05 — Rust v5 beta foundation | `instnct-core` became a real evolution substrate: owned `Network`, snapshots, full mutation API, CSR acceleration, genome persistence, and multi-seed parallel search. | [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) |
-| Current frontier | Language evaluation robustness, seed variance management, and context-dependent task learning. | [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
+| 2026-04-02 to 2026-04-05 — Rust v5 beta foundation | `instnct-core` became a real evolution substrate: owned `Network`, snapshots, full mutation API, CSR acceleration, genome persistence, and multi-seed parallel search. | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) |
+| Current frontier | Language evaluation robustness, seed variance management, and context-dependent task learning. | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
 
 ## Latest Entries
 
@@ -129,7 +129,7 @@ spread   = 17.2pp
 
 **Related pages**
 
-- [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks)
+- [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks)
 - [Vraxion Home](Home)
 
 ---
@@ -162,7 +162,7 @@ spread   = 17.2pp
 
 **Related pages**
 
-- [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks)
+- [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks)
 - [Engineering Protocol](Engineering)
 
 ---
@@ -784,7 +784,7 @@ spread   = 17.2pp
 | Category | What lives there now | Link |
 |---|---|---|
 | Seed variance evidence | Quick base-seed map `1..100`, chart, metrics, and full table are now embedded directly on this page. | [This page](Timeline-Archive) |
-| Rust beta benchmark ledger | Performance claims, design decisions, and overnight language-eval evidence | [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) |
+| Rust beta surface | Validation checkpoints, design decisions, performance claims, and overnight language-eval evidence | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) |
 | Historical session summaries | The February sprint and Diamond Code era are now summarized in `Older Timeline`; the raw day logs were retired after summary capture, and the retained public record now lives here. | [Older Timeline](#older-timeline) |
 | Probe result surfaces | Historical probe carry-over from the Feb 8-22 windows is now summarized directly on this page, with the most durable details preserved inline. | [This page](Timeline-Archive) |
 | Research intake surfaces | The early-Feb intake wave and the retained v4 parameter-sweep tables are now embedded directly on this page. | [This page](Timeline-Archive) |

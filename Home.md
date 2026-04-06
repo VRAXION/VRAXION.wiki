@@ -33,7 +33,7 @@ For the canon chronology, latest findings, and inline evidence trail, start with
 - **Best task-memory signal right now:** word-pair log-likelihood eval reached `23.8%`, beating bigram cosine at `18.8%`.
 - **Current next target:** context-dependent task learning is now the main active build target, especially windowed input injection and word-pair memory probes.
 - **Current chronology surface:** [Timeline & Archive](Timeline-Archive) is the latest-first canon history and inline evidence surface.
-- **Rust/v5 lane:** `instnct-core` now covers the core mutation/evolution infrastructure; benchmark and validation details live on [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks).
+- **Rust/v5 lane:** `instnct-core` now covers the core mutation/evolution infrastructure; Rust validation, design, and benchmark details live on [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks).
 
 ## Use This Page When
 
@@ -98,7 +98,7 @@ Anything not actually shipped in the canonical code path must be labeled as a **
 | CSR skip-inactive (Rust v5) | Validated finding | 8.7x speedup at H=256, 19x at H=512 — evaluation is no longer the bottleneck |
 | learnable int8 W beats fixed W (Rust v5) | Validated finding | 3-seed mean `16.7%` with `0.6pp` spread — the Rust language lane now has a reproducible projection result |
 
-Use [INSTNCT Architecture](INSTNCT-Architecture) for implementation-facing promotion status, [Timeline & Archive](Timeline-Archive) for historical carry-over, and [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) for Rust validation history.
+Use [INSTNCT Architecture](INSTNCT-Architecture) for implementation-facing promotion status, [Timeline & Archive](Timeline-Archive) for historical carry-over, and [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) for Rust validation history.
 
 <details>
 <summary>Status Taxonomy</summary>
@@ -116,7 +116,7 @@ If code and docs disagree, **code wins for Current mainline**.
 - [INSTNCT Architecture](INSTNCT-Architecture) — implementation-facing shipped / validated / experimental status
 - [Timeline & Archive](Timeline-Archive) — latest-first chronology, bug/fix chain, and inline evidence
 - [Engineering Protocol](Engineering) — evidence discipline and run contract
-- [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) — Rust lane performance, parity, and benchmark details
+- [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) — Rust lane validation, parity, design, and benchmark details
 - [`README.md`](https://github.com/VRAXION/VRAXION/blob/main/README.md) — code-facing entry point for the current repo surface
 
 ## Start Here

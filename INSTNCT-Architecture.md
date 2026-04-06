@@ -130,14 +130,14 @@ If the theory page and the current implementation or chronology surfaces ever fe
 | Zero-Theta Trap | Relay-floor theta remains load-bearing; zero blocks useful propagation | Validated finding |
 | context-dependent task learning | Main active build target for stronger nontrivial tasks | Experimental branch |
 
-For chronology, archived sweep carry-over, and reversals, use [Timeline & Archive](Timeline-Archive). For Rust-lane parity and benchmark evidence, use [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks).
+For chronology, archived sweep carry-over, and reversals, use [Timeline & Archive](Timeline-Archive). For Rust-lane parity, validation, and benchmark evidence, use [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks).
 
 ## Current Verification Surfaces
 
 - [Vraxion Home](Home) — current public evidence summary and surface policy
 - [Timeline & Archive](Timeline-Archive) — chronology, fixes, reversals, and archive trail
 - [Engineering Protocol](Engineering) — evidence discipline and run contract
-- [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) — Rust lane parity, performance, and validation checkpoints
+- [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) — Rust lane parity, validation checkpoints, design notes, and benchmarks
 - [`README.md`](https://github.com/VRAXION/VRAXION/blob/main/README.md) — code-facing repo front door
 
 ## Read Next
@@ -145,4 +145,4 @@ For chronology, archived sweep carry-over, and reversals, use [Timeline & Archiv
 - [VRAXION Home](Home)
 - [Theory of Thought](Theory-of-Thought)
 - [Timeline & Archive](Timeline-Archive)
-- [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks)
+- [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks)

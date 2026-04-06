@@ -1,6 +1,6 @@
-# v5 Rust Port — Benchmarks & Design Decisions
+# Rust v5 Beta Surface
 
-This page records the performance benchmarks and design decisions made during the v5.0.0-beta Rust port of the INSTNCT forward pass. Every claim here has been measured on the target hardware (Ryzen 3900X, Windows 11).
+This page is the Rust-facing public surface for the `v5.0.0-beta` lane: validation checkpoints, performance benchmarks, design decisions, and language-eval notes for the INSTNCT Rust port. Every claim here has been measured on the target hardware (Ryzen 3900X, Windows 11).
 
 ## Public Rust Validation Checkpoints
 

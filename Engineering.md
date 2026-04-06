@@ -73,4 +73,4 @@ Use those labels consistently across the repo front door, the architecture page,
 - [VRAXION Home](Home)
 - [INSTNCT Architecture](INSTNCT-Architecture)
 - [Timeline & Archive](Timeline-Archive)
-- [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks)
+- [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks)

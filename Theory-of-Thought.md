@@ -16,7 +16,7 @@ INSTNCT is not trained by backpropagation through a fixed layer stack. It learns
 
 - **This page is for theory.** It describes the explanatory model and the design principles behind the architecture line.
 - **It is not the implementation contract.** Current shipped behavior lives on [INSTNCT Architecture](INSTNCT-Architecture) and in the code path linked from [Home](Home).
-- **It is not the evidence ledger.** Result promotion, benchmark status, and experiment labels live on [Vraxion Home](Home), [INSTNCT Architecture](INSTNCT-Architecture), [Timeline & Archive](Timeline-Archive), and [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks).
+- **It is not the evidence ledger.** Result promotion, benchmark status, and experiment labels live on [Vraxion Home](Home), [INSTNCT Architecture](INSTNCT-Architecture), [Timeline & Archive](Timeline-Archive), and [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks).
 
 ---
 
@@ -158,7 +158,7 @@ This section is an explanatory lens, not a separate evidence surface. If the met
 - It does **not** claim that every sub-part of the theory has already been promoted into the shipped mainline.
 - It does **not** claim that random initialization always wins in every future regime; it claims that random/chaotic starts beat the tested structured starts so far.
 - It does **not** claim that all continuous parameters are useless forever; it claims that they have underperformed in the mutation-selection sweeps run so far.
-- It does **not** replace the implementation or chronology surfaces. If a claim here and [INSTNCT Architecture](INSTNCT-Architecture), [Timeline & Archive](Timeline-Archive), or [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) disagree, those evidence surfaces win.
+- It does **not** replace the implementation or chronology surfaces. If a claim here and [INSTNCT Architecture](INSTNCT-Architecture), [Timeline & Archive](Timeline-Archive), or [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) disagree, those evidence surfaces win.
 - It does **not** claim that every biology-aligned or FlyWire-aligned resonator prediction is already promoted into shipped defaults.
 
 ---
@@ -168,4 +168,4 @@ This section is an explanatory lens, not a separate evidence surface. If the met
 - [INSTNCT Architecture](INSTNCT-Architecture) — current implementation surface and status labels
 - [Vraxion Home](Home) — current public evidence summary and surface policy
 - [Timeline & Archive](Timeline-Archive) — latest-first chronology, fixes, reversals, and archive trail
-- [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) — Rust lane parity, performance, and language-eval notes
+- [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) — Rust lane parity, validation, performance, and language-eval notes

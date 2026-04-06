@@ -325,11 +325,13 @@ spread   = 17.2pp
 - VRAM leak bugs, detach mistakes, and observability gaps were identified and fixed during the Diamond Code v3 consolidation sprint.
 - Score-margin telemetry, LCX bottleneck design, and one-level LCX architecture decisions were hardened during this period.
 - Goldilocks Nano / Goldilocks Ant, binary-bits encoding, and the first major parameter-efficiency push became the dominant direction by 2026-02-18.
+- Theme-based dialogue training switched from opaque `.traindat` streams to explicit JSONL input/output pairs, with curriculum/gist mixing and alternating input/output positions as the training format.
 
 **Why it mattered**
 
 - This is the bridge between the older LCX-heavy story and the later insistence on compact, testable, architecture-facing claims.
 - Several later doctrine pages inherited their evidence discipline from this consolidation window even though the architecture itself was later superseded.
+- It also marked an early move toward more inspectable data contracts and clearer training semantics, even though the whole theme-training surface stayed in the pre-INSTNCT lineage.
 
 ### 2026-02-19 — Probe ladder and cold-brain sweep burst
 

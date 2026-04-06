@@ -311,12 +311,25 @@ spread   = 17.2pp
 - A 34-session sprint established the AGC diagnostic campaign, pushed the architecture away from older GRU-style framing toward `think_proj`, and made dashboard-style observability mandatory.
 - Swarm topology, ant-ratio exploration, GPU scaling, and visualization concepts were still first-class workstreams.
 - VRA-78 frontier scans explicitly separated GPU "biomass" pressure from expert-count "brain mass", ranking swarm-era expert layouts against device-fit limits rather than treating head count as a free scaling knob.
+- Early legacy probes also established that depth plus embedding capacity, not dual-pointer ornamentation, unlocked addition and small multi-task learning, while simplified phase embeddings outperformed mathematically cleaner Mobius-style variants.
 - Platinum-code-era consolidation reached the point where several older concepts were already being triaged into keep / discard / migrate buckets.
 
 **Why it mattered**
 
 - This was the last dense burst before the wiki and architecture surfaces started splitting proof, doctrine, and raw sprint logs into cleaner layers.
 - It also marks one of the earliest explicit capacity-budget framings later inherited by cleaner architecture budgeting, even though the swarm-era artifact pages themselves were retired.
+- It was also an early lesson that learnability beat elegance: the project kept whichever inductive bias actually trained, even when the mathematically prettier formulation lost.
+
+<details>
+<summary>Legacy probe carry-over</summary>
+
+| Legacy probe | Historical takeaway |
+|---|---|
+| Addition ablation | depth + embedding capacity mattered more than dual-pointer ornamentation |
+| Minimal multi-task model | a compact 128D / 2-layer line was enough to solve small arithmetic/logical tasks |
+| Mobius vs simplified phase | simplified phase embeddings beat the more mathematically "correct" Mobius variant |
+
+</details>
 
 ### 2026-02-14 to 2026-02-18 — Diamond Code v3 consolidation and bottleneck redesign
 
@@ -327,6 +340,8 @@ spread   = 17.2pp
 - VRAM leak bugs, detach mistakes, and observability gaps were identified and fixed during the Diamond Code v3 consolidation sprint.
 - Score-margin telemetry, LCX bottleneck design, and one-level LCX architecture decisions were hardened during this period.
 - Goldilocks Nano / Goldilocks Ant, binary-bits encoding, and the first major parameter-efficiency push became the dominant direction by 2026-02-18.
+- A larger probe wave locked the LCX read path into a two-layer C19 squeeze around a 10:1 bottleneck at D=6180, with read-only LCX and non-residual/no-norm variants beating more ornamental alternatives.
+- Binary-bits encoding beat byte-token baselines on parameter efficiency, and a pre-beta 4096D harvest showed a sharp late crystallization phase plus one-level LCX dominance.
 - Theme-based dialogue training switched from opaque `.traindat` streams to explicit JSONL input/output pairs, with curriculum/gist mixing and alternating input/output positions as the training format.
 
 **Why it mattered**
@@ -334,6 +349,18 @@ spread   = 17.2pp
 - This is the bridge between the older LCX-heavy story and the later insistence on compact, testable, architecture-facing claims.
 - Several later doctrine pages inherited their evidence discipline from this consolidation window even though the architecture itself was later superseded.
 - It also marked an early move toward more inspectable data contracts and clearer training semantics, even though the whole theme-training surface stayed in the pre-INSTNCT lineage.
+- It converted a pile of aesthetic defaults into measured rules and helped kill the multi-level LCX story in favor of one-level-plus-grow.
+
+<details>
+<summary>Diamond Code v3 probe carry-over</summary>
+
+| Finding | Historical takeaway |
+|---|---|
+| 2x618 C19 bottleneck | the learned squeeze, not raw width, carried LCX integration |
+| Binary-bits vs byte-token | binary-bits was dramatically more parameter-efficient at edge scale |
+| Pre-beta 4096D harvest | phase transition near step 945 and only L0 active, reinforcing one-level-first design |
+
+</details>
 
 ### 2026-02-19 — Probe ladder and cold-brain sweep burst
 
@@ -659,7 +686,7 @@ spread   = 17.2pp
 | Seed variance evidence | Quick base-seed map `1..100`, chart, metrics, and full table are now embedded directly on this page. | [This page](Timeline-Archive) |
 | Rust beta benchmark ledger | Performance claims, design decisions, and overnight language-eval evidence | [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) |
 | Historical session summaries | The February sprint and Diamond Code era are now summarized in `Older Timeline`; the raw day logs were retired after summary capture, and the retained public record now lives here. | [Older Timeline](#older-timeline) |
-| Probe result surfaces | Narrow historical probe leaves from the Feb 19 cold-brain burst and the Feb 20-22 LCX diagnosis window. The richer leaves remain hidden raw archive; low-signal zero-ref leaves have been pruned after timeline capture. | [Probe Archive v3](Probe-Archive-v3) |
+| Probe result surfaces | Historical probe carry-over from the Feb 8-22 windows is now summarized directly on this page, with the most durable details preserved inline. | [This page](Timeline-Archive) |
 | Research intake surfaces | The early-Feb intake wave and the retained v4 parameter-sweep tables are now embedded directly on this page. | [This page](Timeline-Archive) |
 | Legacy chapter stubs | Archived stubs from the older chapter system; durable doctrine has already been promoted into canon pages such as `Engineering` and `INSTNCT Architecture`. | [Engineering](Engineering) |
 

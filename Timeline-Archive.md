@@ -372,13 +372,73 @@ spread   = 17.2pp
 **What changed**
 
 - Training-run analysis turned up major GPU bottlenecks in the v4 line.
+- On 2026-02-24, parameter sweeps locked the byte-granular baseline around `B=8`, `D=256`, and `M=256`-class ring sizing, while showing throughput was constrained by the sequential `T x N` loop rather than raw VRAM.
 - Two optimizations landed: precomputed attention weights and the hidden_dim / slot_dim split.
-- The split architecture dramatically reduced ring-clone VRAM pressure and reset the next training configuration around a more explicit capacity model.
+- The split architecture dramatically reduced ring-clone VRAM pressure and reset the next training configuration around a more explicit capacity model, separating expert-brain width from ring-memory width.
 
 **Why it mattered**
 
 - This was the point where raw GPU systems work started feeding into cleaner architecture budgeting rather than ad hoc scaling.
+- It was the first clean bridge from sweep-heavy parameter tuning into explicit capacity budgeting in the v4 line.
 - The result belongs to the historical pre-INSTNCT line, but it is still part of the path that produced the later evidence discipline.
+- It also clarified that several apparent "scaling" questions were really throughput and memory-layout questions rather than evidence for widening the whole system.
+
+<details>
+<summary>Locked v4 baseline and 2026-02-26 split</summary>
+
+| Field | Locked value / decision |
+|---|---|
+| Input width `B` | `8` (byte-granular baseline) |
+| Legacy width `D` | `256` sweep winner before hidden/slot split |
+| Ring size `M` | `256` for `seq_len <= 128`; scale with longer sequences |
+| Expert count `N` | `6` sweep winner, later reduced to `2` after the split for roughly 3x speed at less than 2% loss cost |
+| Hidden width | `hidden_dim = 4096` |
+| Ring-cell width | `slot_dim = 32` |
+| Other locked defaults | `R=2`, `S=0.05`, `Je=0.9`, `Jw=0.1` |
+
+- Ticket context: [#106](https://github.com/VRAXION/VRAXION/issues/106), [#107](https://github.com/VRAXION/VRAXION/issues/107), and [#108](https://github.com/VRAXION/VRAXION/issues/108).
+- Precomputed attention weights landed alongside the split and were recorded as roughly a 40% speedup with bit-identical outputs.
+
+</details>
+
+<details>
+<summary>Key v4 sweep tables</summary>
+
+**Input width sweep at `D=256` (GPU, echo task)**
+
+| B | D/B ratio | best_loss | converged? |
+|---|---|---|---|
+| **8** | 32x | **0.924** | yes |
+| 16 | 16x | 1.159 | no |
+| 32 | 8x | 1.298 | no |
+| 64 | 4x | 1.755 | no |
+| 128 | 2x | ~2.1 | no |
+
+**Slot-width sweep**
+
+- `D=256` was the best loss point (`0.304`).
+- `D > 256` still fit in VRAM, but degraded under the available step budget; memory was not the binding constraint.
+
+**Expert-count sweep**
+
+| N | best_loss | note |
+|---|---|---|
+| **6** | **0.2656** | best quality |
+| 2 | 0.2708 | close result, roughly 3x faster |
+
+**Ring-size sweep at `seq_len=64`**
+
+| M | echo | delay_echo |
+|---|---|---|
+| 32 | 0.502 | 0.566 |
+| 64 | 0.380 | 0.383 |
+| 128 | 0.282 | 0.303 |
+| 256 | 0.269 | 0.290 |
+| 512 | 0.272 | 0.280 |
+
+- Working rule: `M >= 2 x seq_len`.
+
+</details>
 
 ### 2026-03-21 — Canonical Docs & Schedule Research
 
@@ -463,7 +523,7 @@ spread   = 17.2pp
 | Rust beta benchmark ledger | Performance claims, design decisions, and overnight language-eval evidence | [v5 Rust Port Benchmarks](v5-Rust-Port-Benchmarks) |
 | Historical session summaries | The February sprint and Diamond Code era are now summarized in `Older Timeline`; the raw day logs were retired after summary capture, and the retained public record now lives here. | [Older Timeline](#older-timeline) |
 | Probe result surfaces | Narrow historical probe leaves from the Feb 19 cold-brain burst and the Feb 20-22 LCX diagnosis window. The richer leaves remain hidden raw archive; low-signal zero-ref leaves have been pruned after timeline capture. | [Probe Archive v3](Probe-Archive-v3) |
-| Research intake surfaces | The early-Feb intake wave is now summarized on this page; only the later v4 parameter sweep context remains as a separate hidden raw archive leaf. | [Research Intake — v4 Parameter Sweeps](Research-Intake---v4-Parameter-Sweeps-2026-02-24) |
+| Research intake surfaces | The early-Feb intake wave and the retained v4 parameter-sweep tables are now embedded directly on this page. | [This page](Timeline-Archive) |
 | Legacy chapter stubs | Archived stubs from the older chapter system; durable doctrine has already been promoted into canon pages such as `Engineering` and `INSTNCT Architecture`. | [Engineering](Engineering) |
 
 ## Hidden Archive Policy

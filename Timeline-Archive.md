@@ -294,11 +294,13 @@ spread   = 17.2pp
 - Early intake pages gathered swarm scaling postmortems, memory stability research, and biological dimensionality arguments while the public architecture line was still unsettled.
 - The swarm/bus postmortem had already started collapsing “more beings / wider bus” into later bounded-bandwidth and stable-semantics doctrine.
 - VRA-43 and dimensionality notes kept the theory pressure alive even before the architecture surface was clean enough to promote durable claims.
+- A first explicit "resolution over reshuffling" doctrine also formed here: keep the global interface fixed-width, prefer local checkpoint-time refinement over global rewiring, preserve stable address semantics, and recover state from explicit pointers before broad rescans.
 
 **Why it mattered**
 
 - This was an intake layer underneath later doctrine, not doctrine itself.
 - It explains why a small number of research pages still remain as hidden archive despite no longer being part of the canon stack.
+- It was also the clearest early statement that scaling should mean bounded-bandwidth resolution plus deterministic recovery, not just wider buses or repo-wide reshuffling.
 
 ### 2026-02-08 to 2026-02-10 — Swarm sprint, AGC diagnostics, and pre-INTSNCT consolidation
 
@@ -462,7 +464,6 @@ spread   = 17.2pp
 | Historical session summaries | The February sprint and Diamond Code era are now summarized in `Older Timeline`; the raw day logs were retired after summary capture, and the retained public record now lives here. | [Older Timeline](#older-timeline) |
 | Probe result surfaces | Narrow historical probe leaves from the Feb 19 cold-brain burst and the Feb 20-22 LCX diagnosis window. The richer leaves remain hidden raw archive; low-signal zero-ref leaves have been pruned after timeline capture. | [Probe Archive v3](Probe-Archive-v3) |
 | Research intake surfaces | The early-Feb intake wave is now summarized on this page; only the later v4 parameter sweep context remains as a separate hidden raw archive leaf. | [Research Intake — v4 Parameter Sweeps](Research-Intake---v4-Parameter-Sweeps-2026-02-24) |
-| Legacy protocol and format surfaces | Older scaling doctrine, format specs, and external result leaves that still carry historical detail but are no longer part of the main public stack. | [Scaling Protocol](Scaling-Protocol---Resolution-Over-Reshuffling-(v1)) |
 | Legacy chapter stubs | Archived stubs from the older chapter system; durable doctrine has already been promoted into canon pages such as `Engineering` and `INSTNCT Architecture`. | [Engineering](Engineering) |
 
 ## Hidden Archive Policy

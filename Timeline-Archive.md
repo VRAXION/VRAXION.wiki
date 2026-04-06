@@ -1,60 +1,22 @@
-# VRAXION Research Process & Archive
+# Vraxion Research Process & Archive
 
-This page is the merged research-process and chronology surface for VRAXION. It is designed to be readable as a latest-first timeline while also carrying the run contract behind public evidence: how experiments are described, checked, and retained after the noise is stripped away. The goal is to keep protocol, chronology, and archive residue on one canon page instead of scattering them across a separate process stub and older raw leaves.
+This page is the canon research record for Vraxion: the run contract behind public claims, the latest-first chronology of what changed, and the archive residue still worth keeping after the raw noise is stripped away.
 
-## Current Snapshot
+## Current Frame
 
-| Topic | Current status |
-|---|---|
-| Canonical public release | [`v4.2.0`](https://github.com/VRAXION/VRAXION/releases/tag/v4.2.0) remains the current stable public release. |
-| Active internal code path | [`instnct/`](https://github.com/VRAXION/VRAXION/tree/main/instnct) on `main`; public next-step work is converging toward `v5.0.0 Public Beta`. |
-| Strongest validated Python evidence | Voltage medium leak remains the strongest public schedule result at `22.11%` peak / `21.46%` plateau. |
-| Strongest active Rust signal | `instnct-core` on `v5.0.0-beta`: 10 mutations, CSR skip-inactive, genome save/load, rayon multi-seed search, best reported next-char result **18.5%**. |
-| Biggest unresolved line | Context-dependent task learning and a robust, reproducible language-eval stack that can survive seed variance. |
-| Freshest big finding | Seed variance is structural enough to deserve its own archive trail; quick and stable reranks both show a rugged search landscape, not a simple lucky-seed story. |
-
-## How To Read This Page
-
-- **Confirmed** means the entry is backed by direct logs, code, charts, releases, or rerunnable evidence.
-- **Inferred** means the span is reconstructed from surrounding evidence and is marked as such on purpose.
-- **Archived** means the item is historical context, not the live default.
-- **Latest Entries** are newest-first and should be the default reading path.
-- Large tables and raw evidence can live inside collapsed `<details>` blocks on this page when that keeps the canon surface self-contained.
-
-## Quick Index
-
-- [Current Snapshot](#current-snapshot)
-- [Research Protocol](#research-protocol)
-- [What Matters Now](#what-matters-now)
-- [Milestone Rail](#milestone-rail)
-- [Latest Entries](#latest-entries)
-- [Public Beta Checklist](#public-beta-checklist)
-- [Open Proof Gates](#open-proof-gates)
-- [Older Timeline](#older-timeline)
-- [Archive Index](#archive-index)
-- [Key Terms](#key-terms)
-- [Open Gaps / Inferred Spans](#open-gaps--inferred-spans)
+- The stable public release is still [`v4.2.0`](https://github.com/VRAXION/VRAXION/releases/tag/v4.2.0), while the active architecture line is [INSTNCT Architecture](INSTNCT-Architecture).
+- The Rust `v5.0.0-beta` lane is now substantial enough to deserve rich chronology here, but it is still a beta implementation surface rather than the shipped default.
+- The biggest unresolved pressure is no longer basic trainability; it is whether language evaluation, seed variance, and context-dependent task learning can survive repeated, adversarial reruns.
+- [Vraxion Home](Home) is the mission-first front door, [INSTNCT Architecture](INSTNCT-Architecture) is the implementation explainer, and [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) carries detailed Rust validation. This page keeps the protocol, chronology, and retained research record in one place.
+- `Confirmed` means backed by direct logs, code, charts, releases, or rerunnable evidence. `Inferred` means reconstructed from surrounding evidence. `Archived` means historically retained, not the live default.
 
 ## Research Protocol
 
-This is the run contract behind VRAXION results: how experiments are described, checked, and accepted as public evidence.
+This is the contract behind public research claims. It keeps shipped code, validated findings, and experimental lines separate even when the chronology gets messy.
 
-### At A Glance
-
-- Every meaningful run needs an objective metric, one budget mode, hard fail gates, and a required artifact bundle.
-- The minimum evidence bundle is `run_cmd.txt`, `env.json`, `metrics.json`, and `summary.md`.
-- A **Current mainline** claim must match code on `main`; everything else belongs under **Validated finding** or **Experimental branch**.
-
-### Run Contract
-
-Every meaningful run must declare:
-
-- an objective metric
-- one budget mode
-- hard fail gates
-- a required artifact bundle
-
-Results outside that contract can still be useful probes, but they should not be promoted as canonical evidence.
+- Every meaningful run needs an objective metric, one budget mode, hard fail gates, and a minimum evidence bundle.
+- The minimum bundle is `run_cmd.txt`, `env.json`, `metrics.json`, and `summary.md`.
+- A `Current mainline` claim must match code on `main`; reproducible but unshipped results stay under `Validated finding`, and active non-default work stays under `Experimental branch`.
 
 ### Required Evidence
 
@@ -66,8 +28,6 @@ Results outside that contract can still be useful probes, but they should not be
 | `summary.md` | Human verdict, including PASS/FAIL and the reason |
 
 Optional extras such as checkpoints, plots, CSV exports, or live logs are useful, but they do not replace the core evidence bundle.
-
-For public `main`, bulky raw run dumps should not remain tracked indefinitely once their conclusions are captured in canon surfaces. Preserve them on archive branches or inline `<details>` blocks instead of treating `main` as a results warehouse.
 
 ### Fail Gates
 
@@ -95,22 +55,14 @@ These gates apply to probes, sweeps, and training runs alike.
 - **Validated finding** means the result is reproducible, but not yet promoted into the canonical code path.
 - **Experimental branch** means the direction is active, but should not be described as a default.
 
-Use those labels consistently across the repo front door, the architecture page, this chronology surface, and the Rust beta surface. If code and docs disagree about **Current mainline**, the code wins.
-
-## What Matters Now
-
-- The active public architecture line is [INSTNCT Architecture](INSTNCT-Architecture); older architecture lines are historical context only.
-- The strongest current public signals now split on purpose: [Vraxion Home](Home) carries the lean summary, [INSTNCT Architecture](INSTNCT-Architecture) carries implementation-facing status, and this page keeps the historical carry-over.
-- The Rust `v5.0.0-beta` line is now substantial enough to deserve chronology treatment alongside the Python mainline, but it is still a beta branch rather than the shipped public default.
-- Context-dependent task learning, language-eval stability, and seed-variance management remain the biggest unresolved lines before stronger promotion claims.
-- The point of this page is to keep canon, chronology, and evidence discoverable in one place instead of spreading them across prose history, benchmark pages, and orphaned log dumps.
+If code and docs disagree about **Current mainline**, the code wins.
 
 ## Milestone Rail
 
 | Era / jump | What changed | Where to read deeper |
 |---|---|---|
-| Early 2026 — Diamond Code era | Public story still centered on LCX / swarm / external-memory framing before INSTNCT became the active center. | This page, [INSTNCT Architecture](INSTNCT-Architecture) |
-| 2026-03-22 — Surface freeze | Canonical docs hardened, archive branches cut, and the active public surface narrowed around English + evidence discipline. | This page, [Vraxion Home](Home) |
+| Early 2026 — Diamond Code era | Public story still centered on LCX / swarm / external-memory framing before INSTNCT became the active center. | Older Timeline below, [INSTNCT Architecture](INSTNCT-Architecture) |
+| 2026-03-22 — Canon consolidation | Canonical docs hardened, archive branches were cut back, and the public line narrowed around English + evidence discipline. | [Vraxion Home](Home), entries below |
 | 2026-03-27 to 2026-03-29 — I/O and schedule breakthrough | Tentacle I/O, SDR input, phi overlap, and compact learnable channel results clarified the current public architecture line. | [INSTNCT Architecture](INSTNCT-Architecture), [Vraxion Home](Home) |
 | 2026-04-02 to 2026-04-05 — Rust v5 beta foundation | `instnct-core` became a real evolution substrate: owned `Network`, snapshots, full mutation API, CSR acceleration, genome persistence, and multi-seed parallel search. | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) |
 | Current frontier | Language evaluation robustness, seed variance management, and context-dependent task learning. | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
@@ -190,11 +142,6 @@ spread   = 17.2pp
 - Promoted into the active Rust beta line: genome persistence, rayon multi-seed evolution, and archive-grade seed evidence.
 - Not promoted: any claim that there is already a simple “good seed” formula.
 
-**Related pages**
-
-- [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks)
-- [Vraxion Home](Home)
-
 ---
 
 ### 2026-04-02 to 2026-04-03 — Deterministic benchmarking and owned Rust `Network`
@@ -223,11 +170,6 @@ spread   = 17.2pp
 - Promoted: deterministic benchmark policy, topology cleanup, owned `Network`.
 - Rejected or downgraded: early overstated micro-optimization claims that did not survive controlled reruns.
 
-**Related pages**
-
-- [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks)
-- [Research Process & Archive](Timeline-Archive)
-
 ---
 
 ### 2026-03-29 — Compact parameter stack, learned channel, and breed breakthrough
@@ -254,7 +196,7 @@ spread   = 17.2pp
 | Reverse-heavy schedule | `20.8%` and strong structural role |
 
 <details>
-<summary>Compact parameter stack carry-over</summary>
+<summary>Carry-over findings</summary>
 
 | Finding | Signal |
 |---|---|
@@ -271,7 +213,7 @@ spread   = 17.2pp
 </details>
 
 <details>
-<summary>Negative controls and doctrine carry-over</summary>
+<summary>Carry-over doctrine</summary>
 
 - `Tree-Wired Scaffold Init` reached `15.6%` versus random 5% prefill at `22.4%`; structured beauty kept losing to evolvable chaos.
 - `Learnable Schedule (empty start)` reached `14.9%` with only `89` edges; quality-per-edge was impressive, but the line still trailed the stronger prefill schedule family.
@@ -283,11 +225,6 @@ spread   = 17.2pp
 
 - Promoted: compact channel-centric temporal specialization as a serious architecture line.
 - Rejected: learnable freq/phase as a practical public default.
-
-**Related pages**
-
-- [INSTNCT Architecture](INSTNCT-Architecture)
-- [Vraxion Home](Home)
 
 ---
 
@@ -313,7 +250,7 @@ spread   = 17.2pp
 - Multi-seed confirmation and scale sweep made the result harder to dismiss as a one-off.
 
 <details>
-<summary>Overlap and output carry-over</summary>
+<summary>Carry-over findings</summary>
 
 | Finding | Signal |
 |---|---|
@@ -331,11 +268,6 @@ spread   = 17.2pp
 
 - Promoted: phi overlap as the key active public architecture finding of that moment.
 - Rejected: direct 256 output and repeated binary-output simplifications as practical defaults.
-
-**Related pages**
-
-- [INSTNCT Architecture](INSTNCT-Architecture)
-- [Vraxion Home](Home)
 
 ---
 
@@ -364,7 +296,7 @@ spread   = 17.2pp
 | Charge readout vs state | `14.1%` vs `10.3%` |
 
 <details>
-<summary>I/O sweep carry-over</summary>
+<summary>Carry-over findings</summary>
 
 | Finding | Signal |
 |---|---|
@@ -383,14 +315,9 @@ spread   = 17.2pp
 - Promoted: SDR input and asymmetric sparse-in / dense-out architecture.
 - Rejected: 8-bit binary I/O as a public path.
 
-**Related pages**
-
-- [INSTNCT Architecture](INSTNCT-Architecture)
-- [Vraxion Home](Home)
-
 ---
 
-### 2026-03-22 to 2026-03-26 — English evidence board hardens around schedules, controls, and edge format
+### 2026-03-22 to 2026-03-26 — English line hardens around schedules, controls, and edge format
 
 **Status:** Archived
 
@@ -402,11 +329,11 @@ spread   = 17.2pp
 
 **Why it mattered**
 
-- This was the last phase where a separate evidence-board page still made sense; the surviving signal now lives here as chronology instead of as a standalone hub.
+- This was the last phase where a separate findings hub still made sense; the surviving signal now lives here as chronology instead of as a standalone page.
 - It explains why the public English line stayed relatively conservative even while stronger-looking local variants kept appearing around it.
 
 <details>
-<summary>English schedule and mutation carry-over</summary>
+<summary>Carry-over findings</summary>
 
 | Finding | Signal |
 |---|---|
@@ -421,7 +348,7 @@ spread   = 17.2pp
 </details>
 
 <details>
-<summary>Legacy architecture side branches and negative controls</summary>
+<summary>Carry-over doctrine</summary>
 
 | Finding | Signal |
 |---|---|
@@ -465,7 +392,7 @@ spread   = 17.2pp
 - It explains why a small number of research pages still remain as hidden archive despite no longer being part of the canon stack.
 - It was also the clearest early statement that scaling should mean bounded-bandwidth resolution plus deterministic recovery, not just wider buses or repo-wide reshuffling.
 
-### 2026-02-08 to 2026-02-10 — Swarm sprint, AGC diagnostics, and pre-INTSNCT consolidation
+### 2026-02-08 to 2026-02-10 — Swarm sprint, AGC diagnostics, and pre-INSTNCT consolidation
 
 **Status:** Archived
 
@@ -484,7 +411,7 @@ spread   = 17.2pp
 - It was also an early lesson that learnability beat elegance: the project kept whichever inductive bias actually trained, even when the mathematically prettier formulation lost.
 
 <details>
-<summary>Legacy probe carry-over</summary>
+<summary>Carry-over findings</summary>
 
 | Legacy probe | Historical takeaway |
 |---|---|
@@ -515,7 +442,7 @@ spread   = 17.2pp
 - It converted a pile of aesthetic defaults into measured rules and helped kill the multi-level LCX story in favor of one-level-plus-grow.
 
 <details>
-<summary>Diamond Code v3 probe carry-over</summary>
+<summary>Carry-over findings</summary>
 
 | Finding | Historical takeaway |
 |---|---|
@@ -540,14 +467,14 @@ spread   = 17.2pp
 
 **Why it mattered**
 
-- This is the clearest example of why raw probes now live as hidden archive pages instead of canon surfaces.
+- This is the clearest example of why raw probes no longer belong on the primary canon surface.
 - The useful signal was mostly eliminative: which knobs were flat, which fixes were overclaimed, and which bottlenecks were probably elsewhere.
 - It was also one of the clearest arguments for progressive training: let the brain learn first, then switch LCX on after the base path is stable.
 - It explained why several earlier CPU probes looked inconclusive: the harness was testing LCX before the model had a chance to bootstrap cleanly.
 - It also killed one of the more aesthetic but weak defaults: phi-derived `top_k=6` lost to the simpler `k=2` operating point once speed and robustness were measured together.
 
 <details>
-<summary>LCX bootstrap mini table</summary>
+<summary>Mini table: LCX bootstrap</summary>
 
 | Config | mean_tail | Reading |
 |---|---|---|
@@ -558,7 +485,7 @@ spread   = 17.2pp
 </details>
 
 <details>
-<summary>LCX top-k mini table</summary>
+<summary>Mini table: LCX top-k</summary>
 
 | k | mean_tail | seed_gap | s/step | Reading |
 |---|---|---|---|---|
@@ -606,7 +533,7 @@ spread   = 17.2pp
 - That revision tightened later curriculum doctrine: test learnability and optimization first, then talk about replay, distillation, or anti-forgetting machinery.
 
 <details>
-<summary>Processing depth mini table</summary>
+<summary>Mini table: processing depth</summary>
 
 | Depth | Params | VRAM | Final acc | Reading |
 |---|---|---|---|---|
@@ -619,7 +546,7 @@ spread   = 17.2pp
 </details>
 
 <details>
-<summary>D-ablation mini table</summary>
+<summary>Mini table: D ablation</summary>
 
 | D | Tail acc | VRAM | Reading |
 |---|---|---|---|
@@ -634,7 +561,7 @@ spread   = 17.2pp
 </details>
 
 <details>
-<summary>Catastrophic-forgetting root-cause stack</summary>
+<summary>Historical evidence: catastrophic-forgetting root-cause stack</summary>
 
 | Factor | Impact | Reading |
 |---|---|---|
@@ -646,7 +573,7 @@ spread   = 17.2pp
 </details>
 
 <details>
-<summary>Why the first offset-selectivity theory was revised</summary>
+<summary>Historical evidence: offset-selectivity revision</summary>
 
 - Early inspection made the failure look like an architectural position/offset problem.
 - That hypothesis was useful as a probe generator, but later position-encoding tests showed echo256 could be learned without explicit positional machinery.
@@ -656,7 +583,7 @@ spread   = 17.2pp
 </details>
 
 <details>
-<summary>Supporting probes</summary>
+<summary>Historical evidence: supporting probes</summary>
 
 - Position encoding: no meaningful gain on the mini probe.
 - LR ablation: a major contributor, but not the whole failure.
@@ -666,7 +593,7 @@ spread   = 17.2pp
 </details>
 
 <details>
-<summary>Bottleneck width mini table</summary>
+<summary>Mini table: bottleneck width</summary>
 
 | Config | Tail acc | Reading |
 |---|---|---|
@@ -680,7 +607,7 @@ spread   = 17.2pp
 </details>
 
 <details>
-<summary>LCX write-strategy mini table</summary>
+<summary>Mini table: LCX write strategy</summary>
 
 | Probe | Core result |
 |---|---|
@@ -711,7 +638,7 @@ spread   = 17.2pp
 - It also clarified that several apparent "scaling" questions were really throughput and memory-layout questions rather than evidence for widening the whole system.
 
 <details>
-<summary>Locked v4 baseline and 2026-02-26 split</summary>
+<summary>Historical evidence: locked v4 baseline</summary>
 
 | Field | Locked value / decision |
 |---|---|
@@ -729,7 +656,7 @@ spread   = 17.2pp
 </details>
 
 <details>
-<summary>Key v4 sweep tables</summary>
+<summary>Mini tables: v4 sweeps</summary>
 
 **Input width sweep at `D=256` (GPU, echo task)**
 
@@ -781,7 +708,7 @@ spread   = 17.2pp
 
 - This was the documentation governance pivot that made later consolidation possible.
 
-### 2026-03-22 — Recipe Consolidation & Surface Freeze
+### 2026-03-22 — Recipe consolidation and canon freeze
 
 **Status:** Archived
 
@@ -790,7 +717,7 @@ spread   = 17.2pp
 - Triangle convergence distilled into the fixed English recipe: `2 add / 1 flip / 5 decay`.
 - Sign+mag edge representation became the best quality-per-edge evidence line of that phase.
 - Task-learning experiments started displacing the older swarm line.
-- Surface freeze and archive branches were cut ahead of the public beta push.
+- Canon boundaries tightened and archive branches were cut ahead of the public beta push.
 
 **Why it mattered**
 
@@ -809,80 +736,41 @@ spread   = 17.2pp
 
 - This is the major theory milestone connecting the public architecture line to biological-scale evidence.
 
-## Retired Surfaces and Replacements
+## Active Research Gates
 
-<details>
-<summary>Open retired surface map</summary>
+These are the open gates that still block stronger promotion claims or a cleaner public-beta posture.
 
-| Retired surface | What it was | Why it was retired | Replacement |
-|---|---|---|---|
-| `Glossary` | Standalone terminology page | The useful live terms were short enough to live inline with the canon chronology surface. | `Key Terms` on this page |
-| `Legacy Vault` | Archive index / historical directory | The archive index role was more useful as a curated timeline than as a standalone vault page. | This page |
-| `Hypotheses` | Open-question tracker | Active public open questions were already coupled to current status and promotion gates. | `Open Proof Gates` on this page |
-| `Theory of Thought` (original) | Legacy theory / hypothesis ledger | The original was retired as it no longer described the active architecture. | [Theory of Thought](Theory-of-Thought) |
-| `Chapter 11 - Roadmap` | Public roadmap/status page | The project needed one canon chronology surface, not a separate roadmap page. | This page |
-| `Diamond Code v3 Architecture` | Earlier architecture hub | It no longer described the active VRAXION architecture line. | [INSTNCT Architecture](INSTNCT-Architecture) and this page |
-| `Proven Findings` | Earlier evidence hub | Its current-summary role was split between the front door, the architecture page, and the chronology carry-over. | [Vraxion Home](Home), [INSTNCT Architecture](INSTNCT-Architecture), and this page |
-
-</details>
-
-## Public Beta Checklist
-
-### Already in place
-
-- [`v4.2.0`](https://github.com/VRAXION/VRAXION/releases/tag/v4.2.0) exists as the current latest stable GitHub release on `main`.
-- Repo front door, wiki Home, and the public framing already separate current canon from the next public milestone.
-- CI and public-surface checks already exist.
-- The public surface has already been narrowed so English remains the first-class lane while task-memory and GPU stay secondary.
-- Contributor and safety posture already exist through the repo’s policy documents and reporting paths.
-
-### Still planned before Public Beta
-
-- Tighten the newcomer path with a beta-grade quickstart and explicit known-limitations language.
-- Improve public intake so bug reports, usage questions, and security reports route cleanly under higher traffic.
-- Keep canonical code, validated evidence, and experimental work visibly separated as outside traffic increases.
-
-## Archive Index
-
-| Category | What lives there now | Link |
+| Gate | What still must hold | What promotion would change |
 |---|---|---|
-| Seed variance evidence | Quick base-seed map `1..100`, chart, metrics, and full table are now embedded directly on this page. | [This page](Timeline-Archive) |
-| Rust beta surface | Validation checkpoints, design decisions, performance claims, and overnight language-eval evidence | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) |
-| Historical session summaries | The February sprint and Diamond Code era are now summarized in `Older Timeline`; the raw day logs were retired after summary capture, and the retained public record now lives here. | [Older Timeline](#older-timeline) |
-| Probe result surfaces | Historical probe carry-over from the Feb 8-22 windows is now summarized directly on this page, with the most durable details preserved inline. | [This page](Timeline-Archive) |
-| Research intake surfaces | The early-Feb intake wave and the retained v4 parameter-sweep tables are now embedded directly on this page. | [This page](Timeline-Archive) |
-| Legacy chapter stubs | Archived stubs from the older chapter system; durable doctrine has already been promoted into canon pages such as this page and `INSTNCT Architecture`. | [Research Process & Archive](Timeline-Archive) |
+| Public-beta hardening | Tighten the newcomer path, make known limitations explicit, improve public intake routing, and keep canonical / validated / experimental claims visibly separate under higher traffic. | Turn the current beta-prep lane into a cleaner public-beta surface instead of an internal hardening track. |
+| Context-dependent task learning | Show that word-pair memory, framed tasks, and windowed input gains hold under reruns and stronger evaluation without collapsing back to context-free behavior. | Promote the task-learning line from active frontier to validated finding and make it the next serious architecture-update candidate. |
+| Input-window promotion | Show that `w=2` superposition keeps winning across reruns and task families without unstable overflow or masking effects. | Promote a windowed injection policy from evidence into the current recipe discussion. |
+| Voltage-aware schedule pressure | Show that a voltage-style schedule policy wins on plateau accuracy under confirmation reruns, not only on isolated peaks. | Promote the policy from interesting schedule evidence to a stronger recipe candidate. |
+| Compact learnable schedule control | Show that a low-parameter learnable controller, such as the 3-angle tree, can match or beat the best fixed schedules without unstable drift or overflow. | Promote the controller from exploratory mechanism to validated schedule candidate. |
+| Edge representation promotion | Show matched-budget reruns that sign+mag + magnitude resample keeps its quality-per-edge advantage and justifies changing the current English candidate. | Promote a new edge format or mutation policy into the current recipe line instead of leaving sign+mag as evidence only. |
+| Decay resample promotion | Show that single-neuron decay resample in `[0.01, 0.5]` keeps winning over local perturbation across reruns and budgets. | Promote the resample mutation policy into the current recipe line. |
+| Low-theta / low-scale generalization | Re-run `INJ_SCALE=1.0` with low theta against the stronger current English recipe stack instead of the older baseline only. | Promote the low-scale line from older validated evidence into the current recipe discussion. |
 
-## Hidden Archive Policy
+## Archive Method
+
+This record absorbs durable findings into canon chronology and only leaves raw material separate when it still carries unique source value.
+
+| Retired surface | Current home |
+|---|---|
+| `Glossary`, `Hypotheses`, and roadmap-style status pages | This record now carries the live terms, active gates, and chronology. |
+| Earlier evidence hub | [Vraxion Home](Home), [INSTNCT Architecture](INSTNCT-Architecture), and this record now split front-door, implementation, and chronology roles on purpose. |
+| `Diamond Code v3 Architecture` | [INSTNCT Architecture](INSTNCT-Architecture) for the current line, plus `Older Timeline` below for the retained LCX-era record. |
+| Original `Theory of Thought` ledger | [Theory of Thought](Theory-of-Thought) now carries the active theory line. |
 
 - Keep a raw page only if it still carries unique config, ticket, source, script, or long-form result detail that is not safely compressed into canon prose.
-- Demote raw pages out of the primary stack and point back to the canon replacement surface.
-- Delete only stub pages or pages whose durable content has already been migrated.
-- If a hidden archive page and a canon page disagree, the canon page wins.
+- Demote raw material out of the primary stack and point back to its canon replacement surface.
+- If a raw leaf and a canon page disagree, the canon page wins.
+- When a new important finding lands, add it at the top of `Latest Entries`, keep `What changed` to 2-3 bullets and `Why it mattered` to 1-2 bullets, add one inline evidence object, and say explicitly whether the finding changed canon or stayed experimental.
 
-## Update Rule
+**Inferred spans and remaining migration work**
 
-When a new important finding lands, update this page in this order:
-
-1. Add the new entry at the top of `Latest Entries`.
-2. Mark it `Confirmed`, `Inferred`, or `Archived`.
-3. Keep `What changed` to 2-3 bullets and `Why it mattered` to 1-2 bullets.
-4. Add one inline evidence object: excerpt, chart, table, or image.
-5. If the raw artifact is bigger than the entry, create or update a dedicated archive leaf and link it.
-6. If the finding changes canon, say so explicitly under `Promotions / Rejections`.
-7. If it stays experimental, say that explicitly too.
-
-## Open Proof Gates
-
-| Topic | What still must be proven | What promotion would mean | Current status |
-|---|---|---|---|
-| Context-dependent task learning | Show that word-pair memory, framed tasks, and windowed input gains hold under reruns and stronger evaluation without collapsing back to context-free behavior. | Promote the task-learning line from active frontier to validated finding, and make it the next serious architecture-update candidate. | Active |
-| Input-window promotion | Show that `w=2` superposition keeps winning across reruns and task families without creating unstable overflow or masking effects. | Promote a windowed injection policy from evidence into the current recipe discussion. | Active |
-| Voltage-aware schedule pressure | Show that a voltage-style schedule policy wins on plateau accuracy under confirmation reruns, not only on isolated peaks. | Promote the policy from interesting schedule evidence to a stronger recipe candidate. | Active |
-| Compact learnable schedule control | Show that a low-parameter learnable controller, such as the 3-angle tree, can match or beat the best fixed schedules without unstable drift or overflow. | Promote the controller from exploratory mechanism to validated schedule candidate. | Active |
-| Edge representation promotion | Show matched-budget reruns that sign+mag + magnitude resample keeps its quality-per-edge advantage and justifies changing the current English candidate. | Promote a new edge format / mutation policy into the current recipe line instead of leaving sign+mag as evidence only. | Active |
-| Decay resample promotion | Show that single-neuron decay resample in `[0.01, 0.5]` keeps winning over local perturbation across reruns and budgets. | Promote the resample mutation policy into the current recipe line. | Active |
-| Low-theta / low-scale generalization | Re-run `INJ_SCALE=1.0` with low theta against the stronger current English recipe stack instead of the older baseline only. | Promote the low-scale line from older validated evidence into the current recipe discussion. | Active |
+- **2026-03-30 to 2026-04-01 (Inferred):** the public record suggests a transition period rather than a single headline discovery, with work shifting from Python-side architecture gains into Rust-port stabilization and benchmark-methodology hardening.
+- **Archive migration still incomplete:** several probe leaves, research-intake pages, workbench-era notes, and benchmark-era raw dumps still exist outside this record. They should only disappear once their unique ticket/config/source value is safely captured elsewhere.
 
 ## Key Terms
 
@@ -890,31 +778,21 @@ When a new important finding lands, update this page in this order:
 <summary>Open key terms</summary>
 
 **Current mainline**
-What is actually shipped in code on `main`. If a public page and the code disagree about current behavior, the code wins.
+What is actually shipped in code on `main`. If code and docs disagree about current behavior, the code wins.
 
 **Validated finding**
-An experiment-backed result that has not yet been promoted into the canonical shipped code path.
+A reproducible result that has not yet been promoted into the shipped code path.
 
 **Experimental branch**
-An active build target, design direction, or beta line that is not the live public default.
+An active build target or design direction that is not the live public default.
 
 **Confirmed**
 Backed by direct evidence such as logs, code, charts, releases, or a reproduced run.
 
 **Inferred**
-Reconstructed from surrounding evidence; useful, but explicitly not first-hand proof.
+Reconstructed from surrounding evidence rather than first-hand proof.
 
 **Archived**
-Historical context preserved for lookup, not a current default or active public recommendation.
+Historical context preserved for lookup, not a current default or active recommendation.
 
 </details>
-
-## Open Gaps / Inferred Spans
-
-### Between 2026-03-30 and 2026-04-01 (Inferred)
-
-The public evidence suggests a transition period rather than a single headline discovery: work appears to have shifted from Python-side architecture gains into Rust-port stabilization and benchmark methodology hardening. This inference is based on the abrupt change in artifact type between the 2026-03-29 architecture cluster and the 2026-04-02/03 Rust-port benchmark cluster.
-
-### Archive migration still incomplete
-
-Several probe leaves, research-intake pages, workbench-era notes, and benchmark-era raw dumps still live as separate historical pages instead of being fully summarized or retired. This page is the canon chronology surface and should keep absorbing signal-level summaries, but the raw source pages should only disappear once their unique ticket/config/source value is safely captured elsewhere.

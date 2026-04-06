@@ -389,6 +389,8 @@ spread   = 17.2pp
 
 - BN width, D ablation, depth, bootstrap, LCX write-strategy, catastrophic-forgetting, and plateau probes converged on a harsher picture of memory-side behavior.
 - LCX whiteboard underperformance was traced to cross-batch contamination and weak write-selection signal rather than a clean universal scaling win.
+- A dedicated bottleneck-width series then showed that the D=2048 choke was a pipe-width problem rather than a brain-width problem: widening the BN pipe let D=2048 match D=4096-class results at far lower parameter cost.
+- The same series showed that the learned squeeze transform was essential: no-BN and single-layer full-width variants underperformed, while a 2:1 BN:bits ratio emerged as the production sweet spot.
 - A full-scale depth probe showed that shallower stacks beat deeper ones across both easy and hard tasks, locking `depth=2` and killing the older golden-ratio depth aesthetic.
 - The depth result sharpened the interpretation that LCX carried the real integration burden while the processing stack mostly acted as translation/plumbing.
 - Write-strategy probes showed that the whiteboard mechanism could help when reads stayed relevant, but random-batch training turned it into a contamination channel rather than a reliable memory boost.
@@ -399,6 +401,8 @@ spread   = 17.2pp
 
 - This window explains the shift from “LCX as obvious scaling win” to a much more adversarial attitude toward memory-side claims.
 - It also marks the last major English-training result in the pre-INSTNCT architecture family before the public center moved elsewhere.
+- It was the cleanest evidence that LCX read quality depended on the translation pipe, not just on making the whole model bigger.
+- It also exposed a future scaling trap: the old fixed `D/10` rule would eventually collapse to a 1:1 pipe at higher bit widths, so bottleneck sizing had to become capacity-aware rather than aesthetic.
 - It turned a vague architecture hunch into a concrete resource win: fewer params, less VRAM, and slightly better quality by making the stack shallower instead of deeper.
 - It also gave the clearest mechanistic explanation for why LCX-on variants kept underdelivering in practice: the issue was read-side relevance across batches, not just the write formula.
 - That diagnosis is what made later sleep / double-buffer style consolidation ideas feel like engineering follow-through instead of pure metaphor.
@@ -413,6 +417,20 @@ spread   = 17.2pp
 | 6 | 203M | 4.6G | 52.1% | slower, larger, and worse |
 
 - Reported savings versus `depth=6`: roughly 153M fewer params, 2.6G less VRAM, and about 23% faster throughput.
+
+</details>
+
+<details>
+<summary>Bottleneck width mini table</summary>
+
+| Config | Tail acc | Reading |
+|---|---|---|
+| no BN | 50.13% | raw LCX add was basically unusable |
+| BN=204 | 50.39% | native `D/10` pipe, still choked |
+| **BN=409** | **50.64%** | sweet spot, matched D=4096-class result |
+| BN=618 | 50.63% | no real gain beyond 2:1 |
+
+- Key takeaway: `D=2048 + BN=409` reached `D=4096`-level quality with far fewer params, proving the pipe was the limiter.
 
 </details>
 

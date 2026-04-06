@@ -391,6 +391,8 @@ spread   = 17.2pp
 - LCX whiteboard underperformance was traced to cross-batch contamination and weak write-selection signal rather than a clean universal scaling win.
 - A dedicated bottleneck-width series then showed that the D=2048 choke was a pipe-width problem rather than a brain-width problem: widening the BN pipe let D=2048 match D=4096-class results at far lower parameter cost.
 - The same series showed that the learned squeeze transform was essential: no-BN and single-layer full-width variants underperformed, while a 2:1 BN:bits ratio emerged as the production sweet spot.
+- A stressed D-ablation then showed that 8-bit I/O had been hiding the real dimension question: under 200-bit pressure D=2048 clearly choked, while D=4096, D=6180, and D=8192 all escaped the bottleneck.
+- Above that choke point, larger D mostly changed learning trajectory rather than final quality: D=6180 led earlier, while D=4096 and D=8192 accelerated later and finished in the same narrow tail band.
 - A full-scale depth probe showed that shallower stacks beat deeper ones across both easy and hard tasks, locking `depth=2` and killing the older golden-ratio depth aesthetic.
 - The depth result sharpened the interpretation that LCX carried the real integration burden while the processing stack mostly acted as translation/plumbing.
 - Write-strategy probes showed that the whiteboard mechanism could help when reads stayed relevant, but random-batch training turned it into a contamination channel rather than a reliable memory boost.
@@ -403,6 +405,8 @@ spread   = 17.2pp
 - It also marks the last major English-training result in the pre-INSTNCT architecture family before the public center moved elsewhere.
 - It was the cleanest evidence that LCX read quality depended on the translation pipe, not just on making the whole model bigger.
 - It also exposed a future scaling trap: the old fixed `D/10` rule would eventually collapse to a 1:1 pipe at higher bit widths, so bottleneck sizing had to become capacity-aware rather than aesthetic.
+- It turned the D question from "which size wins?" into a more precise diagnosis: once the bottleneck ratio cleared the choke zone, wider brains alone stopped being the main limiter.
+- It also preserved the historical reason D=6180 stayed in the public line: not because it crushed D=4096 empirically, but because it sat in the safe band while keeping the golden-ratio framing and reasonable VRAM.
 - It turned a vague architecture hunch into a concrete resource win: fewer params, less VRAM, and slightly better quality by making the stack shallower instead of deeper.
 - It also gave the clearest mechanistic explanation for why LCX-on variants kept underdelivering in practice: the issue was read-side relevance across batches, not just the write formula.
 - That diagnosis is what made later sleep / double-buffer style consolidation ideas feel like engineering follow-through instead of pure metaphor.
@@ -417,6 +421,21 @@ spread   = 17.2pp
 | 6 | 203M | 4.6G | 52.1% | slower, larger, and worse |
 
 - Reported savings versus `depth=6`: roughly 153M fewer params, 2.6G less VRAM, and about 23% faster throughput.
+
+</details>
+
+<details>
+<summary>D-ablation mini table</summary>
+
+| D | Tail acc | VRAM | Reading |
+|---|---|---|---|
+| 2048 | 50.39% | 0.5 GB | choked at 1.0:1 |
+| 4096 | 50.63% | 1.1 GB | late accelerator |
+| **6180** | **50.60%** | **2.0 GB** | early leader, later plateau |
+| 8192 | 50.67% | 3.1 GB | late accelerator, no clear practical win |
+
+- Key takeaway: `D >= 4096` beat `D=2048` clearly, but `D=4096 / 6180 / 8192` stayed statistically close at the tail.
+- This kept `D=6180` as a historical operating point inside the safe band rather than a decisive empirical knockout.
 
 </details>
 

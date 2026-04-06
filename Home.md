@@ -18,7 +18,7 @@ VRAXION is building **INSTNCT**: a gradient-free self-wiring architecture that l
 
 This is the lean technical reference for the public stack. Use [Pages](https://vraxion.github.io/VRAXION/) for the polished front door, the repo [README.md](https://github.com/VRAXION/VRAXION/blob/main/README.md) for the code-facing front door, and this wiki for the fastest orientation to what is current.
 
-For the canon chronology, latest findings, and inline evidence trail, start with [Timeline & Archive](Timeline-Archive).
+For the canon chronology, latest findings, protocol rules, and inline evidence trail, start with [Research Process & Archive](Timeline-Archive).
 
 ## At a Glance
 
@@ -32,7 +32,7 @@ For the canon chronology, latest findings, and inline evidence trail, start with
 - **Best edge-quality signal right now:** sign+mag + magnitude resample reached `18.69%` at `155` edges (`q=0.121`), but is still unpromoted.
 - **Best task-memory signal right now:** word-pair log-likelihood eval reached `23.8%`, beating bigram cosine at `18.8%`.
 - **Current next target:** context-dependent task learning is now the main active build target, especially windowed input injection and word-pair memory probes.
-- **Current chronology surface:** [Timeline & Archive](Timeline-Archive) is the latest-first canon history and inline evidence surface.
+- **Current research surface:** [Research Process & Archive](Timeline-Archive) is the merged protocol, chronology, and inline evidence surface.
 - **Rust/v5 lane:** `instnct-core` now covers the core mutation/evolution infrastructure; Rust validation, design, and benchmark details live on [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks).
 
 ## Use This Page When
@@ -80,7 +80,7 @@ This is an ambition and a research direction, not a claim of achieved sentience.
 - Current secondary validation recipe on `main`: [`instnct/recipes/train_wordpairs_loglik.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_wordpairs_loglik.py)
 - Current public evidence summary lives here on `Home`, with implementation-facing promotion status on [INSTNCT Architecture](INSTNCT-Architecture).
 - Mainline implementation includes per-neuron `theta` / `decay` and nonnegative charge dynamics.
-- Retired exploratory surfaces and bulky raw dumps are tracked through [Timeline & Archive](Timeline-Archive), not active `main`.
+- Retired exploratory surfaces and bulky raw dumps are tracked through [Research Process & Archive](Timeline-Archive), not active `main`.
 
 Anything not actually shipped in the canonical code path must be labeled as a **Validated finding** or **Experimental branch**, not as a live default.
 
@@ -98,7 +98,7 @@ Anything not actually shipped in the canonical code path must be labeled as a **
 | CSR skip-inactive (Rust v5) | Validated finding | 8.7x speedup at H=256, 19x at H=512 — evaluation is no longer the bottleneck |
 | learnable int8 W beats fixed W (Rust v5) | Validated finding | 3-seed mean `16.7%` with `0.6pp` spread — the Rust language lane now has a reproducible projection result |
 
-Use [INSTNCT Architecture](INSTNCT-Architecture) for implementation-facing promotion status, [Timeline & Archive](Timeline-Archive) for historical carry-over, and [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) for Rust validation history.
+Use [INSTNCT Architecture](INSTNCT-Architecture) for implementation-facing promotion status, [Research Process & Archive](Timeline-Archive) for protocol and historical carry-over, and [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) for Rust validation history.
 
 <details>
 <summary>Status Taxonomy</summary>
@@ -114,8 +114,7 @@ If code and docs disagree, **code wins for Current mainline**.
 ## Current Verification Surfaces
 
 - [INSTNCT Architecture](INSTNCT-Architecture) — implementation-facing shipped / validated / experimental status
-- [Timeline & Archive](Timeline-Archive) — latest-first chronology, bug/fix chain, and inline evidence
-- [Engineering Protocol](Engineering) — evidence discipline and run contract
+- [Research Process & Archive](Timeline-Archive) — protocol, latest-first chronology, bug/fix chain, and inline evidence
 - [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) — Rust lane validation, parity, design, and benchmark details
 - [`README.md`](https://github.com/VRAXION/VRAXION/blob/main/README.md) — code-facing entry point for the current repo surface
 
@@ -123,6 +122,5 @@ If code and docs disagree, **code wins for Current mainline**.
 
 - [INSTNCT Architecture](INSTNCT-Architecture) — architecture line and public status
 - [Theory of Thought](Theory-of-Thought) — computational theory, destructive interference, and resonator framing
-- [Timeline & Archive](Timeline-Archive) — new latest-first chronology plus inline evidence and stable archive leaves
+- [Research Process & Archive](Timeline-Archive) — merged protocol, latest-first chronology, and stable archive leaves
 - [`README.md`](https://github.com/VRAXION/VRAXION/blob/main/README.md) — repo front door
-- [Engineering Protocol](Engineering) — run contract and evidence discipline

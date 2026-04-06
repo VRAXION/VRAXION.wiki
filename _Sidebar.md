@@ -4,8 +4,7 @@
 
 - [Vraxion Home](Home)
 - [INSTNCT Architecture](INSTNCT-Architecture)
-- [Engineering Protocol](Engineering)
-- [Timeline & Archive](Timeline-Archive)
+- [Research Process & Archive](Timeline-Archive)
 
 ## Theoretical Framework
 

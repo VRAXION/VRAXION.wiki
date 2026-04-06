@@ -14,7 +14,7 @@ VRAXION /vræk.ʃən/ is building **INSTNCT**: a gradient-free self-wiring archi
 >
 > Signal enters a recurrent substrate, competing paths suppress one another through destructive interference, and the surviving pattern is read out as inference. This is the active framing for the architecture line, not a claim that every sub-part of the thesis is already shipped or fully proved.
 
-This page is the implementation-facing architecture surface: what the current line is, what is fixed, what is learnable, and which alternatives are validated but not yet promoted. For the broader theory line, see [Theory of Thought](Theory-of-Thought). For the current public summary, see [Vraxion Home](Home). For chronology, reversals, and bug-fix history, see [Timeline & Archive](Timeline-Archive).
+This page is the implementation-facing architecture surface: what the current line is, what is fixed, what is learnable, and which alternatives are validated but not yet promoted. For the broader theory line, see [Theory of Thought](Theory-of-Thought). For the current public summary, see [Vraxion Home](Home). For chronology, reversals, bug-fix history, and research protocol, see [Research Process & Archive](Timeline-Archive).
 
 ## At a Glance
 
@@ -65,7 +65,7 @@ input -> first V neurons -> hidden graph -> last V neurons -> output
                              learn routing)
 ```
 
-The tentacle line matters because it moves I/O routing from frozen projections into the evolvable mask itself. In the tested H=256 sweep, that direction beat the older holographic/projection baseline, but it is still a validated alternative rather than the shipped default. Use [Vraxion Home](Home) for the current public summary and [Timeline & Archive](Timeline-Archive) for the exact run history and status trail.
+The tentacle line matters because it moves I/O routing from frozen projections into the evolvable mask itself. In the tested H=256 sweep, that direction beat the older holographic/projection baseline, but it is still a validated alternative rather than the shipped default. Use [Vraxion Home](Home) for the current public summary and [Research Process & Archive](Timeline-Archive) for the exact run history and status trail.
 
 Mutation-selection loop at a glance:
 
@@ -82,7 +82,7 @@ Mutation-selection loop at a glance:
 | Current secondary validation recipe on `main` | [`instnct/recipes/train_wordpairs_loglik.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_wordpairs_loglik.py) |
 | Mainline runtime behavior | per-neuron `theta`, persistent charge/state across ticks, nonnegative charge, temporal modulation |
 | Current public evidence summary | [Vraxion Home](Home) |
-| Canonical chronology surface | [Timeline & Archive](Timeline-Archive) |
+| Canonical research chronology surface | [Research Process & Archive](Timeline-Archive) |
 
 ## What Is Fixed vs Learnable
 
@@ -108,7 +108,7 @@ The architecture page and the theory page are intentionally different:
 - [Theory of Thought](Theory-of-Thought) explains the framing: structured chaos, navigable infinity, and destructive interference.
 - This page explains the implementation-facing architecture line.
 - [Vraxion Home](Home) summarizes the current public evidence surface.
-- [Timeline & Archive](Timeline-Archive) carries the chronology and older validated carry-over.
+- [Research Process & Archive](Timeline-Archive) carries the research protocol, chronology, and older validated carry-over.
 
 If the theory page and the current implementation or chronology surfaces ever feel misaligned, the implementation-facing surface and chronology win for promotion status.
 
@@ -130,13 +130,12 @@ If the theory page and the current implementation or chronology surfaces ever fe
 | Zero-Theta Trap | Relay-floor theta remains load-bearing; zero blocks useful propagation | Validated finding |
 | context-dependent task learning | Main active build target for stronger nontrivial tasks | Experimental branch |
 
-For chronology, archived sweep carry-over, and reversals, use [Timeline & Archive](Timeline-Archive). For Rust-lane parity, validation, and benchmark evidence, use [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks).
+For chronology, archived sweep carry-over, reversals, and run contract, use [Research Process & Archive](Timeline-Archive). For Rust-lane parity, validation, and benchmark evidence, use [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks).
 
 ## Current Verification Surfaces
 
 - [Vraxion Home](Home) — current public evidence summary and surface policy
-- [Timeline & Archive](Timeline-Archive) — chronology, fixes, reversals, and archive trail
-- [Engineering Protocol](Engineering) — evidence discipline and run contract
+- [Research Process & Archive](Timeline-Archive) — protocol, chronology, fixes, reversals, and archive trail
 - [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) — Rust lane parity, validation checkpoints, design notes, and benchmarks
 - [`README.md`](https://github.com/VRAXION/VRAXION/blob/main/README.md) — code-facing repo front door
 
@@ -144,5 +143,5 @@ For chronology, archived sweep carry-over, and reversals, use [Timeline & Archiv
 
 - [VRAXION Home](Home)
 - [Theory of Thought](Theory-of-Thought)
-- [Timeline & Archive](Timeline-Archive)
+- [Research Process & Archive](Timeline-Archive)
 - [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks)

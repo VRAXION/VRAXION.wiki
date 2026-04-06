@@ -1,6 +1,6 @@
-# VRAXION Timeline & Archive
+# VRAXION Research Process & Archive
 
-This page is the new dual-mode chronology surface for VRAXION. It is designed to be readable as a latest-first timeline while also serving as a stable archive index for logs, charts, screenshots, and raw evidence. The goal is for this page to become the canonical current chronology surface while larger raw artifacts remain optional secondary storage, not required reading.
+This page is the merged research-process and chronology surface for VRAXION. It is designed to be readable as a latest-first timeline while also carrying the run contract behind public evidence: how experiments are described, checked, and retained after the noise is stripped away. The goal is to keep protocol, chronology, and archive residue on one canon page instead of scattering them across a separate process stub and older raw leaves.
 
 ## Current Snapshot
 
@@ -24,6 +24,7 @@ This page is the new dual-mode chronology surface for VRAXION. It is designed to
 ## Quick Index
 
 - [Current Snapshot](#current-snapshot)
+- [Research Protocol](#research-protocol)
 - [What Matters Now](#what-matters-now)
 - [Milestone Rail](#milestone-rail)
 - [Latest Entries](#latest-entries)
@@ -33,6 +34,68 @@ This page is the new dual-mode chronology surface for VRAXION. It is designed to
 - [Archive Index](#archive-index)
 - [Key Terms](#key-terms)
 - [Open Gaps / Inferred Spans](#open-gaps--inferred-spans)
+
+## Research Protocol
+
+This is the run contract behind VRAXION results: how experiments are described, checked, and accepted as public evidence.
+
+### At A Glance
+
+- Every meaningful run needs an objective metric, one budget mode, hard fail gates, and a required artifact bundle.
+- The minimum evidence bundle is `run_cmd.txt`, `env.json`, `metrics.json`, and `summary.md`.
+- A **Current mainline** claim must match code on `main`; everything else belongs under **Validated finding** or **Experimental branch**.
+
+### Run Contract
+
+Every meaningful run must declare:
+
+- an objective metric
+- one budget mode
+- hard fail gates
+- a required artifact bundle
+
+Results outside that contract can still be useful probes, but they should not be promoted as canonical evidence.
+
+### Required Evidence
+
+| Artifact | Purpose |
+|---|---|
+| `run_cmd.txt` | Exact command and flags used for the run |
+| `env.json` | Environment snapshot: OS, GPU/runtime, Python, package versions |
+| `metrics.json` | Time series and summary metrics for the run |
+| `summary.md` | Human verdict, including PASS/FAIL and the reason |
+
+Optional extras such as checkpoints, plots, CSV exports, or live logs are useful, but they do not replace the core evidence bundle.
+
+For public `main`, bulky raw run dumps should not remain tracked indefinitely once their conclusions are captured in canon surfaces. Preserve them on archive branches or inline `<details>` blocks instead of treating `main` as a results warehouse.
+
+### Fail Gates
+
+| Gate | Trigger |
+|---|---|
+| OOM / runtime failure | Any out-of-memory or driver/runtime failure invalidates the run |
+| NaN / Inf | Any NaN or Inf in tracked metrics invalidates the run |
+| Step-time explosion | `p95(step_time) > 2.5 × median(step_time)` |
+| Heartbeat stall | No progress after warmup for `max(60s, 10 × median step time)` |
+| VRAM guard breach | Peak reserved VRAM exceeds `0.92 × total VRAM` |
+
+These gates apply to probes, sweeps, and training runs alike.
+
+### Sweep Discipline
+
+- Choose exactly one budget mode per sweep: `iso-VRAM`, `iso-params`, or `iso-FLOPs/step`.
+- Run the systems curve first: throughput, stability, step-time tails, and resource limits.
+- Only run the quality curve after the systems curve is stable.
+- Start with a coarse sweep, then rerun the best cells with multiple seeds under the same contract.
+- If a result does not reproduce under the same contract, treat it as unconfirmed.
+
+### Status Labels
+
+- **Current mainline** means the setting is actually shipped in code on `main`.
+- **Validated finding** means the result is reproducible, but not yet promoted into the canonical code path.
+- **Experimental branch** means the direction is active, but should not be described as a default.
+
+Use those labels consistently across the repo front door, the architecture page, this chronology surface, and the Rust beta surface. If code and docs disagree about **Current mainline**, the code wins.
 
 ## What Matters Now
 
@@ -163,7 +226,7 @@ spread   = 17.2pp
 **Related pages**
 
 - [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks)
-- [Engineering Protocol](Engineering)
+- [Research Process & Archive](Timeline-Archive)
 
 ---
 
@@ -788,7 +851,7 @@ spread   = 17.2pp
 | Historical session summaries | The February sprint and Diamond Code era are now summarized in `Older Timeline`; the raw day logs were retired after summary capture, and the retained public record now lives here. | [Older Timeline](#older-timeline) |
 | Probe result surfaces | Historical probe carry-over from the Feb 8-22 windows is now summarized directly on this page, with the most durable details preserved inline. | [This page](Timeline-Archive) |
 | Research intake surfaces | The early-Feb intake wave and the retained v4 parameter-sweep tables are now embedded directly on this page. | [This page](Timeline-Archive) |
-| Legacy chapter stubs | Archived stubs from the older chapter system; durable doctrine has already been promoted into canon pages such as `Engineering` and `INSTNCT Architecture`. | [Engineering](Engineering) |
+| Legacy chapter stubs | Archived stubs from the older chapter system; durable doctrine has already been promoted into canon pages such as this page and `INSTNCT Architecture`. | [Research Process & Archive](Timeline-Archive) |
 
 ## Hidden Archive Policy
 

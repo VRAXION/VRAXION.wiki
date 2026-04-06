@@ -345,6 +345,7 @@ spread   = 17.2pp
 - The cold-brain ladder mostly closed obvious low-cost hyperparameter questions instead of revealing a single dominating fix.
 - A dedicated LCX bootstrap probe showed that LCX slightly hurts cold training on tasks the brain can already solve alone, while still bootstrapping routing behavior in parallel.
 - Slot count made no meaningful difference to bootstrap speed or accuracy in the cold regime, so the real issue was when to enable LCX, not how many slots to expose.
+- A focused top-k sweep then showed that retrieval count barely moved accuracy at small slot counts, but at 1000 slots `k=2` matched or beat higher values while running much faster.
 - The output of this day became a pile of narrow probe leaves rather than durable doctrine.
 
 **Why it mattered**
@@ -353,6 +354,7 @@ spread   = 17.2pp
 - The useful signal was mostly eliminative: which knobs were flat, which fixes were overclaimed, and which bottlenecks were probably elsewhere.
 - It was also one of the clearest arguments for progressive training: let the brain learn first, then switch LCX on after the base path is stable.
 - It explained why several earlier CPU probes looked inconclusive: the harness was testing LCX before the model had a chance to bootstrap cleanly.
+- It also killed one of the more aesthetic but weak defaults: phi-derived `top_k=6` lost to the simpler `k=2` operating point once speed and robustness were measured together.
 
 <details>
 <summary>LCX bootstrap mini table</summary>
@@ -362,6 +364,20 @@ spread   = 17.2pp
 | `tt0_noLCX` | **1.0000** | perfect on the trivial baseline task |
 | `tt1_50slots` | 0.9935 | slight LCX drag, routing still bootstraps |
 | `tt1_500slots` | 0.9932 | same story; slot count did not matter |
+
+</details>
+
+<details>
+<summary>LCX top-k mini table</summary>
+
+| k | mean_tail | seed_gap | s/step | Reading |
+|---|---|---|---|---|
+| 1 | 0.811 | 0.007 | 0.47s | faster, but noisier and borderline weaker |
+| **2** | **0.816** | **0.003** | **0.61s** | locked floor |
+| 4 | 0.815 | 0.001 | 0.95s | similar quality, slower |
+| 6 | 0.813 | 0.002 | 1.29s | slower baseline, no quality gain |
+
+- Final production reading: `k=2` kept the same quality band while cutting LCX retrieval cost by roughly 2.1x versus `k=6`.
 
 </details>
 

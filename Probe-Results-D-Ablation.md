@@ -222,5 +222,5 @@ Gemini recommended pivoting to swarm cardinality testing -- this was rejected be
 | Probe | Connection |
 |---|---|
 | [[BN Width Series\|Probe-Results-BN-Width]] | **Direct follow-up.** Isolates bottleneck width as the cause of D=2048's choke. Giving D=2048 a BN=409 pipe (matching D=4096's native pipe) recovered D=4096's accuracy at 1/3 the params. Proves the choke was pipe width, not brain size. |
-| [[top-k sweep\|Probe-Results-top-k-sweep]] | Both probe LCX read path efficiency from different angles (retrieval count vs pipe width). |
+| [Timeline & Archive](Timeline-Archive) | Both probe LCX read path efficiency from different angles (retrieval count vs pipe width). |
 | [Timeline & Archive](Timeline-Archive) | Depth probe held D=2048 constant while varying depth. BN width probe held D=2048 constant while varying BN dim. Together they isolate depth vs width contributions. |

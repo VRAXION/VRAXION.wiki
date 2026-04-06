@@ -318,7 +318,7 @@ At Phase C the formula doubles the BN dim from 618 to 1236, adding ~8.4M params 
 | Probe | Connection |
 |---|---|
 | [[D-ablation\|Probe-Results-D-Ablation]] | D=2048 choke at ratio 1.0:1 explained by this series |
-| [[top-k sweep\|Probe-Results-top-k-sweep]] | Both probe LCX read path efficiency |
+| [Timeline & Archive](Timeline-Archive) | Both probe LCX read path efficiency |
 | #97 (LCX write gradient) | Write path unblocking may interact with BN integration |
 | #99 (lcx_key_dim sweep) | Key dim and BN dim are separate knobs on the same read path |
 

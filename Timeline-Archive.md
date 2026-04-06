@@ -65,46 +65,59 @@ If code and docs disagree about **Current mainline**, the code wins.
 | 2026-03-22 — Canon consolidation | Canonical docs hardened, archive branches were cut back, and the public line narrowed around English + evidence discipline. | [Vraxion Home](Home), entries below |
 | 2026-03-27 to 2026-03-29 — I/O and schedule breakthrough | Tentacle I/O, SDR input, phi overlap, and compact learnable channel results clarified the current public architecture line. | [INSTNCT Architecture](INSTNCT-Architecture), [Vraxion Home](Home) |
 | 2026-04-02 to 2026-04-05 — Rust v5 beta foundation | `instnct-core` became a real evolution substrate: owned `Network`, snapshots, full mutation API, CSR acceleration, genome persistence, and multi-seed parallel search. | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) |
-| 2026-04-06 — Hyperparameter exhaustion and pocket chain | 11 hyperparameter dimensions tested, all reach ~17% ceiling. Pocket chain architecture prototyped: 2-pocket viable, deeper chains need scaled step counts. Library hardened with checkpoint persistence and separated edge cap/quality gate. | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) |
-| Current frontier | Breaking the ~17% functional convergence ceiling through depth (pocket chains) or qualitatively different exploration. | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
+| 2026-04-06 — Hyperparameter exhaustion and pocket-chain exploration | 11 tuning and strategy axes failed to lift the stable 17-18% band, even though several sweeps still hit transient 19.1% peaks. Pocket-chain depth stayed alive as an experimental line, and the Rust library hardened around checkpoint persistence plus separated edge-cap/quality logic. | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) |
+| Current frontier | Breaking the stable 17-18% convergence band of the tested 1+1 ES setup through depth (pocket chains) or qualitatively different exploration. | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
 
 ## Latest Entries
 
 ---
 
-### 2026-04-06 — Comprehensive hyperparameter exhaustion, pocket chain prototype, library hardening
+### 2026-04-06 — Hyperparameter exhaustion, pocket-chain exploration, and library hardening
 
 **Status:** Confirmed
 
 **What changed**
 
-- 11 independent hyperparameter dimensions tested overnight (edge cap, chain init, polarity, topology constraints, butterfly scaling, breed v1/v2, simulated annealing, ratchet, projection dimension, ensemble oracle, SDR rate). All reach the same ~17-18% ceiling on next-char prediction.
-- The ceiling was identified as a **functional convergence point**: top-4 oracle = 17.2% (vs best single = 17.0%) proves that independently trained networks make near-identical predictions despite 4% Jaccard edge overlap. The 1+1 ES converges to a unigram/partial-bigram predictor regardless of hyperparameters.
-- Pocket chain prototype explored: one big Network divided into spatial pocket zones, SDR input to first pocket only, W readout from last pocket only. 2-pocket (H=452) reached 17.5% peak. Post-hoc chaining of independently trained pockets failed (6.1%).
-- `EvolutionConfig` refactored: edge cap (hard topology limit) and quality gate (`accept_ties`) are now independent. Default changed to strict (no ties), validated by 6-seed accept sweep (+4.2pp mean improvement).
-- Checkpoint persistence module added: bundles Network + Projection + metadata into a single atomic file. 7 adversarial tests including bit-exact round trip and functional propagation match.
+- 11 independent tuning and strategy axes were pushed through overnight sweeps, including edge cap, chain init, polarity, topology constraints, butterfly scaling, breed v1/v2, simulated annealing, ratchet, projection dimension, ensemble oracle, and SDR rate. None lifted the stable 17-18% next-char band, even though several sweeps still produced transient 19.1% peaks.
+- A corrected oracle check clarified the stronger claim: top-4 oracle = 17.2% vs best single = 17.0% on the good-seed ensemble, even though the networks shared only about 4% Jaccard edge overlap. Within the tested 1+1 ES setup, different topologies were still converging onto near-identical predictions.
+- Pocket-chain exploration split cleanly: a 2-pocket network (H=452) reached 17.5% peak inside one spatially constrained model, while post-hoc chaining of separately trained pockets failed at 6.1% because the I/O modalities did not compose.
+- `EvolutionConfig` was refactored so edge cap (hard topology limit) and quality gating (`accept_ties`) became independent. The default moved to strict no-tie acceptance after a 6-seed sweep showed a +4.2pp mean advantage.
+- Checkpoint persistence landed as an atomic bundle for Network + Projection + metadata, with 7 adversarial round-trip and functional-match tests passing.
 
 **Why it mattered**
 
-- The ~17% ceiling is now a confirmed structural property of the 1+1 evolutionary strategy, not a hyperparameter issue. This closes the entire single-network tuning line and redirects effort toward depth (pocket chains) or qualitatively different exploration.
-- The pocket chain concept survived initial testing: 2-pocket reached the ceiling with a non-library mutation schedule, suggesting the architecture is viable even before optimization.
-- Library infrastructure (checkpoint persistence, separated acceptance logic) supports longer and more complex experiments going forward.
+- This substantially closes the single-network tuning line: the remaining problem no longer looks like edge cap, polarity, annealing, or SDR-rate tweaking, but like a limit of the current 1+1 ES search regime.
+- It also kept depth alive without over-promoting it. Pocket chains survived the first prototype, but only as a serious experimental direction rather than a promoted replacement for the flat line.
+- Library hardening mattered because longer and more adversarial runs now need strict acceptance logic, resumable state, and atomic checkpointing instead of one-shot benchmark scripts.
 
 **Evidence**
 
 | Metric | Result |
 |---|---|
-| Hyperparameter dimensions tested | 11 |
-| Top-4 oracle (functional convergence proof) | 17.2% |
-| Best single network (any config) | 19.1% peak |
+| Tuning and strategy axes tested | 11 |
+| Good-seed oracle vs best single | 17.2% vs 17.0% |
+| Repeated transient peak | 19.1% |
 | Pocket chain 2-pocket | 17.5% peak (H=452) |
 | Accept sweep (strict vs permissive) | 16.6% vs 12.4% mean |
 | Checkpoint round-trip tests | 7/7 passing |
 
+<details>
+<summary>Carry-over findings</summary>
+
+| Sweep family | Result |
+|---|---|
+| Edge cap | no ceiling break; `19.1%` peak appeared at all tested caps |
+| Chain + polarity ablation | polarity mutation was catastrophic on mean quality and caused edge bloat |
+| Breed v1 / v2 | consensus AND and OR+crystallize both failed to beat the control parent |
+| Simulated annealing | no peak gain; worse mean stability than the control regime |
+| Pocket chain | 2-pocket kept the depth idea alive; deeper chains still need edge caps, scaled step counts, and flat controls |
+
+</details>
+
 **Promotions / Rejections**
 
-- Promoted: strict acceptance (no ties) as default, checkpoint persistence, pocket chain concept (viable).
-- Rejected: polarity mutation (catastrophic -10pp), post-hoc pocket chaining (incompatible I/O), all 11 hyperparameter attempts to break the ~17% ceiling.
+- Promoted: strict acceptance (no ties) as default, checkpoint persistence, and pocket-chain depth as an active experimental line.
+- Rejected: polarity mutation on the main library loop, post-hoc pocket chaining, and the idea that more hyperparameter tuning alone will break the stable 17-18% band of the tested 1+1 ES setup.
 
 ---
 

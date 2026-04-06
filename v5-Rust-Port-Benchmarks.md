@@ -1240,6 +1240,258 @@ Param accept rate was high (65%) but accuracy didn't improve because **topology 
 3. **Adaptive mutation schedule** — weight operators by rolling accept rate, reduce projection budget.
 4. **Activity-driven mutations** — target silent neurons with new connections or threshold reduction.
 
+### Highway Structured Init Sweep (63 configs, 2026-04-05)
+
+**Hypothesis:** Pre-built I→O highways through the phi-overlap zone make the search space more navigable, especially at larger H where random init creates sparser reachability.
+
+**Architecture context:** H=256 has phi_dim=158, input zone 0..158, output zone 98..256, overlap zone 98..158 (60 neurons that serve as both input AND output). A "highway" is a pre-built path from an input-zone neuron through the overlap zone to an output-zone neuron.
+
+**Strategies tested:**
+
+| Strategy | Description |
+|----------|-------------|
+| **Random** | No highways — pure random edge init (baseline) |
+| **Direct-N** | N random edges from input side (0..98) → output side (158..256) — single-hop |
+| **OverlapHub-N** | N 2-hop paths: input → random overlap neuron → output |
+| **Chain-N** | N 3-hop paths: input → overlap_low (98..128) → overlap_high (128..158) → output |
+
+**Setup:** H={256, 512, 1024}, 3 seeds (42, 123, 7), 15K evolution steps, 5% density fill after highway placement, rayon parallel execution. 63 total configs. Runtime: 37 minutes on 12-core Ryzen 9 3900X.
+
+**Implementation:** `highway_sweep.rs` example — parameterized `Dims` struct derives phi_dim/input_end/output_start/edge_cap from H. `build_network_with_highways()` adds highway edges via `net.graph_mut().add_edge(src, tgt)` before the 5% random density fill. Each config runs full `evolution_step()` loop from the library, with final 5K-char accuracy eval.
+
+#### Results
+
+**H=256 — Structured init helps significantly:**
+
+| Strategy | Mean% | vs random | Per-seed: 42 / 123 / 7 |
+|----------|-------|-----------|------------------------|
+| random | 11.6% | baseline | 10.6 / 17.6 / 6.5 |
+| direct-10 | 10.1% | -1.5pp | 5.8 / 17.2 / 7.3 |
+| hub-10 | 14.9% | +3.3pp | 10.6 / 17.6 / 16.6 |
+| chain-10 | 13.1% | +1.5pp | 16.1 / 6.6 / 16.6 |
+| direct-50 | 14.4% | +2.8pp | 16.1 / 17.7 / 9.3 |
+| hub-50 | 16.7% | +5.1pp | 16.7 / 17.7 / 15.7 |
+| **chain-50** | **17.5%** | **+5.9pp** | 16.1 / 18.1 / **18.3** |
+
+**chain-50 is the clear winner at H=256.** It fixes bad seeds: seed=7 goes from 6.5% (random) to 18.3% (chain-50). The 3-hop path through both overlap sub-zones (low 98..128 and high 128..158) creates the most reliable I→O reachability.
+
+**Ordering: Chain > Hub > Direct.** Multi-hop paths through the overlap zone beat single-hop direct connections. The overlap zone acts as a shared processing manifold — routing through it is better than bypassing it.
+
+**Count matters at H=256:** 50 highways >> 10 highways. 10 highways are too few to reliably seed all input/output paths.
+
+**H=512 — No difference (16.8% everywhere):**
+
+| Strategy | Mean% |
+|----------|-------|
+| random | 16.8% |
+| direct-50 | 12.5% (**hurts!**) |
+| hub-50 | 14.9% (**hurts!**) |
+| chain-50 | 16.8% |
+| direct-200 | 16.8% |
+| hub-200 | 16.8% |
+| chain-200 | 16.8% |
+
+At H=512, small highway counts (50) actually **hurt** — they pre-commit topology budget to specific paths before evolution can explore. With 200 highways, results match random. The larger network (16K vs 3.3K edges at 5% density) has enough random connectivity that pre-built highways are redundant.
+
+**H=1024 — Also no difference (~16.8%):**
+
+All strategies converge to ~16.8%, matching H=512. One outlier: hub-200 seed=7 at 7.2% pulls its mean down to 13.7%.
+
+**Key finding: ~17% ceiling persists across all network sizes and init strategies.** H=256 chain-50 reaches 17.5%, H=512 random reaches 16.8%, H=1024 random reaches 16.8%. The bottleneck is NOT the network size or initial topology — it's something else (step budget, eval noise, or the 1+1 ES search efficiency).
+
+**Per-seed analysis confirms seed variance is structural:**
+
+| Seed | Random (H=256) | Chain-50 (H=256) | Random (H=512) | Random (H=1024) |
+|------|----------------|-------------------|-----------------|------------------|
+| 42 | 10.6% | 16.1% | 16.1% | 16.1% |
+| 123 | 17.6% | 18.1% | 17.7% | 17.7% |
+| 7 | **6.5%** | **18.3%** | 16.6% | 16.6% |
+
+Seed=7 is the "bad seed" at H=256 random (6.5%) but chain-50 rescues it to 18.3%. At H=512+ all seeds converge — the larger network compensates for bad init.
+
+### Forest Topology Experiment (24 configs, REJECTED, 2026-04-05)
+
+**Hypothesis:** A structured "forest" of trunks (multi-hop I→O paths) with inter-trunk cross-connections creates a more navigable search space than the simple chain-50 strategy. Additionally, protecting trunk edges from evolutionary removal should preserve the structural scaffold.
+
+**Motivation:** The highway sweep showed chain-50 is best at H=256, but all strategies plateau at ~17%. GPT (adversarial reviewer) suggested: instead of random chains, build organized trunks with evenly-spaced input/output anchors and lateral cross-connections through the overlap manifold.
+
+#### Forest Init Algorithm
+
+The forest init creates a structured topology before random density fill:
+
+**Step 1 — Build T trunks:**
+For each trunk `t` in 0..T:
+1. **Input neuron**: evenly spaced at `t * overlap_start / T` (deterministic, not random)
+2. **Hub 1**: random from overlap_low zone (98..128)
+3. **Hub 2**: random from overlap_high zone (128..158)
+4. **Output neuron**: evenly spaced at `overlap_end + t * pure_out_range / T`
+5. Create 3-hop chain: `src → hub1 → hub2 → tgt`
+
+This ensures even coverage of the input and output spaces, while routing through the shared overlap manifold (as GPT recommended: "input trunks → shared manifold → output").
+
+**Step 2 — Add cross-connections:**
+For each of C cross-connections:
+1. Pick trunk t1, pick trunk t2 ≠ t1 (rejection-free: `(t1 + offset) % trunks`)
+2. Pick a random hub node from t1 (index 1 or 2 from the trunk's `[src, hub1, hub2, tgt]`)
+3. Pick a random hub node from t2
+4. Add edge: `hub_a → hub_b`
+
+Cross-connections link trunks laterally through the overlap zone, creating a manifold where signals can route between different I/O pathways.
+
+**Step 3 — Fill to 5% density with random mutations** (same as other strategies).
+
+#### Trunk Protection Mechanism
+
+**Problem:** The library `evolution_step()` handles mutations internally — we cannot intercept between mutation and acceptance to check if a protected edge was removed.
+
+**Solution: double-snapshot approach.**
+
+```rust
+for _ in 0..steps {
+    // Pre-step snapshot (only when protection is active)
+    let pre_snapshot = if has_protection { Some(net.save_state()) } else { None };
+    let proj_backup = if has_protection { Some(projection.clone()) } else { None };
+
+    let outcome = evolution_step(&mut net, &mut projection, ...);
+
+    // Post-step check: did an accepted mutation remove a trunk edge?
+    if has_protection && outcome == StepOutcome::Accepted {
+        let violated = protected.iter().any(|&(s, t)| !net.graph().has_edge(s, t));
+        if violated {
+            net.restore_state(pre_snapshot.as_ref().unwrap());
+            projection = proj_backup.unwrap();
+        }
+    }
+}
+```
+
+**Protected edge tracking:** A `HashSet<(u16, u16)>` stores all trunk and cross-connection edges. For the ForestProtected variant, edges are recorded as they are added during init. For the non-protected Forest variant, the set is empty → zero overhead (conditional `Option::None` path).
+
+**Overhead analysis:** Pre-snapshot is ~75KB/step (graph HashSet + 2 Vecs + 5 param Vecs). At 15K steps that's ~1.1GB allocation churn — negligible compared to the two 100-token propagation passes per step. The `protected.iter().any()` check is O(T×3 + C) ≈ O(200) hash lookups per step.
+
+#### Configuration
+
+| Parameter | Value |
+|-----------|-------|
+| H | 256 (only size where highways matter) |
+| Trunks (T) | 10, 20, 40 |
+| Cross-connections (C) | T × 2 (20, 40, 80) |
+| Seeds | 42, 123, 7 (identical to highway sweep) |
+| Steps | 15,000 |
+| Controls | random, chain-50 |
+| Total configs | 24 (2 controls × 3 seeds + 3 trunk_counts × 2 variants × 3 seeds) |
+
+Edge budget: T=40 produces 40×3 + 80 = 200 structural edges, plus ~3277 random fill = ~3477 total, well under edge_cap (4587).
+
+Overlap neuron sharing: T=40 trunks need 80 overlap hub slots across 60 overlap neurons → multiple trunks share hub neurons. This is intentional (shared manifold).
+
+#### Results
+
+Runtime: 6 minutes (24 configs on 12-core rayon).
+
+**Per-run detail:**
+
+| Strategy | Seed=42 | Seed=123 | Seed=7 |
+|----------|---------|----------|--------|
+| random | 10.6% | 17.6% | 6.5% |
+| chain-50 | 16.1% | 18.1% | 18.3% |
+| forest-10 | 16.0% | 17.7% | 16.6% |
+| forestP-10 | 14.9% | 17.6% | 16.0% |
+| forest-20 | 10.5% | 17.7% | 16.5% |
+| forestP-20 | 11.0% | 17.7% | 15.5% |
+| forest-40 | 16.1% | 17.6% | 16.6% |
+| forestP-40 | 8.2% | 6.6% | 16.6% |
+
+**Summary (mean across 3 seeds):**
+
+| Strategy | Mean% | vs chain-50 | Verdict |
+|----------|-------|-------------|---------|
+| random | 11.6% | -5.9pp | baseline |
+| **chain-50** | **17.5%** | **baseline** | **STILL BEST** |
+| forest-10 | 16.8% | -0.7pp | slightly worse |
+| forestP-10 | 16.2% | -1.3pp | worse |
+| forest-20 | 14.9% | -2.6pp | worse |
+| forestP-20 | 14.7% | -2.8pp | worse |
+| forest-40 | 16.8% | -0.7pp | slightly worse |
+| **forestP-40** | **10.5%** | **-7.0pp** | **catastrophic** |
+
+#### Analysis
+
+**1. Forest NEVER beats chain-50.** Best forest variants (forest-10, forest-40) reach 16.8% mean — close but 0.7pp below chain-50's 17.5%.
+
+**2. Edge protection hurts — but with methodological caveats.** Every forestP variant is worse than its unprotected counterpart:
+- forestP-10 (16.2%) < forest-10 (16.8%): -0.6pp
+- forestP-20 (14.7%) < forest-20 (14.9%): -0.2pp
+- forestP-40 (10.5%) < forest-40 (16.8%): **-6.3pp**
+
+⚠️ **Two methodological caveats (GPT adversarial review):**
+
+**(a) Protection scope broader than documented.** The ForestProtected variant protects both trunk edges (T×3) AND cross-connection edges (C), not just trunks. At T=40: 120 trunk + 80 cross = 200 protected edges total. The catastrophic forestP-40 result may be partly explained by over-constraining cross-connections, not just the trunk backbone. A fair "protect the backbone only" test would exclude cross-connections from the protected set.
+
+**(b) Post-hoc rollback is harsher than true mutation-level protection.** The implementation snapshots the full state before `evolution_step()`, runs the step normally, then checks if protected edges survived. Violations consume a full mutation+eval step and advance the RNG before rollback. A true mutation-level skip (where `remove_edge`/`rewire` cannot target protected edges) would preserve step budget and RNG flow. The current approach penalizes forestP more than a true protection mechanism would.
+
+**Net assessment:** The direction (protection hurts) is likely real, but the magnitude may be overstated. The forestP-40 catastrophe (10.5%) is partly from over-constraining (200 edges frozen) and partly from the rollback penalty. A cleaner test would be needed to quantify the true cost of backbone-only protection.
+
+**3. Evenly-spaced trunks underperform random chains.** The chain-50 strategy picks random source/hub/target neurons. The forest strategy uses evenly-spaced input/output with random hubs. The random selection in chain-50 provides better diversity — it "covers" more of the input/output space by chance than deterministic spacing.
+
+**4. Cross-connections don't compensate for rigid trunks.** The cross-connections (T×2) add lateral paths between trunks, but don't overcome the rigidity of the evenly-spaced anchors.
+
+**5. forestP-40 is catastrophic (10.5%)** — worse than random (11.6%). With 200 protected edges (trunk + cross-connections) and only ~3277 free edges, 5.7% of the topology is frozen. Two of three seeds (42: 8.2%, 123: 6.6%) produce dead networks. Note: this includes both trunk and cross-connection protection (see caveat 2a above), so it tests a stronger constraint than pure backbone protection.
+
+#### Why Chain-50 Wins Over Forest
+
+Chain-50 has two advantages over the forest approach:
+
+1. **Random endpoint selection provides diversity.** Chain-50 picks 50 random input neurons, 50 random overlap hubs (low/high), 50 random output neurons. Forest picks T evenly-spaced endpoints. The random selection accidentally creates better coverage because it can place multiple paths through the same productive sub-regions.
+
+2. **No rigidity.** All chain-50 edges are mutable by evolution. If a chain happens to be unproductive, the evolution can remove or rewire it. Forest with protection prevents this.
+
+#### Conclusion: Forest Topology REJECTED
+
+The structured forest init (evenly-spaced trunks + cross-connections ± protection) does NOT improve on chain-50. The ~17% accuracy ceiling is NOT caused by the init strategy — it persists across all sizes (256/512/1024) and all init strategies (random, direct, hub, chain, forest).
+
+**What the forest experiment confirms:**
+- Random chains are better than organized trunks (diversity > structure) — methodologically clean, no caveats
+- Protecting structural edges likely hurts evolution, but the current implementation has methodological issues (see caveats 2a/2b above) — the direction is real but magnitude uncertain
+- The ~17% ceiling is a property of the 1+1 ES search at 15K steps, not the network architecture
+
+**What would break the ceiling (based on all evidence):**
+1. **More steps** — mutation profile showed peak 24.2% at 50K steps (no cap)
+2. **Breed** — merge top seeds to combine independently-found good structures
+3. **Batch crystallize** — prune dead edges by importance scoring (not sequential removal)
+4. **Larger eval budget** — Python uses 12 parallel workers with longer eval windows
+
+#### Key Insight: The Role of Structured Init — Floor Raising, Not Ceiling Raising
+
+The combined highway + forest experiments (87 configs total) yield one clear principle:
+
+**The purpose of structured init is to raise the floor, not the ceiling.**
+
+| Init strategy | Worst seed | Best seed | Spread | Role |
+|---------------|-----------|-----------|--------|------|
+| Random (H=256) | **6.5%** | 17.6% | 11.1pp | Lottery — can be great or dead |
+| Chain-50 (H=256) | **16.1%** | 18.3% | 2.2pp | **Guaranteed minimum**, no dead seeds |
+| Forest-40 (H=256) | 16.1% | 17.6% | 1.5pp | Similar floor but lower ceiling |
+| Random (H=512) | 16.1% | 17.7% | 1.6pp | Larger network compensates naturally |
+
+**What this means:**
+
+1. **Random init is a lottery.** Some seeds find good I→O paths by chance (seed=123: 17.6%), others don't (seed=7: 6.5%). The "dead seed" problem is a reachability problem — the random graph lacks any path from input zone through the overlap manifold to the output zone.
+
+2. **Chain-50 eliminates dead seeds.** By pre-building 50 random 3-hop paths (input → overlap_low → overlap_high → output), it guarantees every network has baseline I→O reachability. The worst seed jumps from 6.5% to 16.1%.
+
+3. **More structure doesn't help.** Forest's organized trunks (evenly-spaced, cross-connected, optionally protected) never beat chain-50's random chains. The evolution needs freedom to find its own structure — pre-imposed organization constrains the search space.
+
+4. **Larger networks solve the same problem differently.** At H=512+, random init achieves the same floor as chain-50 at H=256 (worst seed ~16.1%). The denser random graph (16K edges at 5% density vs 3.3K) has enough incidental I→O paths that structured init is redundant.
+
+**The design principle:** Give the network a **reliable starting floor** (random chains through the overlap zone), then let evolution do the rest. The init's job is to ensure reachability, not to encode intelligence. This is consistent with the Navigable Infinity principle — provide a navigable search space, not a pre-determined solution.
+
+**Practical recommendation for INSTNCT:**
+- H=256: always use chain-50 init (eliminates dead seeds, +5.9pp mean over random)
+- H=512+: random init is sufficient (network size provides natural reachability)
+- Never protect init edges (evolution must be free to reshape all structure)
+- Never use organized/evenly-spaced anchors (random diversity > deliberate organization)
+
 ### parameters.rs dead code cleanup (2026-04-04)
 
 Removed 7 unused constants and `io_dimension()` function. 119 → 35 lines. Removed `#![allow(dead_code)]` module attribute.
@@ -1260,22 +1512,619 @@ Removed 7 unused constants and `io_dimension()` function. 119 → 35 lines. Remo
 
 `edge_endpoints_pub()` and `sort_edges_by_target()` — already feature-gated behind `benchmarks`, now also `#[doc(hidden)]` to keep them out of public documentation. Module doc updated: `sources()/targets()` reference corrected to `edge_endpoints()`.
 
-## Crate Structure (as of 2026-04-05)
+### Cooperative Evolution — V3 Specialized Workers (2026-04-06)
+
+**Hypothesis:** Multiple parallel workers evaluating mutations on a shared network (jackpot mechanism) should be faster than single-threaded evolution.
+
+**V1 (best-of-N):** All workers can do any mutation. **FAILED** — edge bloat. With N=7 proposals per round, P(any delta≥0) ≈ 1-0.5^7 = 99.2%. Edges grew monotonically → collapse.
+
+**V3 (specialized workers):** Each worker handles one mutation type:
+- Worker 0: add_edge
+- Worker 1: remove_edge
+- Worker 2: rewire
+- Worker 3: reverse
+- Worker 4: mirror
+- Worker 5: theta/channel/polarity (random sub-choice)
+- Worker 6: projection
+
+**Result:** Natural edge balance (add competes against remove). **15.8%** accuracy, **7.4× speedup** over single-threaded.
+
+**Finding:** Projection worker won 28.5% of rounds — tiny projection deltas beat noisy topology deltas. Projection and topology shouldn't compete in the same pool.
+
+### Voting Output — W Matrix is Essential (REJECTED, 2026-04-06)
+
+**Hypothesis:** Output neuron group voting without the W matrix might work.
+
+**Result:** 5-7% accuracy without W matrix vs 17% with W. The W matrix separates computation from readout — binary activation patterns cannot represent distributions directly.
+
+### Overlap Sweep — Phi Overlap Confirmed Optimal (2026-04-06)
+
+Swept output_start from 0 (full overlap) to 200 (no overlap) at H=256.
+
+| Output start | Overlap | Mean% |
+|-------------|---------|-------|
+| 0 (full) | 158 neurons | 9.7% |
+| 50 | 108 neurons | 16.1% |
+| **98 (phi)** | **60 neurons** | **17.5%** |
+| 150 | 8 neurons | 16.3% |
+| 200 (none) | 0 neurons | 14.2% |
+
+**Phi overlap (60 neurons) is optimal.** Full overlap collapses (I/O neurons interfere), zero overlap loses the shared computation manifold.
+
+### Zone Diagnostic — Overlap Neurons Are Relays (2026-04-06)
+
+Post-training zone analysis showed overlap neurons are **relays**: 85% active (highest of any zone), lowest mean charge. They pass signals rather than accumulate information. This is consistent with their dual I/O role.
+
+### Locality Sweep — Random Topology Best (REJECTED, 2026-04-06)
+
+Tested distance-biased edge creation with σ parameter (uniform offset in [-σ,σ] for target selection).
+
+| σ | Mean% |
+|---|-------|
+| Random (baseline) | **17.5%** |
+| σ=128 | 16.3% |
+| σ=64 | 14.2% |
+| σ=32 | 10.8% |
+
+**Locality hurts progressively.** At H=256 the entire network fits in cache, so locality provides no speed benefit while constraining topology evolution.
+
+### Topology Sweep — Structured Constraints (2026-04-06)
+
+Tested 4 structured topologies vs random at H=256, 15K steps, 3 seeds.
+
+**Topology definitions:**
+- **Grid:** 2D torus neighbors (Manhattan distance ≤ 1 on √H × √H grid)
+- **Ring:** circular buffer ±15 positions
+- **Tree:** connections allowed within or between adjacent log2 levels
+- **Butterfly ≤2bit:** neurons connected only if index XOR has ≤2 bits set
+
+| Topology | Mean% | Edges | Search space |
+|----------|-------|-------|-------------|
+| **random** | **16.6%** | 4608 | 99.6% |
+| butterfly | **16.4%** | 4583 | 14.1% |
+| ring | 13.2% | 3268 | 5.9% |
+| tree | 11.1% | 4604 | 52.7% |
+| grid | 9.4% | 3375 | 6.2% |
+
+**Butterfly nearly matches random** while using only 14.1% of the search space. All other structured topologies significantly hurt accuracy.
+
+### Butterfly Bit-Distance Knee (2026-04-06)
+
+Swept bit-distance limit (1-8) to find where accuracy starts dropping.
+
+| Limit | Allowed edges | Mean% |
+|-------|-------------|-------|
+| ≤1bit | 3.1% | 10.0% |
+| **≤2bit** | **14.1%** | **16.8%** |
+| ≤3bit | 35.9% | 14.4% |
+| ≤4bit | 63.3% | 16.7% |
+| ≤5bit | 85.2% | 13.1% |
+| ≤6bit | 96.1% | 13.1% |
+| random | 99.6% | 17.5% |
+
+**≤2bit is the sweet spot** — near-random accuracy with only 14.1% of the search space. The variance at ≤3-6bit is high (seed-dependent), suggesting the constraint interacts badly with specific RNG paths.
+
+### Butterfly Scaling — Speed Benefit Disappears at H=1024 (2026-04-06)
+
+Tested butterfly ≤2bit vs random at H=256, 512, 1024, measuring accuracy AND propagation speed.
+
+| H | Topology | Mean% | Edges | Prop (ns) |
+|---|----------|-------|-------|-----------|
+| 256 | random | **17.5%** | 4628 | 32μs |
+| 256 | butterfly | 16.8% | 4582 | 34μs |
+| 512 | random | 16.8% | 16495 | 100μs |
+| 512 | butterfly | 16.8% | **13984** (-15%) | **88μs** (-12%) |
+| 1024 | random | 16.8% | 55818 | 273μs |
+| 1024 | butterfly | 16.8% | 51636 (-7.5%) | 275μs (+0.6%) |
+
+**H=512 sweet spot:** butterfly has 15% fewer edges and 12% faster propagation with identical accuracy.
+
+**H=1024: butterfly advantage VANISHES.** Edge reduction shrinks to 7.5%, speed benefit is zero (even marginally slower). The ≤2bit XOR constraint becomes less selective as H grows (10-bit address space, 2 bits = larger proportion).
+
+**Decision: butterfly is an H=512-specific optimization, NOT worth baking into the library as a general constraint.**
+
+### Adaptive Butterfly — Bit Limit Scales with H (2026-04-06)
+
+**User insight:** At H=256, ≤2bit gives 14.1% search space — the sweet spot. But at H=1024, ≤2bit gives only 5.4% (too restrictive). The bit limit should scale with address space width.
+
+**Adaptive rule:** Find the smallest `max_bits` where the search space ≥ 14% (matching H=256's sweet spot).
+
+| H | Addr bits | Adaptive limit | Search space |
+|---|-----------|---------------|-------------|
+| 256 | 8 bit | ≤2bit | 14.1% |
+| 512 | 9 bit | ≤3bit | 25.2% |
+| 1024 | 10 bit | ≤3bit | 17.1% |
+| 2048 | 11 bit | ≤4bit | 27.4% |
+
+**Full results (36 configs: 4 sizes × {random, fixed-2bit, adaptive} × 3 seeds, 15K steps):**
+
+| H | Topology | Bits | Space% | Mean% | Edges | Prop (μs) | Speed vs random |
+|---|----------|------|--------|-------|-------|-----------|-----------------|
+| 256 | random | — | 100% | 17.5% | 4628 | 88 | baseline |
+| 256 | fixed-2 | 2 | 14% | 13.5% | 4585 | 42 | -52% (seed variance) |
+| 256 | adaptive | 2 | 14% | 13.5% | 4585 | 64 | -27% |
+| 512 | random | — | 100% | 16.8% | 16495 | 156 | baseline |
+| 512 | fixed-2 | 2 | 9% | 16.8% | 14047 | 112 | **-28%** |
+| 512 | adaptive | 3 | 25% | 16.8% | 15786 | 115 | **-26%** |
+| 1024 | random | — | 100% | 16.8% | 55818 | 482 | baseline |
+| 1024 | fixed-2 | 2 | 5% | 16.8% | 51705 | 302 | -37% |
+| **1024** | **adaptive** | **3** | **17%** | **16.8%** | **54642** | **251** | **-48%** |
+| 2048 | random | — | 100% | 16.8% | 213175 | 1495 | baseline |
+| **2048** | **fixed-2** | **2** | **3%** | **16.8%** | **133799** | **858** | **-43%** |
+| 2048 | adaptive | 4 | 27% | 14.9% | 212462 | 1275 | -15% |
+
+**Key findings:**
+
+1. **H=1024: adaptive ≤3bit is the clear winner** — 48% faster propagation than random with identical accuracy (16.8%). The matched search space (17.1%) gives the best balance between topology constraint and edge diversity.
+
+2. **H=2048: fixed ≤2bit wins instead** — 43% faster with 37% fewer edges (133K vs 213K). At this scale, raw edge reduction matters more than balanced search space. The adaptive ≤4bit gives only 15% speedup because edge count is similar to random (212K vs 213K).
+
+3. **H=256: random is best** — butterfly constraints introduce seed sensitivity (seed=7 collapses to 6.7%), pulling the mean to 13.5%.
+
+4. **H=512: fixed and adaptive are similar** — both ~27% faster, accuracy identical.
+
+**The optimal topology strategy depends on H:**
+
+| H | Best topology | Why |
+|---|--------------|-----|
+| ≤256 | Random | Constraints hurt accuracy via seed variance |
+| 512 | Fixed ≤2bit | Simple, 28% faster, same accuracy |
+| 1024 | **Adaptive ≤3bit** | **48% faster, matched search space** |
+| ≥2048 | Fixed ≤2bit | Edge reduction dominates over search space balance |
+
+**Decision:** Worth implementing as a library option with a size-dependent default.
+
+### Projection Dimension Sweep — Dim is NOT the Bottleneck (2026-04-06)
+
+**Hypothesis:** The 158→27 output projection may limit accuracy. Wider readout (all 256 neurons) could provide more information.
+
+**Setup:** 4 projection variants × 3 seeds × 30K steps.
+
+| Variant | Dim | Charge range | Mean% | Best% | Peak% |
+|---------|-----|-------------|-------|-------|-------|
+| **output-158** | 158 | charge[98..256] | **16.8%** | 17.6% | 17.8% |
+| full-256 | 256 | charge[0..256] | **10.0%** | 17.0% | 19.0% |
+| hidden-98 | 98 | charge[158..256] | 16.6% | 18.0% | 19.1% |
+| overlap-60 | 60 | charge[98..158] | 16.7% | 17.6% | 19.1% |
+
+**Findings:**
+1. **Projection dimension doesn't matter:** 60, 98, 158 all give ~16.7% mean. The overlap-60 is as good as output-158 — those 60 neurons contain virtually all useful information.
+2. **Full-256 is HARMFUL (10.0% mean):** Including input zone charge gives the projection a shortcut — it learns to recognize the input letter directly from SDR patterns instead of learning context-dependent transformations.
+3. **The ~17% ceiling is NOT from projection dimensionality.** It's fundamental to the 1+1 ES exploration capacity.
+
+**Decision:** Keep output-158 (standard). No benefit from wider readout.
+
+### Ensemble Diagnostic — Oracle Proves 30.8% Is Reachable (2026-04-06)
+
+**The most important finding of the overnight session.**
+
+6 independently trained networks (15K steps each), evaluated on 10K chars:
+
+| Metric | Accuracy | vs Best single |
+|--------|----------|---------------|
+| Mean single | 13.7% | |
+| Best single | 17.0% | baseline |
+| Ensemble (majority vote) | 16.9% | -0.0pp |
+| **ORACLE (any correct)** | **30.8%** | **+13.8pp** |
+| Pairwise agreement | 39.8% | |
+
+**What the oracle means:** If we could pick the RIGHT network for each text position, we'd get 30.8% — above bigram baseline (26.2%). The 6 networks collectively "know" far more than any individual, because they make **uncorrelated errors** on different positions.
+
+**Why majority vote fails:** With 27 output classes and ~17% individual accuracy, the correct class rarely gets a plurality of votes. The networks predict different wrong classes, and the rare correct predictions are spread across different networks at different positions.
+
+**Why this matters:** The ~17% ceiling is NOT a fundamental information limit — it's a **combination problem**. There's 13.8pp of untapped accuracy sitting in the ensemble. To extract it:
+
+1. **Score-weighted ensemble** — sum raw projection scores (not argmax votes), take global argmax
+2. **Confidence-gated oracle** — each network signals confidence; pick the most confident prediction
+3. **Distillation** — use oracle-correct positions as training signal for a new network
+4. **Stacking** — 6-network output as features for a learned meta-classifier (needs gradients)
+
+The breed experiments failed because they tried to merge TOPOLOGIES. But the information is in the PREDICTIONS, not the topology. The networks found different solutions to the same problem — like 6 people who each know different facts about a topic.
+
+### Ensemble Corrected: Top-4 Oracle = 17.2% — Predictions Are Correlated (2026-04-06)
+
+**Critical correction** to the oracle finding above. Extended ensemble test with top-4 analysis:
+
+| Method | Accuracy |
+|--------|----------|
+| Best single | 17.0% |
+| All-6 majority vote | 16.9% |
+| Top-4 majority vote | 16.9% |
+| Top-4 weighted vote | 16.9% |
+| Oracle (any of 6) | 30.8% |
+| **Oracle (top 4 only)** | **17.2%** |
+
+**The 30.8% oracle was a statistical artifact.** The bad seeds (42: 8.4%, 123: 6.5%) were randomly correct at positions where all good seeds were wrong, inflating the 6-network oracle. When restricted to the 4 good networks (all ~17%), the oracle drops to 17.2% — barely above the best single.
+
+**What this means:** The good networks make **IDENTICAL predictions**. Despite having completely different topologies (4% Jaccard), they converge to the SAME input→output mapping. There is no complementary information to extract.
+
+**Independence check:** If the 4 networks were independent at 17%: oracle = 1 - 0.83^4 = 52.5%. Actual oracle = 17.2%. This confirms near-perfect prediction correlation — the networks are functionally clones despite topological diversity.
+
+**Definitive conclusion:** The ~17% ceiling is not a search problem (breed, ensemble) but a **representation limit**. The 1+1 ES at H=256 with 100-char paired eval converges to a single functional attractor — a frequency-like predictor that captures unigram/partial-bigram statistics but cannot represent higher-order context.
+
+### SDR Active Rate Sweep — Not the Bottleneck (2026-04-06)
+
+**Hypothesis:** 20% SDR overwhelms residual charge, preventing context memory.
+
+| SDR% | Mean% | Best% | Peak% |
+|------|-------|-------|-------|
+| 5% | 13.3% | 16.4% | 19.1% |
+| 10% | 16.7% | 17.6% | 19.1% |
+| 15% | 14.4% | 17.6% | 19.1% |
+| **20%** | **16.8%** | **17.6%** | **19.1%** |
+| 30% | 16.6% | 17.5% | 19.1% |
+
+**REJECTED.** Peak identical (19.1%) at all SDR rates. SDR active rate does not affect the accuracy ceiling. The 20% default is already optimal for mean stability.
+
+### Overnight 2026-04-06 — Comprehensive Hyperparameter Exhaustion
+
+**11 experiments tested. ALL reach the same ~17% ceiling:**
+
+| # | Variable | Range tested | Effect on ceiling | Status |
+|---|----------|-------------|-------------------|--------|
+| 1 | Edge cap | 7-15% | None (peak 19.1% at all) | REJECTED |
+| 2 | Chain-50 init | on/off | None at 30K+ steps | IRRELEVANT |
+| 3 | Polarity mutation | on/off | Harmful (-10pp) | REJECTED |
+| 4 | Topology constraint | grid/ring/tree/butterfly/random | None on accuracy | Speed-only |
+| 5 | Adaptive butterfly bits | ≤2/≤3/≤4 by H | None on accuracy | **Speed: -48% at H=1024** |
+| 6 | Breed v1 (AND) | consensus intersection | -1.6pp, 4% Jaccard | FAILED |
+| 7 | Breed v2 (OR+crystal) | union + iterative prune | -1.9pp | FAILED |
+| 8 | Simulated annealing | T0=0.01-0.10 | None (eval noise = SA already) | REJECTED |
+| 9 | Ratchet (BUILD+crystal) | 4 cycles × 10K | +0.7pp, 10.8× edge efficient | WORKS but no breakthrough |
+| 10 | Projection dimension | 60/98/158/256 | None | REJECTED |
+| 11 | SDR active rate | 5-30% | None | REJECTED |
+
+**The ~17% ceiling is a FUNCTIONAL CONVERGENCE POINT**, not a hyperparameter issue. All good seeds (4 of 6) produce networks with near-identical predictions (Top-4 oracle = 17.2% vs best single = 17.0%). The 1+1 ES discovers the same unigram/partial-bigram predictor regardless of all tested hyperparameters.
+
+**What DID work (non-accuracy benefits):**
+- **Adaptive butterfly ≤3bit at H=1024: 48% faster propagation** (user insight)
+- **Ratchet: 10.8× edge efficiency** (401 edges at 16.1% vs 4600 at 17%)
+- **Iterative crystallize: correct pruning** (50-67% removal per cycle, no cascade bug)
+
+**The remaining gap to Python (24.4%) likely requires:**
+1. **12-worker parallel jackpot** in the BUILD phase (current: 7 workers)
+2. **Python forward pass numerical differences** (float vs int intermediate values?)
+3. **Fundamentally different exploration** — not just more/faster 1+1 ES, but qualitatively different mutation operators or multi-objective optimization The `InitConfig` could expose a `topology_constraint: Option<u32>` field with `None` (random), or `Some(max_bits)`. Recommended defaults: `None` for H≤256, `Some(2)` for H=512, `Some(3)` for H=1024, `Some(2)` for H≥2048.
+
+### Batch Crystallize (BUILD→CRYSTALLIZE Ratchet, 2026-04-06)
+
+Implemented proper batch edge importance scoring to fix the sequential cascade problem from Phase 13-15:
+
+**Algorithm:** For each edge independently (rayon parallel): clone network, remove edge, eval on SAME text segment as baseline. Batch-remove all edges where delta ≥ 0 (removal doesn't hurt). Safety net: rollback if batch removal drops accuracy by >1pp.
+
+**Result (4 cycles × 10K build rounds, H=256, seed=42):**
+Batch crystallize removes edges without cascading — the safety net rarely triggers. Combined with v3 specialized workers for the BUILD phase.
+
+**Key difference from Phase 13-15:** Each edge is scored INDEPENDENTLY against the same baseline. No sequential removal cascade. Rayon parallelism makes the per-edge scoring fast (~15-30 sec/crystallize on 12 cores).
+
+### Edge Cap Sweep — Cap is NOT the Bottleneck (2026-04-06)
+
+**Hypothesis:** The 7% edge density cap (4587 edges at H=256) artificially limits the network. The mutation_profile peaked at 24.2% with 7694 edges (11.7% density). Raising the cap should break the ~17% ceiling.
+
+**Setup:** cap_pct = {7, 10, 12, 15} × 3 seeds × 50K steps, using library `evolution_step()` with chain-50 init.
+
+| Cap | Mean% | Best% | Worst% | Peak% | Edges | Accept |
+|-----|-------|-------|--------|-------|-------|--------|
+| **7%** | **17.1%** | 17.6% | 16.1% | **19.1%** | 4693 | 17% |
+| 10% | 16.5% | 17.6% | 15.6% | 19.1% | 6550 | 83% |
+| 12% | 13.3% | 16.4% | **7.5% (COLLAPSE)** | 19.1% | 7862 | 87% |
+| 15% | 16.7% | 17.6% | 16.1% | 19.1% | 9828 | 92% |
+
+**Hypothesis DISPROVED.** Peak accuracy is identical (19.1%) at ALL cap values — seed=42 peaks at step 30K regardless of cap. Higher caps don't improve accuracy, they just add dead-weight edges.
+
+**Key findings:**
+1. **7% cap is already optimal** — highest mean (17.1%), no collapse risk, cleanest edge control
+2. **12% cap causes collapse** — seed=7 degraded from 17.8% to 7.5% after neutral mutation accumulation
+3. **Higher cap = higher acceptance** (17%→92%) but acceptance is mostly neutral mutations that add structural noise
+4. **The ~17-19% ceiling is NOT caused by edge density** — something else limits the network
+
+**Remaining gap analysis:** The mutation_profile peaked at 24.2% with the SAME 7% cap. The two code-level differences from the library `evolution_step()`:
+1. **No chain-50 init** — mutation_profile builds network from pure random, no pre-committed highways
+2. **Has polarity mutation** (5% schedule, 40.6% accept rate) — evolution_step has 0% polarity, 10% projection instead
+
+Testing these differences in a 2×2 ablation study (chain_polarity_ablation.rs).
+
+### Chain + Polarity Ablation (2026-04-06)
+
+2×2 factorial: {chain-50, no chain} × {polarity, no polarity}, 3 seeds, 50K steps.
+
+| Variant | Mean% | Best% | Peak% | Edges |
+|---------|-------|-------|-------|-------|
+| **chain (current library)** | **17.1%** | 17.6% | 17.8% | 4693 |
+| nochain | 16.4% | 17.6% | **18.0%** | 4650 |
+| chain+polarity | 7.2% | 11.7% | 17.0% | **7681** |
+| nochain+polarity | 8.1% | 13.6% | 16.4% | **7600** |
+
+**Polarity mutation is CATASTROPHIC.** Mean accuracy drops from 16-17% to 7-8%, edges bloat to 7600+ (vs 4650). Every polarity variant collapsed between step 30K-50K. The mutation_profile's 24.2% was an unreproducible RNG path artifact, not caused by polarity mutation.
+
+**Why polarity hurts:** Polarity flip (+1→-1 or vice versa) is a VERY STRONG mutation — it changes a neuron's fundamental role. On noisy 100-char eval, these flips appear neutral and get accepted. Over 50K steps, hundreds of accepted polarity flips accumulate structural drift that destroys the network. Same mechanism as Phase 8 collapse (permissive `>=` acceptance + neutral mutation accumulation).
+
+**Chain-50 vs no chain: effectively identical.** Mean differs by 0.7pp (chain slightly better) but peak favors nochain (18.0% vs 17.8%). Chain-50 helps early convergence (17.1% at 10K vs 10.2% for nochain) but provides no advantage by 30K steps when random-init networks catch up.
+
+**Decision:** Keep chain-50 init (helps early convergence, negligible late-stage cost). Do NOT add polarity mutation to evolution_step. The ~17-18% ceiling is confirmed structural.
+
+### The ~17-18% Ceiling — Consolidated Analysis (2026-04-06)
+
+The following experiments ALL produce the same ~17-18% ceiling:
+
+| Experiment | Variables tested | Result |
+|------------|-----------------|--------|
+| Highway sweep (63 configs) | Init strategy (random/direct/hub/chain/forest) | 17.5% max |
+| Topology sweep (5 topologies) | Grid/ring/tree/butterfly/random | 16.6% max |
+| Butterfly scaling (3 sizes) | H=256/512/1024 | 16.8% at H=512/1024 |
+| Ticks ablation | ticks=6/12 | 16.9% max |
+| Eval length tuning | 100/200/500 chars | ~17% max |
+| Edge cap sweep (4 caps) | cap=7/10/12/15% | 19.1% peak, same at all caps |
+| Chain+polarity ablation | chain yes/no, polarity yes/no | 18.0% peak |
+| 12-seed rayon (15K steps) | 12 different seeds | 18.5% best seed |
+
+The ceiling is NOT caused by: edge density, init structure, network size, topology constraints, eval method, tick count, or mutation schedule. It IS the convergence point of the (1+1) evolutionary strategy with 100-char paired eval on this task.
+
+**To break through (~20%+), fundamentally different approaches needed:**
+1. **Breed** — consensus edges from independently trained networks (Python: 24.4%)
+2. **Multi-worker jackpot** with batch crystallize (v3 workers proved 7.4× faster)
+3. **Explicit simulated annealing** instead of relying on eval noise
+4. **Wider readout** — 158→160 intermediate dims before 27-class softmax
+
+### Breed Experiment — Consensus AND Fails (2026-04-06)
+
+**Hypothesis:** Breeding top 2 networks via consensus AND edges (Python recipe: 24.4%) should break the 1+1 ES ceiling.
+
+**Pipeline:** 6 parents (15K steps each, parallel) → Select top 2 → Consensus AND merge → Train offspring (15K steps).
+
+**Parent results (6 seeds):**
+
+| Seed | Accuracy | Edges |
+|------|----------|-------|
+| 7 | **17.6%** | 4613 |
+| 2042 | 17.5% | 4586 |
+| 1042 | 17.2% | 4636 |
+| 4042 | 16.5% | 4598 |
+| 42 | 8.6% | 4608 |
+| 123 | 7.3% | 4635 |
+
+**CRITICAL FINDING: Edge overlap is only 4% Jaccard!**
+- 321 shared edges out of 8878 union
+- Parent A (17.6%): 4613 edges, Parent B (17.5%): 4586 edges
+- Only 321 edges in common — barely above random chance (~164)
+
+**Breed result:**
+
+| Stage | Accuracy | Edges | Notes |
+|-------|----------|-------|-------|
+| Best parent | 17.6% | 4613 | seed=7 |
+| Offspring pre-train | 3.7% | 321 | consensus AND |
+| **Offspring final** | **16.0%** | 2769 | 15K training, 73% accept |
+| Control (parent +15K) | 17.6% | 4644 | 1% accept, converged |
+| **Delta** | **-1.6pp** | | breed WORSE |
+
+**Why breed failed:** Consensus AND is too aggressive when parents share only 4% of edges. The 1+1 ES finds many EQUALLY GOOD but TOPOLOGICALLY DISTINCT solutions — there is no meaningful consensus to extract. The offspring with 321 edges is essentially starting from scratch.
+
+**Comparison with Python breed:** In Python, the breed mechanism works because parents are trained with 12 workers (jackpot mechanism) which may produce more topologically convergent solutions. Also, the Python crystallize phase removes ~57% of edges BEFORE breeding, which might increase the Jaccard overlap on the remaining "essential" edges.
+
+**Alternative breed strategies to test:**
+1. **OR + crystallize** — union of all parent edges, then batch prune non-contributing ones
+2. **K-of-N consensus** — with 6+ parents, keep edges appearing in ≥3
+3. **Best + additive** — start from best parent, add 2nd parent's edges if they improve accuracy
+4. **Pre-breed crystallize** — crystallize each parent first, then AND the essential edges
+
+### Breed v2: OR + Iterative Crystallize — Also Failed (2026-04-06)
+
+**Fix from v1:** Replaced one-shot batch crystallize (which removed 100% of edges due to independence assumption failure) with iterative pruning: max 5 rounds, 30% removal per round, accuracy guard at -2pp, stricter threshold (delta >= -0.005).
+
+**Iterative crystallize worked correctly:**
+- Round 0: -2663 edges (6215 remain)
+- Round 1: -1864 edges (4351 remain)
+- Round 2: STOP (would drop to 10.1%)
+- Total: 4527/8878 removed (51%), accuracy preserved: 16.4%
+
+**But breed still failed:**
+
+| Stage | Accuracy | Edges |
+|-------|----------|-------|
+| Best parent | 17.6% | 4613 |
+| OR merge | 16.4% | 8878 |
+| Post-crystallize | 16.9% | 4351 |
+| Breed v2 final (+15K) | **15.8%** | 4626 |
+| Control (+15K) | **17.6%** | 4644 |
+| Delta | **-1.9pp** | |
+
+**Root cause: topology-parameter coupling.** The parents' threshold/channel/polarity/W were co-evolved with their specific topologies. Changing topology via breed creates a mismatch. The offspring starts from a "confused" state and 15K more steps aren't enough to re-optimize.
+
+**Consolidated breed results:**
+
+| Method | Offspring final | vs Control | Status |
+|--------|----------------|-----------|--------|
+| v1: AND (321 consensus edges) | 16.0% | -1.6pp | FAILED |
+| v2: OR + crystallize (4351 edges) | 15.8% | -1.9pp | FAILED |
+
+### Simulated Annealing Sweep — Does NOT Help (2026-04-06)
+
+**Hypothesis:** Explicit SA temperature schedule `P(accept worse) = exp(delta/T)` helps escape local optima that density-capped >= can't.
+
+**Setup:** T0 = {0 (control), 0.01, 0.03, 0.05, 0.10} × 3 seeds × 50K steps. T decays linearly to 0.
+
+| T0 | Mean% | Best% | Peak% |
+|----|-------|-------|-------|
+| **control** | **17.1%** | 17.6% | 17.8% |
+| T0=0.01 | 13.2% | 16.2% | 19.1% |
+| T0=0.03 | 16.7% | 17.6% | 19.1% |
+| T0=0.05 | 14.4% | 17.6% | 19.1% |
+| T0=0.10 | 15.9% | 17.7% | 19.1% |
+
+**REJECTED.** Peak accuracy is identical (19.1%) at ALL temperatures. SA doesn't unlock higher peaks — it only reduces mean accuracy by introducing instability on sensitive seeds.
+
+**Why SA fails:** The ±7% CI from 100-char eval already provides implicit annealing. Adding explicit temperature is redundant: P(accept neutral mutation) ≈ 50% already from eval noise, regardless of T. The current density-capped >= is already the optimal acceptance strategy.
+
+**Why Python breed works but Rust doesn't:** In Python, the breed happens after BUILD+CRYSTALLIZE ratchet cycles where each parent has been pruned to ~1200 essential edges. The crystallized parents may have higher Jaccard overlap (essential edges converge). Also, Python uses 12-worker jackpot which may produce more topologically convergent parents. Testing pre-breed crystallize remains an option, but the fundamental coupling issue may persist.
+
+### Ratchet v3 Workers + Iterative Crystallize (2026-04-06)
+
+Fixed the one-shot crystallize (delta≥0 removed 100% of edges) with iterative pruning: 30% per round, max 5 rounds, -2pp accuracy guard.
+
+**Ratchet (4 cycles × 10K build rounds, seed=42):**
+
+| Cycle | BUILD peak | Edges after BUILD | Crystal removed | Edges after | Crystal acc |
+|-------|-----------|-------------------|-----------------|-------------|-------------|
+| 0 | 16.4% | 4188 | 67% | 1389 | 16.0% |
+| 1 | 18.0% | 2021 | 51% | 991 | 16.4% |
+| 2 | 15.4% | 1593 | 51% | 782 | 16.2% |
+| 3 | **19.1%** | 1167 | 66% | **401** | 16.4% |
+
+**Ratchet final: 16.1% (401 edges) vs Control: 15.4% (5709 edges). Delta: +0.7pp.**
+
+**Key findings:**
+1. **Edge efficiency 10.8× better** — 401 edges at 16.1% vs standard 4600+ edges at 17%. The ratchet compresses to essential structure.
+2. **Cycle 3 BUILD peaked at 19.1% from only 949 edges** — the most edge-efficient result ever. The crystallized starting point is better for evolution.
+3. **Crystallize works correctly:** 50-67% removal per cycle with accuracy preservation. The iterative approach (max 30%/round, 5 rounds, -2pp guard) avoids the one-shot independence-assumption bug.
+4. **But the ~17-19% ceiling persists.** The ratchet reaches the ceiling more efficiently (fewer edges) but cannot break through it.
+5. **Progressive compression:** 4188 → 1389 → 991 → 782 → 401 edges across 4 cycles. Each crystallize pass finds ~50%+ dead weight, proving that most evolved edges are redundant.
+
+**Comparison with Python ratchet (2026-04-03 overnight):**
+- Python 5 cycles: 0% → 18.2% → 18.8% → 20.4% → **21.4%** → 20.6%
+- Rust 4 cycles: 11.3% → 15.8% → 11.5% → **18.6%** → final 16.1%
+- Python shows clear compounding (each cycle higher). Rust is noisier — cycle 2 regressed to 11.5%.
+- Gap likely from Python's 12-worker jackpot (better per-step exploration) + different eval/acceptance strategy.
+
+### Accept Ties Separation — Independent Edge Cap and Quality Gate (2026-04-06)
+
+Refactored `EvolutionConfig` to separate two concerns that were previously mixed in a single `if`:
+
+**Before (coupled):**
+```rust
+if edge_count < cap { after >= before }   // permissive below cap
+else { after > before }                    // strict above cap
+```
+
+**After (independent):**
+```rust
+// 1. Quality gate
+let quality_ok = if config.accept_ties { after >= before } else { after > before };
+// 2. Edge cap gate
+let within_cap = !edge_grew || net.edge_count() <= config.edge_cap;
+let accepted = quality_ok && within_cap;
+```
+
+`EvolutionConfig` now has `accept_ties: bool`. `InitConfig` headquarters derives it via `evolution_config()`. Default: `false` (strict, only genuine improvements accepted).
+
+### Accept Sweep — Strict is Better (2026-04-06)
+
+**Setup:** ties={yes, no} x 6 seeds x 30K steps, with the new separated edge cap + quality gate.
+
+| Mode | Mean% | Best% | Peak% | Edges | Accept% |
+|------|-------|-------|-------|-------|---------|
+| **ties=no (strict)** | **16.6%** | **17.6%** | **19.1%** | 4474 | **10%** |
+| ties=yes (permissive) | 12.4% | 17.0% | 19.1% | 4615 | 82% |
+
+**Strict wins by +4.2pp mean.** Permissive acceptance (ties=yes) allows neutral mutations that accumulate structural drift without improving accuracy. The separated edge cap still prevents bloat regardless of tie handling.
+
+**Decision:** Default changed to `accept_ties: false`. The old density-capped `>=` strategy is still available but no longer default.
+
+### Checkpoint Persistence — Library Feature (2026-04-06)
+
+New `checkpoint` module bundles Network + Int8Projection + metadata into a single atomic file:
+
+```rust
+save_checkpoint("run_42.ckpt", &net, &proj, CheckpointMeta {
+    step: 30_000, accuracy: 0.175, label: "pocket_chain 2p seed=42".into(),
+}).unwrap();
+
+let (net, proj, meta) = load_checkpoint("run_42.ckpt").unwrap();
+```
+
+Also refactored `Network` to expose `genome_to_bytes()` / `genome_from_bytes()` for in-memory serialization without file I/O. The checkpoint format uses bincode, atomic temp+rename write, and auto-creates parent directories.
+
+7 adversarial tests: bit-exact round trip at H=256, functional propagation match (10 tokens identical charge+prediction), empty network, overwrite, corrupted bytes, missing file, unicode metadata.
+
+### Pocket Chain Prototype — Post-Hoc Chaining FAILED (2026-04-06)
+
+**Hypothesis:** Train 4 pockets independently on local next-char fitness, then chain them at eval time (A output charge -> B input).
+
+**Result: 6.1% accuracy** (near random). Pockets trained on SDR input cannot process charge patterns from a preceding pocket. The I/O modalities are incompatible — SDR is a sparse binary pattern, charge output is a dense integer vector.
+
+**Conclusion:** Post-hoc chaining is fundamentally broken. Pockets must be trained end-to-end as part of a single network.
+
+### Pocket Chain v2 — Spatial Mutation Constraints (2026-04-06)
+
+**Architecture:** One big Network divided into spatial pocket zones. SDR input feeds only the first pocket's input zone. W projection reads only from the last pocket's output zone. Adjacent pockets overlap by 60 neurons (phi overlap). Mutations are spatially constrained to random pockets.
+
+```text
+SDR -> [Pocket A (0..256)] -> [B (196..452)] -> ... -> [Last] -> W output
+            60-neuron overlap between adjacent pockets
+```
+
+**Setup:** {1, 2, 4, 6} pockets x 3 seeds x 30K steps. Pocket zone: H=256 each, overlap=60, step=196.
+
+| Pockets | H | Mean% | Best% | Peak% | Edges |
+|---------|-----|-------|-------|-------|-------|
+| 1 pocket | 256 | 4.3% | 5.2% | 9.2% | 4,373 |
+| **2 pocket** | **452** | **13.2%** | **14.9%** | **17.5%** | **7,270** |
+| 4 pocket | 844 | 8.4% | 16.4% | 16.9% | 13,415 |
+| 6 pocket | 1,236 | 2.6% | 2.9% | 8.6% | 19,488 |
+
+**Key findings:**
+
+1. **2-pocket reached the 17.5% ceiling** with its own (non-library) mutation schedule. This is the best pocket result.
+2. **4-pocket showed promise** — seed=123 hit 16.9% and was still climbing at 30K steps. But 2/3 seeds were stuck below 6%.
+3. **6-pocket failed** — all seeds declined after step 5-10K. Edges grew without cap (18.8K -> 19.5K), accuracy dropped.
+4. **1-pocket control was very weak** (4.3% mean vs library baseline 17%). The custom `pocket_mutate()` is significantly worse than the library `evolution_step()`.
+
+**Confounds identified:**
+- **Missing flat control:** No flat H=452/844 was tested with the same mutator. Cannot distinguish depth benefit from size benefit.
+- **No edge cap:** pocket_chain has no density cap, leading to edge bloat especially at 6 pockets.
+- **Under-mutation:** Each step mutates 1 random pocket. With N pockets, each gets 30K/N mutations. 6-pocket = 5K/pocket, far too few.
+- **Different mutation operator:** pocket_mutate() uses different distribution than library evolution_step().
+
+**Status:** Initial exploration complete. The pocket dimension concept is viable (2-pocket works), but proper controlled experiments needed: flat vs structured at same H, edge cap, scaled step counts.
+
+## Crate Structure (as of 2026-04-06)
 
 ```
 instnct-core/src/
-  lib.rs                — crate root, public API surface (11 exports)
-  network.rs            — Network struct, snapshot, 10 mutations, CSR cache (1785 lines)
+  lib.rs                — crate root, public API surface
+  checkpoint.rs         — save_checkpoint / load_checkpoint (Network + Projection bundle)
+  evolution.rs          — evolution_step() with separated edge cap + quality gate
+  init.rs               — InitConfig headquarters + build_network() proven defaults
+  network.rs            — Network struct, snapshot, 10 mutations, CSR cache, genome bytes
+  network/disk.rs       — Wire DTOs (NetworkDiskV1) for genome save/load
   parameters.rs         — 6 constants (LIMIT_MAX_CHARGE, GLOBAL_PHASE_*, timing)
-  topology.rs           — ConnectionGraph (edge list + HashSet)
+  projection.rs         — Int8Projection (learnable 158×27 int8 W, sparsify/nonzero_count)
   propagation/
     mod.rs              — integer-only forward pass (~430 lines)
     tests.rs            — 20 unit tests
+  sdr.rs                — SdrTable (sparse distributed representation encoding)
+  topology.rs           — ConnectionGraph (edge list + HashSet)
 
 instnct-core/examples/
   evolve_minimal.rs     — minimal evolution loop (H=64, 16 tokens)
   evolve_ab_test.rs     — multi-seed A/B mutation strategy comparison
-  evolve_language.rs    — trigram cross-entropy loss (WIP, needs float I/O)
+  evolve_language.rs    — 12-seed rayon parallel language evolution (main experiment)
+  circuit_trace.rs      — 7 hand-computed component tests for forward pass verification
+  mutation_profile.rs   — 100K step per-operator profiling
+  deep_tune.rs          — deep param tuning experiment (REJECTED)
+  highway_sweep.rs      — highway + forest topology init sweep (chain-50 winner)
+  clustered_evolution.rs— v3 specialized workers jackpot mechanism
+  ratchet_evolution.rs  — BUILD→CRYSTALLIZE ratchet with batch edge pruning
+  voting_sweep.rs       — voting output without W matrix (REJECTED)
+  overlap_sweep.rs      — I/O overlap amount sweep (phi confirmed optimal)
+  zone_diag.rs          — per-zone charge/activity diagnostic
+  locality_sweep.rs     — distance-biased edge creation sweep (REJECTED)
+  topology_sweep.rs     — grid/ring/tree/butterfly vs random
+  butterfly_knee.rs     — bit-distance limit sweep (≤2bit sweet spot)
+  butterfly_scale.rs    — butterfly vs random at H=256/512/1024
+  adaptive_butterfly.rs — adaptive bit limit scales with log2(H)
+  dense_bench.rs        — sparse vs dense + neuron reordering benchmarks
+  edge_cap_sweep.rs     — edge density cap sweep (7/10/12/15%)
+  accept_sweep.rs       — accept_ties sweep (strict vs permissive)
+  chain_polarity_ablation.rs — chain + polarity 2×2 factorial
+  breed_v2.rs           — OR + iterative crystallize breed attempt
+  annealing_sweep.rs    — simulated annealing sweep (REJECTED)
+  projection_sweep.rs   — projection dimension sweep (REJECTED)
+  ensemble_test.rs      — 6-network ensemble + oracle diagnostic
+  ensemble_scored.rs    — top-4 corrected oracle analysis
+  sdr_sweep.rs          — SDR active rate sweep (REJECTED)
+  pocket_proto.rs       — pocket chain prototype, post-hoc chaining (FAILED)
+  pocket_chain.rs       — pocket chain v2, spatial mutation constraints (active)
   csr_benchmark.rs      — CSR skip-inactive vs scan-all benchmark
   time_breakdown.rs     — per-phase forward pass timing
   loop_breakdown.rs     — per-phase evolution loop timing
@@ -1283,23 +2132,24 @@ instnct-core/examples/
   bottleneck.rs         — cache hierarchy bottleneck analysis
 ```
 
-Public exports: `Network`, `NetworkError`, `NetworkSnapshot`, `ConnectionGraph`, `DirectedEdge`, `propagate_token`, `PropagationConfig`, `PropagationError`, `PropagationParameters`, `PropagationState`, `PropagationWorkspace`.
+Public exports: `Network`, `NetworkError`, `NetworkSnapshot`, `ConnectionGraph`, `DirectedEdge`, `propagate_token`, `PropagationConfig`, `PropagationError`, `PropagationParameters`, `PropagationState`, `PropagationWorkspace`, `evolution_step`, `EvolutionConfig`, `StepOutcome`, `Int8Projection`, `WeightBackup`, `SdrTable`, `SdrError`, `save_checkpoint`, `load_checkpoint`, `CheckpointMeta`.
 
 All modules private, selectively re-exported via `pub use` at crate root.
 
 Lint policy: `#![forbid(unsafe_code)]`, `#![deny(missing_docs, unreachable_pub)]`.
 
-Test count: 105 unit tests (69 network + 20 propagation + 16 topology).
-
-## Rust Port Roadmap Status (as of 2026-04-05)
+## Rust Port Roadmap Status (as of 2026-04-06)
 
 | Step | Status | What |
 |------|--------|------|
 | 1. Network struct | **Done** | Owned topology + params + state |
 | 2. NetworkSnapshot | **Done** | save_state / restore_state for rollback |
 | 3. Mutation API | **Done** | All 10 Python operators ported |
-| 4. Evolution loop | **Done** | save→mutate→eval→accept/reject (examples) |
-| 5. Float I/O projection | **Next** | H×out_dim float matrix for distributional readout |
-| 6. Crystallize / Breed | Planned | Edge pruning + consensus merge |
-| 7. Full English recipe | Planned | Port `train_english_1024n_18w.py` to Rust |
-| 8. Serialization | Planned | Save/load trained networks |
+| 4. Evolution loop | **Done** | Library `evolution_step()` with separated edge cap + quality gate |
+| 5. Int8 Projection | **Done** | Learnable 158×27 int8 W with type-safe rollback |
+| 6. SDR Table | **Done** | Library SdrTable with validation |
+| 7. Genome save/load | **Done** | Wire DTO + checkpoint bundle (Network + Projection + metadata) |
+| 8. Init strategies | **Done** | Highway sweep: chain-50 best, forest REJECTED |
+| 9. Crystallize / Breed | **Partial** | Iterative crystallize works, breed v1/v2 FAILED |
+| 10. Pocket chain | **Active** | Spatial mutation constraints, 2-pocket viable, deeper chains need more steps |
+| 11. Full English recipe | Planned | Port `train_english_1024n_18w.py` to Rust |

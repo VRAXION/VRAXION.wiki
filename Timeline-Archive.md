@@ -65,9 +65,46 @@ If code and docs disagree about **Current mainline**, the code wins.
 | 2026-03-22 — Canon consolidation | Canonical docs hardened, archive branches were cut back, and the public line narrowed around English + evidence discipline. | [Vraxion Home](Home), entries below |
 | 2026-03-27 to 2026-03-29 — I/O and schedule breakthrough | Tentacle I/O, SDR input, phi overlap, and compact learnable channel results clarified the current public architecture line. | [INSTNCT Architecture](INSTNCT-Architecture), [Vraxion Home](Home) |
 | 2026-04-02 to 2026-04-05 — Rust v5 beta foundation | `instnct-core` became a real evolution substrate: owned `Network`, snapshots, full mutation API, CSR acceleration, genome persistence, and multi-seed parallel search. | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) |
-| Current frontier | Language evaluation robustness, seed variance management, and context-dependent task learning. | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
+| 2026-04-06 — Hyperparameter exhaustion and pocket chain | 11 hyperparameter dimensions tested, all reach ~17% ceiling. Pocket chain architecture prototyped: 2-pocket viable, deeper chains need scaled step counts. Library hardened with checkpoint persistence and separated edge cap/quality gate. | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) |
+| Current frontier | Breaking the ~17% functional convergence ceiling through depth (pocket chains) or qualitatively different exploration. | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
 
 ## Latest Entries
+
+---
+
+### 2026-04-06 — Comprehensive hyperparameter exhaustion, pocket chain prototype, library hardening
+
+**Status:** Confirmed
+
+**What changed**
+
+- 11 independent hyperparameter dimensions tested overnight (edge cap, chain init, polarity, topology constraints, butterfly scaling, breed v1/v2, simulated annealing, ratchet, projection dimension, ensemble oracle, SDR rate). All reach the same ~17-18% ceiling on next-char prediction.
+- The ceiling was identified as a **functional convergence point**: top-4 oracle = 17.2% (vs best single = 17.0%) proves that independently trained networks make near-identical predictions despite 4% Jaccard edge overlap. The 1+1 ES converges to a unigram/partial-bigram predictor regardless of hyperparameters.
+- Pocket chain prototype explored: one big Network divided into spatial pocket zones, SDR input to first pocket only, W readout from last pocket only. 2-pocket (H=452) reached 17.5% peak. Post-hoc chaining of independently trained pockets failed (6.1%).
+- `EvolutionConfig` refactored: edge cap (hard topology limit) and quality gate (`accept_ties`) are now independent. Default changed to strict (no ties), validated by 6-seed accept sweep (+4.2pp mean improvement).
+- Checkpoint persistence module added: bundles Network + Projection + metadata into a single atomic file. 7 adversarial tests including bit-exact round trip and functional propagation match.
+
+**Why it mattered**
+
+- The ~17% ceiling is now a confirmed structural property of the 1+1 evolutionary strategy, not a hyperparameter issue. This closes the entire single-network tuning line and redirects effort toward depth (pocket chains) or qualitatively different exploration.
+- The pocket chain concept survived initial testing: 2-pocket reached the ceiling with a non-library mutation schedule, suggesting the architecture is viable even before optimization.
+- Library infrastructure (checkpoint persistence, separated acceptance logic) supports longer and more complex experiments going forward.
+
+**Evidence**
+
+| Metric | Result |
+|---|---|
+| Hyperparameter dimensions tested | 11 |
+| Top-4 oracle (functional convergence proof) | 17.2% |
+| Best single network (any config) | 19.1% peak |
+| Pocket chain 2-pocket | 17.5% peak (H=452) |
+| Accept sweep (strict vs permissive) | 16.6% vs 12.4% mean |
+| Checkpoint round-trip tests | 7/7 passing |
+
+**Promotions / Rejections**
+
+- Promoted: strict acceptance (no ties) as default, checkpoint persistence, pocket chain concept (viable).
+- Rejected: polarity mutation (catastrophic -10pp), post-hoc pocket chaining (incompatible I/O), all 11 hyperparameter attempts to break the ~17% ceiling.
 
 ---
 

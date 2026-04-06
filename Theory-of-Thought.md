@@ -123,11 +123,11 @@ The resonator framing is therefore an explanatory lens under the main thesis, no
 - It does **not** claim that random starts always win in every future regime; it claims they beat the tested over-structured starts so far.
 - It does **not** claim that all continuous controls are useless forever; it claims they repeatedly underperformed the compact alternatives in the mutation-selection regimes tested so far.
 - It does **not** claim that every biology-aligned or FlyWire-aligned resonator implication is already promoted into shipped defaults.
-- It does **not** override implementation or chronology. If this page disagrees with [INSTNCT Architecture](INSTNCT-Architecture), [Research Process & Archive](Timeline-Archive), or [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks), those pages win on status and proof.
+- It does **not** override implementation or chronology. If this page disagrees with [INSTNCT Architecture](INSTNCT-Architecture), [Research Process & Archive](Timeline-Archive), or [Rust Implementation Surface](v5-Rust-Port-Benchmarks), those pages win on status and proof.
 
 ## Read Next
 
 - [Vraxion Home](Home) — mission-level front door
 - [INSTNCT Architecture](INSTNCT-Architecture) — current implementation line
 - [Research Process & Archive](Timeline-Archive) — chronology and retained proof trail
-- [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) — Rust implementation surface
+- [Rust Implementation Surface](v5-Rust-Port-Benchmarks) — Rust implementation surface

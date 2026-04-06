@@ -101,4 +101,4 @@ This page also separates the shipped line from validated alternatives on purpose
 - [Vraxion Home](Home) — public front door and mission-level summary
 - [Theory of Thought](Theory-of-Thought) — theoretical framing behind destructive interference and fixed-point inference
 - [Research Process & Archive](Timeline-Archive) — protocol, chronology, reversals, and proof trail
-- [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) — Rust implementation lane, validation checkpoints, and benchmarks
+- [Rust Implementation Surface](v5-Rust-Port-Benchmarks) — Rust implementation lane, validation checkpoints, and archived experiments

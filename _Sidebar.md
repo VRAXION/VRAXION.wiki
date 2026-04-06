@@ -12,7 +12,7 @@
 
 ## v5.0 Public Beta Prep
 
-- [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks)
+- [Rust Implementation Surface](v5-Rust-Port-Benchmarks)
 
 ## Public Links
 

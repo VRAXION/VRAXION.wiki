@@ -7,7 +7,7 @@ This page is the canon research record for Vraxion: the run contract behind publ
 - The stable public release is still [`v4.2.0`](https://github.com/VRAXION/VRAXION/releases/tag/v4.2.0), while the active architecture line is [INSTNCT Architecture](INSTNCT-Architecture).
 - The Rust `v5.0.0-beta` lane is now substantial enough to deserve rich chronology here, but it is still a beta implementation surface rather than the shipped default.
 - The biggest unresolved pressure is no longer basic trainability; it is whether language evaluation, seed variance, and context-dependent task learning can survive repeated, adversarial reruns.
-- [Vraxion Home](Home) is the mission-first front door, [INSTNCT Architecture](INSTNCT-Architecture) is the implementation explainer, and [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) carries detailed Rust validation. This page keeps the protocol, chronology, and retained research record in one place.
+- [Vraxion Home](Home) is the mission-first front door, [INSTNCT Architecture](INSTNCT-Architecture) is the implementation explainer, and [Rust Implementation Surface](v5-Rust-Port-Benchmarks) carries detailed Rust validation. This page keeps the protocol, chronology, and retained research record in one place.
 - `Confirmed` means backed by direct logs, code, charts, releases, or rerunnable evidence. `Inferred` means reconstructed from surrounding evidence. `Archived` means historically retained, not the live default.
 
 ## Research Protocol
@@ -64,9 +64,9 @@ If code and docs disagree about **Current mainline**, the code wins.
 | Early 2026 — Diamond Code era | Public story still centered on LCX / swarm / external-memory framing before INSTNCT became the active center. | Older Timeline below, [INSTNCT Architecture](INSTNCT-Architecture) |
 | 2026-03-22 — Canon consolidation | Canonical docs hardened, archive branches were cut back, and the public line narrowed around English + evidence discipline. | [Vraxion Home](Home), entries below |
 | 2026-03-27 to 2026-03-29 — I/O and schedule breakthrough | Tentacle I/O, SDR input, phi overlap, and compact learnable channel results clarified the current public architecture line. | [INSTNCT Architecture](INSTNCT-Architecture), [Vraxion Home](Home) |
-| 2026-04-02 to 2026-04-05 — Rust v5 beta foundation | `instnct-core` became a real evolution substrate: owned `Network`, snapshots, full mutation API, CSR acceleration, genome persistence, and multi-seed parallel search. | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) |
-| 2026-04-06 — Hyperparameter exhaustion and pocket-chain exploration | 11 tuning and strategy axes failed to lift the stable 17-18% band, even though several sweeps still hit transient 19.1% peaks. Pocket-chain depth stayed alive as an experimental line, and the Rust library hardened around checkpoint persistence plus separated edge-cap/quality logic. | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) |
-| Current frontier | Breaking the stable 17-18% convergence band of the tested 1+1 ES setup through depth (pocket chains) or qualitatively different exploration. | [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
+| 2026-04-02 to 2026-04-05 — Rust v5 beta foundation | `instnct-core` became a real evolution substrate: owned `Network`, snapshots, full mutation API, CSR acceleration, genome persistence, and multi-seed parallel search. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| 2026-04-06 — Hyperparameter exhaustion and pocket-chain exploration | 11 tuning and strategy axes failed to lift the stable 17-18% band, even though several sweeps still hit transient 19.1% peaks. Pocket-chain depth stayed alive as an experimental line, and the Rust library hardened around checkpoint persistence plus separated edge-cap/quality logic. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| Current frontier | Breaking the stable 17-18% convergence band of the tested 1+1 ES setup through depth (pocket chains) or qualitatively different exploration. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
 
 ## Latest Entries
 

@@ -391,6 +391,8 @@ spread   = 17.2pp
 - LCX whiteboard underperformance was traced to cross-batch contamination and weak write-selection signal rather than a clean universal scaling win.
 - A full-scale depth probe showed that shallower stacks beat deeper ones across both easy and hard tasks, locking `depth=2` and killing the older golden-ratio depth aesthetic.
 - The depth result sharpened the interpretation that LCX carried the real integration burden while the processing stack mostly acted as translation/plumbing.
+- Write-strategy probes showed that the whiteboard mechanism could help when reads stayed relevant, but random-batch training turned it into a contamination channel rather than a reliable memory boost.
+- Evolutionary selection and raw-overwrite variants failed to rescue the effect, shifting attention from "how do we write?" to "how do we preserve read relevance across batches?"
 - The first real GPU English-text training run on FineWeb-Edu still showed the brain could learn, but LCX-on variants and eval-time sweeps exposed how fragile the story was.
 
 **Why it mattered**
@@ -398,6 +400,8 @@ spread   = 17.2pp
 - This window explains the shift from “LCX as obvious scaling win” to a much more adversarial attitude toward memory-side claims.
 - It also marks the last major English-training result in the pre-INSTNCT architecture family before the public center moved elsewhere.
 - It turned a vague architecture hunch into a concrete resource win: fewer params, less VRAM, and slightly better quality by making the stack shallower instead of deeper.
+- It also gave the clearest mechanistic explanation for why LCX-on variants kept underdelivering in practice: the issue was read-side relevance across batches, not just the write formula.
+- That diagnosis is what made later sleep / double-buffer style consolidation ideas feel like engineering follow-through instead of pure metaphor.
 
 <details>
 <summary>Processing depth mini table</summary>
@@ -409,6 +413,19 @@ spread   = 17.2pp
 | 6 | 203M | 4.6G | 52.1% | slower, larger, and worse |
 
 - Reported savings versus `depth=6`: roughly 153M fewer params, 2.6G less VRAM, and about 23% faster throughput.
+
+</details>
+
+<details>
+<summary>LCX write-strategy mini table</summary>
+
+| Probe | Core result |
+|---|---|
+| Evo whiteboard | no real gain; selection behaved like a coin flip |
+| Fixed batch | clear gain; cross-batch contamination confirmed |
+| Snapshot tournament | whiteboard content did matter once held against fixed weights |
+| Raw writes | write rule barely mattered; read relevance stayed the real problem |
+| Double-buffer | emerged as the proposed fix direction |
 
 </details>
 

@@ -34,7 +34,7 @@ The Rust lane is already solid on core runtime shape, persistence, and the need 
 | Persistence | Done | Genome save/load plus bundled checkpoint format |
 | Init strategies | Done | Highway sweep completed; chain-50 is the best default, forest was rejected |
 | Crystallize / breed | Partial | Iterative crystallize works; breed attempts have not produced a breakthrough |
-| Pocket chains / depth lines | Active experimental branch | 2-pocket structure is viable; deeper chains remain under-constrained |
+| Pocket chains / depth lines | Active experimental branch | Pocket pair (2×H=256 via charge transfer) reached 19.6% peak; pocket-level breeding next |
 | Full English recipe parity | Planned | Port the strongest Python English recipe into the Rust library lane |
 
 The remaining work for full English parity is not basic plumbing. It is recipe-level convergence: better exploration, stronger depth lines, and a stable Rust recipe that can challenge the current Python English lane.
@@ -88,6 +88,10 @@ instnct-core/examples/
   sdr_sweep.rs
   pocket_proto.rs
   pocket_chain.rs
+  pocket_pair.rs
+  pocket_breed.rs
+  pocket_cross.rs
+  pocket_evolve.rs
   csr_benchmark.rs
   time_breakdown.rs
   loop_breakdown.rs
@@ -141,8 +145,8 @@ The Rust language lane now has the right structural ingredients: a learnable int
 |---|---|---|
 | Readout surface | Pure binary voting is not enough; a learnable projection is load-bearing | Better co-evolution between projection and topology |
 | Eval discipline | Paired eval and multi-window audits are required for believable comparisons | A cheaper but still trustworthy public eval contract |
-| Convergence band | Stable `17-18%` is the current repeatable band; transient `19.1%` peaks are not stable breakthroughs | Breaking the band with better exploration, depth, or recipe parity |
-| Active search lines | Pocket chains, ratchet/crystallize, and controlled topology lines all carry signal | A genuinely stronger exploration regime than plain 1+1 ES |
+| Convergence band | Stable `17-18%` is the current repeatable band; pocket-pair peak `19.6%` is the highest depth result | Breaking the band with pocket breeding, crystallize, and deeper chains |
+| Active search lines | Pocket pair (2×H=256 charge-chained) is the active depth line; breed and crystallize next | Pocket-level breeding from the top-5 survivors, then deeper chains |
 
 This is why the Rust frontier now looks structural rather than cosmetic. The remaining gap is not "another small hyperparameter sweep." It is depth, exploration, and recipe design.
 
@@ -341,6 +345,27 @@ Ratchet stayed valuable because it compresses networks into much smaller edge se
 | 6 | 1236 | 2.6% | 2.9% | 8.6% | Failed |
 
 The 2-pocket result keeps the depth idea alive, but the experiment still had confounds: no flat control at matching H, no edge cap, under-mutation at higher pocket counts, and a weaker custom mutator than the library evolution path.
+
+**Pocket pair: two separate H=256 pockets chained via charge transfer (2026-04-06)**
+
+Architecture change: instead of one Network(H=452) with spatial constraints, use two independent Network(H=256) pockets chained end-to-end. Female processes SDR input, her output charge feeds directly into Male's input (no learned projection between them). Only Male's output goes through the W projection. Trained end-to-end: mutation in either pocket, eval on the full chain. 10 units (5 pairs × F/M) evolved in parallel on 10 cores via rayon.
+
+| Rank | Unit | Final | Peak | F_edges | M_edges | Accept |
+|---|---|---|---|---|---|---|
+| 1 | BM | **18.1%** | 18.1% | 3775 | 3495 | 22% |
+| 2 | EM | 17.0% | **19.6%** | 3725 | 3673 | 28% |
+| 3 | BF | 16.4% | 17.0% | 3557 | 3393 | 16% |
+| 4 | AM | 15.5% | 17.3% | 3538 | 3351 | 12% |
+| 5 | DM | 15.1% | 17.4% | 3647 | 3423 | 16% |
+| 6 | EF | 14.5% | 17.5% | 3621 | 3327 | 16% |
+| 7 | AF | 13.5% | 16.9% | 3812 | 3622 | 30% |
+| 8 | DF | 5.9% | 12.2% | 3639 | 3510 | 21% |
+| 9 | CF | 5.4% | 16.8% | 3598 | 3540 | 23% |
+| 10 | CM | 3.7% | 5.9% | 3855 | 3607 | 29% |
+
+Mean: 12.5%. Top-5 mean: 16.4%. **Peak: 19.6% (EM).** Runtime: 417s (10 units parallel).
+
+This confirms that the charge-transfer chain works at parity with the single-network baseline, with EM reaching 19.6% peak — the highest pocket result so far. Each pocket is a standard H=256 phi-overlap network, making them independently swappable for breeding.
 
 </details>
 

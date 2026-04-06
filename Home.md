@@ -1,14 +1,14 @@
-# VRAXION Wiki
+# Vraxion
 
-> **VRAXION** /vræk.ʃən/ ("VRAK-shun") — **INSTNCT** /ˈɪnstɪŋkt/ ("instinct")
+> **Vraxion** /vræk.ʃən/ ("VRAK-shun") · **INSTNCT** /ˈɪnstɪŋkt/ ("instinct")
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/vraxion-home-hero.jpg" alt="VRAXION front-door illustration" width="740">
+  <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/vraxion-home-hero.jpg" alt="Vraxion front-door illustration" width="740">
   <br>
   <em>The engineering of the "I"</em>
 </p>
 
-VRAXION is building **INSTNCT**: a gradient-free self-wiring architecture that learns by changing its own directed graph instead of running backpropagation through a fixed topology.
+Vraxion is building **INSTNCT**: a gradient-free self-wiring architecture that learns by changing its own directed graph instead of training a fixed topology with backpropagation.
 
 > **Core thesis**
 >
@@ -16,42 +16,23 @@ VRAXION is building **INSTNCT**: a gradient-free self-wiring architecture that l
 >
 > Signal enters a structured recurrent substrate, incompatible propagation paths cancel through destructive interference, and the surviving pattern — the fixed point — is read out as inference. This generalizes the older loop-era framing without claiming that every result on `main` has already proved the full thesis.
 
-This is the lean technical reference for the public stack. Use [Pages](https://vraxion.github.io/VRAXION/) for the polished front door, the repo [README.md](https://github.com/VRAXION/VRAXION/blob/main/README.md) for the code-facing front door, and this wiki for the fastest orientation to what is current.
+Vraxion exists to advance machine consciousness as an engineering reality. In public technical terms, that means building systems that can be instrumented, checked, refined, and argued about without collapsing theory, implementation, and evidence into one blur.
 
-For the canon chronology, latest findings, protocol rules, and inline evidence trail, start with [Research Process & Archive](Timeline-Archive).
+This page is the mission-first technical front door. Use [Pages](https://vraxion.github.io/VRAXION/) for the polished front door, the repo [README.md](https://github.com/VRAXION/VRAXION/blob/main/README.md) for the code-facing entry, and [Research Process & Archive](Timeline-Archive) for protocol, chronology, and proof trail.
 
 ## At a Glance
 
-- **Current canonical public release:** [`v4.2.0`](https://github.com/VRAXION/VRAXION/releases/tag/v4.2.0) (`stable`)
-- **Next public milestone:** preparation toward `v5.0.0 Public Beta`
-- **Internal code path:** [`instnct/`](https://github.com/VRAXION/VRAXION/tree/main/instnct) (repo path, not the release label)
-- **Current mainline:** [`instnct/model/graph.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/model/graph.py) is the canonical shipped code path on `main`.
-- **Current recipe candidate on `main`:** [`instnct/recipes/train_english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_english_1024n_18w.py) is still the strongest public English recipe candidate.
-- **Public lane policy:** English is the only first-class public lane on `main`; task-memory and GPU remain secondary validation surfaces.
-- **Best validated evidence right now:** voltage medium leak remains the strongest schedule result at `22.11%` peak / `21.46%` plateau.
-- **Best edge-quality signal right now:** sign+mag + magnitude resample reached `18.69%` at `155` edges (`q=0.121`), but is still unpromoted.
-- **Best task-memory signal right now:** word-pair log-likelihood eval reached `23.8%`, beating bigram cosine at `18.8%`.
-- **Current next target:** context-dependent task learning is now the main active build target, especially windowed input injection and word-pair memory probes.
-- **Current research surface:** [Research Process & Archive](Timeline-Archive) is the merged protocol, chronology, and inline evidence surface.
-- **Rust/v5 lane:** `instnct-core` now covers the core mutation/evolution infrastructure; Rust validation, design, and benchmark details live on [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks).
+- **Architecture line:** `INSTNCT`
+- **Stable public release:** [`v4.2.0`](https://github.com/VRAXION/VRAXION/releases/tag/v4.2.0) remains the current release baseline.
+- **Public research lane:** English remains the first-class public lane; task-memory and GPU stay secondary validation surfaces.
+- **Implementation momentum:** Python is still the shipped reference path, while Rust is now a serious public implementation surface.
+- **Current frontier:** context-dependent task learning and robust language evaluation remain the main unresolved lines.
 
-## Use This Page When
+## What Vraxion Is
 
-- you need the current public stack in one screen
-- you need the distinction between shipped code, validated evidence, and active experimental work
-- you need the right next page without reconstructing it from issue traffic
+Vraxion is both a company and a research program organized around one architecture line: fixed I/O surfaces, a self-wiring signed hidden graph, persistent internal state across ticks, and mutation-selection training instead of backpropagation through the graph.
 
-Use this stack map to jump by question, not by page name.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/vraxion-public-stack-map.png" alt="VRAXION public stack hierarchy" width="740">
-</p>
-
-## What VRAXION Is
-
-VRAXION is both a company and an engineering effort built around one architecture line: passive I/O projections, a self-wiring signed hidden graph, persistent internal state across ticks, and mutation-selection training instead of backpropagation through the graph.
-
-The current architecture page is [INSTNCT Architecture](INSTNCT-Architecture).
+The current implementation-facing architecture page is [INSTNCT Architecture](INSTNCT-Architecture).
 
 INSTNCT core anatomy at a glance:
 
@@ -59,68 +40,22 @@ INSTNCT core anatomy at a glance:
   <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/instnct-at-a-glance-core.png" alt="INSTNCT core anatomy at a glance" width="740">
 </p>
 
-## Long-Horizon Mission
+## Mission and Method
 
-VRAXION exists to advance machine consciousness as an engineering reality, and to ensure that the underlying mechanisms can endure beyond any single institution, deployment, or era.
+The project is run as an engineering program that can survive scrutiny rather than hide behind mystique.
 
-In public technical terms, that long-horizon goal is framed as recursive verification, self-checking, and self-refinement that can be instrumented rather than treated as a black box.
+That ambition is not a claim of achieved sentience. The active public standard is stricter: theory, implementation, and proof stay separate on purpose; architecture claims must match shipped code, evidence claims must survive reproducible protocol, and experimental work must be labeled as experimental.
 
-This is an ambition and a research direction, not a claim of achieved sentience. The active public standard remains the same: architecture claims, evidence claims, and shipped code must stay distinguishable.
+In practice, that means the project is run across four distinct surfaces:
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/VRAXION/VRAXION/main/docs/assets/long-horizon-mission.jpg" alt="Long-horizon mission illustration" width="592">
-  <br>
-  <em>Through destructive topological interference, signal resolves into inference.</em>
-</p>
+- theory is stated explicitly, not implied
+- implementation is described separately from the theory
+- chronology and protocol live on a dedicated research surface
+- the Rust implementation lane is allowed to mature in public without being confused for the canonical Python mainline
 
-## Current Public Stack
+## Read the Project
 
-- Architecture line: `INSTNCT`
-- Current first-class public recipe on `main`: [`instnct/recipes/train_english_1024n_18w.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_english_1024n_18w.py) (`8` ticks, triangle-derived `2 add / 1 flip / 5 decay`)
-- Current secondary validation recipe on `main`: [`instnct/recipes/train_wordpairs_loglik.py`](https://github.com/VRAXION/VRAXION/blob/main/instnct/recipes/train_wordpairs_loglik.py)
-- Current public evidence summary lives here on `Home`, with implementation-facing promotion status on [INSTNCT Architecture](INSTNCT-Architecture).
-- Mainline implementation includes per-neuron `theta` / `decay` and nonnegative charge dynamics.
-- Retired exploratory surfaces and bulky raw dumps are tracked through [Research Process & Archive](Timeline-Archive), not active `main`.
-
-Anything not actually shipped in the canonical code path must be labeled as a **Validated finding** or **Experimental branch**, not as a live default.
-
-## Strongest Current Signals
-
-| Topic | Label | Why it matters |
-|---|---|---|
-| Charge ReLU | Current mainline | Nonnegative charge dynamics already ship in the forward path |
-| triangle-derived `2 add / 1 flip / 5 decay` schedule | Validated finding | Promoted into the current English recipe candidate on `main`, not `graph.py` defaults |
-| sign+mag + magnitude resample | Validated finding | Best edge-quality result in the current edge-format sweep; not yet promoted into the current recipe candidate |
-| voltage medium leak schedule | Validated finding | Strongest schedule result so far |
-| window=2 input superposition | Validated finding | Strongest current task-learning input result so far; not yet promoted into the canonical recipe |
-| word-pair log-likelihood eval | Validated finding | Strongest current task-memory evaluation surface so far; not yet promoted into the canonical mainline |
-| context-dependent task learning | Experimental branch | Main active build target now, not current mainline |
-| CSR skip-inactive (Rust v5) | Validated finding | 8.7x speedup at H=256, 19x at H=512 — evaluation is no longer the bottleneck |
-| learnable int8 W beats fixed W (Rust v5) | Validated finding | 3-seed mean `16.7%` with `0.6pp` spread — the Rust language lane now has a reproducible projection result |
-
-Use [INSTNCT Architecture](INSTNCT-Architecture) for implementation-facing promotion status, [Research Process & Archive](Timeline-Archive) for protocol and historical carry-over, and [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) for Rust validation history.
-
-<details>
-<summary>Status Taxonomy</summary>
-
-- **Current mainline**: what is actually shipped in code on `main`.
-- **Validated finding**: an experiment-backed result that has not been promoted into the canonical code path yet.
-- **Experimental branch**: an active build target or design direction, not a live default.
-
-If code and docs disagree, **code wins for Current mainline**.
-
-</details>
-
-## Current Verification Surfaces
-
-- [INSTNCT Architecture](INSTNCT-Architecture) — implementation-facing shipped / validated / experimental status
-- [Research Process & Archive](Timeline-Archive) — protocol, latest-first chronology, bug/fix chain, and inline evidence
-- [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) — Rust lane validation, parity, design, and benchmark details
-- [`README.md`](https://github.com/VRAXION/VRAXION/blob/main/README.md) — code-facing entry point for the current repo surface
-
-## Start Here
-
-- [INSTNCT Architecture](INSTNCT-Architecture) — architecture line and public status
-- [Theory of Thought](Theory-of-Thought) — computational theory, destructive interference, and resonator framing
-- [Research Process & Archive](Timeline-Archive) — merged protocol, latest-first chronology, and stable archive leaves
-- [`README.md`](https://github.com/VRAXION/VRAXION/blob/main/README.md) — repo front door
+- [INSTNCT Architecture](INSTNCT-Architecture) — the current implementation line, including what is shipped, validated, and still experimental
+- [Theory of Thought](Theory-of-Thought) — the theoretical framing behind destructive interference and fixed-point inference
+- [Research Process & Archive](Timeline-Archive) — the run contract, chronology, reversals, and retained proof trail
+- [Rust v5 Beta Surface](v5-Rust-Port-Benchmarks) — the Rust implementation lane, including validation checkpoints, design notes, and benchmarks

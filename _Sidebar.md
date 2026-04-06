@@ -9,7 +9,7 @@
 - [Engineering Protocol](Engineering)
 - [Timeline & Archive](Timeline-Archive)
 
-## v5 Beta
+## v5.0 Public Beta Prep
 
 - [Rust Port Benchmarks](v5-Rust-Port-Benchmarks)
 

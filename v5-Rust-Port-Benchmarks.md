@@ -196,7 +196,7 @@ Three factors explain the gap between Python (`24.4%`) and Rust (`21.7%`):
 | Empty start (addition) | 0-edge start builds targeted circuits: 80% with 83 edges vs 64% with 3400 prefilled. Sparse = better signal for evolution. | Task-dependent: empty wins on addition, prefill wins on language. |
 | Empty start (language) | Empty start: 23.2% peak with **167 edges**. Prefill: **25.8% peak** with 4533 edges. Both above Python 24.4%. | Prefill better for language (complex task needs more capacity), but empty remarkable edge-efficiency. |
 | SDR density sweep | **20% is optimal**: 22.3% mean, 24.6% peak. 40% second (21.8% mean). Very sparse (5%) and dense (80%) both underperform. | SDR density settled at 20% |
-| Tick sweep v2 (smooth+jackpot) | ticks=6: 24.6% peak (default confirmed). ticks=12: 23.0% peak. ticks=4: 20.1% (too short). Partial results (13/15, ticks=18 still running). | Default ticks=6 confirmed optimal |
+| Tick sweep v2 (smooth+jackpot) | **ticks=6: 24.6% peak, 22.3% mean** (BEST). ticks=12: 23.0%. ticks=18: 22.9%. ticks=4: 20.1% (too short). All 15/15 complete. | Default ticks=6 confirmed optimal |
 | Addition scaling | 5×5 (0-4): 78% mean, 84% peak from empty. **10×10 (0-9): ~10% = frequency baseline.** Does not scale to larger digit ranges with current architecture. | Need larger network, different encoding, or curriculum approach for 10×10 |
 | Pocket pair (smooth+jackpot) | Prefilled pocket pair: **22.2% peak** (best seed). Crystal-first inconsistent. | Pocket pair needs guaranteed connectivity; crystallize too aggressive for Male. |
 | Beyond Python parity | Architecture matched; further gains need new capabilities | Deeper pockets, breed/crystallize on jackpot-evolved networks, longer context eval |

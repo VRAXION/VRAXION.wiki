@@ -23,10 +23,10 @@ This page is the mission-first technical front door. Use [Pages](https://vraxion
 ## At a Glance
 
 - **Architecture line:** `INSTNCT`
-- **Stable public release:** [`v4.2.0`](https://github.com/VRAXION/VRAXION/releases/tag/v4.2.0) remains the current release baseline.
+- **Stable public release:** [`v5.0.0-beta.1`](https://github.com/VRAXION/VRAXION/releases/tag/v5.0.0-beta.1) is the current Rust beta release; [`v4.2.0`](https://github.com/VRAXION/VRAXION/releases/tag/v4.2.0) remains the Python release baseline.
 - **Public research lane:** English remains the first-class public lane; task-memory and GPU stay secondary validation surfaces.
-- **Implementation momentum:** Python is still the shipped reference path, while Rust is now a serious public implementation surface.
-- **Current frontier:** context-dependent task learning and robust language evaluation remain the main unresolved lines.
+- **Implementation momentum:** Rust is now the primary implementation surface. Smooth cosine-bigram fitness + 1+9 jackpot reached **24.6% peak** (Python parity). Performance deep dive landed compact types, sparse tick, and CoW snapshots.
+- **Current frontier:** topology representation (ListNet 6x faster, validated), exploration/eval regime improvements, and integration of performance findings into the library.
 
 ## What Vraxion Is
 

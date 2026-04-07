@@ -24,7 +24,16 @@ This page is the public Rust-facing surface for the `instnct-core` lane: current
 | Addition learning (seq_5x5) | **Validated finding** | Empty-start network learns 0-4 + 0-4 addition: `70%` mean, `80%` peak with only ~87 edges (freq baseline `20%`). Prefilled networks (3400 edges) only reach `53%` mean. First proof of real computation + sparse superiority. |
 | Stable multi-window seed audit | Experimental branch | Five-window reranking showed that single-window winners can mis-rank the landscape even when a top-line score looks clean |
 
-The Rust lane is already solid on core runtime shape, persistence, and the need for a learnable readout. What remains open is not whether the port works at all, but how to push language evolution beyond the stable band that the current search regime keeps rediscovering. Recent pocket-pair, shared-female, and small-world-init tests all converged back into the same regime, which makes the unresolved problem look more like exploration/eval capacity than missing topology variety.
+| Compact types (i8/u8/u16) | **Current mainline** | Per-neuron data 24→6 bytes. -30% propagation time at H=4096, -9% at H=256. All tests pass, disk format V1 preserved via convert-on-load. |
+| Skip-inactive spike | **Current mainline** | Only process neurons with charge > 0. -48.7% at H=4096 sparse, with 5 adversarial correctness tests. |
+| Fully sparse tick O(active) | **Current mainline** | All operations (incoming clear, activation clear, charge decay, scatter) are O(dirty) not O(H). Dirty set tracks neurons with nonzero charge/activation. |
+| Sparse input API O(k) | **Current mainline** | `SdrTable::sparse_pattern()` + `Network::propagate_sparse()`. Input injection O(k) where k = active input neurons (~5% of H). -62% at H=4K, -72% at H=100K. |
+| Copy-on-write evolution | **Current mainline** | `MutationUndo` enum (9 variants) + `apply_undo()` for O(1) rollback. Eliminates snapshot clone on the ~99% rejection path. |
+| ListNet topology representation | **Validated finding** | Sorted `Vec<Vec<u16>>` fan-out per source: 6x faster evolution steps than HashSet+CSR at identical accuracy. Tested on Steam Deck (AMD Van Gogh). Candidate for replacing `ConnectionGraph` in library. |
+| Edge budget sweep (H vs density) | **Validated finding** | Fixed 20K edge budget: H=4096 sparse (0.1%, 28 edges) peaked at 21.2% vs H=256 dense (30%, 6553 edges) at 18.0%. Bigger sparse networks find better circuits with fewer edges. |
+| Eval token sweep | **Validated finding** | Fixed 60K eval budget: 20 tokens x 3 jackpot trials = 249 step/s, 18.2% peak. Jackpot denoises cheap evals. |
+
+The Rust lane is already solid on core runtime shape, persistence, and the need for a learnable readout. The topology representation experiments (2026-04-07) showed that the current `ConnectionGraph` (HashSet + parallel Vecs + CSR) can be replaced with a simpler sorted list representation for a 6x speedup at identical accuracy. What remains open is not whether the port works at all, but how to push language evolution beyond the stable band that the current search regime keeps rediscovering.
 
 ## Implementation Status
 

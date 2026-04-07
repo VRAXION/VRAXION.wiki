@@ -67,9 +67,53 @@ If code and docs disagree about **Current mainline**, the code wins.
 | 2026-04-02 to 2026-04-05 — Rust v5 beta foundation | `instnct-core` became a real evolution substrate: owned `Network`, snapshots, full mutation API, CSR acceleration, genome persistence, and multi-seed parallel search. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 | 2026-04-06 — Hyperparameter exhaustion and frontier narrowing | 11 tuning and strategy axes failed to lift the stable 17-18% band. Pocket-pair depth, shared-interface merge tests, and Watts-Strogatz init all clarified what does not create a new regime, while Rust library hardening continued around checkpoint persistence plus separated edge-cap/quality logic. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 | 2026-04-06 (continued) — Pocket pair parity, shared-female refutation, and WS falsification | Two H=256 charge-chained pockets reached **19.6% peak** at parity only; shared-female tests kept male Jaccard near `3%` despite `88-98.5%` prediction agreement; Watts-Strogatz init matched the same ceiling with worse edge efficiency. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
-| Current frontier | Better exploration and evaluation regimes, not more blind topology/init tweaks. Depth remains experimental, but no longer carries the default breakout claim. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
+| 2026-04-07 — Performance deep dive and topology representation experiments | Smoke-port branch merged: compact types (-30%), skip-inactive (-49%), fully sparse tick O(active), sparse input API (-62-72%), CoW evolution snapshots. Steam Deck local benchmarking revealed ListNet (sorted 2D list topology) is 6x faster than INSTNCT's HashSet+CSR at identical accuracy. Branch cleanup: all merged/stale branches deleted, single `main` remains. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| Current frontier | Topology representation: ListNet's sorted `Vec<Vec<u16>>` proven 6x faster. Next: integration into `instnct-core` library, replacing HashSet+CSR with simpler sorted-list storage. Exploration/eval regime remains the ceiling, not topology representation. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
 
 ## Latest Entries
+
+---
+
+### 2026-04-07 — Performance deep dive, topology representation experiments, and branch cleanup
+
+**Status:** Confirmed
+
+**What changed**
+
+- Merged the `claude/check-smoke-port-status` branch (22 commits) into `main`: compact neuron types (i8/u8, -30% at H=4096), skip-inactive spike (-49%), fully sparse tick O(active), sparse input API O(k) (-62-72% at H=4K-100K), and copy-on-write evolution snapshots. Prefetch, nibble packing, and bitset dirty_member were correctly rejected with benchmarked evidence.
+- Completed first local benchmarking session on Steam Deck (AMD Van Gogh APU, L1=32KB, L2=512KB, L3=4MB, 16GB RAM). Measured propagation and evolution step speed across H=128-8192 with 30-200 edges.
+- Ran fixed-wall-clock (60s/seed, 3 seeds) accuracy comparison at H=256-4096 with empty init, edge_cap=300, and 1+9 jackpot on 100KB Alice in Wonderland corpus. H=2048 won at 21.4% best / 20.1% mean with only 6K steps — confirming that larger sparse networks find better circuits per step (interference reduction thesis).
+- Designed and tested four alternative topology representations against INSTNCT baseline:
+  - **ListNet** (sorted `Vec<Vec<u16>>`, fan-out per source): **3917 step/s** — 6x faster than INSTNCT (654), identical accuracy (~20%).
+  - **VarNet** (fixed fan-in=3 per node): 3721 step/s, but accuracy degrades at H>1024 due to fixed edge count scaling.
+  - **FireNet** (fan-in gather, no scatter): 3276 step/s — slower than ListNet due to per-tick activation clone.
+  - **FlatNet** (fixed `[u16; 16]` array per neuron): 3740 step/s — comparable to ListNet but wastes memory on empty slots.
+- ListNet's speed advantage comes from eliminating HashSet (O(1) lookup not needed at E<=300), CSR rebuild, and parallel Vec bookkeeping. A simple sorted `Vec<Vec<u16>>` with linear scan is sufficient and cache-friendly.
+- Deleted all merged, stale, and superseded remote and local branches. Repository now has a single `main` branch.
+
+**Why it mattered**
+
+- The topology representation is a pure storage/access optimization — the spiking dynamics, mutation schedule, and try-keep-revert loop are unchanged. The 6x speedup is free performance at identical accuracy.
+- The interference reduction thesis was directly supported: H=2048 (44KB WSS, L2) beat H=256 (6KB, L1) and H=4096 (89KB, L2) in fixed-time accuracy. More neurons + sparse edges = less interference per mutation = more valuable steps, even though fewer steps fit in the same time.
+- Branch cleanup removed 18 stale branches, leaving a clean single-branch repository.
+
+**Evidence**
+
+| Metric | Result |
+|---|---|
+| ListNet H=256 step/s | 3917 (vs INSTNCT 654 = **6.0x**) |
+| ListNet H=512 step/s | 2126 (vs INSTNCT 360 = **5.9x**) |
+| ListNet H=1024 step/s | 1104 (vs INSTNCT 192 = **5.7x**) |
+| Accuracy (60s, best seed) | ListNet 20.8%, INSTNCT 20.4% (noise-equivalent) |
+| H=2048 fixed-time accuracy | 21.4% best / 20.1% mean (winner at 98 step/s) |
+| Smoke branch optimizations | compact types -30%, skip-inactive -49%, sparse input -62-72% |
+| Branches deleted | 18 remote + 10 local |
+
+**Promotions / Rejections**
+
+- Promoted: smoke-port performance branch merged to main (compact types, skip-inactive, sparse tick, sparse input, CoW snapshots). ListNet topology representation validated as 6x faster drop-in replacement.
+- Rejected: FireNet gather approach (slower than scatter due to activation clone), FlatNet fixed arrays (no advantage over dynamic Vec), prefetch/nibble/bitset micro-optimizations.
+- Experimental: ListNet integration into `instnct-core` library as replacement for current `ConnectionGraph`.
 
 ---
 

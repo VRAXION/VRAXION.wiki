@@ -69,9 +69,48 @@ If code and docs disagree about **Current mainline**, the code wins.
 | 2026-04-06 (continued) — Pocket pair parity, shared-female refutation, and WS falsification | Two H=256 charge-chained pockets reached **19.6% peak** at parity only; shared-female tests kept male Jaccard near `3%` despite `88-98.5%` prediction agreement; Watts-Strogatz init matched the same ceiling with worse edge efficiency. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 | 2026-04-07 — Performance deep dive and topology representation experiments | Smoke-port branch merged: compact types (-30%), skip-inactive (-49%), fully sparse tick O(active), sparse input API (-62-72%), CoW evolution snapshots. Steam Deck local benchmarking revealed ListNet (sorted 2D list topology) is 6x faster than INSTNCT's HashSet+CSR at identical accuracy. Branch cleanup: all merged/stale branches deleted, single `main` remains. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 | 2026-04-08 — Overnight ListNet sweeps + fair comparison correction | Overnight: edge cap=100 > cap=1000 (interference reduction validated), 20% band is 1+1 ES ceiling, no cache cliff. **Correction**: the initial "6x faster" claim compared ListNet 1+1 vs INSTNCT 1+9 jackpot (unfair). Fair 1+1 vs 1+1: INSTNCT library wins at H≥512 (+26-130%) due to CSR skip-inactive. ListNet wins only at H=256 (+8%). Packed NeuronParams (threshold+channel+polarity = 4 bytes) gives 8-10% spike speedup at all H. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
-| Current frontier | The INSTNCT library's CSR + skip-inactive is the performance leader at H≥512. ListNet is simpler code but not faster. Packed NeuronParams validated. The 20% ceiling is a search-regime limit — breaking it requires jackpot, better fitness, or fundamentally different search. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
+| 2026-04-08 (continued) — EDGES DON'T MATTER on bigram (deterministic proof) | Ablation: trained (298 edges) = removed (0) = random (298) = params-only (0) = all 20.3%. The network learns purely from neuron params, not topology. Edge mutations are noise on the bigram task. Freeze-layer, burst, prune all confirmed same ceiling. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| Current frontier | **Edge topology is irrelevant for bigram**. The 20.3% ceiling comes from neuron parameters (threshold/channel/polarity) alone. Need a harder task where topology actually matters (sequential dependencies, multi-step reasoning) to validate edge-based learning. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
 
 ## Latest Entries
+
+---
+
+### 2026-04-08 — EDGES DON'T MATTER on bigram (deterministic ablation proof)
+
+**Status:** Confirmed
+
+**What changed**
+
+- Deterministic ablation on H=512 network trained for 50K steps on 100KB Alice corpus:
+  - Trained network (298 edges): **20.3%** (20316/100000)
+  - All edges REMOVED: **20.3%** (20316/100000) — identical
+  - Random edges (298): **20.3%** — identical
+  - Params-only trained (zero edges ever): **20.3%** (20317/100000)
+- The network achieves 20.3% using **only neuron parameters** (threshold, channel, polarity). Edge topology contributes zero measurable accuracy.
+- This was confirmed by three independent approaches: (1) expensive 200-token eval rejected all edges as noise, (2) freeze-crystallize found no edges worth freezing, (3) deterministic full-corpus ablation showed exact equality.
+
+**Why it mattered**
+
+- This invalidates all topology representation experiments (ListNet, VarNet, FireNet, FlatNet, INSTNCT CSR) as accuracy-relevant for this task. The speed differences are real, but the edges themselves are payload-free.
+- The bigram task is solvable via input→output direct projection through the phi-overlap zone. Input neuron parameters (channel/threshold) create sufficient frequency-selective filtering to separate bigram distributions. Hidden-to-hidden edges add nothing.
+- Breaking beyond 20.3% requires either (a) a harder task where multi-hop signal propagation through edges is necessary, or (b) a learnable readout that can extract richer information than argmax over output neurons.
+
+**Evidence**
+
+| Config | Accuracy | Correct/Total | Edges |
+|---|---:|---:|---:|
+| Full trained | 20.3% | 20316/100000 | 298 |
+| Edges removed | 20.3% | 20316/100000 | 0 |
+| Edges restored | 20.3% | 20316/100000 | 298 |
+| Random edges | 20.3% | 20316/100000 | 298 |
+| Params-only | 20.3% | 20317/100000 | 0 |
+
+**Promotions / Rejections**
+
+- Promoted: "edges don't matter on bigram" as a confirmed finding. Neuron parameters (threshold/channel/polarity) are sufficient for the 20.3% ceiling.
+- Rejected: all freeze-layer strategies (naive, prune, burst) as ineffective — the problem was not noise in crystallize, but that edges have zero signal on this task.
+- New direction needed: a task where topology demonstrably matters (e.g., addition, sequence memory, multi-class classification beyond bigram).
 
 ---
 

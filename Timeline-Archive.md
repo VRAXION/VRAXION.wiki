@@ -68,10 +68,47 @@ If code and docs disagree about **Current mainline**, the code wins.
 | 2026-04-06 — Hyperparameter exhaustion and frontier narrowing | 11 tuning and strategy axes failed to lift the stable 17-18% band. Pocket-pair depth, shared-interface merge tests, and Watts-Strogatz init all clarified what does not create a new regime, while Rust library hardening continued around checkpoint persistence plus separated edge-cap/quality logic. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 | 2026-04-06 (continued) — Pocket pair parity, shared-female refutation, and WS falsification | Two H=256 charge-chained pockets reached **19.6% peak** at parity only; shared-female tests kept male Jaccard near `3%` despite `88-98.5%` prediction agreement; Watts-Strogatz init matched the same ceiling with worse edge efficiency. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 | 2026-04-07 — Performance deep dive and topology representation experiments | Smoke-port branch merged: compact types (-30%), skip-inactive (-49%), fully sparse tick O(active), sparse input API (-62-72%), CoW evolution snapshots. Steam Deck local benchmarking revealed ListNet (sorted 2D list topology) is 6x faster than INSTNCT's HashSet+CSR at identical accuracy. Branch cleanup: all merged/stale branches deleted, single `main` remains. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
-| 2026-04-08 — Overnight ListNet validation sweep (5 experiments, Steam Deck) | ListNet confirmed 2.5-6.8x faster than INSTNCT at all H values (256-4096). Edge cap=100 beats cap=1000 (interference reduction). The 20% accuracy band is a hard 1+1 ES ceiling — 300s = same result as 120s. No cache cliff with ListNet (smooth O(H) scaling). 2.0 µs/tok at H=512. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
-| Current frontier | ListNet integration into `instnct-core` library. The 20% ceiling is confirmed as a search-regime limit, not representation or capacity. Breaking it requires jackpot, better fitness, or fundamentally different search — not faster propagation. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
+| 2026-04-08 — Overnight ListNet sweeps + fair comparison correction | Overnight: edge cap=100 > cap=1000 (interference reduction validated), 20% band is 1+1 ES ceiling, no cache cliff. **Correction**: the initial "6x faster" claim compared ListNet 1+1 vs INSTNCT 1+9 jackpot (unfair). Fair 1+1 vs 1+1: INSTNCT library wins at H≥512 (+26-130%) due to CSR skip-inactive. ListNet wins only at H=256 (+8%). Packed NeuronParams (threshold+channel+polarity = 4 bytes) gives 8-10% spike speedup at all H. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| Current frontier | The INSTNCT library's CSR + skip-inactive is the performance leader at H≥512. ListNet is simpler code but not faster. Packed NeuronParams validated. The 20% ceiling is a search-regime limit — breaking it requires jackpot, better fitness, or fundamentally different search. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
 
 ## Latest Entries
+
+---
+
+### 2026-04-08 — Fair comparison correction + memory layout profiling
+
+**Status:** Confirmed (corrects previous entry)
+
+**What changed**
+
+- The initial overnight "6x faster" ListNet claim was based on an **unfair comparison**: ListNet used 1+1 ES (2 evals/step) while INSTNCT used 1+9 jackpot (10 evals/step). The speedup was mostly from doing fewer evaluations, not from topology storage.
+- A fair 1+1 vs 1+1 comparison showed **INSTNCT library wins at H≥512**: H=512 +26%, H=1024 +65%, H=2048 +130%. The CSR + skip-inactive optimization in the library is highly effective at larger H. ListNet wins only at H=256 (+8%).
+- Memory layout profiling identified two optimizations:
+  - **Packed NeuronParams** (threshold + channel + polarity in one 4-byte struct): **8-10% faster** spike loop vs separate arrays at all H values. The three fields are always read together per neuron.
+  - **Charge + activation stay separate**: packed state helps at H≤512 but hurts at H≥2048 due to write-back cache pollution. Separate is safer across all H.
+- Four alternative topology representations were benchmarked end-to-end:
+  - ListNet (sorted Vec<Vec<u16>>, scatter): 3917 step/s at H=256
+  - VarNet (fixed fan-in=3, gather): 3721 step/s — degrades at H>1024
+  - FireNet (fan-in gather, no scatter): 3276 step/s — activation clone overhead
+  - FlatNet (fixed [u16; 16] arrays): 3740 step/s — wastes memory
+
+**Evidence**
+
+| Metric | Result |
+|---|---|
+| Fair 1+1 comparison H=256 | OptNet 3428 vs INSTNCT 3167 = OptNet +8% |
+| Fair 1+1 comparison H=512 | OptNet 2060 vs INSTNCT 2596 = **INSTNCT +26%** |
+| Fair 1+1 comparison H=1024 | OptNet 1091 vs INSTNCT 1795 = **INSTNCT +65%** |
+| Fair 1+1 comparison H=2048 | OptNet 574 vs INSTNCT 1322 = **INSTNCT +130%** |
+| Packed params spike speedup | -8 to -10% at H=1024-4096 |
+| Packed state (charge+activation) | -4% at H=256, +4% at H=2048 (mixed) |
+
+**Promotions / Rejections**
+
+- Promoted: packed NeuronParams struct (threshold+channel+polarity = 4 bytes). Interference reduction via low edge cap (100-300). The 20% accuracy ceiling as confirmed 1+1 ES search limit.
+- **Corrected**: "ListNet 6x faster" downgraded to "ListNet simpler but not faster at H≥512 in fair comparison." The INSTNCT library's CSR + skip-inactive is the speed leader.
+- Retained: ListNet is valid as a simpler alternative at H=256 or for code clarity. Edge cap and interference findings remain valid (independent of topology storage).
+- Rejected: all-in-one rows (ListNet2, params + topology in one Vec) — 35% slower due to AoS penalty on spike sweep. FireNet gather approach. FlatNet fixed arrays.
 
 ---
 

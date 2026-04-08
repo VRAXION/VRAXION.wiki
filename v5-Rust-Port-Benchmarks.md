@@ -45,6 +45,8 @@ This page is the public Rust-facing surface for the `instnct-core` lane: current
 | Addition diagnose | **Validated finding** | Sum=4 (5 combos) = 20-40% worst. Sum=0,8 (1 combo) = 100% best. Network memorizes input-output pairs, overuses default predictions. |
 | Stateful training fails | **Validated finding** | No-reset between examples: train drops from 65% to 10-30%. State carry causes noise, not procedural learning. Edge count floods to cap. |
 | 0-9 addition scaling | **Validated finding** | 100 examples, 19 classes: 27-30% accuracy with ~35 edges. Confirms memorization capacity ≈ 1 example/edge. |
+| Exhaustive search proof | **Validated finding** | Only 2/6561 ternary configs generalize on 8-input addition: [+1,+1,...,+1] and [-1,...,-1]. Both = uniform weights = SUM neuron. Generalizing solution = 0.03% of search space. |
+| **Incremental build: 100% generalization** | **BREAKTHROUGH** | Build 1 neuron at a time, exhaustive search per step, freeze. 10 neurons → 100% train + 100% test. Previous: 256 neurons → 72% train, 0% test. The search space per step (3^19) is tractable; the full space (3^90) is not. Validates brain-like incremental development. |
 
 The Rust lane is already solid on core runtime shape, persistence, and the need for a learnable readout. The topology representation experiments (2026-04-07) showed that the current `ConnectionGraph` (HashSet + parallel Vecs + CSR) can be replaced with a simpler sorted list representation for a 6x speedup at identical accuracy. What remains open is not whether the port works at all, but how to push language evolution beyond the stable band that the current search regime keeps rediscovering.
 

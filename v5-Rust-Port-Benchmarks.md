@@ -48,7 +48,10 @@ This page is the public Rust-facing surface for the `instnct-core` lane: current
 | Exhaustive search proof | **Validated finding** | Only 2/6561 ternary configs generalize on 8-input addition: [+1,+1,...,+1] and [-1,...,-1]. Both = uniform weights = SUM neuron. Generalizing solution = 0.03% of search space. |
 | **Incremental build: 100% generalization** | **BREAKTHROUGH** | Build 1 neuron at a time, exhaustive search per step, freeze. 10 neurons → 100% train + 100% test. Previous: 256 neurons → 72% train, 0% test. The search space per step (3^19) is tractable; the full space (3^90) is not. Validates brain-like incremental development. |
 | Tick robustness | **Validated finding** | The 10-neuron circuit only works at tick=8. The circuit learned timing, not algorithm. No-decay version same. Need tick-variable training. |
-| Resting potential | **BREAKTHROUGH** | Per-neuron resting potential replaces explicit BIAS neuron. ALL 9 logic gates work with 2 neurons + resting + ternary edges, ZERO hidden. `charge += (resting - charge) * 0.15` per tick. Resting ∈ {0.0, 0.3, 0.6} = 3-valued mutable param. Turing-complete base. |
+| Resting potential | **BREAKTHROUGH** | Per-neuron resting potential replaces explicit BIAS neuron. ALL 9 logic gates work with 2 neurons + resting + ternary edges, ZERO hidden. Turing-complete base. |
+| Holographic vs pathway | **BREAKTHROUGH** | 1-step matrix multiply: 0.0025% solutions generalize. 8-tick pathway: 0% in 2M samples. Same W — holographic is fundamentally superior. |
+| Shared W > layered W | **Validated finding** | Shared W tick=2 solves PARITY (100%). Layered W (frozen W1 + independent W2) = 87%. Recurrence = self-compatibility constraint that HELPS search. |
+| Task hierarchy | **Validated finding** | ADD (1-tick linear) < PARITY (2-tick shared W) < MUL (unsolved). C19 activation = no improvement at 1-step. |
 
 The Rust lane is already solid on core runtime shape, persistence, and the need for a learnable readout. The topology representation experiments (2026-04-07) showed that the current `ConnectionGraph` (HashSet + parallel Vecs + CSR) can be replaced with a simpler sorted list representation for a 6x speedup at identical accuracy. What remains open is not whether the port works at all, but how to push language evolution beyond the stable band that the current search regime keeps rediscovering.
 

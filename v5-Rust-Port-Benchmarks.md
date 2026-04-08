@@ -39,7 +39,8 @@ This page is the public Rust-facing surface for the `instnct-core` lane: current
 | **Edges MATTER for computation** | **Validated finding** | Addition ablation: INSTNCT 56-60% with edges vs 4% without (+52-56pp). Task-dependent: lookup = no edges, computation = edges critical. |
 | Addition sweep | **Validated finding** | INSTNCT H=256: **72% best** (1506 step/s). ListNet sep I/O H=128: 56% best (6630 step/s). INSTNCT wins on accuracy, ListNet on speed. |
 | Addition freeze-crystal | **Validated finding** | Freeze-crystal (cap=50/cycle, 8 cycles) = identical to flat cap=300 baseline. Same seeds produce same accuracy (60/72/60%). Freeze adds no value on this task. |
-| Addition tick sweep | **Validated finding** | 6 ticks (72%) > 12 ticks (64%) > 24 ticks (56%). The addition circuit is shallow (~23 edges). More ticks add noise and reduce step/s without enabling deeper computation. |
+| Addition tick sweep | **Validated finding** | 6 ticks (72%) > 12 ticks (64%) > 24 ticks (56%). Shallow circuit, more ticks = noise. |
+| **Zero generalization** | **Validated finding** | 0% test accuracy on held-out addition examples across all train/test splits (0-4 and 0-9). The network memorizes input-output pairs, does not learn addition as an algorithm. Memorization capacity ≈ 1 example per edge (30 edges → 30% on 100 examples). |
 
 The Rust lane is already solid on core runtime shape, persistence, and the need for a learnable readout. The topology representation experiments (2026-04-07) showed that the current `ConnectionGraph` (HashSet + parallel Vecs + CSR) can be replaced with a simpler sorted list representation for a 6x speedup at identical accuracy. What remains open is not whether the port works at all, but how to push language evolution beyond the stable band that the current search regime keeps rediscovering.
 

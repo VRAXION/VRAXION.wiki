@@ -51,7 +51,9 @@ This page is the public Rust-facing surface for the `instnct-core` lane: current
 | Resting potential | **BREAKTHROUGH** | Per-neuron resting potential replaces explicit BIAS neuron. ALL 9 logic gates work with 2 neurons + resting + ternary edges, ZERO hidden. Turing-complete base. |
 | Holographic vs pathway | **BREAKTHROUGH** | 1-step matrix multiply: 0.0025% solutions generalize. 8-tick pathway: 0% in 2M samples. Same W — holographic is fundamentally superior. |
 | Shared W > layered W | **Validated finding** | Shared W tick=2 solves PARITY (100%). Layered W (frozen W1 + independent W2) = 87%. Recurrence = self-compatibility constraint that HELPS search. |
-| Task hierarchy | **Validated finding** | ADD (1-tick linear) < PARITY (2-tick shared W) < MUL (unsolved). C19 activation = no improvement at 1-step. |
+| Task hierarchy | **Validated finding** | ADD (1-tick linear) < PARITY (2-tick shared W) < MUL (unsolved). C19 fix = no improvement, but C19 per-neuron C = ADD+PAR 100%. |
+| Activation sweep | **Validated finding** | Swish = best for MUL (75%). C19 per-C = best for ADD+PAR (100%+100%). ReLU = best overall. All normalizations (softmax, proportion) worse. Task-dependent activation = biologically correct. |
+| GCD neuron | **Experimental** | Common denominator processing: a==b? best (88%) but GCD=1 on thermometer+ternary inputs. Concept valid, needs wider weight range. |
 
 The Rust lane is already solid on core runtime shape, persistence, and the need for a learnable readout. The topology representation experiments (2026-04-07) showed that the current `ConnectionGraph` (HashSet + parallel Vecs + CSR) can be replaced with a simpler sorted list representation for a 6x speedup at identical accuracy. What remains open is not whether the port works at all, but how to push language evolution beyond the stable band that the current search regime keeps rediscovering.
 

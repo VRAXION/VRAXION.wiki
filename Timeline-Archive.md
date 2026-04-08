@@ -70,9 +70,46 @@ If code and docs disagree about **Current mainline**, the code wins.
 | 2026-04-07 — Performance deep dive and topology representation experiments | Smoke-port branch merged: compact types (-30%), skip-inactive (-49%), fully sparse tick O(active), sparse input API (-62-72%), CoW evolution snapshots. Steam Deck local benchmarking revealed ListNet (sorted 2D list topology) is 6x faster than INSTNCT's HashSet+CSR at identical accuracy. Branch cleanup: all merged/stale branches deleted, single `main` remains. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 | 2026-04-08 — Overnight ListNet sweeps + fair comparison correction | Overnight: edge cap=100 > cap=1000 (interference reduction validated), 20% band is 1+1 ES ceiling, no cache cliff. **Correction**: the initial "6x faster" claim compared ListNet 1+1 vs INSTNCT 1+9 jackpot (unfair). Fair 1+1 vs 1+1: INSTNCT library wins at H≥512 (+26-130%) due to CSR skip-inactive. ListNet wins only at H=256 (+8%). Packed NeuronParams (threshold+channel+polarity = 4 bytes) gives 8-10% spike speedup at all H. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 | 2026-04-08 (continued) — EDGES DON'T MATTER on bigram (deterministic proof) | Ablation: trained (298 edges) = removed (0) = random (298) = params-only (0) = all 20.3%. The network learns purely from neuron params, not topology. Edge mutations are noise on the bigram task. Freeze-layer, burst, prune all confirmed same ceiling. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
-| Current frontier | **Edge topology is irrelevant for bigram**. The 20.3% ceiling comes from neuron parameters (threshold/channel/polarity) alone. Need a harder task where topology actually matters (sequential dependencies, multi-step reasoning) to validate edge-based learning. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
+| 2026-04-08 (continued) — Edges MATTER for computation: addition +52pp | Addition ablation: INSTNCT 56-60% with edges vs 4% without (+52-56pp). Edges are the computing substrate — irrelevant for lookup (bigram) but critical for computation (addition). Phi overlap short-circuits bigram: input charge is directly visible at output, no propagation needed. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| Current frontier | **Task-dependent edge importance confirmed.** Bigram = lookup (edges irrelevant, projection learns). Addition = computation (edges critical, build circuits). Next: harder computation tasks, ListNet vs INSTNCT on addition, edge topology analysis on trained addition networks. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
 
 ## Latest Entries
+
+---
+
+### 2026-04-08 — Edges MATTER for computation tasks (addition +52pp ablation)
+
+**Status:** Confirmed
+
+**What changed**
+
+- Addition task (a+b, a,b in 0-4, 25 examples, random=11.1%):
+  - INSTNCT library: **56-60%** with edges, **4%** without = **+52-56pp edge contribution**
+  - ListNet (separated I/O): **24-44%** with edges, **4%** without = **+20-40pp**
+- This definitively answers the "do edges matter" question: **task-dependent**.
+  - **Bigram** (next char prediction): edges = 0pp contribution. The phi-overlap geometry lets the projection read input charge directly — no propagation needed. A lookup task.
+  - **Addition**: edges = +52pp contribution. The input (two digits) must be COMBINED to produce the sum. Edge topology builds the computing circuit that transforms input→output. Without edges, no signal reaches the output zone.
+
+**Why it mattered**
+
+- Resolves the apparent contradiction between "topology is knowledge (28.5σ)" findings and the overnight "edges don't matter" ablation. Both are correct — for different tasks.
+- The phi-overlap geometry was specifically designed for bigram/language where input→output proximity helps. For computation tasks (addition, logic), separated I/O is more appropriate.
+- INSTNCT library outperforms ListNet on addition (56-60% vs 24-44%) despite both using the same edge count (~20-55). The library's CSR propagation, phi geometry, and Int8Projection produce better charge patterns.
+
+**Evidence**
+
+| Config | Task | With edges | Without edges | Edge diff |
+|---|---|---:|---:|---:|
+| INSTNCT library | Addition | 56-60% | 4% | **+52-56pp** |
+| ListNet sep I/O | Addition | 24-44% | 4% | **+20-40pp** |
+| INSTNCT library | Bigram | 20.3% | 20.3% | 0pp |
+| ListNet phi | Bigram | 20.3% | 20.3% | 0pp |
+
+**Promotions / Rejections**
+
+- Promoted: task-dependent edge importance as core architectural understanding. Addition as the canonical "edges matter" task. Separated I/O as the correct geometry for computation tasks.
+- Corrected: "edges don't matter" downgraded from universal finding to bigram-specific finding.
+- Retained: all bigram ablation results remain valid. The phi-overlap short-circuit is a feature for language tasks, not a bug.
 
 ---
 

@@ -72,9 +72,42 @@ If code and docs disagree about **Current mainline**, the code wins.
 | 2026-04-08 (continued) — EDGES DON'T MATTER on bigram (deterministic proof) | Ablation: trained (298 edges) = removed (0) = random (298) = params-only (0) = all 20.3%. The network learns purely from neuron params, not topology. Edge mutations are noise on the bigram task. Freeze-layer, burst, prune all confirmed same ceiling. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 | 2026-04-08 (continued) — Edges MATTER for computation: addition +52pp | Addition ablation: INSTNCT 56-60% with edges vs 4% without (+52-56pp). Edges are the computing substrate — irrelevant for lookup (bigram) but critical for computation (addition). Phi overlap short-circuits bigram: input charge is directly visible at output, no propagation needed. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 | 2026-04-08 (continued) — INSTNCT memorizes, does NOT generalize | Generalization test: 0% test accuracy on held-out addition examples. Train/test split on 0-4 and 0-9 ranges all show pure memorization. Memorization capacity ≈ 1 example per edge. The spiking network builds lookup tables, not algorithms. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
-| Current frontier | **The architecture memorizes, not generalizes.** Edge topology = lookup table (SDR→charge→class), not computing substrate. The 72% ceiling = memorization capacity of ~20 edges. Breaking this requires architectural change: recurrence across tokens, learned readout beyond Int8, or fundamentally different signal encoding. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
+| 2026-04-08 (continued) — 72% ceiling unbreakable + stateful training fails | Push100 (jackpot + 5min + cap 100/300/500): all same 72% seed-deterministic. Freeze-grow: 0 new edges after cycle 0. Stateful (no reset): state carry causes noise (train 10-30% vs 60-65% with reset). The ceiling is SDR+init deterministic, not search-budget limited. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| Current frontier | **The architecture memorizes, not generalizes.** 0% test accuracy on held-out addition examples. State carry (no reset) makes things worse. Edge topology = lookup table. Memorization capacity ≈ 1 example per edge. Needs architectural rethink: compositional input encoding, iterative fixed-point convergence, or cross-example recurrence that the current spiking dynamics cannot support. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
 
 ## Latest Entries
+
+---
+
+### 2026-04-08 — 72% ceiling unbreakable, stateful fails, zero generalization confirmed
+
+**Status:** Confirmed
+
+**What changed**
+
+- **Push100** (jackpot 1+9, 5min/seed, edge_cap 100/300/500): every configuration produces the same seed-deterministic result. Seed 42=60%, seed 1042=72%, seed 2042=60%. The ceiling is not search-budget limited.
+- **Addition diagnose**: the network predicts by memorizing input-output pairs, not by computing. Sum=4 (5 input combos) = worst at 20-40%. Sum=0 and sum=8 (1 input each) = easiest to memorize. Prediction histogram shows overuse of a few default outputs.
+- **Freeze-grow** (prune-freeze cycles): flatlines after cycle 0. The evolution adds ~19 edges in the first cycle, then finds 0 beneficial mutations in subsequent cycles. The 60% ceiling is reached in one shot.
+- **Stateful training** (no reset between examples): state carry causes noise, not procedural learning. Train accuracy drops from 60-65% (with reset) to 10-30% (no reset). Edge count floods to cap (300). Test generalization: still 0%.
+- **0-9 addition** (100 examples, 19 classes): only 27-30% accuracy with ~35 edges. Memorization capacity ≈ 1 example per edge, confirming the lookup table model.
+
+**Evidence**
+
+| Experiment | Key result |
+|---|---|
+| Push100 all configs | 72% max, seed-deterministic |
+| Diagnose sum=4 | 20-40% (worst, 5 combos) |
+| Diagnose sum=0 | 100% (best, 1 combo) |
+| Freeze-grow | 0 new edges after cycle 0 |
+| Stateful train | 10-30% (noise, worse than reset) |
+| 0-9 addition | 30% at 35 edges (≈ 1 ex/edge) |
+| Generalization | 0% test on all splits |
+
+**Promotions / Rejections**
+
+- Confirmed: pure memorization. No algorithmic generalization in any tested configuration.
+- Rejected: jackpot as ceiling breaker (same result as 1+1). Freeze-grow (flatlines). Stateful training (makes things worse). More ticks (degrades). Higher edge cap (same seed-deterministic ceiling).
+- The limiting factor is not search budget, edge cap, propagation time, or state management. It is the **architecture's inability to build compositional/algorithmic circuits** from the current spiking dynamics + random SDR encoding.
 
 ---
 

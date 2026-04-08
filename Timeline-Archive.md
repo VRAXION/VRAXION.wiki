@@ -68,9 +68,49 @@ If code and docs disagree about **Current mainline**, the code wins.
 | 2026-04-06 — Hyperparameter exhaustion and frontier narrowing | 11 tuning and strategy axes failed to lift the stable 17-18% band. Pocket-pair depth, shared-interface merge tests, and Watts-Strogatz init all clarified what does not create a new regime, while Rust library hardening continued around checkpoint persistence plus separated edge-cap/quality logic. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 | 2026-04-06 (continued) — Pocket pair parity, shared-female refutation, and WS falsification | Two H=256 charge-chained pockets reached **19.6% peak** at parity only; shared-female tests kept male Jaccard near `3%` despite `88-98.5%` prediction agreement; Watts-Strogatz init matched the same ceiling with worse edge efficiency. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 | 2026-04-07 — Performance deep dive and topology representation experiments | Smoke-port branch merged: compact types (-30%), skip-inactive (-49%), fully sparse tick O(active), sparse input API (-62-72%), CoW evolution snapshots. Steam Deck local benchmarking revealed ListNet (sorted 2D list topology) is 6x faster than INSTNCT's HashSet+CSR at identical accuracy. Branch cleanup: all merged/stale branches deleted, single `main` remains. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
-| Current frontier | Topology representation: ListNet's sorted `Vec<Vec<u16>>` proven 6x faster. Next: integration into `instnct-core` library, replacing HashSet+CSR with simpler sorted-list storage. Exploration/eval regime remains the ceiling, not topology representation. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
+| 2026-04-08 — Overnight ListNet validation sweep (5 experiments, Steam Deck) | ListNet confirmed 2.5-6.8x faster than INSTNCT at all H values (256-4096). Edge cap=100 beats cap=1000 (interference reduction). The 20% accuracy band is a hard 1+1 ES ceiling — 300s = same result as 120s. No cache cliff with ListNet (smooth O(H) scaling). 2.0 µs/tok at H=512. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| Current frontier | ListNet integration into `instnct-core` library. The 20% ceiling is confirmed as a search-regime limit, not representation or capacity. Breaking it requires jackpot, better fitness, or fundamentally different search — not faster propagation. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
 
 ## Latest Entries
+
+---
+
+### 2026-04-08 — Overnight ListNet validation (5 sweeps, Steam Deck)
+
+**Status:** Confirmed
+
+**What changed**
+
+- Five overnight sweeps validated ListNet (sorted `Vec<Vec<u16>>` topology) as a production-worthy replacement for INSTNCT's HashSet+CSR. Head-to-head at H=256: ListNet 3847 step/s vs INSTNCT 564 step/s (**6.8x**), accuracy noise-equivalent (20.4% vs 20.6%). At H=2048: **2.5x** speedup, identical accuracy.
+- Edge cap sweep at H=1024 showed cap=100 (20.7% mean) > cap=300 (20.6%) > cap=1000 (19.8%). Fewer edges = less interference = better mean accuracy. Supports the interference reduction thesis.
+- Long run at H=512 (300s/seed, 5 seeds): best=20.8%, mean=20.0%, spread=1.4pp, **2.0 µs/token**. The 20% band is identical to 120s runs — the ceiling is search-regime-bound, not time-bound.
+- Cache A/B/C/D sweep showed smooth O(H) scaling with no discontinuities at L1/L2 boundaries. INSTNCT showed cache cliffs; ListNet does not, due to simpler memory layout.
+
+**Why it mattered**
+
+- This closes the topology representation question with strong evidence: sorted `Vec<Vec<u16>>` is the recommended storage for sparse networks at E<=300. No HashSet, no CSR, no parallel Vecs needed.
+- The interference finding (cap=100 > cap=1000) directly supports the "sparse + many neurons = searchable space" thesis from the earlier session.
+- The 20% ceiling confirmation redirects effort: further speedup of the representation layer is pointless. The bottleneck is the 1+1 ES search regime. Jackpot selection (1+9), better fitness functions, or multi-population strategies are the only paths to break the band.
+
+**Evidence**
+
+| Metric | Result |
+|---|---|
+| ListNet vs INSTNCT speedup | 2.5x (H=2048) to 6.8x (H=256) |
+| Best overnight accuracy | **23.8%** (H=512, seed 4042) |
+| Mean accuracy band | 19.7-21.1% across all configs |
+| Edge cap winner | cap=100 (20.7% mean) |
+| Long run ceiling | 20.0% mean at 300s = same as 120s |
+| Propagation speed | **2.0 µs/token** (H=512 ListNet) |
+| Cache scaling | Smooth O(H), no cliff |
+
+**Promotions / Rejections**
+
+- Promoted: ListNet as recommended topology representation. Edge cap=100-300 as optimal range. H=512 as recommended Steam Deck local config.
+- Confirmed: 20% accuracy ceiling is a search-regime property (1+1 ES), not representation or capacity.
+- Rejected: precompiled/CSR approach adds complexity without measurable benefit over `Vec<Vec<u16>>` at E<=300. FlatNet fixed arrays waste memory. FireNet gather approach slower than ListNet scatter due to activation clone overhead.
+
+---
 
 ---
 

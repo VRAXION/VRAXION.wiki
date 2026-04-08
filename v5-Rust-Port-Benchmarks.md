@@ -32,6 +32,8 @@ This page is the public Rust-facing surface for the `instnct-core` lane: current
 | ListNet topology representation | **Validated finding** | Sorted `Vec<Vec<u16>>` fan-out per source: 6x faster evolution steps than HashSet+CSR at identical accuracy. Tested on Steam Deck (AMD Van Gogh). Candidate for replacing `ConnectionGraph` in library. |
 | Edge budget sweep (H vs density) | **Validated finding** | Fixed 20K edge budget: H=4096 sparse (0.1%, 28 edges) peaked at 21.2% vs H=256 dense (30%, 6553 edges) at 18.0%. Bigger sparse networks find better circuits with fewer edges. |
 | Eval token sweep | **Validated finding** | Fixed 60K eval budget: 20 tokens x 3 jackpot trials = 249 step/s, 18.2% peak. Jackpot denoises cheap evals. |
+| Overnight ListNet validation | **Validated finding** | 5 sweeps, 5 seeds each on Steam Deck. ListNet 2.5-6.8x faster than INSTNCT, identical accuracy. Edge cap=100 optimal. 20% ceiling = 1+1 ES search limit. 2.0 µs/tok at H=512. Smooth cache scaling (no L1/L2 cliff). |
+| Interference reduction (edge cap) | **Validated finding** | Cap=100 (20.7% mean) > cap=300 (20.6%) > cap=1000 (19.8%) at H=1024. Fewer edges = less mutual interference per mutation = better search. |
 
 The Rust lane is already solid on core runtime shape, persistence, and the need for a learnable readout. The topology representation experiments (2026-04-07) showed that the current `ConnectionGraph` (HashSet + parallel Vecs + CSR) can be replaced with a simpler sorted list representation for a 6x speedup at identical accuracy. What remains open is not whether the port works at all, but how to push language evolution beyond the stable band that the current search regime keeps rediscovering.
 

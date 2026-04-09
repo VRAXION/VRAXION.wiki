@@ -54,6 +54,10 @@ This page is the public Rust-facing surface for the `instnct-core` lane: current
 | Task hierarchy | **Validated finding** | ADD (1-tick linear) < PARITY (2-tick shared W) < MUL (unsolved). C19 fix = no improvement, but C19 per-neuron C = ADD+PAR 100%. |
 | Activation sweep | **Validated finding** | Swish = best for MUL (75%). C19 per-C = best for ADD+PAR (100%+100%). ReLU = best overall. All normalizations (softmax, proportion) worse. Task-dependent activation = biologically correct. |
 | GCD neuron | **Experimental** | Common denominator processing: a==b? best (88%) but GCD=1 on thermometer+ternary inputs. Concept valid, needs wider weight range. |
+| **Readout = bottleneck** | **BREAKTHROUGH** | output/calibration→round BROKE multiplication (divides by zero when target=0). Nearest-mean readout unlocks MUL and 6 other tasks. The architecture was always capable — the readout was wrong. |
+| **ALL 8 tasks solved** | **BREAKTHROUGH** | Float gradient + per-neuron bias + signed square + nearest-mean: ADD, MUL, SUB, MAX, MIN, a==b, \|a-b\|, PAR = ALL 100%. N=8 neurons, 72 float params. Per-connection bias WORSE (overparameterized). |
+| Weight range scaling | **Validated finding** | Binary ±1 solves MUL at N=3 (margin=0.3, exhaustive 4K). ±2 margin=30. ±4 margin=73. More bits = bigger margin. More neurons compensate fewer bits. |
+| Per-neuron > per-connection bias | **Validated finding** | Per-neuron bias (72 params) beats per-connection bias (112 params) on MUL with gradient. Fewer params = better convergence. |
 
 The Rust lane is already solid on core runtime shape, persistence, and the need for a learnable readout. The topology representation experiments (2026-04-07) showed that the current `ConnectionGraph` (HashSet + parallel Vecs + CSR) can be replaced with a simpler sorted list representation for a 6x speedup at identical accuracy. What remains open is not whether the port works at all, but how to push language evolution beyond the stable band that the current search regime keeps rediscovering.
 

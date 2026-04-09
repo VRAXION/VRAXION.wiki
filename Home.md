@@ -26,7 +26,7 @@ This page is the mission-first technical front door. Use [Pages](https://vraxion
 - **Stable public release:** [`v5.0.0-beta.1`](https://github.com/VRAXION/VRAXION/releases/tag/v5.0.0-beta.1) is the current Rust beta release; [`v4.2.0`](https://github.com/VRAXION/VRAXION/releases/tag/v4.2.0) remains the Python release baseline.
 - **Public research lane:** English remains the first-class public lane; task-memory and GPU stay secondary validation surfaces.
 - **Implementation momentum:** Rust is now the primary implementation surface. Smooth cosine-bigram fitness + 1+9 jackpot reached **24.6% peak** (Python parity). Performance deep dive landed compact types, sparse tick, and CoW snapshots.
-- **Current frontier:** topology representation (ListNet 6x faster, validated), exploration/eval regime improvements, and integration of performance findings into the library.
+- **Current frontier:** holographic architecture proven — 8 neurons solve all arithmetic (ADD/MUL/SUB/MAX/MIN/PAR/a==b/|a-b|) at 100%. Signed square activation + nearest-mean readout + per-neuron bias. Scaling to real tasks is the next challenge.
 
 ## What Vraxion Is
 

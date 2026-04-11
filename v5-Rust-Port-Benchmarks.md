@@ -7,7 +7,9 @@ This page is the public Rust-facing surface for the `instnct-core` lane: current
 - Rust is now a serious parallel implementation lane for **INSTNCT**, not just a forward-pass port.
 - The core systems substrate is in place: owned `Network`, rollback snapshots, mutation API, CSR acceleration, learnable int8 readout, SDR table, and checkpoint persistence.
 - **Smooth cosine-bigram fitness + 1+9 jackpot** reached **24.6% peak** — full Python parity (A/B tests 2026-04-06, 6 seeds each).
-- Root cause analysis (Python vs Rust deep dive, 2026-04-06) identified three key differences: (1) fitness function shape → +2.6pp, (2) multi-worker jackpot → +3.4pp, (3) fixed vs co-evolving W → mixed. Both winning factors are now the default in `evolve_language.rs`.
+- **Equilibrium Propagation (EP) + C19** is now the primary learning algorithm: 100% on all byte-level tasks, cortex routing at 100% float / 96% int. Three validated deploy paths: functional LUT, int16 settle, EP→Distill→LutGate.
+- **GPU ternary exhaustive search** makes per-neuron LUT baking practical: N=14 in 36s on RTX 4070 Ti SUPER. Width unlimited with sparse 14-input-per-neuron connectivity.
+- **Video upscaler POC** confirmed EP regression is insufficient (-0.8 dB vs bilinear) — VRAXION's strength is classification/decision, not pixel regression.
 - Detailed chronology, reversals, and cross-surface context live on [Research Process & Archive](Timeline-Archive). For the public website snapshot of this lane, see [Website: Rust](https://vraxion.github.io/VRAXION/rust/).
 
 ## Public Rust Validation Checkpoints
@@ -58,8 +60,18 @@ This page is the public Rust-facing surface for the `instnct-core` lane: current
 | **ALL 8 tasks solved** | **BREAKTHROUGH** | Float gradient + per-neuron bias + signed square + nearest-mean: ADD, MUL, SUB, MAX, MIN, a==b, \|a-b\|, PAR = ALL 100%. N=8 neurons, 72 float params. Per-connection bias WORSE (overparameterized). |
 | Weight range scaling | **Validated finding** | Binary ±1 solves MUL at N=3 (margin=0.3, exhaustive 4K). ±2 margin=30. ±4 margin=73. More bits = bigger margin. More neurons compensate fewer bits. |
 | Per-neuron > per-connection bias | **Validated finding** | Per-neuron bias (72 params) beats per-connection bias (112 params) on MUL with gradient. Fewer params = better convergence. |
+| **C19 exhaustive ALU** | **Validated finding** | All 9 logic gates (AND/OR/NOT/XOR/NAND/NOR/XNOR/IMPLY/BUF) with 2 neurons + resting potential, zero hidden. 3-input: XOR3+MAJ = 1 neuron, full adder = 2. Complete 8-bit ALU + multiplier. Verilog synthesis: 6708 gates (~4× standard ALU). |
+| **EP + C19 bidirectional learning** | **BREAKTHROUGH** | Equilibrium Propagation with C19 rho=8: **100% on ALL byte-level tasks** (popcount, nibble class, byte add). Contrastive Hebbian (W += not -=), 18-tick convergence. EP trained weights: 100% settle, only 63% feedforward — bidirectional dynamics ARE the computation. |
+| **Cortex routing** | **Validated finding** | EP-trained cortex dispatches ALU ops at 100% float, 96.1% frozen. Non-math decisions: 99.6-100%. Full pipeline (256 scenarios): 83.6%. C19 > tanh for cortex tasks. |
+| **EP ≠ feedforward** | **BREAKTHROUGH** | EP-trained weights give 63% in feedforward LutGate bake vs 100% with bidirectional settle. The settle dynamics cannot be replaced by a single forward pass. This is architecturally fundamental: settle hardware IS the computation, not an optimization. |
+| **Greedy freeze** | **Validated finding** | Neuron-by-neuron int8 quantization with EP retraining: 100% with write-back (float eval). Weight quantization works — the int8 inference pipeline rescaling is the bottleneck, not the weights. Per-layer quantization > global. |
+| **Int16 settle** | **Validated finding** | Integer-only EP inference: 96.1% (popcount), 99.2% (nibble class) vs float. Zero overflow (>>7 accumulator shift fix), 9-18 tick convergence, zero float hardware needed. 6 adversarial attacks tested. |
+| **EP→Distill→LutGate** | **Validated finding** | EP trains oracle (all-input settle), random search builds feedforward LutGate neurons reproducing oracle. 100% on 8-bit popcount and nibble class. ByteAdd (16→5): 46% (search space too large for 5-bit output). |
+| **Functional LUT** | **Validated finding** | Run EP on ALL possible inputs, store results. 100% accuracy guaranteed but only scales to ≤14-bit input (GPU exhaustive). Beyond 14 bit: combinatorially impractical. |
+| **GPU ternary exhaustive** | **Validated finding** | RTX 4070 Ti SUPER: N=13 561K/s (8.5s), N=14 403K/s (36s), N=16 99K/s (22min est). GPU 31× faster than CPU (24 threads). VRAM-safe (1GB cap). Practical limit: N=14 per neuron. Sparse: 14 inputs/neuron, width unlimited. |
+| **Video upscaler POC** | **Validated finding (negative)** | EP temporal upscaler (32→64→16, YCbCr, 3.1 KB): -0.8 dB vs bilinear. EP regression fails — contrastive Hebbian too weak for pixel-level continuous values. 2-layer → NaN. EP = classification, not regression. |
 
-The Rust lane is already solid on core runtime shape, persistence, and the need for a learnable readout. The topology representation experiments (2026-04-07) showed that the current `ConnectionGraph` (HashSet + parallel Vecs + CSR) can be replaced with a simpler sorted list representation for a 6x speedup at identical accuracy. What remains open is not whether the port works at all, but how to push language evolution beyond the stable band that the current search regime keeps rediscovering.
+The Rust lane has evolved beyond evolution-search into Equilibrium Propagation territory. EP + C19 proves that ONE primitive (LutGate neuron) handles computation, learning, and memory via bidirectional settle. The deployment pipeline has three validated paths with clear tradeoffs (accuracy vs input size vs hardware complexity). The key open question is no longer whether the architecture works (it does, 100%), but whether EP-trained networks can scale to real-world tasks beyond byte-level I/O.
 
 ## Implementation Status
 

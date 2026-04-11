@@ -26,7 +26,7 @@ This page is the mission-first technical front door. Use [Pages](https://vraxion
 - **Stable public release:** [`v5.0.0-beta.1`](https://github.com/VRAXION/VRAXION/releases/tag/v5.0.0-beta.1) is the current Rust beta release; [`v4.2.0`](https://github.com/VRAXION/VRAXION/releases/tag/v4.2.0) remains the Python release baseline.
 - **Public research lane:** English remains the first-class public lane; task-memory and GPU stay secondary validation surfaces.
 - **Implementation momentum:** Rust is now the primary implementation surface. Smooth cosine-bigram fitness + 1+9 jackpot reached **24.6% peak** (Python parity). Performance deep dive landed compact types, sparse tick, and CoW snapshots.
-- **Current frontier:** holographic architecture proven — 8 neurons solve all arithmetic (ADD/MUL/SUB/MAX/MIN/PAR/a==b/|a-b|) at 100%. Signed square activation + nearest-mean readout + per-neuron bias. Scaling to real tasks is the next challenge.
+- **Current frontier:** Equilibrium Propagation (EP) + C19 bidirectional learning proven — 100% on all byte-level classification tasks, cortex routing, ALU dispatch. Three deployment paths validated: functional LUT (100%, ≤14 bit), int16 settle (96-99%, any size), EP→Distill→LutGate (100%, 8 bit). GPU ternary exhaustive search: N=14 in 36s. EP regression insufficient for pixel-level tasks (video upscaling) — VRAXION's strength is classification/decision, not continuous regression.
 
 ## What Vraxion Is
 

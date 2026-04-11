@@ -10,7 +10,7 @@
 
 - [Theory of Thought](Theory-of-Thought)
 
-## v5.0 Public Beta Prep
+## Implementation
 
 - [Rust Implementation Surface](v5-Rust-Port-Benchmarks)
 

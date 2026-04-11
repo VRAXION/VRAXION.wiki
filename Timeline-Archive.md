@@ -86,9 +86,102 @@ If code and docs disagree about **Current mainline**, the code wins.
 | 2026-04-09 (continued) — READOUT WAS THE BOTTLENECK: 7/10 tasks solved | Switching from output/calibration→round to nearest-mean readout unlocked MUL (100%!), SUB, MIN, a==b, |a-b|. The output/cal readout divided by zero for MUL (1×0=0). 3 neurons + integer ±2 + signed square + nearest-mean = 7/10 tasks at 100%. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 | 2026-04-09 (continued) — Float gradient solves ALL 8 tasks | Per-neuron bias + float weights + numerical gradient + nearest-mean readout = MUL ✓, PAR ✓, a==b ✓ — all previously unsolved tasks now 100%. Per-connection bias WORSE (overparameterized). N=8 neurons, 72 float params, 30 starts × 10K gradient steps. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 | 2026-04-09 (continued) — Weight range scaling | Binary ±1 solves MUL at N=3 (margin=0.3). More neurons = bigger margin: N=15 binary margin=13. ±2 N=3 margin=30. Bits × neurons = constant quality tradeoff. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
-| Current frontier | **ALL 8 arithmetic tasks solved (100%).** The recipe: holographic matrix (8 neurons, all-to-all) + signed square activation + per-neuron bias + nearest-mean readout. Integer random search for 7/8, float gradient for PAR. Next: scale to 8-bit arithmetic, chain operations, real-world tasks. The architecture is proven — scaling is the challenge. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks), [INSTNCT Architecture](INSTNCT-Architecture) |
+| 2026-04-09 to 2026-04-10 — C19 exhaustive ALU + FPGA synthesis | C19 logic gates exhaustive-verified (all 9 gates, 2 neurons, zero hidden). 3-input gates: XOR3+MAJ = 1 neuron each, full adder = 2 neurons. Complete 8-bit ALU + multiplier. Verilog synthesis: 6708 gates (vs 1706 standard ALU, ~4× overhead for neuromorphic). 4-bit C19 CPU from verified neurons. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| 2026-04-10 — Equilibrium Propagation + C19 bidirectional learning | EP (contrastive Hebbian) with C19 rho=8 achieves **100% on all byte-level tasks** (popcount, nibble class, byte add). EP settle is bidirectional — forward+backward dynamics converge to correct output. Key: W += (not -=) for contrastive update. Greedy neuron-by-neuron freeze: 100% with write-back (weight quantization OK, int8 inference pipeline is the bottleneck). | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| 2026-04-10 (continued) — EP-trained cortex routes computation | Cortex dispatches ALU ops (ADD/SUB/AND/OR/XOR/MIN) at 100% float, 96.1% frozen. Non-math decisions (danger, species, temporal): 99.6-100%. Full pipeline (256 scenarios): 83.6% overall. EP ≠ feedforward: 63% LutGate vs 100% settle. Critical insight: bidirectional dynamics ARE the computation. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| 2026-04-10 (continued) — Deployment pipeline: LutGate + int16 settle + distill | Three deploy paths validated: (1) Functional LUT: 100% but ≤14-bit input only. (2) Int16 settle: 96-99% accuracy, zero float, 9-18 tick convergence, ≫7 accumulator shift fix. (3) EP→Distill→LutGate: EP trains oracle, random search builds feedforward neurons — 100% on 8-bit popcount/nibble. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| 2026-04-11 — Ternary exhaustive search: GPU N=14 in 36 sec | GPU (RTX 4070 Ti SUPER) ternary exhaustive: N=13 561K/s (8.5s), N=14 403K/s (36s), N=16 99K/s (22min est). Sparse connectivity: each neuron sees 14 of W total inputs — width unlimited. CPU: N=13 18K/s (4.5min, 24 threads). VRAM-safe version with 1GB cap prevents RAM spill. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| 2026-04-11 (continued) — Video upscaler POC: EP regression fails | EP temporal upscaler (32→64→16, YCbCr split, 20-tick settle, 3.1 KB model). Result: **-0.8 dB vs bilinear** — EP contrastive Hebbian doesn't produce strong enough gradients for pixel-level regression. Temporal feedback: -3.2 dB (degraded, not improved). EP excels at classification (100%) but NOT pixel regression. 2-hidden-layer attempt → NaN divergence. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| Current frontier | **EP + C19 bidirectional learning proven.** 100% on all byte tasks, cortex routing, ALU dispatch. Three deploy paths: functional LUT (100%, ≤14 bit), int16 settle (96-99%, any size), EP→Distill→LutGate (100%, 8 bit). GPU ternary exhaustive: N=14 in 36s. Video upscaler: EP regression insufficient — classification is VRAXION's strength, not pixel regression. Next: backprop-trained upscaler weights on settle hardware, or pivot to proven decision/classification use cases. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 
 ## Latest Entries
+
+---
+
+### 2026-04-11 — Video Upscaler POC: EP regression insufficient
+
+**Status:** Confirmed
+
+**What changed**
+
+- Built a temporal video upscaler proof-of-concept using EP settle dynamics: 2× upscale, YCbCr split (Y: 32→64→16, Cb/Cr: 8→16→4), 20-tick EP settle, 3.1 KB total model.
+- The idea: previous frame output initializes settle output states → settle naturally blends current + previous without motion vectors. Like DLSS on a $1 chip.
+- Result: **-0.8 dB vs bilinear** baseline. Temporal feedback actually degraded quality (-3.2 dB "gain"). EP contrastive Hebbian learning does not produce strong enough gradients for continuous pixel-level regression.
+- 2-hidden-layer attempt (32→64→64→16) diverged to NaN after ~50-100 epochs despite lr=0.0005, beta=0.1, gradient clipping=0.05.
+- Research swarm (13 agents, 3 parallel lines) confirmed: approach is novel (no prior EP+settle+integer video SR), FRVSR (CVPR 2018) validates prev-output feedback, but realistic quality target would be +2-4 dB vs bicubic (not vs bilinear).
+
+**Why it mattered**
+
+- Definitively separates VRAXION's strengths: **classification/decision = 100%** (proven), **pixel regression = insufficient** (EP Hebbian learning too weak for continuous values).
+- Clarifies the product direction: VRAXION competes on sensor classification, anomaly detection, command recognition — not image/video quality enhancement.
+
+**Evidence**
+
+| Metric | Value |
+|---|---|
+| Bilinear baseline | 12.4 dB |
+| VRAXION EP upscale | 11.6 dB (-0.8 dB) |
+| Temporal feedback | -3.2 dB (degraded) |
+| 2-hidden-layer | NaN divergence |
+| Model size | 3.1 KB |
+
+---
+
+### 2026-04-11 — GPU ternary exhaustive search benchmarks
+
+**Status:** Confirmed
+
+**What changed**
+
+- GPU (RTX 4070 Ti SUPER, 16 GB VRAM) dramatically accelerates ternary exhaustive search: N=13 in 8.5s (561K/s), N=14 in 36s (403K/s), N=16 estimated 22min (99K/s).
+- CPU comparison: N=13 = 4.5 min (18K/s, Ryzen 3900X 24 threads). GPU is **31× faster** at N=13.
+- VRAM-safe version with 1 GB cap prevents system freeze from VRAM→RAM spill. Conservative batch sizing with explicit `torch.cuda.empty_cache()` + `gc.collect()`.
+- Practical limit: N=14 (36s) is the sweet spot for per-neuron exhaustive LUT baking. N=16 (22min) acceptable for critical neurons. Beyond N=16: impractical even on GPU.
+- Sparse connectivity: each neuron sees only 14 of W total inputs — width is unlimited, only fan-in per neuron matters.
+
+**Why it mattered**
+
+- Confirms that the ternary LutGate approach scales to real networks: width=128 with 14 inputs/neuron means each neuron is individually exhaustive-verifiable.
+- GPU acceleration makes the deploy pipeline practical: train with EP (float, any width), then bake each neuron's LUT via GPU exhaustive search (36s/neuron).
+
+---
+
+### 2026-04-10 — EP + C19 cortex routing + deployment pipeline
+
+**Status:** Confirmed
+
+**What changed**
+
+- **EP bidirectional learning with C19 rho=8** achieves 100% on ALL byte-level tasks: popcount (8→1), nibble class (8→4 one-hot), byte add (16→5).
+- **Cortex routing**: EP-trained cortex dispatches ALU operations (ADD/SUB/AND/OR/XOR/MIN) at 100% float, 96.1% frozen (int8). Non-mathematical decisions (danger detection, species classification, temporal context): 99.6-100%. Full integrated pipeline (256 scenarios, mode detection + ALU + SDM): 83.6%.
+- **Critical discovery: EP ≠ feedforward.** EP-trained weights give only 63% accuracy in feedforward mode (per-neuron LutGate bake), but 100% with bidirectional settle. The settle dynamics ARE the computation — they cannot be replaced by a single forward pass.
+- **Three deployment paths validated:**
+  1. **Functional LUT** (100%, ≤14-bit input): run EP on ALL possible inputs, store results in lookup table.
+  2. **Int16 settle** (96-99%, any input size): integer-only EP inference, zero float. 9-18 tick convergence, `>>7` accumulator shift fix prevents overflow.
+  3. **EP→Distill→LutGate** (100%, 8-bit): EP trains oracle table, random search builds new feedforward neurons that reproduce the oracle. Proven on popcount and nibble class.
+- **Greedy freeze**: neuron-by-neuron int8 quantization with EP retraining. Weight quantization is 100% — the bottleneck is the int8 inference pipeline rescaling, not the weights themselves.
+
+**Why it mattered**
+
+- Proves VRAXION's core value proposition: ONE primitive (C19 LutGate neuron) handles computation, learning, AND memory via EP settle dynamics.
+- The "EP ≠ feedforward" insight is architecturally fundamental — it means the settle hardware is not optional, it IS the computation.
+- Three deployment paths give a clear tradeoff: accuracy vs input size vs hardware complexity.
+
+**Evidence**
+
+| Task | EP float | Int16 settle | LutGate feedforward | Functional LUT |
+|---|---|---|---|---|
+| Popcount >4 (8→1) | 100% | 96.1% | 63% | 100% |
+| Nibble class (8→4) | 100% | 99.2% | 63% | 100% |
+| Byte add (16→5) | 100% | 96-99% | — | — |
+| Cortex ALU dispatch | 100% | 96.1% | — | — |
+| Cortex decisions | 99.6-100% | — | — | — |
+
+**Promotions / Rejections**
+
+- **Promoted:** EP + C19 as the primary learning algorithm. Int16 settle as the preferred deploy path for inputs > 14 bits. Greedy freeze for weight quantization.
+- **Confirmed:** EP contrastive Hebbian (W += not -=), C19 rho=8 optimal, 18-tick convergence sufficient, per-layer quantization better than global.
+- **Rejected:** Per-neuron feedforward LutGate bake for EP-trained networks (63%, fundamentally wrong — EP is bidirectional). Global quantization scale (destroys precision). Standard backprop with C19 (58-92%, weaker than EP).
 
 ---
 

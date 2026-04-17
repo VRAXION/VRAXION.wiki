@@ -20,7 +20,7 @@ One list of live public surfaces for the project. Everywhere else in this record
 - The stable public release is still `v4.2.0`; the active architecture line is [INSTNCT Architecture](INSTNCT-Architecture). See [Core Surfaces](#core-surfaces) for the release list.
 - The Rust `v5.0.0-beta` lane (`instnct-core`) is substantial enough to deserve rich chronology, but remains a beta implementation surface rather than the shipped default.
 - The biggest unresolved pressure is no longer basic trainability. It is whether language evaluation, seed variance, and context-dependent task learning survive repeated adversarial reruns, and whether the C19 + float-gradient + fraction-quantization pipeline generalizes beyond the current task suite.
-- The current frontier recipe: **C19 activation (learnable rho + C per neuron) + float gradient training + fraction extraction to 4-6 bit integer weights + C19 baked as LUT** — trained in float, deployed as pure integer inference.
+- The current frontier recipe: **L0 Byte Interpreter LOCKED** — flat 8->4 binary {-1,+1}, pure integer deployment (POPCOUNT -> int32 sum -> int8 output), no C19, no float, no multiply. L1 Input Merger is the next design target. The older C19 + float gradient + fraction extraction pipeline remains valid for the grower lane and L2+ prediction tasks where binary weights are insufficient.
 
 ## Research Protocol
 
@@ -83,6 +83,11 @@ Era-level summary of the research arc. Per-day detail lives in the timeline belo
 | Capability map and gradient era | 2026-04-09 | Readout fix unlocked 7/10 tasks. Float gradient solves all 8. **Connection Point architecture validated** for inter-cluster communication. **ReLU generalizes perfectly across tick depth.** Minimum viable chips: ADD = 1 neuron, binary, no bias. Native charge output: 1-neuron ADD reads the answer off a neuron's charge with no readout layer. Chip composition pipelines ADD into 3-input ADD at 100%. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 | Connectome + integer-deploy pipeline | 2026-04-10 | **Passive relay connectome wins.** Float gradient 200/200 solve rate for ADD. 2D loss landscape smooth. All 5 tasks convert to 4-6 bit integer weights. Two-pool connectome proves C19 structural advantage (40-point gap vs ReLU on MIN). Circuit reuse speeds compatible compound tasks 3.8x. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 | Bias-free grower consolidation | 2026-04-12 | `neuron_grower.rs` consolidated on `main` as a bias-free threshold grower. Removed redundant `bias` parameter from persistent state and search; old bias-bearing state explicitly rejected. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| Abstract-core preprocessor validated | 2026-04-13 | All-binary {-1,+1} exhaustive grower with C19 achieves 100% lossless byte round-trip in 77 bits. Language model float baseline 34.5% (vs INSTNCT 24.6%). Int8 quantization lossless; naive binary quantization collapses. | [Timeline Archive](Timeline-Archive) |
+| Named-layer pipeline: L0-L2 built, overfitting discovered | 2026-04-14 | L0 Byte Interpreter: ternary 3 neurons = 100%. L1 Input Merger: linear 112->96, exact 100% (no sigmoid). L2 Feature Extractor: Conv1D(k=3,f=64)+MLP, 96.6% train but overfits (test 48.5%). Conv beats one-hot (+33pp train). Binary weights: perfect for encoding, FAIL for prediction. ReLU beats C19 in deep networks. Fair A/B: MLP backprop ~18x more parameter-efficient than evolution. | [Timeline Archive](Timeline-Archive) |
+| L0 CANONICAL: binary byte encoder frozen | 2026-04-14 | Exhaustive bitwidth sweep winner: 1-bit binary {-1,+1}, 4 neurons, 36 bits, pure POPCOUNT. Beats ternary (3n/43b) and 2-bit (2n/42b). Backprop STE validated (0.7s vs 194s exhaustive for 2-bit). Topology > weight precision for encoding. INSTNCT sparse edge-list unifies with binary deployment. | [Timeline Archive](Timeline-Archive) |
+| Pure binary pipeline LOCKED | 2026-04-15 | L0 deployment pipeline finalized: no C19, no float, no multiply. POPCOUNT -> int32 sum -> int8 output. Multi-layer encoder WORSE than flat (bottleneck effect). Backprop STE validated but unnecessary at this scale. Architecture locked: L0 FROZEN, L1 next. Emergent INSTNCT topology baseline confirms designed encoder vastly outperforms random wiring. | [Timeline Archive](Timeline-Archive) |
+| Beukers gate + brain-on-top validation | 2026-04-15/16 | Overnight session: 10+ commits, 30+ configs, 21 activation functions swept. Pipeline re-architected: L0 Embedding (16-dim char lookup, LOCKED), L1 Conv (Beukers gate xy/(1+|xy|), k=7, novel discovery from zeta/number theory), Brain (validates on frozen features, +1.4% over end-to-end). Record progression: 77.4% -> 80.1% -> 82.1% -> 83.6% (Beukers). Key: single layer > deep (2-layer Beukers worse), k=7 optimal (14 chars = 2-3 words receptive field), embedding 100% lossless round-trip verified. | [Timeline Archive](Timeline-Archive) |
 
 ```mermaid
 timeline
@@ -123,6 +128,30 @@ timeline
                          : Binary+C19 3/5 tasks
                          : Fraction extraction 4-6 bit integer
         2026-04-12       : Bias-free persistent grower
+    section Abstract-core pipeline
+        2026-04-13       : All-binary preprocessor 77 bits
+                         : Language model 34.5% float baseline
+        2026-04-14       : Ternary byte encoder 3 neurons = 100%
+                         : Linear merger 100% at 86% compression
+                         : Conv pattern finder 96.6% train
+                         : Overfitting discovered train 97% vs test 49%
+                         : Named layer architecture L0-L3
+                         : L0 CANONICAL binary 4n 36b POPCOUNT
+                         : Bitwidth sweep 1b/ternary/2b
+                         : Backprop STE validates gradient path
+        2026-04-15       : Pure binary pipeline LOCKED
+                         : No C19 no float no multiply
+                         : POPCOUNT to int8 end-to-end
+                         : Multi-layer WORSE than flat
+                         : L0 FROZEN L1 next
+    section Beukers gate + brain validation
+        2026-04-15/16    : L0 Embedding 16-dim LOCKED
+                         : Beukers gate xy/(1+|xy|) novel discovery
+                         : k=7 optimal kernel 83.6% record
+                         : Single layer beats deep
+                         : Brain on frozen features +1.4%
+                         : 21 activation functions tested
+                         : Record 77.4 to 80.1 to 82.1 to 83.6
 ```
 
 ## Active Research Gates
@@ -174,6 +203,12 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 <details>
 <summary>Jump to date</summary>
 
+- [2026-04-15/16 — Beukers gate discovery + brain-on-top validation + overnight consolidation](#2026-04-1516--beukers-gate-discovery--brain-on-top-validation--overnight-consolidation)
+- [2026-04-15 — Pure binary pipeline LOCKED: no C19, no float, no multiply — POPCOUNT to int8 end-to-end](#2026-04-15--pure-binary-pipeline-locked-no-c19-no-float-no-multiply--popcount-to-int8-end-to-end)
+- [2026-04-14 — L0 CANONICAL: binary byte encoder frozen + bitwidth sweep + pipeline architecture diagram](#2026-04-14--l0-canonical-binary-byte-encoder-frozen--bitwidth-sweep--pipeline-architecture-diagram)
+- [2026-04-14 — Named-layer pipeline: L0 Byte Interpreter, L1 Input Merger, L2 Feature Extractor, overfitting discovered](#2026-04-14--named-layer-pipeline-l0-byte-interpreter-l1-input-merger-l2-feature-extractor-overfitting-discovered)
+- [2026-04-13 — All-binary preprocessor deep dive: dense MLP to exhaustive-search {-1,+1} grower + language model baseline](#2026-04-13--all-binary-preprocessor-deep-dive-dense-mlp-to-exhaustive-search--11-grower--language-model-baseline)
+- [2026-04-13 — Mirrored autoencoder: hierarchical byte preprocessing via tied-weight MLP + int8 quantization](#2026-04-13--mirrored-autoencoder-hierarchical-byte-preprocessing-via-tied-weight-mlp--int8-quantization)
 - [2026-04-12 — Bias-free persistent grower consolidation](#2026-04-12--bias-free-persistent-grower-consolidation)
 - [2026-04-10 — Connectome, gradient pipeline, and integer deploy](#2026-04-10--connectome-gradient-pipeline-and-integer-deploy)
 - [2026-04-09 — Capability map, readout fix, and float gradient](#2026-04-09--capability-map-readout-fix-and-float-gradient)
@@ -199,6 +234,115 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 - [Early 2026 — Diamond Code Era](#early-2026--diamond-code-era)
 
 </details>
+
+---
+
+### 2026-04-15/16 — Beukers gate discovery + brain-on-top validation + overnight consolidation
+
+**Theme:** Massive overnight session: 10+ commits, 30+ configs, 21 activation functions swept. The pipeline re-architected around a new three-stage design: L0 Embedding (16-dim char lookup table, 100% lossless, LOCKED), L1 Conv (Beukers gate activation xy/(1+|xy|), k=7, novel discovery from zeta/number theory), Brain (validates on frozen conv features with +1.4% improvement over end-to-end training). The Beukers gate is a novel 2-input activation function derived from number theory (Beukers' proof of Apery's theorem on zeta(3)), discovered during an exhaustive sweep of 21 candidate activations. Record accuracy progression: 77.4% -> 80.1% -> 82.1% -> 83.6% (all Beukers, final with k=7, nf=128). Key architectural findings: single conv layer strictly beats deep (2-layer Beukers is worse), k=7 is the optimal kernel size (14 chars = 2-3 words receptive field), embedding achieves 100% lossless round-trip.
+
+| Seq | Finding | Status | Source |
+|---|---|---|---|
+| 1 | **L0 Embedding LOCKED**: 16-dimensional character lookup table achieves 100% lossless encoding of the full character set. Each character maps to a learned 16-dim float vector. Round-trip verified: encode -> decode recovers exact character identity with zero loss. This replaces the earlier binary byte encoder as the L0 stage — learned embeddings provide richer downstream features than binary codes. | CANONICAL / Frozen | `instnct-core/examples/verify_roundtrip.rs` |
+| 2 | **BEUKERS GATE DISCOVERY**: Novel 2-input activation function `f(x,y) = xy / (1 + |xy|)` discovered during exhaustive sweep of 21 candidate activations. Named after Beukers' proof of Apery's theorem on zeta(3) irrationality (the function shape emerges from zeta-function series manipulation). Properties: bounded output in (-1, 1), smooth, multiplicative interaction with soft saturation, zero-centered, naturally gated (either input can suppress output). Outperforms all 20 other candidates including swish, GELU, mish, and standard gating mechanisms. | BREAKTHROUGH / Validated finding | `instnct-core/examples/char_embed_novel_sweep.rs`, `instnct-core/examples/char_embed_zeta_sweep.rs` |
+| 3 | **Beukers + k=7 = 83.6% record**: Conv1D with Beukers gate activation and kernel size k=7, nf=128 filters achieves 83.6% masked character prediction on the test set. This is the all-time project record for next-character prediction. Record progression through the overnight session: 77.4% (initial embedding + conv) -> 80.1% (Beukers gate discovery) -> 82.1% (k=7 kernel size discovery) -> 83.6% (nf=128 scaling). | BREAKTHROUGH / Validated finding | commit `7a3d4a7` |
+| 4 | **k=7 optimal kernel size**: Kernel size sweep shows k=7 strictly optimal. k=7 means 14 input characters per receptive field (embedding_dim=16 x kernel=7 -> 112 input features -> 7 character positions), approximately 2-3 English words. Smaller kernels (k=3, k=5) lack sufficient context; larger kernels (k=9, k=11) overfit or dilute the signal. The 2-3 word receptive field matches the natural scale of English local dependencies (adjective-noun, verb-object, preposition-noun patterns). | Validated finding | commit `4ebd501` |
+| 5 | **Single layer > deep**: 2-layer Beukers convolution tested and confirmed WORSE than single layer. The second layer adds parameters but degrades accuracy — the Beukers gate already captures the relevant local interactions in a single pass. Deep Beukers stacking causes signal degradation through repeated bounded gating. This validates the single-layer conv design for L1. | Validated finding | commit `17cadd9` |
+| 6 | **Brain-on-top validation**: Two-condition experiment on frozen conv features — (A) Conv + linear head trained end-to-end: 80.4% test accuracy; (B) Conv frozen + Beukers brain layer on top: 81.8% test accuracy (+1.4%). The brain layer improves accuracy on frozen features, validating the pipeline design where L1 conv extracts features and a separate brain layer performs the final classification. This confirms the three-stage pipeline (embedding -> conv -> brain) is sound. | Validated finding | `instnct-core/examples/verify_brain_on_top.rs` |
+| 7 | **21 activation functions swept**: Exhaustive comparison including ReLU, leaky ReLU, ELU, SELU, swish/SiLU, mish, GELU, softplus, softsign, tanh, sigmoid, hard-swish, hard-sigmoid, C19 variants, Beukers gate, and several novel gated variants. Beukers gate wins decisively on the conv+embedding task. The multiplicative xy interaction with soft saturation is the key — it provides input-dependent gating without explicit gate parameters. | Validated finding | `instnct-core/examples/char_embed_act_sweep.rs`, `instnct-core/examples/char_embed_novel_sweep.rs` |
+| 8 | **Beukers scaling sweep**: nf=96 confirmed as strong baseline at 80.1%. nf=128 achieves 83.6% (final record). Higher filter counts (nf=160, nf=192) show diminishing returns. The Beukers gate's bounded output prevents the blow-up that would otherwise occur with wide filter banks. | Validated finding | commit `834d33e`, commit `7a3d4a7` |
+| 9 | **Pipeline architecture (updated)**: L0 Embedding (16-dim char lookup, LOCKED) -> L1 Conv (Beukers gate k=7 nf=128, validated) -> Brain (validates on frozen features, +1.4% over end-to-end). Next target: full brain development with INSTNCT evolution on frozen L0+L1 features. | Current mainline | session synthesis |
+| 10 | **Overnight session statistics**: 10+ commits, 30+ configurations tested, 21 activation functions compared, approximately 8 hours of continuous experimentation. The Beukers gate was not a pre-planned discovery — it emerged from systematic sweep of number-theory-inspired activation functions during the zeta sweep phase. | Experimental direction | session synthesis |
+
+---
+
+### 2026-04-15 — Pure binary pipeline LOCKED: no C19, no float, no multiply — POPCOUNT to int8 end-to-end
+
+**Theme:** Final L0 byte encoder consolidation. The deployment pipeline eliminates C19, floats, and multiply instructions entirely: binary {-1,+1} weights mean each operation is pass-or-negate, POPCOUNT computes the dot product, int32 accumulator sums, and int8 output is the final code. Multi-layer binary encoders tested and confirmed WORSE than flat (hidden layer creates bottleneck, not benefit). Bitflip-only encoding (no sum) shown trivial but needs 5 outputs vs 4 with sum. Backprop STE validated as matching exhaustive search but unnecessary for byte encoder (exhaustive is faster at this scale). Architecture decisions locked: L0 is FROZEN, L1 Input Merger is the next design target.
+
+| Seq | Finding | Status | Source |
+|---|---|---|---|
+| 1 | **BYTE ENCODER FINAL (LOCKED)**: flat 8->4 neurons, binary {-1,+1} weights, 36 bits total, 100% round-trip on 27 symbols. Exhaustive search confirmed optimal — no better configuration exists. Pure integer pipeline: POPCOUNT -> SUM (int32 accumulator) -> int8 output. NO C19 activation needed. NO floating point needed. Binary weights mean each operation is pass (+1) or negate (-1) — no multiply hardware required. | CANONICAL / Frozen | commit `a1e2b2b` |
+| 2 | **Multi-layer binary encoder WORSE than flat**: 8->wide->narrow architectures tested (e.g. 8->6->3). Hidden layer creates information bottleneck, does not help. 8->6->3 needs 75 params for 100% vs flat 8->4 = 36 params (2.1x overhead). Multi-layer is useful for COMPLEX tasks (L1+) where feature composition matters, but counterproductive for simple byte encoding where flat projection suffices. | Validated finding | commit `a1e2b2b` |
+| 3 | **Bitflip-only encoding (no sum)**: without summation, each neuron produces only a single bit (flip or no-flip of each input bit). Achieves 100% but needs 5 output neurons instead of 4. Trivial implementation: just wire the lower 5 bits. Sum is essential for richer encodings: it aggregates multiple input bits into a single integer output, compressing the representation. | Validated finding | commit `a1e2b2b` |
+| 4 | **Weight bitwidth sweep FINAL**: (a) 1-bit {-1,+1}: 4 neurons, 36 bits — smallest storage, fastest exhaustive search (0.05s), POPCOUNT-native, WINNER for deployment; (b) Ternary {-1,0,+1}: 3 neurons, 43 bits — fewest ops per inference via sparse add/sub lists; (c) 2-bit {-2..+2}: 2 neurons, 42 bits — fewest neurons, found in 194s exhaustive or 0.7s backprop STE. All achieve 100%. Winner for deployment: 1-bit flat (simplest HW, no multiply, POPCOUNT native). | CANONICAL / Frozen | commit `434e86f` |
+| 5 | **Backprop STE validation FINAL**: Straight-Through Estimator matches exhaustive search results exactly. 0.7s vs 194s for 2-bit encoder (278x faster). Found multiple valid 100% configurations, proving many optima exist in the weight landscape. Critical for larger layers (L1+) where exhaustive search is combinatorially impossible. For byte encoder specifically: exhaustive beats backprop (0.05s vs 9s 1-bit STE) because the search space is tiny (2^32 for 4 neurons x 8 bits). | Validated finding | commit `6ad21fa` |
+| 6 | **Pure binary pipeline — no C19, no float**: POPCOUNT computes dot product (count matching bits in pos_mask, subtract matching bits in neg_mask). Integer sum accumulates in int32. Output is direct int8 sums (4 bytes per character). Alternative: bit-decompose the sums into 20 binary output bits for downstream binary processing. Either way: zero floating point, zero multiply, zero activation function. | CANONICAL / Frozen | commit `a1e2b2b` |
+| 7 | **Architecture decisions LOCKED**: L0 Byte Interpreter = flat 8->4, binary {-1,+1}, int8 sum output, FROZEN. L1 Input Merger = next to design (backprop STE for initial weight discovery, or INSTNCT evolution for sparse topology). L2 Feature Extractor = Conv+MLP, overfits, needs regularization or larger corpus. L3 Brain = INSTNCT sparse spiking network, not yet built. | Current mainline | session synthesis |
+| 8 | **Key deployment insights**: (a) Binary weight = pass or negate, NO multiply unit needed; (b) Sum accumulates in int32, scales back to int8 — standard HW support everywhere; (c) Topology carries intelligence in sparse networks (INSTNCT philosophy validated at L0); (d) Ternary training -> binary deployment via add_list + sub_list format (zero-weight edges pruned); (e) For byte encoder: exhaustive beats backprop because search space is tiny, but for L1+ backprop STE is essential. | Validated finding | session synthesis |
+| 9 | **Emergent byte encoder baseline**: Random INSTNCT spiking topology tested as negative control. At H=128 (128 neurons, 10% density), random topology produces only 17/27 unique patterns and 17/27 round-trips — far below the designed flat 8->4 encoder (27/27 in 0.05s). Confirms that designed/searched topology vastly outperforms random wiring for encoding, motivating evolution-based search for future layers. | Validated finding | `instnct-core/examples/emergent_byte_encoder.rs` |
+
+---
+
+### 2026-04-14 — L0 CANONICAL: binary byte encoder frozen + bitwidth sweep + pipeline architecture diagram
+
+**Theme:** Exhaustive bitwidth sweep across 1-bit, ternary, and 2-bit weight precisions settles the L0 Byte Interpreter design. The 1-bit binary {-1,+1} encoder wins on total model size (36 bits), search speed (0.05s exhaustive), and hardware simplicity (pure POPCOUNT, no multiplications). Backprop STE validated as fast alternative to exhaustive search for higher bitwidths. Key architectural insight: topology matters more than weight precision for encoding tasks — binary weights suffice when the output space is small and discrete. INSTNCT's sparse edge-list format unifies naturally with binary-to-ternary deployment. Four-layer pipeline architecture diagram created.
+
+| Seq | Finding | Status | Source |
+|---|---|---|---|
+| 1 | **L0 Byte Interpreter CANONICAL**: 4 neurons, binary {-1,+1} weights, C19(c=5, rho=0), bias=-1 for all, 36 bits total model. Exhaustive search over all binary weight configurations guaranteed optimal — no smaller binary encoder exists for 27 symbols. Pure POPCOUNT hardware deployment: `dot = popcount(input AND pos_mask) - popcount(input AND neg_mask) + bias`. No multiplications, no MAC units. | CANONICAL / Frozen | `instnct-core/examples/canonical_byte_encoder.rs` |
+| 2 | **Bitwidth sweep results**: (a) 1-bit binary {-1,+1}: 4 neurons, 36 bits, 0.05s exhaustive search — WINNER on model size, search speed, and HW simplicity; (b) Ternary {-1,0,+1}: 3 neurons, 43 bits, fewer neurons but larger model and 40x slower search; (c) 2-bit {-2..+2}: 2 neurons, 42 bits, fewest neurons but requires multiply hardware and 194s exhaustive search. All three achieve 100% round-trip on 27 symbols. The 1-bit winner is smallest model, fastest to find, and simplest to deploy. | Validated finding | `instnct-core/examples/weight_bitwidth_sweep.rs`, `instnct-core/examples/canonical_byte_encoder.rs` |
+| 3 | **Backprop STE validates gradient path**: Straight-Through Estimator trains float weights, rounds to {-2,-1,0,+1,+2}, finds 100% 2-bit encoder in 0.7s vs exhaustive search 194s. Confirms backprop as viable fast alternative for weight discovery at higher bitwidths. For 1-bit binary, exhaustive search is already fast enough (0.05s) that backprop is unnecessary. | Validated finding | `instnct-core/examples/backprop_2bit_encoder.rs` |
+| 4 | **Topology vs weight precision insight**: Binary weights are sufficient for encoding because the task has a small discrete output space (27 symbols) where the topology (which bits connect to which neurons) determines separability, not weight magnitude. For prediction tasks (continuous output), binary weights fail — but binary + smart topology (sparse, evolved) may work. INSTNCT's sparse edge-list format unifies naturally with ternary-to-binary deployment: a ternary edge list with zero-weights pruned is equivalent to a binary edge list. | Validated finding | session synthesis |
+| 5 | **Named pipeline architecture (updated)**: L0 Byte Interpreter (CANONICAL: 4 neurons, binary, C19, 36 bits, POPCOUNT); L1 Input Merger (linear projection 112->96, 100% reconstruction); L2 Feature Extractor (Conv1D + MLP, overfits, needs work); L3 Brain (not yet built, target for INSTNCT evolution). Pipeline architecture diagram created at `docs/wiki/pipeline-architecture.svg`. | Current mainline | `docs/wiki/pipeline-architecture.svg` |
+
+---
+
+### 2026-04-14 — Named-layer pipeline: L0 Byte Interpreter, L1 Input Merger, L2 Feature Extractor, overfitting discovered
+
+**Theme:** The abstract-core pipeline solidified into a named four-layer architecture (L0-L3). Three layers built and validated end-to-end. L0 Byte Interpreter: ternary {-1,0,+1} encoder achieves 100% byte encoding with only 3 neurons and 22 connections — a new record beating 4-neuron binary. L1 Input Merger: linear projection 112->96 achieves exact 100% reconstruction at 86% compression by removing sigmoid (was 99.98% ceiling). L2 Feature Extractor: Conv1D(k=3,f=64)+MLP hits 96.6% train accuracy (+33pp over one-hot 93.8%), but overfitting discovered (test 48.5% with 474K params, train 97% vs test 49%). Binary weights shown to be perfect for encoding but FAIL for prediction; int8 weights are lossless for prediction. ReLU beats C19 in deep networks (70% vs 42%); C19 beats ReLU in shallow networks. Fair A/B comparison: MLP backprop is ~18x more parameter-efficient than INSTNCT evolution. Minimum model: 1 hidden neuron (487 params) beats INSTNCT 24.6%. ctx=16 optimal for 100KB corpus. Merger scrambles spatial structure, hurting conv by -7pp. Ternary sparse list format unifies with INSTNCT ConnectionGraph.
+
+| Seq | Finding | Status | Source |
+|---|---|---|---|
+| 1 | **L0 Byte Interpreter** — ternary {-1,0,+1} encoder: 3 neurons, 22 connections, 100% byte encoding. New record: binary needed 4 neurons (7 with redundancy), ternary needs only 3. The zero weight provides implicit sparsity, enabling fewer neurons. Ternary sparse list format (neuron_id, input_id, weight) unifies naturally with INSTNCT ConnectionGraph representation. | BREAKTHROUGH / Validated finding | commit `cd4885b` |
+| 2 | **L1 Input Merger** — linear projection 112->96: exact 100% reconstruction at 86% compression ratio. Removing sigmoid was the key insight — sigmoid imposed a 99.98% ceiling because it cannot represent exact 0.0 or 1.0. Linear projection preserves full information. 7-neuron merger achieves 99.98% but NOT exact 100% (sigmoid ceiling). 4-neuron merger cannot compress at all (encoding is already too efficient for further compression). | BREAKTHROUGH / Validated finding | commits `cd29a24`, `a3bd97e`, `f1a4309` |
+| 3 | **L2 Feature Extractor** — Conv1D(k=3,f=64) + MLP: 96.6% train accuracy, +33pp improvement over previous best, beats one-hot baseline (93.8% on train). BUT overfits badly: test accuracy only 48.5% with 474K params. Conv pattern finder discovers local byte-sequence patterns that the pure MLP cannot see. | BREAKTHROUGH / Validated finding | commits `e3d7c6d`, `5046c8c` |
+| 4 | **Overfitting discovery** — full proven pipeline (L0+L1+L2) reveals train 97% vs test 49% gap. The 474K-param model memorizes training data instead of learning generalizable patterns. This is the first time train/test divergence was measured end-to-end in the abstract-core pipeline. Root cause: 100KB corpus is too small for 474K params. Fix: larger corpus, regularization, or BERT-style pretraining. | Validated finding | commit `7123323` |
+| 5 | **Binary weights: perfect for encoding, FAIL for prediction.** Binary {-1,+1} weights achieve 100% on byte encoding (L0) but collapse for prediction tasks. Int8 weights are lossless for prediction (within +/-0.3% of float). The encoding task has a small, discrete output space where binary suffices; prediction requires continuous-valued weights. | Validated finding | commits across session |
+| 6 | **ReLU beats C19 in deep networks** (70% vs 42%). Reversal of earlier shallow-network finding where C19 dominated. In deep stacked architectures, ReLU's monotonic gradient flow outperforms C19's periodic ripple, which causes vanishing/exploding signals through multiple layers. C19 remains superior for shallow networks and single-layer encoders. | Validated finding | commits across session |
+| 7 | **C19-mixed best preprocessor activation** (48.8%), Softplus 2nd (45.6%). Activation function sweep across the preprocessor layer confirms C19-mixed (blend of C19 and linear) as optimal for the single-layer encoder, consistent with earlier findings. | Validated finding | commit `bf3e17b` |
+| 8 | **Minimum model to beat INSTNCT**: 1 hidden neuron, 487 params, beats INSTNCT 24.6% baseline. Demonstrates that even a trivial MLP with backprop exceeds the evolutionary architecture on next-char prediction, underscoring the parameter-efficiency gap between gradient and evolution methods. | Validated finding | commit `5884c72` |
+| 9 | **Fair A/B: MLP backprop ~18x more parameter-efficient** than INSTNCT evolution. At matched parameter count, MLP with backprop reaches equivalent accuracy with ~18x fewer parameters. At matched accuracy, MLP needs ~18x fewer parameters. This is expected — backprop exploits exact gradient information that evolution must discover stochastically. | Validated finding | commit `79ecea7` |
+| 10 | **ctx=16 optimal for 100KB corpus.** Context window sweep shows diminishing returns beyond ctx=16 on the Alice corpus. Larger contexts increase parameters without improving accuracy, consistent with the overfitting finding — the corpus is too small to support long-range learning. | Validated finding | commits `f3cb173`, `d6ac2b4` |
+| 11 | **Merger scrambles spatial structure** — conv accuracy drops -7pp when fed through the 112->96 linear merger vs direct byte encoding. The merger optimizes for reconstruction loss, not spatial preservation, so adjacent-byte relationships are disrupted. Implication: conv-based L2 should receive spatially-ordered input, bypassing or constraining the merger. | Validated finding | commit `7123323` |
+| 12 | **Int8 quantization lossless everywhere** (+/-0.3%). Confirmed across L0 byte encoder, L1 merger, and L2 feature extractor — int8 quantized weights match float32 accuracy within noise. Extends the earlier preprocessor-only int8 finding to the full pipeline. | Validated finding | commit `07f3413` |
+| 13 | **4-neuron encoder cannot compress** — the ternary 3-neuron encoding is already near the information-theoretic limit. Attempting a 4-neuron encoder provides no compression benefit because the encoding has no redundancy to remove. 7-neuron encoder has redundancy (extra neurons carry redundant information). | Validated finding | commit `dfa342c` |
+| 14 | **Named architecture crystallized (L0-L3):** L0 Byte Interpreter (ternary, 3 neurons, 100%), L1 Input Merger (linear 112->96, 100%), L2 Feature Extractor (Conv1D+MLP, 96.6% train / 48.5% test), L3 Brain (not yet built — target for INSTNCT evolution on frozen L0-L2 features). | Experimental direction | session synthesis |
+| 15 | **Proposed next steps:** (a) BERT-style masked character pretraining for L2 to fix overfitting, (b) INSTNCT evolution as L3 brain on frozen L0-L2 features, (c) ternary training with sparse list deployment for all layers, (d) larger corpus to address train/test gap. | Experimental direction | session synthesis |
+
+---
+
+### 2026-04-13 — All-binary preprocessor deep dive: dense MLP to exhaustive-search {-1,+1} grower + language model baseline
+
+**Theme:** Abstract-core preprocessor deep dive — exhaustive architecture search from dense MLP to all-binary sparse grower. Validated the full pipeline from byte encoding through bottleneck compression, activation function comparison (C19 vs ReLU), quantization limits, and first language model test. Key result: all-binary {-1,+1} weights with C19 activation achieve 100% lossless byte encoding in just 77 bits (10 bytes), exhaustive-search guaranteed optimal. Language model float baseline reaches 34.5% next-char accuracy (vs INSTNCT 24.6%) but naïve binary quantization collapses; int8 or QAT quantization is the next step.
+
+| Seq | Finding | Status | Source |
+|---|---|---|---|
+| 1 | Bottleneck sweep: MLP backprop + C19 tied-weight autoencoder achieves 100% lossless round-trip at B=3 (3-bit bottleneck = 8 codes for 29 chars). The soft sigmoid activations carry extra info beyond the hard binary code, enabling reconstruction below the information-theoretic minimum of ceil(log2(29))=5 bits. | Validated finding | `instnct-core/examples/bottleneck_sweep.rs` |
+| 2 | C19 vs ReLU A/B: C19 activation needs 50% fewer hidden neurons than ReLU for equivalent accuracy across all bottleneck sizes. At B=2 (4 codes), C19 achieves 100% (H=12) where ReLU fails (28/29 at H=48). The learnable c,rho ripple activation provides expressiveness that a monotonic activation cannot match. | Validated finding | `instnct-core/examples/ab_relu_vs_c19_autoenc.rs` |
+| 3 | Minimum parameter search: smallest 100% C19 config is B=4, H=4 = 64 encoder params = 64 bytes int8. For B=2 the minimum is H=8 = 106 params. C19 c,rho values cluster at c=0.1/rho=0.0 (6/7 neurons, effectively linear) with one outlier needing real C19 ripple. | Validated finding | `instnct-core/examples/min_params_sweep.rs` |
+| 4 | Sparse grower autoencoder: INSTNCT-style neuron-by-neuron growth with C19 + mini-backprop achieves 100% with just 2 neurons, 10 edges, 16 params — 4× smaller than the best dense MLP (64 params). Sparse topology search finds the 10 most informative connections from 8 input bits. | Validated finding | `instnct-core/examples/sparse_grower_autoenc.rs` |
+| 5 | Signed binary {-1,+1} exhaustive: 100% round-trip in 7 neurons with all weights binary, exhaustive search guaranteed optimal, 24 seconds total search time. Without C19: 28/29 (C19 is necessary for the last byte). Total: 77 bits model + 8 bytes decoder bias = 18 bytes complete system. | Validated finding | `instnct-core/examples/binary_mirror_grow.rs`, `instnct-core/examples/binary_no_c19.rs` |
+| 6 | All-binary (every param 1 bit): weights {-1,+1}, bias {-1,+1}, c ∈ {1.0,10.0}, rho ∈ {0.0,2.0} — all selected from 2 values = 1 bit each. Best config: 7 neurons × 11 bits = 77 bits = 10 bytes. 2048 combos/neuron = instant exhaustive search. Entire preprocessor fits in a single u128 integer. | Validated finding | `instnct-core/examples/all_binary_mirror.rs` |
+| 7 | Ternary exhaustive: {-1,0,1} weights achieve 100% in 6 neurons (1 fewer than binary) because the zero weight provides implicit sparsity. But 40× slower search (1M combos/neuron vs 28K). Trade-off: 1 fewer neuron, 20× slower search. | Validated finding | `instnct-core/examples/exhaustive_mirror_grow.rs` |
+| 8 | 128-char context language model: MLP with backprop on Alice corpus (27 symbols) reaches 34.5% float accuracy at H1=512/H2=256 (466K params) vs INSTNCT 24.6% baseline at ~7.5K params. However, naïve binary quantization (sign of weights) collapses to 3.8-14.5% — below the 20.3% frequency baseline. The comparison is unfair: MLP uses 62× more params. Binary language models need int8 quantization or QAT, not naïve sign(). | Validated finding (float); Rejected (naïve binary quant) | `instnct-core/examples/binary_language_model.rs` |
+| 9 | Architectural direction: the preprocessor pipeline is validated end-to-end. All-binary byte encoding works perfectly. The next steps are: (a) fair param-matched comparison of MLP vs INSTNCT, (b) int8 or QAT quantization for the language model, (c) integration of frozen preprocessor into INSTNCT evolve_language.rs core. | Experimental direction | all experiments from this session |
+
+---
+
+### 2026-04-13 — Mirrored autoencoder: hierarchical byte preprocessing via tied-weight MLP + int8 quantization
+
+**Theme:** Hierarchical byte preprocessing via mirrored autoencoder — explored tied-weight autoencoders, MLP backprop + int8 quantization, and bit-width sweep for the abstract-core preprocessor concept. Established that backprop-trained tied-weight MLP at H=12 achieves 100% lossless byte round-trip encoding through a 7-bit bottleneck, int8 quantization is lossless, and int5 (±15) is the minimum bit-width for perfect encoding at H=12. The total frozen preprocessor fits in 219 bytes (int8) — less than a single cache line.
+
+| Seq | Finding | Status | Source |
+|---|---|---|---|
+| 1 | Tied-weight threshold autoencoder (ternary, flat, random+perturbation search) achieves 72.4% (21/29) on Alice corpus byte round-trip at 8→7 bottleneck. Ablation: tied weights (72.4%) outperform untied (58.6%) — the tied constraint acts as regularization, not a bottleneck. Collisions cluster around similar ASCII bit patterns ('a'/'m', ' '/'b', 'l'/'n'). | Validated finding | `instnct-core/examples/mirror_autoencoder.rs` |
+| 2 | MLP backprop with tied weights (8→12 ReLU→7 sigmoid→12 ReLU W2ᵀ→8 sigmoid W1ᵀ) achieves 100% round-trip (29/29 unique bytes) at H=12 with seed 1 of 5. Int8 quantization is LOSSLESS — zero accuracy drop from float32. Backprop vastly outperforms random+perturbation search: 100% vs 72.4% on the same bottleneck task. | Validated finding | `instnct-core/examples/mlp_mirror_quant.rs` |
+| 3 | Quantization sweep — minimum bit-width for perfect 29-byte round-trip: H=12 needs int5 (±15), H=24 needs only int4 (±7). At H=12: int8=100%, int7=100%, int6=100%, int5=100%, int4=82.8%, int3=27.6%. Hard break at int4 for H=12. | Validated finding | `instnct-core/examples/quant_sweep.rs` |
+| 4 | Margin analysis: bottleneck neuron confidence (distance from 0.5 threshold) is identical across float32, int8, and int5. Code separation (Hamming distance between byte codes) identical: min=1, mean=3.17 at all bit-widths. Output reconstruction quality: int5 max_err=0.088 (excellent) vs int8 max_err=0.011 (excellent) vs int4 max_err=0.628 (BROKEN). No measurable quality benefit from int8 over int5 beyond hardware nativeness. | Validated finding | `instnct-core/examples/quant_margin.rs` |
+| 5 | Edge deployment spec: H=12 + int8 = 219 params = 219 bytes total model. Entire preprocessor fits in L1 cache. Native SIMD on all platforms (ARM NEON 16-wide, x86 AVX 32-wide). The int5 alternative saves 82 bytes but requires custom bit-packing with no SIMD benefit. | Inferred | quantization sweep + margin analysis |
+| 6 | Cascaded compression via chained mirrored autoencoders (8→7→6→5→4→3): round-trip accuracy degrades as 100%→72%→90%→62%→72%→76% at each level, with threshold non-linearity limiting flat ternary encoders. This cascade approach is superseded by the MLP backprop path which achieves 100% in a single step. | Rejected (superseded) | `instnct-core/examples/mirror_autoencoder.rs` |
+| 7 | Architectural direction: the abstract-core preprocessor concept (raw byte → learned bottleneck encoder → frozen abstract code → downstream INSTNCT core) is validated as feasible. The MLP backprop path provides the encoder; the int8 frozen weights integrate directly with INSTNCT's existing i8 weight representation. Next step: feed frozen encoder output into the language evolution core as a replacement for hand-crafted SDR input. | Experimental direction | all four experiments |
 
 ---
 
@@ -271,13 +415,13 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 
 **[Float gradient solve rates — 2026-04-10]**
 
-<img src="tla_float_gradient_solve_rates.svg" alt="Float gradient solve rates across ADD 200/200 (3 workers), |a-b| 199/200 (6 workers), MUL 158/200 (6 workers) — vertical bar chart" width="720">
+<img src="assets/tla_float_gradient_solve_rates.svg" alt="Float gradient solve rates across ADD 200/200 (3 workers), |a-b| 199/200 (6 workers), MUL 158/200 (6 workers) — vertical bar chart" width="720">
 
 *Init scale=0.5 best. Loss landscape smooth — one valley, no local minima. Gradient converges in 50-100 steps.*
 
 **[C19 vs ReLU — 5 tasks × 50 seeds — 2026-04-10]**
 
-<img src="tla_c19_vs_relu_sweep.svg" alt="C19 solve rate 250/250 vs ReLU 189/250 across ADD, MAX, MIN, |a-b|, MUL — grouped bar chart" width="720">
+<img src="assets/tla_c19_vs_relu_sweep.svg" alt="C19 solve rate 250/250 vs ReLU 189/250 across ADD, MAX, MIN, |a-b|, MUL — grouped bar chart" width="720">
 
 **Learnable parameter convergence (not fixed 4.0):**
 - rho: ~5.1 for ADD/MUL; ~4.1 for \|a-b\|
@@ -287,13 +431,13 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 
 **[Circuit reuse speedups — frozen ADD as pre-trained substrate — 2026-04-10]**
 
-<img src="tla_circuit_reuse_speedups.svg" alt="Circuit reuse speedups with frozen ADD substrate: max(a+b,c) 3.8x, a+b+c 2.1x, 2a+b 1.5x, (a+b)>3 binary output slower — horizontal bar chart" width="720">
+<img src="assets/tla_circuit_reuse_speedups.svg" alt="Circuit reuse speedups with frozen ADD substrate: max(a+b,c) 3.8x, a+b+c 2.1x, 2a+b 1.5x, (a+b)>3 binary output slower — horizontal bar chart" width="720">
 
 *Circuit reuse helps only when output format is compatible. Binary-output tasks converge slower with a frozen float ADD substrate.*
 
 **[Overnight scaling sweep — 2026-04-10]**
 
-<img src="tla_overnight_scaling_depth.svg" alt="Overnight scaling sweep dual panel: EXP 1 depth scaling 5d to 20d showing overparameterization hurts at 15d (10w=15 vs 20w=7), EXP 2 generalization gap shrinks from 24pp at depth 5 to 3pp at depth 20, plus EXP 3/4/5 multi-task/op coverage/composition summary rows" width="900">
+<img src="assets/tla_overnight_scaling_depth.svg" alt="Overnight scaling sweep dual panel: EXP 1 depth scaling 5d to 20d showing overparameterization hurts at 15d (10w=15 vs 20w=7), EXP 2 generalization gap shrinks from 24pp at depth 5 to 3pp at depth 20, plus EXP 3/4/5 multi-task/op coverage/composition summary rows" width="900">
 
 *Overparameterization hurts at 15d (10w beats 20w). EXP 2 generalization gap shrinks from 24pp at 5d to 3pp at 20d.*
 
@@ -322,7 +466,7 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 
 **[Fraction extraction to integer weights — 2026-04-10]**
 
-<img src="tla_fraction_extraction.svg" alt="Fraction extraction to integer weights: all 5 tasks near-100% solve rate with 4-6 bits per weight, MUL 18/20 at 6 bits" width="720">
+<img src="assets/tla_fraction_extraction.svg" alt="Fraction extraction to integer weights: all 5 tasks near-100% solve rate with 4-6 bits per weight, MUL 18/20 at 6 bits" width="720">
 
 *All 5 tasks convert to integer; no search needed — float training finds ratios, denominator d∈[1,30] gives integer grid via weights = round(float×d)/d. C baked as LUT.*
 
@@ -355,7 +499,7 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 
 **[Holographic capability map — 2026-04-09]**
 
-<img src="tla_holographic_capability_map.svg" alt="Holographic capability map across 10 tasks: ADD, MAX, PARITY, |a-b|, MUL area, a/b all 100%; MIN 93%, a==b 87%, MUL thermo 81%, SUB 75% unsolved — horizontal bar chart" width="760">
+<img src="assets/tla_holographic_capability_map.svg" alt="Holographic capability map across 10 tasks: ADD, MAX, PARITY, |a-b|, MUL area, a/b all 100%; MIN 93%, a==b 87%, MUL thermo 81%, SUB 75% unsolved — horizontal bar chart" width="760">
 
 *Area encoding proves MUL is an ENCODING problem, not a network problem. Depth is task-specific: helps PARITY, hurts SUB. Width/weight scaling do not help.*
 
@@ -403,7 +547,7 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 
 **[Paradigm progression — held-out generalization solve rate]**
 
-<img src="tla_paradigm_progression.svg" alt="Paradigm progression from 0/any (all-at-once search) to 250/250 (C19 + float gradient) in 2 days, 12-row horizontal bar chart" width="760">
+<img src="assets/tla_paradigm_progression.svg" alt="Paradigm progression from 0/any (all-at-once search) to 250/250 (C19 + float gradient) in 2 days, 12-row horizontal bar chart" width="760">
 
 **[ListNet vs INSTNCT head-to-head — H=256 — 2026-04-08]**
 
@@ -416,7 +560,7 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 
 **[Edge cap sweep — H=1024 — 2026-04-08]**
 
-<img src="tla_edge_cap_sweep.svg" alt="Edge cap sweep at H=1024 bigram task: cap=100 20.7% (sparse winner), cap=300 20.6% (within noise), cap=1000 19.8% (interference) — vertical bar chart on narrow 18-22% axis" width="720">
+<img src="assets/tla_edge_cap_sweep.svg" alt="Edge cap sweep at H=1024 bigram task: cap=100 20.7% (sparse winner), cap=300 20.6% (within noise), cap=1000 19.8% (interference) — vertical bar chart on narrow 18-22% axis" width="720">
 
 **[H=512 long stability run — 5 seeds × 300s — 2026-04-08]**
 
@@ -429,31 +573,31 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 
 **[Fair 1+1 vs 1+1 — INSTNCT library speedup by H — 2026-04-08]**
 
-<img src="tla_instnct_speedup_by_h.svg" alt="Fair 1+1 vs 1+1 INSTNCT library speedup by H: ListNet wins -8% at H=256, INSTNCT wins +26% at H=512, +65% at H=1024, +130% at H=2048" width="720">
+<img src="assets/tla_instnct_speedup_by_h.svg" alt="Fair 1+1 vs 1+1 INSTNCT library speedup by H: ListNet wins -8% at H=256, INSTNCT wins +26% at H=512, +65% at H=1024, +130% at H=2048" width="720">
 
 *Corrects earlier "ListNet 6x faster" claim, which was an unfair 1+1 ES vs 1+9 jackpot comparison. Packed NeuronParams (threshold+channel+polarity in one 4-byte struct): 8-10% faster spike loop at all H.*
 
 **[Four alternative topology representations — H=256 — 2026-04-08]**
 
-<img src="tla_four_topology_reps.svg" alt="Four alternative topology representations at H=256 Steam Deck: ListNet 3917 step/s winner, FlatNet 3740 wastes memory, VarNet 3721 degrades at H>1024, FireNet 3276 activation clone overhead — horizontal bar chart" width="760">
+<img src="assets/tla_four_topology_reps.svg" alt="Four alternative topology representations at H=256 Steam Deck: ListNet 3917 step/s winner, FlatNet 3740 wastes memory, VarNet 3721 degrades at H>1024, FireNet 3276 activation clone overhead — horizontal bar chart" width="760">
 
 **[Edges matter for addition — INSTNCT vs ListNet — 2026-04-08]**
 
 *Task: a+b in 0-4 (25 examples), random baseline = 11.1%.*
 
-<img src="tla_edges_matter_addition.svg" alt="Edges matter for addition: INSTNCT 56-60% with edges vs 4% without (delta +52-56pp), ListNet 24-44% vs 4% (delta +20-40pp)" width="720">
+<img src="assets/tla_edges_matter_addition.svg" alt="Edges matter for addition: INSTNCT 56-60% with edges vs 4% without (delta +52-56pp), ListNet 24-44% vs 4% (delta +20-40pp)" width="720">
 
 *INSTNCT beats ListNet on addition (56-60% vs 24-44%) despite same edge count. Answers "do edges matter": task-dependent — bigram = lookup (phi-overlap short-circuit, 0pp); addition = computation (edge topology builds the computing circuit).*
 
 **[Incremental build growth trace — 2026-04-08]**
 
-<img src="tla_incremental_build_trace.svg" alt="Incremental build growth trace: 0 neurons 0%, 1 neuron 60% test, 5 neurons 30% train 100% test, 9 neurons 100% train and 100% test" width="720">
+<img src="assets/tla_incremental_build_trace.svg" alt="Incremental build growth trace: 0 neurons 0%, 1 neuron 60% test, 5 neurons 30% train 100% test, 9 neurons 100% train and 100% test" width="720">
 
 *Previous best with 256 neurons: 72% train, 0% test. Each step searches 3^19 instead of 3^90 (frozen layers + incremental expansion).*
 
 **[Approach comparison — held-out addition generalization]**
 
-<img src="tla_approach_comparison_addition.svg" alt="Approach comparison: 10 incremental neurons hit 100/100 train/test, 256 INSTNCT hits 72/0, 256 ListNet hits 56/0, LIF and Hebbian both 5/0" width="720">
+<img src="assets/tla_approach_comparison_addition.svg" alt="Approach comparison: 10 incremental neurons hit 100/100 train/test, 256 INSTNCT hits 72/0, 256 ListNet hits 56/0, LIF and Hebbian both 5/0" width="720">
 
 | Seq | Finding | Status | Source |
 |---|---|---|---|
@@ -482,7 +626,7 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 
 **[Smoke-port branch — optimization performance deltas — 2026-04-07]**
 
-<img src="tla_smoke_port_deltas.svg" alt="Smoke-port branch optimization deltas: compact neuron types (i8/u8) -30% at H=4096, skip-inactive spike -49%, fully sparse tick O(active) new capability, sparse input API -62% to -72% at H=4K-100K, CoW evolution snapshots new capability — horizontal bar chart" width="760">
+<img src="assets/tla_smoke_port_deltas.svg" alt="Smoke-port branch optimization deltas: compact neuron types (i8/u8) -30% at H=4096, skip-inactive spike -49%, fully sparse tick O(active) new capability, sparse input API -62% to -72% at H=4K-100K, CoW evolution snapshots new capability — horizontal bar chart" width="760">
 
 *Prefetch, nibble packing, and bitset dirty_member correctly rejected with benchmarked evidence.*
 
@@ -652,7 +796,7 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 
 **[Accuracy ceiling across time — next-char / bigram (H≈256-512)]**
 
-<img src="tla_accuracy_ceiling.svg" alt="Accuracy ceiling across time, 03-22 to 04-08, peak 24.4% on breed+crystallize, Rust stabilizes in 17-21% band" width="760">
+<img src="assets/tla_accuracy_ceiling.svg" alt="Accuracy ceiling across time, 03-22 to 04-08, peak 24.4% on breed+crystallize, Rust stabilizes in 17-21% band" width="760">
 
 | Seq | Finding | Status | Source |
 |---|---|---|---|
@@ -717,7 +861,7 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 
 **[Input width sweep — D=256, GPU, echo task — 2026-02-26]**
 
-<img src="tla_input_width_sweep.svg" alt="Input width sweep at D=256 GPU echo task: B=8 best_loss 0.924 converged, B=16 1.159 not converged, B=32 1.298, B=64 1.755, B=128 ~2.1, byte-granular B=8 was the only size to converge — vertical bar chart" width="720">
+<img src="assets/tla_input_width_sweep.svg" alt="Input width sweep at D=256 GPU echo task: B=8 best_loss 0.924 converged, B=16 1.159 not converged, B=32 1.298, B=64 1.755, B=128 ~2.1, byte-granular B=8 was the only size to converge — vertical bar chart" width="720">
 
 | Seq | Finding | Status | Source |
 |---|---|---|---|

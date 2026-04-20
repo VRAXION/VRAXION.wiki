@@ -17,10 +17,11 @@ One list of live public surfaces for the project. Everywhere else in this record
 
 ## Current Frame
 
-- The stable public release is still `v4.2.0`; the active architecture line is [INSTNCT Architecture](INSTNCT-Architecture). See [Core Surfaces](#core-surfaces) for the release list.
+- The current public release is `v5.0.0-beta.2` (Rust grower-based beta); the active architecture line is [INSTNCT Architecture](INSTNCT-Architecture). See [Core Surfaces](#core-surfaces) for the release list.
 - The Rust `v5.0.0-beta` lane (`instnct-core`) is substantial enough to deserve rich chronology, but remains a beta implementation surface rather than the shipped default.
-- The biggest unresolved pressure is no longer basic trainability. It is whether language evaluation, seed variance, and context-dependent task learning survive repeated adversarial reruns, and whether the C19 + float-gradient + fraction-quantization pipeline generalizes beyond the current task suite.
-- The current frontier recipe: **L0 Byte Interpreter LOCKED** — flat 8->4 binary {-1,+1}, pure integer deployment (POPCOUNT -> int32 sum -> int8 output), no C19, no float, no multiply. L1 Input Merger is the next design target. The older C19 + float gradient + fraction extraction pipeline remains valid for the grower lane and L2+ prediction tasks where binary weights are insufficient.
+- The biggest unresolved pressure is no longer basic trainability. It is whether language evaluation, seed variance, and context-dependent task learning survive repeated adversarial reruns, and whether the byte-level L0+L1 pipeline generalizes beyond the current task suite.
+- **Active pipeline (byte-level, as of 2026-04-18):** L0 Byte Unit LOCKED (C19 8→24→16 int4, 256-entry LUT, `tools/byte_embedder_lut.h`) + L1 Byte-Pair Merger CHAMPION (single-W mirror 3.36 KB Huffman-packed, `output/merger_single_w_huffman_pack/packed_model.bin`). Brain/higher layers are the active research frontier on top of frozen L0+L1 features.
+- **Earlier track (archived 2026-04-18):** The character-level abstract-core pipeline (L0 16-dim char LUT + L1 Beukers Conv, 83.6% masked char prediction) is a validated finding preserved in the timeline (2026-04-15/16 section). It is not the current pipeline; track transition recorded in the Milestone Rail below.
 
 ## Research Protocol
 
@@ -87,7 +88,10 @@ Era-level summary of the research arc. Per-day detail lives in the timeline belo
 | Named-layer pipeline: L0-L2 built, overfitting discovered | 2026-04-14 | L0 Byte Interpreter: ternary 3 neurons = 100%. L1 Input Merger: linear 112->96, exact 100% (no sigmoid). L2 Feature Extractor: Conv1D(k=3,f=64)+MLP, 96.6% train but overfits (test 48.5%). Conv beats one-hot (+33pp train). Binary weights: perfect for encoding, FAIL for prediction. ReLU beats C19 in deep networks. Fair A/B: MLP backprop ~18x more parameter-efficient than evolution. | [Timeline Archive](Timeline-Archive) |
 | L0 CANONICAL: binary byte encoder frozen | 2026-04-14 | Exhaustive bitwidth sweep winner: 1-bit binary {-1,+1}, 4 neurons, 36 bits, pure POPCOUNT. Beats ternary (3n/43b) and 2-bit (2n/42b). Backprop STE validated (0.7s vs 194s exhaustive for 2-bit). Topology > weight precision for encoding. INSTNCT sparse edge-list unifies with binary deployment. | [Timeline Archive](Timeline-Archive) |
 | Pure binary pipeline LOCKED | 2026-04-15 | L0 deployment pipeline finalized: no C19, no float, no multiply. POPCOUNT -> int32 sum -> int8 output. Multi-layer encoder WORSE than flat (bottleneck effect). Backprop STE validated but unnecessary at this scale. Architecture locked: L0 FROZEN, L1 next. Emergent INSTNCT topology baseline confirms designed encoder vastly outperforms random wiring. | [Timeline Archive](Timeline-Archive) |
-| Beukers gate + brain-on-top validation | 2026-04-15/16 | Overnight session: 10+ commits, 30+ configs, 21 activation functions swept. Pipeline re-architected: L0 Embedding (16-dim char lookup, LOCKED), L1 Conv (Beukers gate xy/(1+|xy|), k=7, novel discovery from zeta/number theory), Brain (validates on frozen features, +1.4% over end-to-end). Record progression: 77.4% -> 80.1% -> 82.1% -> 83.6% (Beukers). Key: single layer > deep (2-layer Beukers worse), k=7 optimal (14 chars = 2-3 words receptive field), embedding 100% lossless round-trip verified. | [Timeline Archive](Timeline-Archive) |
+| Beukers gate + brain-on-top validation **(EARLIER TRACK — char-level abstract-core)** | 2026-04-15/16 | Overnight session: 10+ commits, 30+ configs, 21 activation functions swept. Character-level pipeline peak: L0 Embedding (16-dim char lookup, LOCKED), L1 Conv (Beukers gate xy/(1+|xy|), k=7, novel discovery from zeta/number theory), Brain (+1.4% over end-to-end). Record progression: 77.4% → 80.1% → 82.1% → 83.6% (Beukers). Validated finding; superseded by byte-level track transition 2026-04-18. | [Timeline Archive](Timeline-Archive) |
+| **Track transition: character-level → byte-level pipeline** | 2026-04-18 | The character-level abstract-core track (Beukers Conv, 83.6%) is archived as a validated prior exploration. The byte-level pipeline (L0 Byte Unit + L1 Byte-Pair Merger) becomes the active project line. L0 already locked; L1 championship in progress. | [Timeline Archive](Timeline-Archive) |
+| Single-W mirror fp16 champion **(byte-level L1, current track)** | 2026-04-19 | Cluster 10's "73% ceiling" disproved: single-W mirror-tied architecture (one matrix, 2592 cells) reaches 100.0000% lossless via 5-seed restarts + LBFGS + exhaustive 1-cell rescue. Float champion (11.20 KB) compressed to **pure fp16 with a single 1-ulp grid search** — zero retraining required. Deploy champion: **5.60 KB, −22% vs Cluster 11, −50% vs fp32**. | [Timeline Archive](Timeline-Archive) |
+| Huffman-packed champion **(byte-level L1, current track)** | 2026-04-19 eve | Generator-based encoding (K=16/4 K-means atoms per component) + canonical Huffman on coef and gen-index streams separately. Beats fixed-width by ~14%. Standard compressors all WORSE at this data size. **New champion: 3440 B (3.36 KB), 100% lossless, 65536/65536 pairs.** Shannon floor: 2422 B (~42% gap remains). | [Timeline Archive](Timeline-Archive) |
 
 ```mermaid
 timeline
@@ -144,7 +148,7 @@ timeline
                          : POPCOUNT to int8 end-to-end
                          : Multi-layer WORSE than flat
                          : L0 FROZEN L1 next
-    section Beukers gate + brain validation
+    section Beukers gate + brain validation (char-level track, archived 2026-04-18)
         2026-04-15/16    : L0 Embedding 16-dim LOCKED
                          : Beukers gate xy/(1+|xy|) novel discovery
                          : k=7 optimal kernel 83.6% record
@@ -152,6 +156,22 @@ timeline
                          : Brain on frozen features +1.4%
                          : 21 activation functions tested
                          : Record 77.4 to 80.1 to 82.1 to 83.6
+        2026-04-18       : Track transition char-level to byte-level
+    section L1 merger compression championship (byte-level current track)
+        2026-04-17/18    : Quantization championship QAT int8 86.40%
+                         : Cluster 10 73% ceiling disproved (seed artifact)
+                         : Cluster 11 3-tier hybrid 7.14 KB 100% lossless
+        2026-04-19       : Single-W mirror 100% lossless 2592 cells
+                         : Float champion H=81 exhaustive seed+LBFGS rescue
+                         : 7 compression routes tested K64/int8/escape/SVD/GCD
+                         : fp16 only 2 bad pairs fp16 1-ulp grid closes both
+                         : Cluster 12 CHAMPION 5.60 KB pure fp16 zero retraining
+                         : Generator K-means + staged gen-all 4.11 KB
+                         : hybrid-K per-component K=16/4 prune unused 3.91 KB
+                         : Canonical Huffman coef+idx streams Cluster 13
+                         : Standard compressors LOSE vs custom encoding
+                         : Shannon floor 2422 B current 3440 B 42% above
+                         : NEW CHAMPION 3440 B 3.36 KB 100% lossless
 ```
 
 ## Active Research Gates
@@ -203,6 +223,8 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 <details>
 <summary>Jump to date</summary>
 
+- [2026-04-19 evening — L1 merger Huffman-packed champion: 3.36 KB / 100% lossless](#2026-04-19-evening--l1-merger-huffman-packed-champion-336-kb--100-lossless)
+- [2026-04-19 — L1 merger fp16 champion: single-W mirror-tied, 5.60 KB, 100% lossless](#2026-04-19--l1-merger-fp16-champion-single-w-mirror-tied-560-kb-100-lossless)
 - [2026-04-17/18 — Quantization championship + branch consolidation](#2026-04-1718--quantization-championship--branch-consolidation)
 - [2026-04-15/16 — Beukers gate discovery + brain-on-top validation + overnight consolidation](#2026-04-1516--beukers-gate-discovery--brain-on-top-validation--overnight-consolidation)
 - [2026-04-15 — Pure binary pipeline LOCKED: no C19, no float, no multiply — POPCOUNT to int8 end-to-end](#2026-04-15--pure-binary-pipeline-locked-no-c19-no-float-no-multiply--popcount-to-int8-end-to-end)
@@ -238,6 +260,184 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 
 ---
 
+### 2026-04-20 — Fázis 7: `instnct-core/examples/` trim — 228 files archived, 6 canonical kept
+
+**Theme:** After the `tools/` Fázis 6 trim (commit `c7dace4`) and the 4-agent public-readiness audit (commits `7f55846`), the remaining disk-level residue on `main` was the `instnct-core/examples/` directory (230 `.rs` files + 5 freeform `.md` notes) and one truly-orphan asset (`docs/assets/site.js`). Most examples are one-off research probes from Clusters 0-15 + pre-Rust-mainline experiments, not part of the compatibility promise. Moved the non-canonical residue to tag `archives/public-readiness-residue-20260420`; branch `archive/public-readiness-residue-2026-04-20` was used as the working surface and removed after the tag was cut.
+
+**Kept on `main` (6 files in `instnct-core/examples/`):**
+
+| File | Role |
+|---|---|
+| `neuron_grower.rs` | Canonical grower mainline (current self-wiring frontier) |
+| `evolve_language.rs` | CI beta-smoke + released `v5.0.0-beta.1` language lane (referenced by `.github/workflows/rust-beta.yml`) |
+| `neuron_infer.rs` | Public CLI (referenced by `BETA.md`) |
+| `extract_fineweb_txt.rs` | Required by `instnct-core/Cargo.toml` `[[example]]` stanza (feature-gated on `parquet`) |
+| `diag_5way_fineweb.rs` | Same — `[[example]]` stanza target |
+| `README.md` | Examples listing / notes |
+
+**Archived to tag `archives/public-readiness-residue-20260420` (228 files):**
+
+- 223 `instnct-core/examples/*.rs` research scripts — includes all `char_embed_*`, `ab_relu_vs_c19_autoenc`, `bottleneck_sweep`, `min_params_sweep`, `sparse_grower_autoenc`, `binary_mirror_grow`, `binary_no_c19`, `canonical_byte_encoder`, `weight_bitwidth_sweep`, `backprop_2bit_encoder`, `emergent_byte_encoder`, `verify_roundtrip`, `verify_brain_on_top`, `c19_grower` (and many more). These are referenced in earlier timeline entries as the concrete script for a given finding; those references remain valid (the file is reachable via `git show archives/public-readiness-residue-20260420:<path>`).
+- 4 freeform lab-session markdown files (`overnight_log.md`, `overnight_report.md`, `overnight_research.md`, `session_summary.md`).
+- 1 truly-orphan asset: `docs/assets/site.js` (no inbound reference from any HTML or CSS on main after the legacy Pages cleanup).
+
+**Effect:** `instnct-core/examples/` is now 6 files (down from 235). The Rust mainline, CI smoke, public CLI, and Cargo `[[example]]` stanzas all still resolve. Earlier timeline entries reference many of the archived examples by name — those references remain valid, just resolve through the tag instead of `main`.
+
+Restore any file via:
+- `git show archives/public-readiness-residue-20260420:instnct-core/examples/<name>.rs`
+- `git checkout archives/public-readiness-residue-20260420 -- instnct-core/examples/<name>.rs`
+
+Follows the same pattern as the `instnct/` archival (tag `archives/python-research-20260420`) and the `tools/` Fázis 6 trim (tag `archives/tools-legacy-diag-20260420`).
+
+---
+
+### 2026-04-20 — Tools/ trim: 50 legacy diag scripts archived, 29 canonical scripts kept
+
+**Theme:** The `tools/` directory accumulated ~79 Python scripts across the iterative Cluster 9-18 research arc (absorb-float → codebook-aware → exhaustive → single-W mirror → fp16 → Huffman-packed → per-channel bake → native 7-bit identity), plus word-tokenizer builds and early C19/brain-replay probes. Many scripts were checkpoint iterations whose findings are already folded into `VALIDATED_FINDINGS.md`, `docs/wiki/COMPRESSION_LOOP.md`, or earlier timeline entries. The 50 non-canonical scripts were removed from `main`; the full pre-trim tree is preserved at annotated tag `archives/tools-legacy-diag-20260420`.
+
+**Kept on `main` (29 scripts):**
+
+| Role | Scripts |
+|---|---|
+| Champion build + verify + acceptance | `build_byte_unit.py`, `diag_byte_single_w_huffman_pack.py`, `diag_byte_single_w_hybrid_k.py`, `diag_byte_huffman_independent_verify.py`, `diag_byte_shannon_floor.py`, `diag_byte_standard_compression.py`, `check_public_surface.py`, `run_grower_regression.py`, `run_byte_opcode_acceptance.py`, `sync_wiki_from_repo.py` |
+| Canonical sweep + methodology | `diag_byte_pair_merger_widen_sweep.py`, `_bake_probe.py`, `_perchannel_bake.py`, `_minimize.py`, `_alpha_ablation.py`, `_aux_quant_probe.py`, `_float_aux_quant_probe.py` |
+| Active frontier (L2 merger + word tokenizer + byte unit sweep) | `diag_byte_l2_merger.py`, `diag_byte_l2_phase0_geometry_probe.py`, `diag_word_tokenizer.py`, `_champion_freeze.py`, `_adversarial.py`, `_adversarial_v2.py`, `_parquet.py`, `diag_subword_tokenizer_exact.py`, `diag_word_embedding_v1.py`, `diag_byte_unit_widen_sweep.py`, `diag_byte_unit_activation_min_sweep.py` |
+| Block E scaffold (referenced from `docs/blocks/e-brain.html`) | `diag_nano_brain_v1.py` |
+
+**Archived to tag `archives/tools-legacy-diag-20260420` (50 scripts):** single-W iteration series (`_analyze`, `_continue`, `_deep_dive`, `_dictionary_fast`, `_dictionary_proto`, `_exhaustive_fix`, `_final_push`, `_fp16_ceiling`, `_fp16_exhaust`, `_generator_*`, `_hybrid_escape`, `_int8_pipeline`, `_mirror`, `_optimized_pipeline`, `_planck_scale`, `_qat_int8`, `_quant_pipeline`, `_slack_map`, `_structure_hunt`, `_variable_precision`), byte-pair merger predecessors (`_absorb_float`, `_exact_h81_float`, `_exact_pipeline`, `_exact_utils`, `_free_int8`, `_lookup_codebook[_exact]`, `_strict_staged_int8`), byte-unit early probes (`_binary_variants_sweep`, `_full_binary_sweep`, `_lut_precision_sweep`, `_qat_2bit_probe`, `_qat_int4_probe`, `_qat_ternary`), C19 / grid3 / brain-replay tooling (`c19_manual_explorer`, `c19_parity_sweep`, `run_grid3_curriculum`, `export_manual_grow_to_viewer`, `manual_grow_explorer`), byte exhaustive probes (`diag_byte_exhaustive_int_single_cell`, `_greedy_exhaustive_int8`, `_pure_int_roundtrip`, `_single_alpha_int8_bake`), and miscellaneous (`diag_float_extended_control`, `diag_qat_ste`, `diag_quant_sweep_gpu[_mid]`, `overnight_build_step`).
+
+**Effect:** `tools/` is now 29 scripts (28 planned + `diag_nano_brain_v1.py` restored for Block E) — all canonical build, regression, active-frontier, or public-acceptance code. Nothing referenced from `README.md`, `docs/blocks/`, or `VALIDATED_FINDINGS.md` was removed. Full 79-script history remains reachable via the annotated tag:
+- `git show archives/tools-legacy-diag-20260420:tools/<name>.py`
+- `git checkout archives/tools-legacy-diag-20260420 -- tools/<name>.py` (to restore on main)
+
+Tags are preserved indefinitely (unlike deleted branches, which only keep unreferenced commits for ~90 days before `git gc` reclaims them). The temporary working branch `archive/tools-legacy-diag-2026-04-20` was removed after the tag was created on `HEAD` commit `75713569`.
+
+Follows the same pattern as the `instnct/` archival (commit `56575ab`, tag `archives/python-research-20260420`) and the `docs/` legacy Pages cleanup (commit `92f313b`): active surfaces narrowed on `main`, full history preserved at an immutable tag.
+
+---
+
+### 2026-04-20 — Output scratch tree cleanup: 45 MB of run-dumps pruned, 3 champions preserved
+
+**Theme:** The `output/` directory accumulated ~160 experimental run-dumps and ~60 log/txt files across Clusters 9–18 (merger architectures, bake probes, QAT sweeps, multiseed confirms, overnight loops, word tokenizer intermediates). All non-champion content was gitignored from the start (`output/*` with whitelist entries for the three champion folders), so nothing was ever exposed publicly. The physical tree was removed from the local disk as part of the 2026-04-20 public-release cleanup pass. Since the pruned content was gitignored in full, it is **not** recoverable from git history — only the 3 champion folders survive.
+
+**Kept (tracked + live, ~4.1 MB):**
+
+| Folder | Size | Role |
+|---|---|---|
+| `output/byte_unit_champion_binary_c19_h16/` | 93 KB | Block A champion: binary ±1 weights, H=16, C19 activation, 4 KB int8 LUT |
+| `output/merger_single_w_huffman_pack/` | 5 KB | Block B champion: single-W mirror-tied, fp16 → Huffman-packed, 3.36 KB |
+| `output/word_tokenizer_champion/` | 4.1 MB | Cluster 15 champion: word + subword FineWeb-EDU tokenizer vocab |
+
+**Removed — cluster rollup:**
+
+| Cluster era | Representative subfolders | Where numbers survive |
+|---|---|---|
+| Cluster 9-10 absorb / codebook-aware | `merger_absorb_float/`, `merger_codebook_aware/`, `merger_free_int8/`, `merger_halfscale_pentary/`, `merger_staged_ternary_grow/` (15 MB) | 2026-04-18 timeline entries |
+| Cluster 11-12 mirror-tied breakthrough + fp16 | `merger_single_w_*` family (~12 subfolders) | 2026-04-19 timeline entry |
+| Cluster 13 Huffman-packed | `merger_single_w_huffman_pack/` — **KEPT** | 2026-04-19 evening timeline entry |
+| Cluster 14 H81 exact pipeline | `merger_exact_*`, `merger_exhaustive_*`, `merger_strict_staged_int8_*` | superseded by Cluster 12 fp16 |
+| Cluster 15 word/subword tokenizer | `word_tokenizer_*`, `word_embedding_v1/` (9.9 MB), `subword_tokenizer_exact/` | champion preserved; `word_tokenizer_champion/` tracked |
+| Cluster 16-17 bake probe + per-channel + overnight loop | `loop_iter1` to `loop_iter35/` (35 iters), `merger_minimize_*/`, `merger_aux_quant_probe*/` | `docs/wiki/COMPRESSION_LOOP.md` + 2026-04-19 entries |
+| Cluster 18 native 7-bit identity | `verify_7bit_identity_h120_s*/` | `VALIDATED_FINDINGS.md` Block B row |
+| Slide prototypes | `slide_a_designs/` (proto_neural, proto_lego, proto_blueprint, proto_orbs HTML + rationale MDs) | Final design lives at `docs/blocks/a-byte-unit.html` |
+| Other | `browser-check/` (playwright), `nano_brain_v1/`, `merger_l2_phase0/`, `merger_l2_v1/` | L2 merger frontier deferred; scripts still in `tools/` |
+
+**Effect:** `output/` now contains only the 3 champion folders (~4.1 MB tracked). Local disk freed: ~45 MB. All removed content was gitignored — nothing was reachable from the public mainline; nothing leaks. The `tools/diag_byte_*.py` source scripts still live on `main` and can regenerate any of these run-dumps on demand.
+
+---
+
+### 2026-04-20 — Docs site cleanup: legacy Pages archived, main nav narrowed to Blocks
+
+**Theme:** Six orphan pages under the old site-template (Home / INSTNCT / Research / Rust header nav) removed from `main`. The modern `docs/index.html` nav is now the Blocks ladder (A Byte Unit → E Brain) plus the Legacy detail view, and these older top-level page surfaces no longer have inbound links. Content is preserved in git history — each creation commit is named in the table below so the tree is reachable via `git show <hash>:<path>`.
+
+| Seq | Page | Origin commit | Notes |
+|---|---|---|---|
+| 1 | `docs/instnct/` | `a059922` | INSTNCT architecture explainer, Apr 6 site rebuild. Superseded by the wiki `INSTNCT-Architecture` surface. |
+| 2 | `docs/byte-embedder/` | `deb218e` | Block A v1 predecessor landing page, Apr 18. Superseded by `docs/blocks/a-byte-unit.html`. |
+| 3 | `docs/research/` | `a059922` + `ef3e43d` | Research landing page + L1 merger overnight report snapshot. Key numbers already folded into this timeline + `docs/wiki/COMPRESSION_LOOP.md`. |
+| 4 | `docs/rust/` | `a059922` | Rust implementation surface page. Superseded by `Rust/` deploy SDK + repo `README.md`. |
+| 5 | `docs/pages/brain_replay/` | `64a215c` / `12399fb` | C19 grower multi-head replay viewer + trace dumps. No wiki inbound link; retained only in git history. |
+| 6 | `docs/vraxion-connectome-explorer.html` | `4e0998b` | C19 two-pool connectome visualizer, linked only from `docs/legacy.html`. Superseded by the Blocks nav. |
+
+**Effect:** `docs/` now contains only the live surfaces — `index.html` + `legacy.html` + `blocks/` + `playground/` + `wiki/` + `assets/` — plus the `*.md` contracts (`GROWER_RUN_CONTRACT.md`, `BYTE_OPCODE_V1_CONTRACT.md`, `PUBLIC_BETA_TRAINING.md`) and `VERSION.json`. Follows the same pattern as the `instnct/` archival (commit `56575ab`, 2026-04-20): orphan content removed from `main`, full tree preserved in git history.
+
+---
+
+### 2026-04-19 evening — L1 merger Huffman-packed champion: 3.36 KB / 100% lossless
+
+**Theme:** Evening session (GPT-side, commit `f0ab75a`) pushed the single-W mirror-tied deploy artifact from the Cluster 12 fp16 champion (5.60 KB) down to **3440 B (3.36 KB)** through a two-stage custom encoding: generator-based weight decomposition via K-means atoms, followed by canonical Huffman coding on the coefficient and generator-index streams separately. Standard general-purpose compressors (lzma, bz2, gzip) were tested as a comparison baseline and lost — they cannot exploit the structured sign+coef+gen_idx encoding at this data size. A Shannon entropy analysis established the theoretical floor at 2422 B; the champion sits ~42% above the floor. All results independently verified across five checks (binary size, decode completeness, fp16 bit-compare, sign match, deterministic re-decode).
+
+**Champion progression (all 100% lossless, 65536 byte pairs):**
+
+| Stage | Size | Notes |
+|---|---|---|
+| fp32 float | 11.20 KB | Cluster 11 origin, H=81 single-W mirror tied, 2592 W cells |
+| asymm (Cluster 11) | 7.14 KB | pre-breakthrough champion, 3-tier hybrid |
+| fp16 (Cluster 12) | 5.60 KB | 1-ulp exhaustive search fix, zero retraining |
+| gen-all K=16 | 4.11 KB | staged generator compression |
+| hybrid-K (Claude) | 3.91 KB | per-component K=16/4, prune unused generators |
+| **Huffman-packed (GPT)** | **3.36 KB** | commit `f0ab75a`, canonical Huffman on coef+idx streams |
+
+| Seq | Finding | Status | Source |
+|-----|---------|--------|--------|
+| 1 | **Generator-based encoding.** Each weight cell encoded as `sign × coef × generator`, where generators are K-means atoms learned per component (K=16 for W/b1/c19_c; K=4 for b2/c19_rho — smaller components have fewer distinct values). This factored representation separates the continuous coefficient from the discrete generator index, enabling independent entropy coding of each stream. | Validated | `tools/diag_byte_single_w_huffman_pack.py` |
+| 2 | **Canonical Huffman on coef and gen-index streams.** Coefficient values and generator indices coded with separate canonical Huffman tables. Lengths stored as nibbles (4 bits each). Canonical form means the decoder only needs the length sequence, not the full tree — the tree is reconstructed deterministically on decode. Beats fixed-width coding by ~14%. | Validated (CHAMPION) | `tools/diag_byte_single_w_huffman_pack.py`, `output/merger_single_w_huffman_pack/packed_model.bin` |
+| 3 | **Standard compressors LOSE.** lzma, bz2, and gzip applied to raw fp16 bytes: best result 4192 B — WORSE than the 3440 B custom encoding. General LZ-family compressors do not exploit the structured (sign, coef, gen_idx) decomposition; they see pseudo-random fp16 bytes with no exploitable byte-level repetition at this data size (~5.7 KB raw). Custom domain-aware encoding is strictly necessary. | Validated (negative for general compressors) | `tools/diag_byte_standard_compression.py` |
+| 4 | **Shannon topology floor: 2422 B.** Entropy analysis of the coefficient and generator-index distributions gives a theoretical minimum of 2422 B (an information-theoretic wall — no lossless encoder can go below this without changing the model). Current champion (3440 B) sits ~42% above the floor. A rANS or arithmetic coder on the same streams could push down to approximately 3.19 KB per GPT's estimate — about 63 B further. | Validated | `tools/diag_byte_shannon_floor.py` |
+| 5 | **Independent verification: 5/5 checks pass.** (1) Binary size = 3440 B confirmed. (2) Decode produces no trailing bytes (stream fully consumed). (3) fp16 bit-compare with Cluster 12 artifact: minor generator-cast rounding differences (max ~0.004), well within tolerance. (4) 65536 pair sign match = 100.0%. (5) Deterministic re-decode: two independent decode runs give identical output. | Validated | `tools/diag_byte_huffman_independent_verify.py` |
+| 6 | **Gemma-scale extrapolation.** If the 60% fp16→packed ratio held at LLM scale: Gemma 2B (5 GB fp16) would compress to ~3 GB. Realistically LLM weights are less redundant; expect 50–60% ratio. Combined with Q4 quantization: Gemma 27B → ~9 GB (fits a 12 GB GPU). This is an extrapolation from a 5.7 KB toy model — not a validated claim — but the direction is correct: structured domain-aware encoders outperform general compressors for weight distributions with exploitable generator structure. | Extrapolation (informative only) | session synthesis |
+
+#### Session scripts (2026-04-19 evening, kept in `tools/`)
+
+- `diag_byte_single_w_huffman_pack.py` — packer and unpacker; generator K-means fit per component; canonical Huffman on coef+idx streams; nibble-packed length tables; produces `output/merger_single_w_huffman_pack/packed_model.bin` and `summary.json`. (GPT, commit `f0ab75a`)
+- `diag_byte_single_w_hybrid_k.py` — hybrid-K encoding intermediate (3.91 KB); per-component K=16/4, prune unused generators; stepping stone toward Huffman.
+- `diag_byte_shannon_floor.py` — Shannon entropy analysis; computes per-stream entropy and theoretical floor in bytes.
+- `diag_byte_standard_compression.py` — zlib/bz2/lzma comparison baseline on raw fp16 bytes.
+- `diag_byte_huffman_independent_verify.py` — 5/5 pass independent verifier: size, decode completeness, fp16 bit-compare, sign match, deterministic decode.
+
+**Artifacts:**
+- `output/merger_single_w_huffman_pack/packed_model.bin` — 3440 B champion binary
+- `output/merger_single_w_huffman_pack/summary.json` — `{"packed_bytes": 3440, "lossless": 100.0, "bad_pairs": 0}`
+
+---
+
+### 2026-04-19 — L1 merger fp16 champion: single-W mirror-tied, 5.60 KB, 100% lossless
+
+**Theme:** Two-part session that first disproved Cluster 10's claimed "73.18% hard ceiling" for the single-W mirror-tied architecture, then found a pure fp16 compression path that beats the 3-tier hybrid Cluster 11 champion on both size and simplicity. The single-W architecture (`forward(x) = C19(x @ W + b1) @ W.T + b2`, one matrix of shape 32×81 = 2592 cells, half of Cluster 11's 5184-cell asymmetric design) reaches 100.0000% lossless on all 65,536 byte pairs. Compressed to fp16 with a single 1-ulp grid search and zero retraining. New deploy champion: **5.60 KB pure fp16, −22% vs Cluster 11's 7.14 KB, −50% vs fp32 baseline (11.20 KB)**.
+
+| Seq | Finding | Status | Source |
+|-----|---------|--------|--------|
+| 1 | **Cluster 10 "73% ceiling" = SINGLE-SEED ARTIFACT.** Five restarts (seeds 1000-1004) span 93-99.65% lossless before final rescue. Seed variance is ~6 percentage points. The earlier cluster ran a single seed and concluded ceiling; this session ran 5 and found the ceiling does not exist at H=81. | Validated (overturns Cluster 10) | `tools/diag_byte_pair_merger_single_w_mirror.py` |
+| 2 | **Float champion at H=81, 2592 cells.** Restart 4 (seed=1003) reached 99.9985% (1 bad pair); exhaustive 1-cell perturbation rescue found `W[0,1] += 0.000295`, closing the final pair. Result: 100.0000% lossless, 11.20 KB fp32. Half the weight cells of the Cluster 11 asymmetric champion. | Validated (BREAKTHROUGH) | `tools/diag_byte_pair_merger_single_w_exhaustive_fix.py`, `output/merger_single_w_exhaustive_fix/final_model.json` |
+| 3 | **K=64 Lloyd-Max codebook FAILS (53.4% lossless).** K-means wastes cluster centers on the dense ±0.05 central mass (70% of cells) while tails (30%, range [−0.63, +0.72]) are underrepresented. Max reconstruction error = 0.15 vs critical tolerance = 0.0003. Codebook quantization is fundamentally incompatible with this W distribution. | Validated (negative) | `tools/diag_byte_single_w_quant_pipeline.py` |
+| 4 | **Int8 linear quant stuck at 91.9%.** Single global alpha, 2592 int8 cells. Initial snap: 91.9%, max_err = 0.0028. Retrain (alpha+bias+c19 trainable, ints frozen): plateau unchanged. Heavy hinge retrain: plateau at 92%. No gradient flexibility — a single alpha cannot simultaneously satisfy tight cells near zero and the long-tail outliers. | Validated (negative) | `tools/diag_byte_single_w_int8_pipeline.py` |
+| 5 | **Int8 + escape hybrid reaches 99.97% but not 100%.** Greedy per-cell promotion to float "escapes", 30 accepts per iteration with retrain in between. Peaked at 99.98% (11 bad) at 150 escapes, then REGRESSED to 99.92% at 180 escapes (retrain thrashed b1/b2/c19, breaking other pairs). Final: 99.97% at 300 escapes, 5.04 KB — close but not lossless. Retrain instability at the last few bad pairs is the fundamental blocker. | Validated (negative) | `tools/diag_byte_single_w_hybrid_escape.py` |
+| 6 | **Structure hunt: all negative.** SVD on W (32×81): all 32 singular values ≈1.0, uniform spectrum, FULL RANK — no low-rank compression. Rank-24 truncation: max_err 0.48. GCD analysis: no common step unit fits >21% of cells. Sparse dictionary (3-4 atoms): max_err 0.10-0.56, worse than int8. This float model is a maximum-entropy solution — no exploitable algebraic structure exists. | Validated (negative) | `tools/diag_byte_single_w_structure_hunt.py` |
+| 7 | **Per-cell slack map.** Binary search of max |δ| per cell that preserves 100% lossless: 47.2% cells have slack < 0.0001 ("razor's edge"), 64.7% < 0.001, 82.4% < 0.003, only 0.8% (22 cells) have slack > 0.1. Median slack: 0.0003 (matches the critical rescue-tweak magnitude). Mean optimal bits/cell: 11.93. Explains why int8 (8-bit, uniform grid) fails and why fp16 (magnitude-dependent resolution) is the natural fit. | Validated | `tools/diag_byte_single_w_slack_map.py` |
+| 8 | **FP16 global ceiling: 99.997% (2 bad pairs).** Cast all params to fp16 and back. Only 2 pairs remain bad, compared to int8's 5304 bad. FP16 resolution is magnitude-dependent (~0.00001 near zero where 47% of tight cells live; ~0.0007 at max magnitude) — this matches the W distribution directly. BF16 comparison: 99.991% (6 bad) — bf16 trades precision for range, performs worse here. | Validated | `tools/diag_byte_single_w_fp16_ceiling.py` |
+| 9 | **FP16 1-ulp exhaustive search: 100.0000% lossless. NEW CHAMPION.** For each W cell, try ±8 fp16 ulps. Found: `W[0,24]: 0.3672 → 0.3652` (1 fp16 ulp shift). This single swap closes both remaining bad pairs (W is mirror-tied so one cell affects multiple pairs). Result: pure fp16, zero escape cells, zero retraining, 100.0000% lossless. | Validated (BREAKTHROUGH) | `tools/diag_byte_single_w_fp16_exhaust.py`, `output/merger_single_w_fp16_all/final_fp16.json` |
+| 10 | **Deploy artifact: 5.60 KB, −22% vs Cluster 11, −50% vs fp32.** Breakdown: W 5184 B (2592 fp16 cells × 2 B) + b1 162 B + b2 64 B + c19_c 162 B + c19_rho 162 B = 5734 B total. Bonus: fp16 is natively faster on GPU Tensor Cores and ARM NEON — not only smaller but faster at inference time. | Validated (champion) | `output/merger_single_w_fp16_all/final_fp16.json` |
+
+#### Session scripts (2026-04-19, kept in `tools/`)
+
+The full single-W pipeline is reproducible from `tools/`. Scripts are kept on disk (not archived) as the canonical L1 single-W merger recipe.
+
+- `diag_byte_pair_merger_single_w_mirror.py` — SingleWMirror class; 5-seed restart loop; Adam warmup + LBFGS finish; sign-aware hinge loss (`MSE + 0.5 * relu(-y * sign(x))`); saves per-restart checkpoint.
+- `diag_byte_pair_merger_single_w_continue.py` — resume a checkpoint for a long LBFGS continue pass (history_size=100, stall=20).
+- `diag_byte_pair_merger_single_w_final_push.py` — heavy hinge LBFGS push from near-converged checkpoint.
+- `diag_byte_pair_merger_single_w_exhaustive_fix.py` — exhaustive single-cell perturbation rescue: for each remaining bad pair, grid-search W cells by perturbation magnitude; accept first tweak that closes the pair without opening new ones.
+- `diag_byte_single_w_analyze.py` — W distribution stats (histogram, tail fractions, peak density).
+- `diag_byte_single_w_quant_pipeline.py` — K=64 codebook pipeline; trainable codebook + frozen indices; LBFGS retrain + exhaustive codebook tweak.
+- `diag_byte_single_w_int8_pipeline.py` — single-alpha int8 linear quantization pipeline; supports alpha-only retrain and heavy hinge retrain.
+- `diag_byte_single_w_hybrid_escape.py` — int8 + greedy escape hybrid; per-cell lossless-improvement rank; configurable accepts-per-iteration and retrain cadence.
+- `diag_byte_single_w_planck_scale.py` — step-size and linearity analysis (minimum meaningful perturbation per pair).
+- `diag_byte_single_w_structure_hunt.py` — SVD rank analysis, GCD step-unit fitting, sparse dictionary decomposition.
+- `diag_byte_single_w_slack_map.py` — per-cell binary-search slack tolerance; outputs full slack distribution and mean optimal bits/cell.
+- `diag_byte_single_w_fp16_ceiling.py` — global fp16 and bf16 ceiling tests; reports bad-pair counts and max reconstruction error after cast.
+- `diag_byte_single_w_fp16_exhaust.py` — fp16 ulp-grid exhaustive search (champion pipeline); tries ±8 ulps per W cell; stops at first 100% configuration.
+
+---
+
 ### 2026-04-17/18 — Quantization championship + branch consolidation
 
 **Theme:** Comprehensive quantization sweep on RTX 4070 Ti Super. 50+ experiment runs across 4 protocols (staged INQ, QAT STE, progressive growing, random rotation) × 7 precision levels (binary/ternary/int4/int5/int8/fp16/float32) × 2 tasks (FineWeb 30MB + code corpus 2.9MB) × 4 network sizes (nf=32/64/96/128 CPU + nf=1024 GPU). Total wallclock ~2.5h. Revised the prior day's finding: the "+1.4pp int4 beats float" claim was a protocol artifact — the staged INQ protocol gives quantized runs 200 extra training epochs vs the float baseline. New absolute winner identified: **QAT int8 = 86.40% FineWeb at nf=1024**, beating pure float_long (86.20%) at 4× compression. Ternary's earlier catastrophic 55% was diagnosed as a protocol bug (staged scale/2 threshold over-prunes); QAT STE lifts ternary to 71.50% (+16.5pp). Binary "info-ceiling at 49%" was capacity-bound; at nf=1024 binary reaches 70.70% (staged) / 71.50% (QAT), reconfirming BitNet b1.58 scaling literature. Pareto frontier reduces to four precision points: float32 (1×, 86.20%), int8-QAT (4×, 86.40% — winner), int4-staged (8×, 84.75% — sweet spot), binary-QAT (32×, 71.50% — IoT niche with Beukers LUT). Failed alternatives documented: progressive per-neuron growth (−14.85pp), generational cluster stacking (−5.2pp), random-rotation sparse training (dominated), stacked exhaustive clusters (dominated by float+PTQ in every metric), true ternary exhaustive D=16 (21.25% vs float 30.25%, −9pp sparsity cost). Full playground visualization at `docs/playground/quant_final_verdict.html`. All scripts documented in `tools/README.md`. See `VALIDATED_FINDINGS.md` "Quantization championship (2026-04-17/18) — revised final story" section for the canonical table.
@@ -270,7 +470,7 @@ Four branches merged or archived to leave `main` as the single canonical branch:
 Exploratory `tools/*.py` scripts deleted from disk on 2026-04-18 during mainline cleanup. Git history remains authoritative for the code itself; the entries below preserve the *idea* so each experiment can be recreated from scratch without re-reading commits. Scripts still shipping on main (e.g. `diag_qat_ste.py`, `diag_quant_sweep_gpu.py`, `run_grid3_curriculum.py`) are not listed here.
 
 <details>
-<summary>17 archived script groups — click to expand</summary>
+<summary>18 archived script groups — click to expand</summary>
 
 **Cluster 1 — Topology analysis & pruning** (2026-04-02)
 Files: `analyze_topology.py`, `analyze_topology_final.py`, `analyze_phase_transition.py`
@@ -334,24 +534,171 @@ Files: `diag_byte_mirror_int8_qat.py`, `diag_byte_mirror_beukers.py`, `diag_byte
 **Cluster 9 — L0 byte embedder training & final LUT baking (shipped)** (2026-04-17/18)
 Files: `diag_byte_embed_dim_test.py`, `diag_byte_embed_zero_check.py`, `diag_byte_mirror_activations.py`, `diag_byte_pair_data_analysis.py`, `diag_byte_unit_bake_lut.py`, `diag_byte_unit_bitwidth.py`, `diag_byte_unit_c19_sweep.py`, `diag_byte_unit_deep.py`, `diag_byte_unit_extract_weights.py`, `diag_byte_unit_final_lut.py`, `diag_byte_unit_knee.py`, `diag_byte_unit_lbfgs.py`, `diag_byte_unit_lossless_fix.py`, `diag_byte_unit_nozero_lut.py`, `diag_byte_unit_staged_allbits.py`, `diag_byte_unit_staged_inq.py`, `diag_byte_unit_staged_int4.py`, `diag_byte_unit_sweep.py`, `diag_byte_unit_symmetric.py`
 - **Idea:** Train a 1-byte tied-weight autoencoder with C19 nonlinearity to produce a dim=16 lossless latent, bake into a 4.1 KB int8 LUT, and certify roundtrip. Covered bitwidth sweeps (1/2/3/4-bit weights), staged INQ variants (all-bits, INQ-style, pure int4), symmetric vs asymmetric mirror, knee detection, zero-clamping (fix for the 40 latent zeros caused by int8 rounding near the quant scale), L-BFGS baseline, embedding dim validation, and deep-vs-shallow encoder tests. `pair_data_analysis.py` characterized the LUT's neighbour structure before the L1 merger attempt.
-- **Outcome:** Shipped. Winner: 24 C19 neurons, dim=16, 288 B int4 weights, 4.1 KB int8 LUT, 100% lossless roundtrip across all 256 bytes. Walkthrough deck at `docs/index.html` documents the result end to end; LUT data remains in `tools/byte_embedder_lut*.json` and `tools/byte_embedder_lut.h` until the deck relocates to `docs/byte-embedder/`.
+- **Outcome:** Shipped. Winner: 24 C19 neurons, dim=16, 288 B int4 weights, 4.1 KB int8 LUT, 100% lossless roundtrip across all 256 bytes. The dedicated deck now lives at `docs/blocks/a-byte-unit.html` (the earlier `docs/byte-embedder/` surface was archived 2026-04-20 in commit `92f313b`). LUT data remains in `tools/byte_embedder_lut*.json` and `tools/byte_embedder_lut.h`.
 - **Recreate:** L-BFGS or Adam with C19 activation on `input[8] → W[8×24] → C19 → W^T[24×16]`; int8 QAT STE on weights; zero-clamp post-quantization. Sign-preservation through quantization is the key constraint.
 - **Status:** Validated (shipped as canonical L0 byte unit; LUT artifacts kept in `tools/`)
 
 **Cluster 10 — L1 byte-pair merger ceiling + word unit sweep (negative result)** (2026-04-18/19)
 Files: `diag_byte_pair_merger_staged.py`, `diag_byte_pair_merger_sweep.py`, `diag_byte_pair_merger_sym.py`, `diag_byte_pair_merger_v2.py`, `diag_merger_telemetry.py`, `diag_word_unit_sweep.py`
 - **Idea:** extend the L0 byte unit into an L1 merger by tying two byte embeddings (32D input) through a compression latent. Variations: staged INQ, hidden-size sweep (48/64/96/128), symmetric C19 on both encoder+decoder, V2 loss-function search (MSE / sign-aware / margin / heavy-recon). `merger_telemetry.py` checked that different H values were actually training different models (not stuck on the same local optimum). `word_unit_sweep.py` ran the same recipe at word scale as a capacity reference.
-- **Outcome:** hard ceiling at 73.18% lossless on 65,536 byte pairs regardless of hidden size or loss function. Symmetric C19 on both sides did not break the ceiling either. Telemetry confirmed the ceiling is not a degenerate init artifact — every H value genuinely converged to the same ~73% plateau. The tied-mirror + C19 recipe that wins at 1-byte (8D → 16D lossless) does NOT scale to 2-byte (32D → compressed). Sprint closed; full number table in `docs/research/L1_MERGER_OVERNIGHT_REPORT.md`.
+- **Outcome:** hard ceiling at 73.18% lossless on 65,536 byte pairs regardless of hidden size or loss function. Symmetric C19 on both sides did not break the ceiling either. Telemetry confirmed the ceiling is not a degenerate init artifact — every H value genuinely converged to the same ~73% plateau. The tied-mirror + C19 recipe that wins at 1-byte (8D → 16D lossless) does NOT scale to 2-byte (32D → compressed). Sprint closed; full number table previously at `docs/research/L1_MERGER_OVERNIGHT_REPORT.md`, archived 2026-04-20 in commit `92f313b` — reachable via `git show 92f313b^:docs/research/L1_MERGER_OVERNIGHT_REPORT.md`.
 - **Recreate:** `input[32] → W[32×H] → C19 → W^T[H×32]`; sweep H ∈ {48, 64, 96, 128}; compare MSE vs margin vs sign-aware loss; ceiling at ~73% is reproducible.
-- **Status:** Rejected (tied mirror + C19 is 1-byte-specific; L1 merger needs a different architecture class)
+- **Status:** Rejected (tied mirror + C19 is 1-byte-specific; L1 merger needs a different architecture class — superseded by Cluster 11 hybrid representation)
+- **Reproducibility note.** The Cluster 10 diagnostic scripts (`diag_byte_pair_merger_staged.py`, `_sweep.py`, `_sym.py`, `_v2.py`, `diag_merger_telemetry.py`, `diag_word_unit_sweep.py`) were never committed to git — their text is unrecoverable from the repo history. Nearest anchor commit: `3f02ce0` (2026-04-18 byte-embedder sprint). To reproduce the 73% ceiling finding, rewrite the tied-mirror + C19 sweep from scratch using the numbers recorded in `docs/research/L1_MERGER_OVERNIGHT_REPORT.md` (architecture: `input[32] → W[32×H] → C19 → W^T[H×32]`, sweep H, measure full 65 536 byte-pair sign-match rate). Note: Cluster 12 later proved the 73% ceiling is a single-seed artifact at H=81 specifically — it holds for compressed-output variants (OutDim < 32) but not for the full mirror-tied form.
+
+**Cluster 11 — L1 byte-pair merger compression championship (POSITIVE RESULT)** (2026-04-18 PM)
+Formerly kept-in-tools canonical pipeline (all 3 now archived 2026-04-20 to tag `archives/tools-legacy-diag-20260420`, superseded by the Cluster 12/13 + Cluster 18 scripts): `diag_byte_pair_merger_lookup_codebook.py`, `diag_byte_pair_merger_free_int8.py`, `diag_byte_pair_merger_absorb_float.py`
+Archived (blueprint only, also at tag `archives/tools-legacy-diag-20260420`): `diag_byte_pair_merger_per_cell_aggressive.py`, `diag_byte_pair_merger_grow_hidden.py`, `diag_byte_pair_merger_pure_int8_bake.py`, `diag_byte_pair_merger_plastic_selective_snap.py`, `diag_byte_density_bucket_snap.py`, `diag_byte_pair_merger_2layer_baseline.py`, `diag_byte_float_residual_density.py`
+- **Idea:** break the Cluster 10 73.18% ceiling by abandoning single-representation quantization (tied mirror + uniform int-N weights) and adopting a **3-tier hybrid weight storage**: (1) lookup codebook with gravity-driven peak expansion for dominant clusters, (2) per-matrix alpha × int8 for the mid-range tail, (3) per-cell float residual for outliers. Weights move between tiers one at a time, with a lossless-check + rollback protocol that guarantees 100% sign match on all 65,536 byte pairs at every step.
+- **Canonical pipeline (3 scripts, kept in repo):**
+  1. `diag_byte_pair_merger_lookup_codebook.py` — KDE-based density peak detection on W1/W2; add new codebook entries at cluster centers; absorb nearby cells into codebook via nearest-entry + LBFGS refit. Pushes ~84% of cells to codebook (23 trainable entries total) at H=81.
+  2. `diag_byte_pair_merger_free_int8.py` — for the still-float cells, per-cell int8 snap: `W_eff = alpha_free × int_val`, try nearest ±3 ints, accept first that holds lossless ≥ 99.99%, skip otherwise. Periodic L-BFGS retrain every 50 accepts. Drops residual floats from ~900 to ~520 cells.
+  3. `diag_byte_pair_merger_absorb_float.py` — **CHAMPION**. For the remaining ~520 floats, try to absorb each into an **existing** codebook entry OR an already-used int8 value (no new categories added). Final artifact: **H=81 / 7312 B / 100.0000% lossless** (lookup-frozen 4365, int8-frozen 476, float residual 405).
+- **Blueprint — exploratory runs (archived):**
+  - `per_cell_aggressive`: top-20 candidates with retrain every 10 accepts. Accumulated rounding drift dropped lossless to 99.9924% — demonstrates why bulk retrain must be conservative. (6928 B but NOT 100%.)
+  - `grow_hidden`: extend H from 81 to 89 (+8 new noisy neurons) and re-run per-cell. Ended at 99.9908% / 7777 B — wider hidden does not help at the bit-perfect limit; extra neurons introduce extra floats faster than they absorb.
+  - `pure_int8_bake`: train from scratch with a single alpha × int8 representation only. **0% lossless** — single alpha fundamentally cannot cover the full weight range (outliers near ±5 coexist with tail near ±0.01); per-column alpha also bottoms out around 62%. Confirms that bulk quantization without per-cell lossless check is catastrophic.
+  - `plastic_selective_snap`: after absorb_float, try to re-express codebook entries on a plastic-ladder grid `v = sign × α × ρ^k` with `ρ ≈ 1.3247` (plastic number, Pisot). LBFGS refit per snap. Result: 12/23 codebook entries snap (5/7 W2, 7/16 W1) with 100% lossless preserved — residual acceptance frontier at ~0.25 in log-space. Net storage gain: 92 B → 63 B codebook (−29 B, marginal in a 7.14 KB deploy). Validated the selective-snap + rollback methodology; rejected on ROI grounds.
+  - `density_bucket_snap`: detect density peaks in the 405-cell float residual (KDE, top-20 peaks ±0.05 window), add each as a new codebook entry, snap nearby floats. Result: only 62/405 accepted and the new entries widened codebook-index bit-width (5→6 bits on W1) for a **net 8132 B (7.94 KB, worse than 7.14 KB baseline)**. Adding buckets does not help once codebook index overhead crosses the break-even point.
+  - `2layer_baseline`: try a 2-hidden-layer mirror-tied autoencoder (32 → 48 → 48 → 32, 5376 weights ≈ 1-layer H=81). Adam + L-BFGS; stuck at ~25% lossless (per-dim ~95.6%) after 4000+ epochs. Two nonlinear stages complicate the loss landscape enough that L-BFGS cannot converge to sign-perfect even with equivalent parameter count. Wider 2-layer (64+64 or 81+81) would exceed the 1-layer byte count anyway — architecture class confirmed non-viable for this task.
+  - `float_residual_density`: diagnostic script, no training. Characterizes the 405-cell float residual distribution (range [−1.35, +1.15], abs-mean 0.42, ~15–20 visible peaks). Informed the density-bucket and finer-alpha attempts.
+- **Outcome:** **first 100% lossless L1 byte-pair merger** at 7.14 KB (H=81, single hidden layer, mirror tied). Stable champion pipeline: lookup_codebook → free_int8 → absorb_float. All alternative paths tested and confirmed to either break lossless or grow byte count. The 3-tier hybrid with per-cell lossless-check + rollback is the only approach that converged.
+- **Recreate:** start from Cluster 10 float baseline (or any `H=81` float32 autoencoder at ~99%+ lossless); run the 3 canonical scripts in order; deploy the `absorb_float` final artifact.
+- **Status:** Validated (champion: `output/merger_absorb_float/final_model.json` at 7312 B / 100% lossless; 3 pipeline scripts kept in `tools/`) — **superseded by Cluster 12 fp16 champion at 5734 B**
+
+**Cluster 12 — L1 single-W mirror fp16 compression championship (POSITIVE RESULT — NEW CHAMPION)** (2026-04-19)
+Formerly kept-in-tools canonical pipeline (all 6 archived 2026-04-20 to tag `archives/tools-legacy-diag-20260420`): `diag_byte_pair_merger_single_w_mirror.py`, `diag_byte_pair_merger_single_w_continue.py`, `diag_byte_pair_merger_single_w_final_push.py`, `diag_byte_pair_merger_single_w_exhaustive_fix.py`, `diag_byte_single_w_fp16_ceiling.py`, `diag_byte_single_w_fp16_exhaust.py`
+Diagnostic/exploratory (also archived 2026-04-20 at the same tag): `diag_byte_single_w_analyze.py`, `diag_byte_single_w_quant_pipeline.py`, `diag_byte_single_w_int8_pipeline.py`, `diag_byte_single_w_hybrid_escape.py`, `diag_byte_single_w_planck_scale.py`, `diag_byte_single_w_structure_hunt.py`, `diag_byte_single_w_slack_map.py`
+- **Idea:** Cluster 10 claimed a 73.18% hard ceiling for the single-W mirror-tied architecture (`forward(x) = C19(x @ W + b1) @ W.T + b2`, one weight matrix of shape 32×81 = 2592 cells — exactly half of Cluster 11's 5184-cell asymmetric design). Disprove the ceiling via multi-seed search, then find the smallest lossless deploy artifact via compression pipeline exploration.
+- **What ran (Part 1 — float):** 5 restarts (seeds 1000-1004) with Adam warmup + LBFGS finish (history_size=100, stall=20) + sign-aware hinge loss. Best restart (seed=1003) reached 99.9985% (1 bad pair). Exhaustive single-cell perturbation rescue: `W[0,1] += 0.000295` closed the final pair. Reached **100.0000% lossless at H=81, 2592 weight cells, 11.20 KB fp32**.
+- **What ran (Part 2 — compression):** Seven approaches tried in sequence:
+  1. K=64 Lloyd-Max codebook: 53.4% lossless. K-means centers waste on the dense ±0.05 central mass; tails unrepresented. Max err 0.15 vs tolerance 0.0003. Rejected.
+  2. Int8 linear (single alpha): 91.9%, plateaued. Single alpha cannot span both tight cells and long-tail outliers. Retrain does not help. Rejected.
+  3. Int8 + greedy escape hybrid: 99.97%, 5.04 KB. Peaked at 99.98% (11 bad) then regressed at 180 escapes (retrain instability). Not 100%. Rejected.
+  4. SVD / GCD / sparse-dict structure hunt: all negative. W is full rank (all 32 singular values ≈1.0), no GCD unit fits >21% of cells, sparse dict max_err 0.10-0.56. Maximum-entropy solution — no exploitable structure. Rejected.
+  5. Per-cell slack map: 47.2% cells have slack < 0.0001; median slack 0.0003. Mean optimal bits/cell: 11.93. Explains why fp16 (magnitude-dependent resolution) is the natural fit.
+  6. FP16 global ceiling: 99.997% (only 2 bad pairs after cast). BF16: 99.991% (6 bad). FP16 resolution matches the W distribution; near miss.
+  7. FP16 1-ulp exhaustive search: `W[0,24]: 0.3672 → 0.3652` (one ulp shift). Both bad pairs close. **100.0000% lossless, pure fp16, zero retraining.**
+- **Artifact:** `output/merger_single_w_fp16_all/final_fp16.json`
+- **Outcome:** **NEW OVERALL CHAMPION.** 5734 B (5.60 KB) pure fp16. Breakdown: W 5184 B + b1 162 B + b2 64 B + c19_c 162 B + c19_rho 162 B. −22% vs Cluster 11 (7312 B), −50% vs fp32 baseline (11.20 KB). Zero retraining required — pure mathematical compression (fp32→fp16 cast + 1-ulp grid search). Bonus: fp16 is natively faster on GPU Tensor Cores and ARM NEON.
+- **Recreate:** train single-W mirror-tied autoencoder at H=81 to 100% float lossless using `diag_byte_pair_merger_single_w_mirror.py` (5 restarts) + `diag_byte_pair_merger_single_w_exhaustive_fix.py`; then run `diag_byte_single_w_fp16_exhaust.py` to find the 1-ulp fix and export `final_fp16.json`.
+- **Status:** Validated (champion: `output/merger_single_w_fp16_all/final_fp16.json` at 5734 B / 100% lossless; pipeline scripts kept in `tools/`) — **superseded by Cluster 13 Huffman-packed champion at 3440 B**
+
+**Cluster 13 — L1 single-W Huffman-packed compression championship (POSITIVE RESULT — NEW CHAMPION)** (2026-04-19 evening)
+Kept in `tools/` (canonical): `diag_byte_single_w_huffman_pack.py`, `diag_byte_single_w_hybrid_k.py`, `diag_byte_shannon_floor.py`, `diag_byte_standard_compression.py`, `diag_byte_huffman_independent_verify.py`
+- **Idea:** Take the Cluster 12 fp16 champion (5734 B) and apply structured encoding: decompose each weight as `sign × coef × generator` (K-means atoms, K=16 for W/b1/c19_c, K=4 for b2/c19_rho), then exploit the resulting discrete distributions with canonical Huffman coding on the coefficient stream and generator-index stream separately.
+- **What ran (intermediate — gen-all K=16):** Uniform K=16 across all components. Staged generator compression. Result: 4.11 KB — improvement over fp16 but sub-optimal for small components (b2/c19_rho have fewer distinct values than K=16 can exploit).
+- **What ran (intermediate — hybrid-K):** Per-component K selection (K=16 for W/b1/c19_c; K=4 for b2/c19_rho). Prune unused generator slots. Result: 3.91 KB (hybrid-K, Claude). Marginal encoding, no Huffman yet.
+- **What ran (champion — Huffman-packed):** Canonical Huffman on coef and gen-index streams independently. Lengths stored as nibbles. Reduces ~14% vs fixed-width. Commit `f0ab75a` (GPT). Result: **3440 B, 3.36 KB, 100.0% lossless, 65536/65536 pairs**.
+- **Standard-compressor comparison:** lzma/bz2/gzip on raw fp16 bytes: best = 4192 B — WORSE than 3440 B. General LZ does not exploit the structured encoding at this data size. Documented as a validated negative finding.
+- **Shannon floor:** Entropy analysis gives 2422 B theoretical minimum. Current champion is ~42% above floor. rANS/arithmetic coder could reach ~3.19 KB.
+- **Independent verification:** 5/5 checks pass (binary size, decode completeness, fp16 bit-compare max ~0.004, 65536 sign match 100%, deterministic decode).
+- **Artifact:** `output/merger_single_w_huffman_pack/packed_model.bin` (3440 B); `output/merger_single_w_huffman_pack/summary.json` (`{"packed_bytes": 3440, "lossless": 100.0, "bad_pairs": 0}`)
+- **Outcome:** **NEW OVERALL CHAMPION.** 3440 B (3.36 KB). −14% vs hybrid-K (3.91 KB), −40% vs Cluster 12 fp16 (5734 B), −70% vs fp32 baseline (11.20 KB). First custom-encoding champion to beat all general-purpose compressors.
+- **Recreate:** load `output/merger_single_w_fp16_all/final_fp16.json` (Cluster 12 artifact); run `diag_byte_single_w_huffman_pack.py` to fit generators, build Huffman tables, and write `packed_model.bin`; run `diag_byte_huffman_independent_verify.py` to confirm 5/5 checks.
+- **Status:** Validated (champion: `output/merger_single_w_huffman_pack/packed_model.bin` at 3440 B / 100% lossless; pipeline scripts kept in `tools/`)
+
+**Cluster 14 — Exact H81 intermediate pipeline (2026-04-18)** (commit `05514e2`)
+Files: `diag_byte_pair_merger_exact_h81_float.py`, `diag_byte_pair_merger_exact_pipeline.py`, `diag_byte_pair_merger_exact_utils.py`, `diag_byte_pair_merger_lookup_codebook_exact.py`, `diag_byte_pair_merger_strict_staged_int8.py`
+- **Idea:** After Cluster 11 proved that a 3-tier hybrid could reach 100% lossless, attempt an alternative "exact" formulation of the H=81 pipeline using a lookup codebook built on exact arithmetic (rather than KDE density peaks) combined with an int8 freeze stage. The `_exact_utils.py` module provides shared codebook arithmetic and lossless-check helpers reused downstream.
+- **Outcome:** Intermediate exploration between Clusters 11 and 12. The exact codebook + int8 freeze path did not improve on Cluster 11's 7.14 KB artifact in either size or robustness; the approach was superseded when Cluster 12 demonstrated that the single-W mirror-tied architecture at fp16 could beat both paths simultaneously. The `_exact_utils.py` utilities remain importable by other scripts in `tools/`.
+- **Recreate:** commit `05514e2` ("Add exact H81 merger quant pipeline") contains all five scripts verbatim.
+- **Status:** Archived — superseded by Cluster 12
+
+**Cluster 15 — Word/Subword Tokenizer V1 (2026-04-19)** (commit `e82a029`)
+Files: `tools/diag_word_tokenizer.py`, `tools/diag_word_tokenizer_parquet.py`, `tools/diag_subword_tokenizer_exact.py`
+- **Idea:** Build the lexical layer that will sit upstream of the Brain: a tokenizer that maps raw text to a compact integer stream. Three stages explored — whole-word vocabulary, Parquet-based frequency counting on large corpora, and a GPT-protocol subword+byte-fallback scheme that guarantees exact lossless reconstruction of any input byte.
+- **Outcome:** On FineWeb-EDU 100 MB with a 32k vocab, the whole-word tokenizer achieves 52.22% raw compression (fixed-width 15 bit/token) with a 34.6% byte fallback rate. The whole-word vocab hit a plateau on rare morphology: uncommon word forms and affixes land in the byte-fallback path, capping compression. The subword+byte-fallback architecture (exact lossless, space-aware) is the next step toward closing the fallback gap.
+- **Recreate:** commit `e82a029` ("feat(tokenizer): word + parquet + subword tokenizer V1 — exact lossless, space-aware"); run `diag_subword_tokenizer_exact.py` against a FineWeb-EDU slice for the compression numbers.
+- **Status:** Superseded by Cluster 16 V2 hybrid champion — V1 was the proof-of-concept stage; V2 closed the byte-fallback gap and became the frozen public champion.
+
+**Cluster 16 — Lexical-to-neural bridge: V2 hybrid champion + embedder + nano brain (2026-04-19)** (PRs [#130](https://github.com/VRAXION/VRAXION/pull/130), [#131](https://github.com/VRAXION/VRAXION/pull/131), [#132](https://github.com/VRAXION/VRAXION/pull/132))
+Files: `tools/diag_word_tokenizer_adversarial.py`, `tools/diag_word_tokenizer_adversarial_v2.py`, `tools/diag_word_tokenizer_champion_freeze.py`, `tools/diag_word_embedding_v1.py`, `tools/diag_nano_brain_v1.py`, champion artifacts at `output/word_tokenizer_champion/`.
+- **Idea:** Close the V1 tokenizer plateau with the GPT-protocol hybrid subword + DP segmentation, freeze a public champion, then scaffold the two downstream neural layers (embedder → nano brain) so the full lexical→neural pipeline is forward-pass verified end-to-end before any training starts. Deep-research swarm in parallel validated the pipeline against 2024-2026 industry references (tiktoken, SentencePiece, HuggingFace tokenizers, LLMZip/FineZip, enwik9 benchmarks, SuperBPE, SupraTok).
+- **Outcome — Tokenizer V2 champion (PR #130):** Real Huffman compression on 10 MB FineWeb-EDU = **30.43%** of raw. Standard compressor baselines on the same slice: gzip-9 37.62%, bzip2-9 29.97%, lzma-preset-9e 28.61% — V2 beats gzip by 7.19pp and sits 0.46pp above bzip2. Byte-fallback dropped from V1's 9.72% of input bytes to **1.26%**. LEARNED-token coverage 95.90%. Shannon floor on the token stream 30.34% (Huffman 0.29% above floor — near-optimal entropy coding). Lossless round-trip on 10 MB, 0/2000 unreachable tokens sampled, 14/14 adversarial edge cases pass (Hungarian diacritics, emoji, mixed scripts English/Chinese/Arabic, null bytes, 100-space run, Rust snippet, control-byte range, 100x-repeated word). Vocab: 32,294 slots. Parameter `whole_ratio=0.9375` matches SuperBPE τ=0.9 ([arXiv:2503.13423](https://arxiv.org/abs/2503.13423), March 2025). Research-swarm verdict: scan → pre-segment word/punct/ws → DP per word → byte fallback matches tiktoken pre-segmentation + SentencePiece Unigram DP + SentencePiece byte_fallback — a legitimate 2025-frontier hybrid.
+- **Outcome — Word Embedder V1 (PR #131):** 32,294 × 64 Xavier-init lookup table, 2,066,816 params (8.27 MB f32, 2.07 MB int8). Symmetric per-tensor int8 quant gives ~0.0012 mean dequant error. Dim 64 chosen to match the tiny-champion philosophy (L0 = 16, L1 = 81) while giving a 32k vocab room to develop structure once trained. Untrained — all vectors random; training happens end-to-end with the brain. Purpose: byte → tensor bridge, not standalone semantic embeddings.
+- **Outcome — Nano Brain V1 (PR #132):** 2-layer causal transformer, 64 dim, 4 heads, FFN 64→256→64 GELU, tied embedder/output head, learned positional (max_seq 256). Total params 2,182,144 (94.7% of which is the embedder). Forward pass verified on CPU: `"The cat sleeps peacefully on the warm mat."` (42 bytes) → 10 tokens → `[1, 10, 32294]` logits in 81 ms. Cross-entropy at random init 11.15 vs uniform baseline 10.38 (expected noise from random projection). Shape pipeline end-to-end valid; training not started.
+- **Recreate:**
+  - `python tools/diag_word_tokenizer_adversarial_v2.py` — V2 hybrid battery at whole_ratio 0.875 and 0.9375 on 10 MB FineWeb-EDU.
+  - `python tools/diag_word_tokenizer_champion_freeze.py` — load cached V2 pickle, export vocab JSON, reload from JSON, re-verify bit-exact.
+  - `python tools/diag_word_embedding_v1.py` — allocate 32,294 × 64 random-init table (seed 42), demo encode, int8 quant.
+  - `python tools/diag_nano_brain_v1.py` — forward-pass the full stack end-to-end.
+- **Status:** Tokenizer V2 = validated champion (frozen at `output/word_tokenizer_champion/`, JSON vocab committed for public reproducibility). Embedder V1 and Nano Brain V1 = scaffolds (random init, forward-pass verified, awaiting training loop as the open next step).
+
+**Cluster 17 — Low-bit byte-unit activation-precision sweep (2026-04-19)** (PR [#137](https://github.com/VRAXION/VRAXION/pull/137), sweep commit `9dc368e`)
+Files: `tools/build_byte_unit.py` (build/freeze script, renamed from `diag_byte_unit_champion_binary_freeze.py` on 2026-04-19); sweep scripts in commit `9dc368e`; champion artifacts at `output/byte_unit_champion_binary_c19_h16/`.
+- **Idea:** The Cluster 9 L0 Byte Unit champion (int4 C19 H=24) was validated and shipped, but the question remained: is it the smallest possible hidden width for 100% lossless byte reconstruction, or just the smallest found within the int4 C19 axis? Run an exhaustive (precision × activation × H) sweep to map the full Pareto frontier of minimum hidden width for exact lossless byte encoding.
+- **Methodology — four-stage pipeline per (precision, activation, H) cell:**
+  1. **Float warmup:** train the mirror autoencoder in full float32 until the loss converges — this seeds the weight space near a good attractor before any quantization pressure is applied.
+  2. **Static alpha search:** freeze the float weights; scan over a grid of per-layer scale factors (alpha) to find the alpha pair that maximises the count of exactly-reconstructed bytes when the weights are rounded to the target bit-width.
+  3. **Fixed-alpha QAT:** resume training with the best-found alphas held constant, letting the weights move inside the quantization grid rather than just rounding a frozen float solution.
+  4. **256-byte exact check:** after each run, verify reconstruction of every integer 0–255 in one forward pass; a cell is marked "lossless" only if all 256 checks pass simultaneously.
+- **Activation-precision pairing matrix (H_min = smallest H that reaches 100% exact across all 256 bytes):**
+
+  | Precision | Activation | H_min | Notes |
+  |-----------|------------|-------|-------|
+  | int4 | C19 | 24 | Cluster 9 champion — baseline reference |
+  | int4 | tanh | 12 | Counterintuitive: tanh wins 2-bit, not C19 |
+  | binary | C19 | **16** | **New overall champion** |
+  | binary | Leaky ReLU | 32 | — |
+  | binary | SiLU | 32 | — |
+  | binary | softplus | 128 | Needs 8× more width than C19 |
+  | binary | tanh | >128 | Did not reach lossless within H≤128 |
+  | binary | identity | >128 | Did not reach lossless within H≤128 |
+
+  Activation-precision pairings are counterintuitive: tanh beats C19 for 2-bit precision (H=12 vs H=24), but C19 beats all other activations for binary precision (H=16 vs H≥32). The relative ranking of activations inverts between precision levels.
+- **New champion — binary + C19 + H=16:**
+  - Architecture: `8 → 16 → 8` tied mirror autoencoder, C19 activation, binary {−1, +1} weights.
+  - 100% lossless on all 256 bytes (verified exact check).
+  - Weight JSON: `output/byte_unit_champion_binary_c19_h16/model.json` — **6.5 KB** (26% smaller than the int4 champion at 8.9 KB).
+  - Baked int8 LUT: same 4 KB raw as the int4 champion — LUT size is determined by the 256-entry × 16-dim output shape, not by the internal precision.
+  - Hidden dim 16 vs 24 for the int4 champion.
+- **Reproduce:** `python tools/build_byte_unit.py`
+- **Status:** Validated (alternative champion) — retained alongside the int4 C19 H=24 champion pending downstream SDK migration. The int4 champion (`tools/byte_unit_winner_int4.json`, `tools/byte_embedder_lut.h`) remains the proven production artifact. The binary C19 H=16 champion is the candidate for the next deploy surface once the SDK migration is ready.
+
+**L2 reconstruction merger — byte-roundtrip geometry probe** (commit `ed30073`)
+Scripts: `tools/diag_byte_l2_merger.py`, `tools/diag_byte_l2_phase0_geometry_probe.py`
+Investigation into an L2 reconstruction layer above the L1 Huffman-packed champion: can 16-byte windows (eight L1-merger outputs = 648-dim) be further compressed with a second mirror-tied autoencoder? Phase-0 PCA geometry probe showed that even at D=128 the linear baseline only reached 97.6% per-dim sign-match and 2.6% exact-16-byte-window — meaning linear geometry is anisotropic on natural text. A tied-mirror neural ablation under-fit the linear PCA baseline (1.5% exact-window at D=384), confirming the reconstruction direction does not scale within current capacity. The L2 line was deprioritized in favor of the word-tokenizer pivot (Cluster 16) after the geometry probe surfaced. No champion, no deploy artifact.
+**Status: Deprioritized — geometry doesn't support linear reconstruction at the capacity we can afford; pivoted to lexical-layer pipeline (Cluster 16).**
+
+**Cluster 18 — L1 merger autonomous compression loop (2026-04-19 PM)** (commits `d13cb3b` research tooling + `891b1d7` GPT probes)
+Files: `tools/diag_byte_pair_merger_widen_sweep.py`, `tools/diag_byte_pair_merger_bake_probe.py`, `tools/diag_byte_pair_merger_perchannel_bake.py`, `tools/diag_byte_pair_merger_minimize.py`, `tools/diag_byte_pair_merger_aux_quant_probe.py`, `tools/diag_byte_pair_merger_float_aux_quant_probe.py`, `tools/diag_byte_pair_merger_alpha_ablation.py`. Full findings draft: `docs/wiki/COMPRESSION_LOOP.md`.
+- **Idea:** The Cluster 13 champion is 3,440 B Huffman-packed. Can a native (non-packed) weight representation reach the same or smaller footprint while staying 100% lossless? And what is the structural reason binary weights fail on the merger when they work on the byte unit (Cluster 17)?
+- **Methodology — 34 sweep iterations across five axes:**
+  1. Architecture: single-W mirror-tied vs dual-W (two independent matrices).
+  2. Activation: identity (linear), ReLU, C19, tanh.
+  3. Codebook: binary `{−1,+1}`, ternary `{−1,0,+1}`, 2-bit `{±1,±3}`, 3-bit `{±1,±2,±4,±8}`, 4/5/6/7/8-bit integer, 9/10-bit integer.
+  4. Hidden dim: H ∈ {32, 48, 64, 81, 96, 100, 110, 113, 115, 117, 118, 119, 120, 128, 192, 256}.
+  5. Seed: 7, 42, 123, 1000, 2024, 31337, plus extras.
+- **Bake probe (codebook expressivity ceiling)**: took the float-100% single-W H=81 identity model, snapped W to each codebook at hundreds of alpha values, measured lossless WITHOUT any polish. Result ladder: binary 0.25% / ternary 1.82% / 3-bit 17.47% / 4-bit 29.28% / 5-bit 50.19% / 6-bit 74.08% / 7-bit 89.17%. Below 4 bit/weight the problem is **not representable** — any optimizer, any seed, any architecture fails. Dual-W binary across 10 multi-seed runs at H=48: all 0.00% (identical pd=65.45% — model degenerates to near-constant output under STE quant). This is a representation-space fact, not an optimization failure.
+- **Native 7-bit alternative champion (identity H=120):** the linear autoencoder `y = (x @ W + b1) @ Wᵀ + b2` with 7-bit integer weights reaches 100% exact lossless at hidden width 120, seeds 7 and 42. Storage breakdown:
+
+  | component | shape / count | bits/entry | bytes |
+  |---|---|---|---|
+  | W (encode/decode tied) | 32 × 120 = 3,840 cells | 7 | 3,360 |
+  | b1 + b2 aux biases | 120 + 32 = 152 cells | 3 | 57 |
+  | alpha (fp32 scale) | 1 scalar | 32 | 4 |
+  | **Total** | | | **3,421 B = 3.34 KB** |
+
+  This is ~0.55% smaller than the 3,440 B Huffman-packed Cluster 13 champion and **native** — no Huffman decode step required at inference. GPT's aux-quant probe (seed 42) confirmed `b1+b2` stay exact at 3-bit; seed 7 stays exact even at 1-bit biases. The 3-bit choice is the conservative multi-seed-safe minimum.
+- **Confirmed negative findings from the loop:**
+  - Binary single-W at H=81/128/192/256 all collapse to <10% lossless despite float baseline 100%.
+  - Dual-W binary H=32/48/64 × identity/relu × 10 multi-seed runs all 0.00%.
+  - C19 dual-W binary/ternary H=32/48/64 × 6 configs all <1% (ran ~40 min, confirmed no rescue).
+  - Per-channel binary bake (separate alpha per column): 0.63% — only marginally better than global-alpha 0.25%.
+  - Alpha cannot be eliminated from STE: the `no_alpha` ablation drops to 0.085% (65,480 bad) at seed 42.
+  - C19 aux params (`c`, `rho`, biases) are not post-hoc quantizable at int8 on the exact float model — best `all_aux int8` post-hoc: 13 bad pairs.
+- **Status:** Native 7-bit identity H=120 is a **validated alternative** to the Cluster 13 Huffman-packed champion, pending a deploy-artifact pipeline (final packed `.bin` + reload-verify script). The Huffman-packed champion at `output/merger_single_w_huffman_pack/packed_model.bin` remains the currently shipped artifact.
 
 </details>
 
 ---
 
-### 2026-04-15/16 — Beukers gate discovery + brain-on-top validation + overnight consolidation
+### 2026-04-15/16 — Beukers gate discovery + brain-on-top validation + overnight consolidation *(EARLIER TRACK — character-level abstract-core, archived 2026-04-18)*
 
-**Theme:** Massive overnight session: 10+ commits, 30+ configs, 21 activation functions swept. The pipeline re-architected around a new three-stage design: L0 Embedding (16-dim char lookup table, 100% lossless, LOCKED), L1 Conv (Beukers gate activation xy/(1+|xy|), k=7, novel discovery from zeta/number theory), Brain (validates on frozen conv features with +1.4% improvement over end-to-end training). The Beukers gate is a novel 2-input activation function derived from number theory (Beukers' proof of Apery's theorem on zeta(3)), discovered during an exhaustive sweep of 21 candidate activations. Record accuracy progression: 77.4% -> 80.1% -> 82.1% -> 83.6% (all Beukers, final with k=7, nf=128). Key architectural findings: single conv layer strictly beats deep (2-layer Beukers is worse), k=7 is the optimal kernel size (14 chars = 2-3 words receptive field), embedding achieves 100% lossless round-trip.
+> **Note:** This session belongs to the character-level abstract-core track, which was superseded by the byte-level pipeline as the active project line on 2026-04-18. The findings below are validated and preserved; they are not the current frontier. For the active byte-level pipeline see Clusters 9, 12, and 13 above.
+
+**Theme:** Massive overnight session: 10+ commits, 30+ configs, 21 activation functions swept. The character-level pipeline re-architected around a new three-stage design: L0 Embedding (16-dim char lookup table, 100% lossless, LOCKED), L1 Conv (Beukers gate activation xy/(1+|xy|), k=7, novel discovery from zeta/number theory), Brain (validates on frozen conv features with +1.4% improvement over end-to-end training). The Beukers gate is a novel 2-input activation function derived from number theory (Beukers' proof of Apery's theorem on zeta(3)), discovered during an exhaustive sweep of 21 candidate activations. Record accuracy progression on the char-level task: 77.4% → 80.1% → 82.1% → 83.6% (all Beukers, final with k=7, nf=128). Key architectural findings: single conv layer strictly beats deep (2-layer Beukers is worse), k=7 is the optimal kernel size (14 chars = 2-3 words receptive field), embedding achieves 100% lossless round-trip.
 
 | Seq | Finding | Status | Source |
 |---|---|---|---|

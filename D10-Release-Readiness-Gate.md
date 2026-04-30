@@ -2,145 +2,119 @@
 
 Status date: 2026-04-30
 
-This page records the current D10 gate between the validated H384 beta.8 research checkpoint and any future release-ready / high-H AI claim.
+This page records the current D10 gate between the H384 beta.8 research
+checkpoint and any future release-ready / high-H AI claim.
 
 ## Current Verdict
 
 ```text
-D10R_V2_PROJECTION_READOUT_BLOCKED
+D10R_V8_WEAK_STATE_IDENTITY_FAIL
 ```
 
 Meaning:
 
-- `seed2042_improved_generalist_v1` still shows a real positive signal under the Rust-compatible D9/D10 evaluator.
-- The signal is not release-ready because repeated `state_shuffle` controls can create stronger false positives than the real task.
-- D10s wiring-prior search, H512, and H8192 scaling remain blocked until the projection/readout path is redesigned or the control artifact is eliminated.
+- `seed2042_improved_generalist_v1` remains a real H384 research finding.
+- It is not a release-candidate checkpoint.
+- The remaining blocker is not random projection or no-network random state.
+- The blocker is state identity: `state_shuffle_shared` can beat the real
+  beta.8 signal.
 
 ## Evidence Snapshot
 
-Run root:
-
-```text
-output/phase_d10_release_ready_autopilot_20260430/
-```
-
-Autopilot queue:
-
-```text
-preflight                         PASS
-D10r_v2_state_shuffle_smoke        D10R_V2_PROJECTION_READOUT_BLOCKED
-D10r_v2_state_shuffle_main         D10R_V2_PROJECTION_READOUT_BLOCKED
-D10s_wiring_prior_smoke            NOT RUN; gated behind D10r-v2 pass
-```
-
-Main D10r-v2 setup:
+D10r-v8 main:
 
 ```text
 eval_len:        1000
 eval_seeds:      970001..970016
 control_repeats: 8
-max_charge:      7  # Rust-compatible D9 evaluator semantics
-controls:
-  random_label
-  random_bigram
-  unigram_decoy
-  projection_shuffle
-  projection_reinit
-  time_shuffle
-  state_shuffle_00..07
-  no_network_random_state_00..07
+device:          cuda
 ```
 
-Beta.8 positive control:
+Beta.8 real signal:
 
 ```text
-real_mo_delta_mean:      +0.0144964868
-real_mo_delta_ci_low:    +0.0144082475
-worst-control selectivity: -0.1479398210
-median-control selectivity: +0.0157786566
-failed controls:
-  state_shuffle_00
-  state_shuffle_01
-  state_shuffle_02
-  state_shuffle_03
-  state_shuffle_04
-  state_shuffle_05
-  state_shuffle_06
-  state_shuffle_07
+real_mo_delta_mean    +0.0144964868
+real_mo_delta_ci_low  +0.0144065531
 ```
 
-Interpretation:
+Artifact control result:
 
-- The average/median behavior still says beta.8 has a real useful signal.
-- The worst-case adversarial behavior says the readout/projection layer is too permissive.
-- Raw MO deltas are not sufficient evidence, because negative/control checkpoints can also show large raw deltas while failing selectivity.
+| Control family | CI low | Status |
+|---|---:|---|
+| random_projection_null | +0.0102142170 | pass |
+| no_network_random_state | +0.0076125350 | pass |
+| state_shuffle_shared | -0.1112784165 | fail |
+
+State-zone diagnostics:
+
+| Zone | Rows | CI low | Status |
+|---|---:|---:|---|
+| active_rows | 237 | -0.0963420603 | fail |
+| high_norm | 60 | -0.1290671080 | fail |
+| low_norm | 60 | -0.2419417072 | fail |
+| duplicate_projection | 0 | 0.0000000000 | no explanation |
+| similar_projection | 0 | 0.0000000000 | no explanation |
+| projection_consistent | 237 | 0.0000000000 | sanity pass |
 
 ## What Is Blocked
 
-Blocked until D10r-v2 is fixed:
+Blocked:
 
-- D10s wiring-prior promotion claims
-- H512 pilot claims
-- H8192 sparse high-H proof claims
-- Any “release-ready AI” claim
+- beta.8 release-candidate claim
+- H512/H8192 release-path scaling from beta.8
+- any "release-ready AI" claim based on beta.8
 
 Not blocked:
 
-- Projection/readout redesign
-- Better adversarial evaluator design
-- Offline analysis of D10r-v2 failure modes
-- Documentation and issue tracking
+- state-anchored candidate search
+- projection/readout redesign
+- wiring/training redesign with artifact controls inside the acceptance loop
+- D10u focused ladder work
 
-## Next Engineering Target
+## Current Next Step
 
 ```text
-D10r-v3 Projection / Readout Redesign
+D10u focused state-anchored ladder
 ```
 
-Minimum target:
+Goal:
 
-- State-shuffled output must not beat the real task.
-- No-network/random-state controls must not create positive generalist evidence.
-- Beta.8 real signal must remain positive under Rust-compatible semantics.
-- Negative H384 checkpoints must fail hardened selectivity.
+```text
+convert weak seed2042/seed4042 state-anchored signals
+into a near/strict trusted candidate.
+```
+
+The candidate must improve the real task and beat D10r-v8 artifact controls,
+including `state_shuffle_shared`, before H512/H8192 work is unlocked.
 
 ## Global Plan Map
 
 ```text
-[1] H384 beta.8 generalist
+[1] beta.8 H384 improvement
     DONE
 
-[2] Causal mechanism
+[2] causal mechanism
     DONE: edge + threshold co-adaptation
 
-[3] Seed replication
-    DONE: D10b no broad replication
+[3] beta.8 artifact hardening
+    DONE: state identity fail
 
-[4] Evaluator hardening
-    CURRENT BLOCKER:
-    projection/readout state-shuffle false positive
-        |
-        |-- D10r-v3 fixes blocker
-        |      v
-        |   D10s H384 wiring-prior sweep
-        |      v
-        |   H512 pilot
-        |      v
-        |   H8192 sparse proof
-        |      v
-        |   release-ready AI candidate
-        |
-        '-- blocker persists
-               v
-            no high-H scaling claim
-            redesign projection/readout/eval
+[4] D10u state-anchored search
+    CURRENT: weak seed4042 signal
+
+[5] D10r-v8 confirm
+    BLOCKED until near/strict candidate exists
+
+[6] H512/H8192
+    BLOCKED until D10r-v8 confirm passes
+
+[7] release-ready AI candidate
+    BLOCKED
 ```
 
 ## Canonical Repo References
 
-- `docs/research/PHASE_D10R_HARDENED_EVAL_PRELIMINARY.md`
-- `docs/research/PHASE_D10_RELEASE_READY_AUTOPILOT.md`
+- `docs/research/PHASE_D10R_V8_STATE_IDENTITY_GATE.md`
+- `docs/research/PHASE_D10U_STATE_ANCHORED_WIRING_PRIOR.md`
 - `tools/_scratch/d10r_hardened_eval.py`
-- `tools/_scratch/d10_release_ready_autopilot.py`
 - `tools/_scratch/d10s_wiring_prior_sweep.py`
-

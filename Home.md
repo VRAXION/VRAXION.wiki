@@ -20,6 +20,10 @@ Vraxion exists to advance machine consciousness as an engineering reality. In pu
 
 This page is the mission-first technical front door. Use [Pages](https://vraxion.github.io/VRAXION/) for the polished front door — the Blocks ladder ([A Byte Unit](https://vraxion.github.io/VRAXION/blocks/a-byte-unit.html) → [E Brain](https://vraxion.github.io/VRAXION/blocks/e-brain.html)) plus a Legacy detail view. Use the repo [README.md](https://github.com/VRAXION/VRAXION/blob/main/README.md) for the code-facing entry, and [Research Process & Archive](Timeline-Archive) for protocol, chronology, and proof trail.
 
+## Current D10 Release-Readiness Gate
+
+As of 2026-04-30, the latest release-readiness gate is **blocked on projection/readout hardening**, not on GPU capacity. The beta.8 H384 `seed2042_improved_generalist_v1` checkpoint still has a positive real-task signal, but D10r-v2 found repeated `state_shuffle` false positives that can beat the real signal in worst-control selection. D10s wiring-prior search, H512, and H8192 scaling are therefore blocked until the readout/projection artifact is fixed. See [D10 Release Readiness Gate](D10-Release-Readiness-Gate).
+
 ## At a Glance
 
 - **Architecture line:** `INSTNCT`

@@ -1,6 +1,6 @@
 # D10 Release Readiness Gate
 
-Status date: 2026-04-30
+Status date: 2026-05-01
 
 This page records the current D10 gate between the H384 beta.8 research
 checkpoint and any future release-ready / high-H AI claim.
@@ -8,7 +8,7 @@ checkpoint and any future release-ready / high-H AI claim.
 ## Current Verdict
 
 ```text
-D10U_TOP01_BOUNDED_STATE_IDENTITY_PASS
+D10U_TOP01_16K_SHARDED_PASS
 ```
 
 Meaning:
@@ -17,10 +17,10 @@ Meaning:
 - It is not a release-candidate checkpoint.
 - The beta.8 branch was blocked by state identity.
 - D10u produced a new top_01 state-anchored candidate that passes the same
-  D10r-v8 state-identity gate at bounded and 4k confirm budgets.
-- This reopens the release-candidate path, but does not finish it. The current
-  pass is `eval_len=4000` with 4 fresh eval seeds, not a promotion-grade
-  16k/30-seed confirm.
+  D10r-v8 state-identity gate at bounded, 4k, and promotion-grade 16k budgets.
+- The `top_01` candidate is now a **release-candidate research checkpoint**.
+- It is still not the public mainline grower replacement and does not prove
+  high-H universality by itself.
 
 ## Evidence Snapshot: beta.8 Blocker
 
@@ -99,37 +99,74 @@ active/high row shuffles:      pass
 low row shuffle:               weak diagnostic, non-blocking
 ```
 
+## Promotion-Grade Result: D10u top_01
+
+Output root:
+
+```text
+output/phase_d10u_top01_d10r_confirm_20260430/confirm_16000_30seed_sharded_v2
+```
+
+Run shape:
+
+```text
+eval_len:        16000
+eval_seeds:      970101..970130
+control_repeats: 2
+device:          cuda
+runner:          one shard / one eval seed at a time, fail-stop
+verdict:         D10U_TOP01_16K_SHARDED_PASS
+```
+
+Promotion-grade summary:
+
+| Metric | Value |
+|---|---:|
+| completed shards | 30 / 30 |
+| failed shards | 0 / 30 |
+| per-shard verdict | 30 x `D10R_V8_STATE_IDENTITY_PASS` |
+| blocking control families | none |
+| minimum trusted MO CI low | +0.084493 |
+| minimum real MO delta CI low | +0.178087 |
+
+Decision:
+
+```text
+D10U_TOP01_RELEASE_CANDIDATE_RESEARCH_CHECKPOINT
+```
+
 ## What Is Blocked
 
 Blocked:
 
 - beta.8 release-candidate claim
-- H512/H8192 release-path scaling until top_01 survives promotion-grade confirm
-- any "release-ready AI" claim before longer fresh-seed validation
+- any "release-ready AI" production claim
+- H512/H8192 release claims until scaling evidence exists
 
 Not blocked:
 
-- top_01 promotion-grade confirm
+- top_01 release-candidate packaging
 - state-anchored candidate search as a fallback
 - wiring/training redesign with artifact controls inside the acceptance loop
+- H512/H8192 pilot planning, as research only
 
 ## Current Next Step
 
 ```text
-D10u top_01 promotion-grade confirm
+D10u top_01 release-candidate package
 ```
 
 Goal:
 
 ```text
-prove that top_01 keeps the state-anchored advantage at longer eval budgets
-and more fresh eval seeds.
+copy top_01 to a stable artifact path, compute checksum, reload smoke it,
+and document the exact evidence boundary.
 ```
 
 Minimum next gates:
 
 ```text
-eval_len=16000 / 30-seed confirm
+artifact copy + SHA256 + reload smoke + compact docs
 ```
 
 ## Global Plan Map
@@ -151,13 +188,17 @@ eval_len=16000 / 30-seed confirm
     DONE: top_01 4k state-identity pass
 
 [6] promotion-grade confirm
-    CURRENT: eval_len=16000, 30 fresh seeds
+    DONE: eval_len=16000, 30 fresh seeds
 
-[7] H512/H8192
-    BLOCKED until promotion-grade confirm passes
+[7] release-candidate package
+    CURRENT: stable artifact + checksum + docs
 
-[8] release-ready AI candidate
-    BLOCKED until promotion-grade confirm passes
+[8] H512/H8192
+    UNBLOCKED FOR RESEARCH PILOT
+    not a release claim yet
+
+[9] release-ready AI candidate
+    BLOCKED until artifact package + scaling/generalization evidence
 ```
 
 ## Canonical Repo References

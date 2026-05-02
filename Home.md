@@ -123,6 +123,26 @@ reset/time-shuffle/random controls ~= 0.4%
 compact crystallized core = 8 edges
 ```
 
+D21D then moved from one-step memory to delayed marker recall:
+
+```text
+input:  MARKER, PAYLOAD, distractor..., QUERY
+target: PAYLOAD at QUERY
+```
+
+```text
+D21D_MARKER_MEMORY_PASS
+fresh oracle: 65,536 sequences, exact payload recall 100%
+bounded confirm: 32,768 sequences, distractor lengths 1/2/4/8/16/32
+best high-margin core: state_dim=32, memory_edges=16, margin_min=+12.0
+compact confirmed family: identity_memory, 8 edges, margin_min=+4.0
+artifact controls: reset/time-shuffle/marker-shuffle 0%, random state ~=0.31%
+```
+
+This is still component-level progress, not a release checkpoint. It proves that
+the A-block shell can support a delayed-recall primitive: store a marked
+payload, carry it through distractors, and recall it only on query.
+
 See [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
 ## At a Glance

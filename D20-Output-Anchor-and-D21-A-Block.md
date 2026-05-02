@@ -173,3 +173,77 @@ byte input -> fixed byte lane -> tiny recurrent state -> context lane -> output 
 This proves the first complete state-carrying A-block micro-loop. It is still a
 component-level result, not a release model. The next step is D21D marker-memory
 or multi-step recall.
+
+## D21D Marker-Memory A-Block Core
+
+D21D moved from one-step previous-byte memory to delayed marker recall.
+
+Task:
+
+```text
+input:  MARKER, PAYLOAD, distractor..., QUERY
+target: PAYLOAD at QUERY
+```
+
+Result:
+
+```text
+D21D_MARKER_MEMORY_PASS
+```
+
+Fresh oracle:
+
+```text
+eval_sequences: 65536
+distractor_lengths: 1,2,4,8,16
+query_payload_exact_acc: 100%
+query_payload_bit_acc: 100%
+query_payload_margin_min: +12.0
+payload_state_collision_count: 0
+non_query_byte_reconstruction_acc: 100%
+reset_state_acc: 0%
+time_shuffle_state_acc: 0%
+marker_shuffle_acc: 0%
+query_removed_false_positive_rate: 0%
+prev_byte_baseline_acc: 0%
+current_byte_cheat_rate: 0%
+```
+
+Bounded confirm:
+
+```text
+eval_sequences: 32768
+distractor_lengths: 1,2,4,8,16,32
+pass_count: 12 / 16
+best high-margin core: state_dim=32, memory_edges=16
+query_payload_exact_acc: 100%
+long_sequence_payload_acc: 100%
+random_state_acc: ~0.31%
+```
+
+Compact confirmed family:
+
+```text
+identity_memory, 8 edges
+query_payload_exact_acc: 100%
+query_payload_margin_min: +4.0
+random-state control: ~0.34-0.41%
+```
+
+Rescope note: the full atlas/crystallize shape was too slow on this machine, so
+the evidence run was bounded. The result is a clean component-level memory
+primitive, not a release checkpoint or H512/H8192 unlock.
+
+Interpretation:
+
+```text
+The A-block core can store a marked payload,
+carry it through distractors,
+and recall it only on query.
+```
+
+Next step:
+
+```text
+D21E multiple-slot / key-value memory
+```

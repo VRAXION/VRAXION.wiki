@@ -182,10 +182,47 @@ did produce an artifact-clean weak context lead. The next release-relevant move
 is D16d: optimize context margin directly, likely with threshold-only polish or
 margin-aware local context-climb. High-H brute force remains blocked.
 
+- D16d added `context-margin-climb` and tested the low-risk threshold-only path
+  around `top_07`:
+
+```text
+D16d threshold-only main
+eval_len=1000
+eval seeds=974041..974048
+proposals=240
+accepted=0
+full_pass=0
+```
+
+- D16d result:
+
+```text
+Best safe export:
+  margin_mean=+0.000750
+  margin_lower95=+0.000136
+  fake_beat_rate=0.500
+  verdict=D16C_CONTEXT_ARTIFACT_FAIL
+
+Observed pattern:
+  positive margin + safety pass -> fake/artifact dominated
+  stronger margin               -> safety tradeoff
+```
+
+Interpretation: threshold-only polish did not produce a clean context-margin
+gain. The simplest top_07 polish path is blocked. Next useful branch is a small
+edge+threshold margin-aware fallback or context objective/readout redesign; high
+H remains blocked.
+
 ## Current Decision Tree
 
 ```text
-D16d margin-aware polish/search
+D16d threshold-only polish
+        |
+        v
+No clean margin gain
+        |
+        v
+Small edge+threshold fallback OR objective/readout redesign
         |
         v
 Run D16c margin confirm on polished candidates
@@ -209,6 +246,6 @@ Run D16c margin confirm on polished candidates
   stop producing control-compatible wins.
 - The current best H384 checkpoint is artifact-safe but still needs stable
   context-carrying behavior.
-- D16c weak-pass candidates are not promotable until the margin lower95 reaches
-  the full pass threshold, survives D10r-v8 artifact/state controls, and then
+- D16c/D16d candidates are not promotable until the margin lower95 reaches the
+  full pass threshold, survives D10r-v8 artifact/state controls, and then
   survives a longer confirm.

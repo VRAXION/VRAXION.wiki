@@ -213,19 +213,43 @@ gain. The simplest top_07 polish path is blocked. Next useful branch is a small
 edge+threshold margin-aware fallback or context objective/readout redesign; high
 H remains blocked.
 
+- D17 added a heatmap-compatible `loss-landscape-compass` scan around `top_07`.
+  This keeps the original EQ-bar / smooth output-loss signal visible, but
+  scores it against fake-context and safety controls.
+
+```text
+D17 main compass
+start=top_07
+radii=1,2,4,8
+mutation_types=threshold,edge
+samples=64
+eval_len=512
+eval seeds=974201..974204
+
+verdict=D17_OUTPUT_ONLY_TRAP
+ready cells=0
+usable compass cells=0
+output-only trap cells=7
+```
+
+Interpretation: the local top_07 neighborhood has raw output-loss/smooth bumps,
+but they do not separate from fake-context controls. This is useful negative
+evidence: do not keep blindly mutating top_07. Next work should optimize
+real-vs-fake context margin directly or redesign the context objective/readout.
+
 ## Current Decision Tree
 
 ```text
-D16d threshold-only polish
+D17 loss-landscape compass
         |
         v
-No clean margin gain
+No usable safe compass direction
         |
         v
-Small edge+threshold fallback OR objective/readout redesign
+Margin-aware objective/readout redesign OR inspect older context checkpoints
         |
         v
-Run D16c margin confirm on polished candidates
+Run D16c/D17-style margin confirm on new candidates
         |
         |-- full context margin pass
         |      v
@@ -246,6 +270,6 @@ Run D16c margin confirm on polished candidates
   stop producing control-compatible wins.
 - The current best H384 checkpoint is artifact-safe but still needs stable
   context-carrying behavior.
-- D16c/D16d candidates are not promotable until the margin lower95 reaches the
+- D16/D17 candidates are not promotable until the margin lower95 reaches the
   full pass threshold, survives D10r-v8 artifact/state controls, and then
   survives a longer confirm.

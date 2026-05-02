@@ -143,6 +143,22 @@ This is still component-level progress, not a release checkpoint. It proves that
 the A-block shell can support a delayed-recall primitive: store a marked
 payload, carry it through distractors, and recall it only on query.
 
+D21E then moved from one delayed slot to multi-slot/key-value memory:
+
+```text
+D21E_MULTISLOT_MEMORY_PASS
+slot_counts: 2 and 4
+oracle: 65,536 sequences, exact multi-slot recall 100%
+bounded confirm: 32,768 sequences, distractor lengths 1/2/4/8/16/32
+best high-margin core: state_dim=64, slot_count=4, memory_edges=64, margin_min=+12.0
+compact confirmed core: 32 edges, margin_min=+4.0
+artifact controls: reset/time/marker/query shuffle 0%, wrong-slot recall 0%
+```
+
+This is the first clean A-block working-memory primitive: the core can remember
+several named byte values at once and recall the value belonging to the queried
+name.
+
 See [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
 ## At a Glance

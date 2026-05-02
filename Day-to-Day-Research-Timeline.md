@@ -387,6 +387,58 @@ zero-context reconstruction.
 
 See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
+## 2026-05-02 - D21E multi-slot memory A-block core
+
+- D21E moved from one delayed memory slot to slot-addressed key-value memory:
+
+```text
+MARKER_A -> PAYLOAD_A
+MARKER_B -> PAYLOAD_B
+MARKER_C -> PAYLOAD_C
+MARKER_D -> PAYLOAD_D
+distractor...
+QUERY_B -> PAYLOAD_B
+```
+
+- D21E result:
+
+```text
+D21E_MULTISLOT_MEMORY_PASS
+oracle:
+  slot_counts: 2,4
+  distractor_lengths: 1,2,4,8,16
+  eval_sequences: 65536
+  query_payload_exact_acc: 100%
+  query_shuffle_acc: 0%
+  wrong_slot_recall_rate: 0%
+
+bounded confirm:
+  eval_sequences: 32768
+  distractor_lengths: 1,2,4,8,16,32
+  pass_count: 10 / 16
+  best high-margin core: state_dim=64, slot_count=4, memory_edges=64
+  query_payload_exact_acc: 100%
+  query_payload_margin_min: +12.0
+  reset/time/marker/query shuffle controls: 0%
+  random_state_acc: ~0.19%
+  wrong_slot_recall_rate: 0%
+```
+
+- Crystallize:
+
+```text
+64-edge high-margin reference -> 32-edge compact confirmed core
+compact query_payload_exact_acc: 100%
+compact query_payload_margin_min: +4.0
+verdict: D21E_MULTISLOT_MEMORY_PASS
+```
+
+Interpretation: the A-block core can remember several named byte values, ignore
+distractors, and recall the value belonging to the queried name. This is
+component-level progress, not a release model or high-H unlock.
+
+See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+
 ## 2026-05-02 - D21D marker-memory A-block core
 
 - D21D moved the A-block core from one-step previous-byte memory to delayed

@@ -4,6 +4,7 @@
 
 - [Vraxion Home](Home)
 - [INSTNCT Architecture](INSTNCT-Architecture)
+- [Day-to-Day Research Timeline](Day-to-Day-Research-Timeline)
 - [Research Process & Archive](Timeline-Archive)
 
 ## Theoretical Framework

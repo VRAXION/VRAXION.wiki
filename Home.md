@@ -18,7 +18,36 @@ Vraxion is building **INSTNCT**: a gradient-free self-wiring architecture that l
 
 Vraxion exists to advance machine consciousness as an engineering reality. In public technical terms, that means building systems that can be instrumented, checked, refined, and argued about without collapsing theory, implementation, and evidence into one blur.
 
-This page is the mission-first technical front door. Use [Pages](https://vraxion.github.io/VRAXION/) for the polished front door — the Blocks ladder ([A Byte Unit](https://vraxion.github.io/VRAXION/blocks/a-byte-unit.html) → [E Brain](https://vraxion.github.io/VRAXION/blocks/e-brain.html)) plus a Legacy detail view. Use the repo [README.md](https://github.com/VRAXION/VRAXION/blob/main/README.md) for the code-facing entry, and [Research Process & Archive](Timeline-Archive) for protocol, chronology, and proof trail.
+This page is the mission-first technical front door. Use [Pages](https://vraxion.github.io/VRAXION/) for the polished front door — the Blocks ladder ([A Byte Unit](https://vraxion.github.io/VRAXION/blocks/a-byte-unit.html) → [E Brain](https://vraxion.github.io/VRAXION/blocks/e-brain.html)) plus a Legacy detail view. Use the repo [README.md](https://github.com/VRAXION/VRAXION/blob/main/README.md) for the code-facing entry, [Day-to-Day Research Timeline](Day-to-Day-Research-Timeline) for the current D-series status, and [Research Process & Archive](Timeline-Archive) for protocol, chronology, and proof trail.
+
+## Current D-Series Snapshot
+
+As of 2026-05-02, the current trusted release-track artifact is the H384
+`top_01` research checkpoint packaged in D13. It passed the D10r-v8
+artifact/state gate at promotion-grade length:
+
+```text
+D10U_TOP01_16K_SHARDED_PASS
+eval_len=16000, 30 fresh seeds, 30/30 pass, 0 fail
+min trusted_mo_ci_low: +0.084493
+blocking controls: none
+```
+
+The current blocker is capability, not artifact cleanliness. D16 showed that
+the packaged `top_01` checkpoint is active and artifact-safe but does not yet
+carry stable sequential context in the fixed probe:
+
+```text
+D16_CONTEXT_BLOCKED
+context-dependent predictions: 0/4
+```
+
+D16b is therefore searching locally around `top_01` with edge/threshold
+mutations and a context-carrying objective. At the current sync, D16b main is
+running and has observed multiple accepted context-signal candidates, but no
+candidate is final until reload, context-gate, artifact/state-gate, and longer
+confirm validation complete. High-H brute force remains blocked because D15B
+projection selectivity rejected H16384 raw signals.
 
 ## Current D10 Finding
 

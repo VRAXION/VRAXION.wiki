@@ -59,22 +59,71 @@ single_edge_drop_mean_bit: 0.991071
 ```
 
 Interpretation: the base byte round-trip gate is solved at the prototype level.
-The next quality target is not more reconstruction accuracy, but better
-normalized distance, error-correction, and context-lane compatibility.
+The next quality target was not more reconstruction accuracy, but adding a
+context write lane without breaking zero-context byte reconstruction.
+
+## D21B Context-Extended A-Block
+
+D21B added a sparse context lane on top of the fixed D21A byte lane:
+
+```text
+byte lane:
+  byte -> 8 visible bits -> 16D byte code -> byte logits
+
+context lane:
+  target byte context -> output byte bias
+```
+
+The hard invariant was:
+
+```text
+zero context => D21A behavior remains exact
+real context => can steer output byte
+fake/shuffled/random context => should not match real context
+```
+
+## D21B Result
+
+```text
+D21B_CONTEXT_PASS
+best confirmed context_dim: 16
+context_edges: 16
+context_target_count: 256
+context_capacity_bits: 8.0
+zero_exact_byte_acc: 100%
+zero_bit_acc: 100%
+real_context_success: 100%
+fake_context_success: 0.4718%
+context_selectivity: 0.995282
+real_context_margin_min: +12.0
+```
+
+Atlas:
+
+```text
+4D context: insufficient for full byte steering
+8D context: full pass
+16D context: full pass, best high-margin confirmed lane
+```
+
+Interpretation: the A-block now has a clean prototype IO shell:
+
+```text
+stable byte adapter + explicit context write channel
+```
+
+This still is not a release checkpoint. It is a component that can be used for a
+small recurrent/core experiment.
 
 ## Next
 
 ```text
-D21B:
-  error-correcting A-block
-  maximize normalized byte separation
-  preserve 100% reconstruction
-  test noise / edge-drop / bit-flip tolerance
-
 D21C:
-  16D byte lane + 4/8D context lane
-  context must improve without degrading byte reconstruction
+  A-block byte IO + context lane + tiny recurrent/core block
+  core must emit context vectors that solve a simple byte-sequence task
+  fake/shuffled context controls must fail
 ```
 
 Release relevance: component-level progress. This is not a release checkpoint,
-but it gives a clean byte-to-abstract-to-byte gate for D20/D21 context work.
+but it gives a clean byte-to-abstract-to-context-to-byte gate for D20/D21
+context work.

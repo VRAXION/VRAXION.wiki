@@ -83,7 +83,7 @@ search can forget `top_01`'s ordinary output behavior. The recommended D20
 direction is therefore function-space anchoring: preserve `top_01`'s output
 distribution on ordinary histories while rewarding real-vs-fake context margin.
 
-D21A also produced a clean reciprocal byte A-block prototype:
+D21A produced a clean reciprocal byte A-block prototype:
 
 ```text
 D21A_RECIPROCAL_ABLOCK_PASS
@@ -95,9 +95,23 @@ byte_margin_min = +4.0
 single_edge_drop_mean_bit = 100%
 ```
 
+D21B then added a context write lane without breaking zero-context byte
+reconstruction:
+
+```text
+D21B_CONTEXT_PASS
+context_dim = 16
+context_edges = 16
+zero_exact_byte_acc = 100%
+real_context_success = 100%
+fake_context_success = 0.4718%
+context_selectivity = 0.995282
+real_context_margin_min = +12.0
+```
+
 This is component-level progress, not a release checkpoint. The next A-block
-step is error-correcting byte geometry (D21B), then a context lane (D21C). See
-[D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+step is D21C: attach a tiny recurrent/core block behind the byte IO + context
+lane. See [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
 ## At a Glance
 

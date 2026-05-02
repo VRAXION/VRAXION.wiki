@@ -382,7 +382,43 @@ single_edge_drop_mean_bit: 0.991071
 ```
 
 Interpretation: the byte-to-abstract-to-byte A-block is solved at prototype
-level. Next useful work is D21B error-correcting byte geometry, then D21C
-context lane testing.
+level. The next useful work is adding a context lane without breaking
+zero-context reconstruction.
+
+See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+
+## 2026-05-02 - D21B context-extended A-block
+
+- D21B added a sparse context lane on top of the fixed D21A byte lane.
+
+```text
+zero context => D21A behavior remains exact
+real context => can steer output byte
+fake/shuffled/random context => should not match real context
+```
+
+- D21B result:
+
+```text
+D21B_CONTEXT_PASS
+best confirmed context_dim: 16
+context_edges: 16
+context_target_count: 256
+context_capacity_bits: 8.0
+zero_exact_byte_acc: 100%
+zero_bit_acc: 100%
+real_context_success: 100%
+fake_context_success: 0.4718%
+context_selectivity: 0.995282
+real_context_margin_min: +12.0
+```
+
+Interpretation: D21B gives the A-block a clean context write channel while
+preserving byte reconstruction. This is still component-level progress, not a
+release checkpoint. The next step is D21C:
+
+```text
+A-block byte IO + context lane + tiny recurrent/core block
+```
 
 See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).

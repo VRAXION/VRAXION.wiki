@@ -75,7 +75,7 @@ universality by itself. See [D10 HDS Basin & State Identity
 Finding](D10-HDS-Basin-State-Identity-Finding) and [D10 Release Readiness
 Gate](D10-Release-Readiness-Gate).
 
-## Current D20/D21 Finding
+## Current D20-D23 Finding
 
 As of 2026-05-02, the context path is reframed around output anchoring. D18/D19
 showed context is reachable, but D19 also showed that unconstrained context
@@ -175,6 +175,37 @@ Current recommendation:
 ```text
 research width: 128D
 compact deploy width: 64D
+```
+
+D23 then added the first reciprocal B-block abstraction above that D22 surface:
+
+```text
+D23_BBLOCK_64D_PASS
+8 bytes -> 128D A-window abstract -> 64D B-window abstract -> 128D -> 8 bytes
+eval_windows: 65,536
+window_exact_acc: 100%
+byte_exact_acc: 100%
+bit_acc: 100%
+collision_count: 0
+one_byte_neighbor_closer_rate: 99.9845%
+prefix_neighbor_closer_rate: 99.9845%
+```
+
+Width decision:
+
+```text
+32D / 48D: too compressed
+64D: primary B-block latent
+96D: reconstructs, but random-projection control is too high
+128D: full-width reference
+```
+
+Current recommendation:
+
+```text
+A-window research surface: 128D
+B-window primary latent:   64D
+Next step: D24 tiny reversible transformations over the 64D B latent
 ```
 
 See [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).

@@ -372,3 +372,68 @@ Recommendation:
 research width: 128D
 compact deploy width: 64D
 ```
+
+## D23 Reciprocal B-Block Word/Window Abstraction
+
+D23 adds the first B-block above the D22 A-window surface:
+
+```text
+8 bytes
+  -> D22 128D A-window code
+  -> reciprocal B-block latent
+  -> 128D A-window code
+  -> 8 bytes
+```
+
+Result:
+
+```text
+D23_BBLOCK_64D_PASS
+eval_windows: 65536
+geometry_pairs: 200000
+```
+
+Best candidate:
+
+```text
+family: B0_block_average
+latent_width: 64
+window_exact_acc: 100%
+byte_exact_acc: 100%
+bit_acc: 100%
+byte_margin_min: +2.0
+collision_count: 0
+encoder_weight_count: 64
+reciprocity_error: 0
+```
+
+Geometry:
+
+```text
+one_byte_neighbor_closer_rate: 99.9845%
+prefix_neighbor_closer_rate: 99.9845%
+random_far_margin: +0.872942
+```
+
+Width conclusion:
+
+```text
+32D / 48D: too compressed, reconstruction fails
+64D: primary pass, exact and controls clean
+96D: reconstructs, but random_projection_control is too high (~9.8%)
+128D: full-width reference pass
+```
+
+Interpretation:
+
+```text
+A-block: byte <-> byte abstract
+D22:     8 bytes <-> 128D A-window abstract
+D23:     128D A-window abstract <-> 64D B-window abstract
+```
+
+Next step:
+
+```text
+D24 tiny reversible byte-window transformations over the 64D B latent
+```

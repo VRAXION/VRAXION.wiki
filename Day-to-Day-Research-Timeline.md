@@ -29,6 +29,39 @@ Release-ready AI path:
 
 ## Day-by-Day Timeline
 
+## 2026-05-03 - D24 B-latent transform probe
+
+- D24 tested whether the AB codec's `64D` B latent can do work, not just
+  reconstruct:
+
+```text
+B64 input -> sparse transform core -> B64 output -> decoded 8-byte window
+```
+
+- D24 result:
+
+```text
+D24_BLATENT_TRANSFORM_PASS
+eval_windows: 65536
+control_repeats: 8
+
+copy:         exact 100%, random control 0%
+reverse:      exact 100%, random control 0%
+rotate_left:  exact 100%, random control 0%
+rotate_right: exact 100%, random control 0%
+bit_not:      exact 100%, random control 0%
+
+byte_margin_min: +2.0
+b_output_collision_count: 0
+transform_edge_count: 64
+position_shuffle_control_acc: 0.0001220703125
+```
+
+Interpretation: AB gives `8-byte window <-> B64`; D24 proves `B64 -> exact
+sparse transform -> B64`.
+
+See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+
 ## 2026-05-02 - AB Window Codec V1 prepared
 
 - The D21-D23 A+B result was moved from scratch-only research shape into a

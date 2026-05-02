@@ -220,6 +220,15 @@ window_exact_acc: 100%
 artifact_sha256: 537ccf8b58e817b6bf7cf4e703d86f3dadc98317888715ed8d292de38a0bd926
 ```
 
+D24 then proved exact stateless transforms over that B surface:
+
+```text
+D24_BLATENT_TRANSFORM_PASS
+B64 -> sparse transform core -> B64 -> decoded 8-byte window
+copy/reverse/rotate_left/rotate_right/bit_not: exact 100%
+random sparse controls: 0%
+```
+
 See [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
 ## At a Glance

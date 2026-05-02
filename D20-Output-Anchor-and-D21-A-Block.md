@@ -476,3 +476,48 @@ Important detail:
 B inverse restores an A-decodable 128D surface.
 It does not restore the redundant D22 copy lanes; those are zero by design.
 ```
+
+## D24 B-Latent Transform Probe
+
+D24 tested whether the `64D` B latent can do work, not just reconstruct:
+
+```text
+B64 input -> sparse transform core -> B64 output -> decoded 8-byte window
+```
+
+Result:
+
+```text
+D24_BLATENT_TRANSFORM_PASS
+eval_windows: 65536
+control_repeats: 8
+```
+
+Task results:
+
+```text
+copy:         exact 100%, random control 0%
+reverse:      exact 100%, random control 0%
+rotate_left:  exact 100%, random control 0%
+rotate_right: exact 100%, random control 0%
+bit_not:      exact 100%, random control 0%
+```
+
+Shared metrics:
+
+```text
+byte_margin_min: +2.0
+b_output_collision_count: 0
+transform_edge_count: 64
+position_shuffle_control_acc: 0.0001220703125
+```
+
+Interpretation:
+
+```text
+AB codec: 8-byte window <-> B64
+D24:      B64 -> exact sparse transform -> B64
+```
+
+The B layer is now a usable exact stateless transform surface. The v1 transform
+is minimal and edge-drop fragile, not redundant.

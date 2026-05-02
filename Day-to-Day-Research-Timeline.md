@@ -237,16 +237,72 @@ but they do not separate from fake-context controls. This is useful negative
 evidence: do not keep blindly mutating top_07. Next work should optimize
 real-vs-fake context margin directly or redesign the context objective/readout.
 
+- D18 added `context-margin-objective-climb`, switching the search objective to
+  the actual context release target:
+
+```text
+real sequential context gain
+- max(time_shuffle, state_shuffle, random_context, no_network)
++ safety retention
++ EQ-bar/smooth retention
+```
+
+```text
+D18 main
+starts=top_01, D16b top_03, D16b top_07
+candidates=1440
+accepted=14
+pass_count=3
+weak_count=27
+output_traps=169
+best_start=top_07
+verdict=D18_MARGIN_CONTEXT_PASS
+best_margin_lower95=+0.001016
+```
+
+The top D18 candidates were then checked with a stricter D16c-style confirm:
+
+```text
+D18 top-3 confirm
+eval_len=4000
+eval seeds=974321..974336
+control_repeats=2
+
+verdict=D16C_CONTEXT_MARGIN_WEAK_PASS
+best_candidate=D18 top_02
+margin_mean=+0.001125
+margin_lower95=+0.000922
+full_gate=+0.001000
+safety_pass=true
+strongest_fake=random_context
+```
+
+Reload and artifact gates:
+
+```text
+reload_context_gate=D16_PARTIAL_CONTEXT_SIGNAL
+context_dependent_predictions=2/4
+
+D10r artifact/state gate=D10R_V8_STATE_IDENTITY_PASS
+trusted_MO=+0.066555
+trusted_MO_CI_low=+0.001518
+blocking_controls=none
+```
+
+Interpretation: D18 produced the first artifact-clean context-margin lead. It is
+not release-grade yet because the longer confirm lower95 is just below the full
+gate, but it is no longer merely an output-only/fake-pulse result.
+
 ## Current Decision Tree
 
 ```text
-D17 loss-landscape compass
+D18 margin-first context search
         |
         v
-No usable safe compass direction
+Artifact-clean weak context-margin lead
         |
         v
-Margin-aware objective/readout redesign OR inspect older context checkpoints
+Targeted margin polish around D18 top_02
         |
         v
 Run D16c/D17-style margin confirm on new candidates
@@ -268,8 +324,8 @@ Run D16c/D17-style margin confirm on new candidates
 
 - High-H brute force is not release-relevant until projection/readout controls
   stop producing control-compatible wins.
-- The current best H384 checkpoint is artifact-safe but still needs stable
-  context-carrying behavior.
-- D16/D17 candidates are not promotable until the margin lower95 reaches the
+- The current best H384 checkpoint is artifact-safe, and D18 now has an
+  artifact-clean weak context lead.
+- D16/D17/D18 candidates are not promotable until the margin lower95 reaches the
   full pass threshold, survives D10r-v8 artifact/state controls, and then
   survives a longer confirm.

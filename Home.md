@@ -208,6 +208,18 @@ B-window primary latent:   64D
 Next step: D24 tiny reversible transformations over the 64D B latent
 ```
 
+The A+B codec is now prepared as a stable artifact:
+
+```text
+AB_WINDOW_CODEC_V1_PASS
+tools/ab_window_codec.py
+tools/ab_window_codec_v1.json
+8 bytes -> A128 -> B64 -> A128 -> 8 bytes
+eval_windows: 65,536
+window_exact_acc: 100%
+artifact_sha256: 537ccf8b58e817b6bf7cf4e703d86f3dadc98317888715ed8d292de38a0bd926
+```
+
 See [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
 ## At a Glance

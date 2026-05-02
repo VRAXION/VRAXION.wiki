@@ -437,3 +437,42 @@ Next step:
 ```text
 D24 tiny reversible byte-window transformations over the 64D B latent
 ```
+
+## AB Window Codec V1
+
+The A+B path is now prepared as a deployment-facing codec artifact:
+
+```text
+8 bytes -> A128 -> B64 -> A128 -> 8 bytes
+```
+
+Tracked implementation:
+
+```text
+tools/ab_window_codec.py
+tools/ab_window_codec_v1.json
+docs/AB_WINDOW_CODEC_V1_CONTRACT.md
+```
+
+Acceptance:
+
+```text
+AB_WINDOW_CODEC_V1_PASS
+eval_windows: 65536
+window_exact_acc: 100%
+byte_exact_acc: 100%
+bit_acc: 100%
+byte_margin_min: +2.0
+b_collision_count: 0
+a_window_dims: 128
+b_window_dims: 64
+b_encoder_weight_count: 64
+artifact_sha256: 537ccf8b58e817b6bf7cf4e703d86f3dadc98317888715ed8d292de38a0bd926
+```
+
+Important detail:
+
+```text
+B inverse restores an A-decodable 128D surface.
+It does not restore the redundant D22 copy lanes; those are zero by design.
+```

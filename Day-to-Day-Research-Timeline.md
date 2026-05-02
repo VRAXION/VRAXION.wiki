@@ -329,3 +329,60 @@ Run D16c/D17-style margin confirm on new candidates
 - D16/D17/D18 candidates are not promotable until the margin lower95 reaches the
   full pass threshold, survives D10r-v8 artifact/state controls, and then
   survives a longer confirm.
+
+## 2026-05-02 - D20 output-anchor synthesis and D21A reciprocal A-block
+
+- D20 deep research intake reframed the D19 blocker:
+
+```text
+not: can VRAXION carry context?
+yes: D18/D19 already showed it can
+
+blocker:
+can it carry context while staying top_01-like on ordinary behavior?
+```
+
+- Recommended D20 objective:
+
+```text
+real_context_margin
+- max(fake_context_gains)
+- output_anchor_divergence_vs_top01
+- smooth/accuracy/unigram/echo safety penalties
+```
+
+- D21A implemented the base reciprocal byte A-block:
+
+```text
+byte -> 8 visible bits -> 16D abstract code -> 8 bit logits -> byte logits
+decoder = encoder.T
+```
+
+- D21A main result:
+
+```text
+D21A_RECIPROCAL_ABLOCK_PASS
+candidates scanned: 29,718
+gate-pass candidates: 1,618
+best: 16D redundant_copy_2x, 16 reciprocal edges
+exact_byte_acc: 100%
+bit_acc: 100%
+byte_margin_min: +4.0
+single_edge_drop_mean_bit: 100%
+```
+
+- D21A crystallize result:
+
+```text
+compact gate-pass candidate: 14 reciprocal edges
+exact_byte_acc: 100%
+bit_acc: 100%
+byte_margin_min: +2.0
+single_edge_drop_mean_bit: 0.991071
+```
+
+Interpretation: the byte-to-abstract-to-byte A-block is solved at prototype
+level. Next useful work is D21B error-correcting byte geometry, then D21C
+context lane testing.
+
+See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).

@@ -75,6 +75,30 @@ universality by itself. See [D10 HDS Basin & State Identity
 Finding](D10-HDS-Basin-State-Identity-Finding) and [D10 Release Readiness
 Gate](D10-Release-Readiness-Gate).
 
+## Current D20/D21 Finding
+
+As of 2026-05-02, the context path is reframed around output anchoring. D18/D19
+showed context is reachable, but D19 also showed that unconstrained context
+search can forget `top_01`'s ordinary output behavior. The recommended D20
+direction is therefore function-space anchoring: preserve `top_01`'s output
+distribution on ordinary histories while rewarding real-vs-fake context margin.
+
+D21A also produced a clean reciprocal byte A-block prototype:
+
+```text
+D21A_RECIPROCAL_ABLOCK_PASS
+8 visible bits -> 16D abstract code -> 8 visible bit logits
+decoder = encoder.T
+exact_byte_acc = 100%
+bit_acc = 100%
+byte_margin_min = +4.0
+single_edge_drop_mean_bit = 100%
+```
+
+This is component-level progress, not a release checkpoint. The next A-block
+step is error-correcting byte geometry (D21B), then a context lane (D21C). See
+[D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+
 ## At a Glance
 
 - **Architecture line:** `INSTNCT`

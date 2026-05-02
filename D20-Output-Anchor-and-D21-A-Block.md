@@ -321,3 +321,54 @@ Next step:
 ```text
 D21F tiny sequence reasoning over stored byte facts
 ```
+
+## D22 Byte-to-Word Embedder
+
+D22 composes multiple A-blocks side by side:
+
+```text
+8 bytes -> 8 parallel A-block codes -> 128D word-ish code -> 8 bytes
+```
+
+Result:
+
+```text
+D22_COMPACT_WORD_EMBEDDER_PASS
+eval_windows: 65536
+```
+
+Pack result:
+
+```text
+128D robust reference:
+  window_exact_acc: 100%
+  byte_margin_min: +4.0
+  single_dim_drop_mean_window_exact: 100%
+  int8 window vector: 128 bytes
+  byte LUT: 4096 bytes
+
+64D compact candidate:
+  window_exact_acc: 100%
+  byte_margin_min: +2.0
+  single_dim_drop_mean_bit: 99.1972%
+  int8 window vector: 64 bytes
+  byte LUT: 2048 bytes
+
+32D control:
+  window_exact_acc: 0.2%
+  verdict: fail
+```
+
+Interpretation:
+
+```text
+A-block = one byte IO/memory cell
+D22     = 8-byte window embedder
+```
+
+Recommendation:
+
+```text
+research width: 128D
+compact deploy width: 64D
+```

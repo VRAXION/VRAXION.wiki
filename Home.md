@@ -159,6 +159,24 @@ This is the first clean A-block working-memory primitive: the core can remember
 several named byte values at once and recall the value belonging to the queried
 name.
 
+D22 composes multiple A-blocks into an 8-byte window surface:
+
+```text
+D22_COMPACT_WORD_EMBEDDER_PASS
+8 bytes -> 8 parallel A-block codes -> 128D word-ish code -> 8 bytes
+eval_windows: 65,536
+128D robust reference: exact 100%, margin_min=+4.0, single-dim-drop exact 100%
+64D compact candidate: exact 100%, margin_min=+2.0, int8 window vector 64 bytes
+32D control: fail
+```
+
+Current recommendation:
+
+```text
+research width: 128D
+compact deploy width: 64D
+```
+
 See [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
 ## At a Glance

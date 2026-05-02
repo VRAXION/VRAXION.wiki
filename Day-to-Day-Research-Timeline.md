@@ -131,34 +131,74 @@ eval_len=1000
 eval seeds=974001..974008
 ```
 
-Current live status at this sync:
+Resolved status:
 
 ```text
-D16b main: running
-progress: about 70%+
-observed: multiple accepted context-signal candidates
-final verdict: pending reload/context-gate validation
+D16b main: completed
+verdict: D16B_CONTEXT_SIGNAL_FOUND
+accepted_count=10/960
+signal_count=52
+tradeoff_count=727
+artifact_count=181
 ```
+
+- D16c added `context-margin-confirm` to distinguish real sequential context
+  from fake pulse controls:
+
+```text
+context_margin =
+  real sequential context gain
+  - max(time_shuffle_gain, state_shuffle_gain, random_context_gain, no_network_gain)
+```
+
+- D16c main result:
+
+```text
+D16C_CONTEXT_MARGIN_WEAK_PASS
+full pass count=0
+weak pass count=2
+best survivor=top_07
+top_07 margin_mean=+0.000843794933
+top_07 margin_lower95=+0.000556285184
+full pass threshold=+0.001000000000
+```
+
+- Reload/context sanity:
+
+```text
+top_07: D16_PARTIAL_CONTEXT_SIGNAL, 1/4 context-dependent predictions
+top_03: D16_PARTIAL_CONTEXT_SIGNAL, 2/4 context-dependent predictions
+```
+
+- Artifact/state gate:
+
+```text
+top_07: D10R_V8_STATE_IDENTITY_PASS
+blocking artifact controls=none
+```
+
+Interpretation: D16c did not produce a release-grade context checkpoint, but it
+did produce an artifact-clean weak context lead. The next release-relevant move
+is D16d: optimize context margin directly, likely with threshold-only polish or
+margin-aware local context-climb. High-H brute force remains blocked.
 
 ## Current Decision Tree
 
 ```text
-D16b main completes
+D16d margin-aware polish/search
         |
         v
-Run D16 context gate on top candidates
+Run D16c margin confirm on polished candidates
         |
-        |-- passes context + safety + artifact gates
+        |-- full context margin pass
         |      v
-        |   D16c margin confirm:
-        |   real sequential context must beat reset, time-shuffle,
-        |   state-shuffle, random/no-network controls
+        |   long confirm + D10r artifact/state gate
         |
-        |-- context exists but safety tradeoff remains
+        |-- weak pass only
         |      v
-        |   threshold-only context polish + motif-biased local search
+        |   continue margin-aware objective, no promotion
         |
-        '-- no stable context signal
+        '-- artifact/fake-context fail
                v
             redesign context objective/readout before any high-H scaling
 ```
@@ -169,5 +209,6 @@ Run D16 context gate on top candidates
   stop producing control-compatible wins.
 - The current best H384 checkpoint is artifact-safe but still needs stable
   context-carrying behavior.
-- D16b main candidates are not promotable until reload validation, context-gate
-  validation, D10r-v8 artifact/state validation, and a longer confirm.
+- D16c weak-pass candidates are not promotable until the margin lower95 reaches
+  the full pass threshold, survives D10r-v8 artifact/state controls, and then
+  survives a longer confirm.

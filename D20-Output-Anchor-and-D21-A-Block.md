@@ -521,3 +521,57 @@ D24:      B64 -> exact sparse transform -> B64
 
 The B layer is now a usable exact stateless transform surface. The v1 transform
 is minimal and edge-drop fragile, not redundant.
+
+## D25 B-Latent Marker Memory
+
+D25 moved from stateless B64 transforms to addressed B64 memory:
+
+```text
+STORE_SLOT_A, PAYLOAD_WINDOW_A
+STORE_SLOT_B, PAYLOAD_WINDOW_B
+distractor windows...
+QUERY_SLOT_B
+  -> PAYLOAD_WINDOW_B
+```
+
+Result:
+
+```text
+D25_BLATENT_MEMORY_PASS
+confirm eval_sequences: 32768
+slot_counts: 2,4
+distractor_lengths: 1,2,4,8,16,32
+```
+
+Slot results:
+
+```text
+2-slot:
+  query_window_exact_acc: 100%
+  state_dim: 128
+  memory_edge_count: 128
+  wrong_slot_recall_rate: 0%
+
+4-slot:
+  query_window_exact_acc: 100%
+  state_dim: 256
+  memory_edge_count: 256
+  wrong_slot_recall_rate: 0%
+```
+
+Controls:
+
+```text
+reset/time/random/marker/query shuffle exact: 0%
+prev-window baseline:
+  2-slot: 50%
+  4-slot: 25%
+```
+
+Interpretation:
+
+```text
+AB codec: 8-byte window <-> B64
+D24:      B64 exact stateless transforms
+D25:      B64 addressed key-value memory
+```

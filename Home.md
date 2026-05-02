@@ -229,6 +229,17 @@ copy/reverse/rotate_left/rotate_right/bit_not: exact 100%
 random sparse controls: 0%
 ```
 
+D25 then proved addressed B64 memory:
+
+```text
+D25_BLATENT_MEMORY_PASS
+STORE_SLOT_A, PAYLOAD_A, ..., QUERY_SLOT_A -> PAYLOAD_A
+slot_counts: 2 and 4
+distractor_lengths: 1/2/4/8/16/32
+query_window_exact_acc: 100%
+reset/time/random/marker/query controls: 0%
+```
+
 See [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
 ## At a Glance

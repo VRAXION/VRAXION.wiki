@@ -120,10 +120,56 @@ small recurrent/core experiment.
 ```text
 D21C:
   A-block byte IO + context lane + tiny recurrent/core block
-  core must emit context vectors that solve a simple byte-sequence task
-  fake/shuffled context controls must fail
+  core emits context vectors that solve a simple byte-sequence task
+  fake/shuffled context controls fail
 ```
 
 Release relevance: component-level progress. This is not a release checkpoint,
 but it gives a clean byte-to-abstract-to-context-to-byte gate for D20/D21
 context work.
+
+## D21C Tiny Recurrent A-Block Core
+
+D21C attached a tiny state/core block behind the D21A/D21B A-block shell.
+
+Task:
+
+```text
+input sequence: [A, B]
+target output:  A when B arrives
+```
+
+Result:
+
+```text
+D21C_PREV_BYTE_CORE_PASS
+best high-margin core: state_dim=16, core_edges=16
+prev_byte_exact_acc: 100%
+long_sequence_exact_acc: 100%
+prev_byte_margin_min: +12.0
+reset_each_token_acc: 0.3906%
+time_shuffle_state_acc: 0.4105%
+random_state_acc: 0.3967%
+current_byte_cheat_rate: 0%
+zero_context_byte_reconstruction_acc: 100%
+```
+
+Crystallize found a compact pass:
+
+```text
+state_dim=16
+core_edges=8
+prev_byte_exact_acc: 100%
+long_sequence_exact_acc: 100%
+prev_byte_margin_min: +4.0
+```
+
+Interpretation:
+
+```text
+byte input -> fixed byte lane -> tiny recurrent state -> context lane -> output byte
+```
+
+This proves the first complete state-carrying A-block micro-loop. It is still a
+component-level result, not a release model. The next step is D21D marker-memory
+or multi-step recall.

@@ -387,6 +387,48 @@ zero-context reconstruction.
 
 See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
+## 2026-05-02 - D21C tiny recurrent A-block core
+
+- D21C attached a tiny recurrent/state core behind the D21A/D21B A-block shell.
+
+```text
+input sequence: [A, B]
+target output:  A when B arrives
+```
+
+- D21C result:
+
+```text
+D21C_PREV_BYTE_CORE_PASS
+best high-margin core: state_dim=16, core_edges=16
+prev_byte_exact_acc: 100%
+long_sequence_exact_acc: 100%
+prev_byte_margin_min: +12.0
+reset_each_token_acc: 0.3906%
+time_shuffle_state_acc: 0.4105%
+random_state_acc: 0.3967%
+current_byte_cheat_rate: 0%
+zero_context_byte_reconstruction_acc: 100%
+```
+
+- D21C compact crystallized core:
+
+```text
+state_dim=16
+core_edges=8
+prev_byte_exact_acc: 100%
+long_sequence_exact_acc: 100%
+prev_byte_margin_min: +4.0
+```
+
+Interpretation: the A-block path now has a complete validated micro-loop:
+
+```text
+byte input -> fixed byte lane -> tiny recurrent state -> context lane -> output byte
+```
+
+See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+
 ## 2026-05-02 - D21B context-extended A-block
 
 - D21B added a sparse context lane on top of the fixed D21A byte lane.

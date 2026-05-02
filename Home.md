@@ -110,8 +110,20 @@ real_context_margin_min = +12.0
 ```
 
 This is component-level progress, not a release checkpoint. The next A-block
-step is D21C: attach a tiny recurrent/core block behind the byte IO + context
-lane. See [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+step was D21C: attach a tiny recurrent/core block behind the byte IO + context
+lane.
+
+D21C produced the first complete state-carrying A-block micro-loop:
+
+```text
+D21C_PREV_BYTE_CORE_PASS
+prev-byte exact acc = 100%
+long-sequence exact acc = 100%
+reset/time-shuffle/random controls ~= 0.4%
+compact crystallized core = 8 edges
+```
+
+See [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
 ## At a Glance
 

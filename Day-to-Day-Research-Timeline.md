@@ -1029,6 +1029,31 @@ finding that a sparse voltage-divider neuron is worth testing next as a C-router
 primitive over B64 route lanes. The next phase is D33, not immediate A/B/C/D
 replacement.
 
+## 2026-05-03 - D32B angle-knob activation microproof
+
+- D32B tested the stronger "universal activation" version: active inputs vote
+  for a `uint8` wheel angle, and output lanes receive voltage by angular
+  closeness.
+- Main verdict:
+
+```text
+D32B_ANGLE_KNOB_ACTIVATION_PASS
+```
+
+- Key outcome:
+
+```text
+angle_knob_hard: exact on mux2_bit, lane_select_4, tiny_op_route; leak=0
+angle_knob_soft: exact on the same tasks; leak=0
+angle_knob_top2: leaked inactive lanes, so not a safe default
+C19/ReLU/Swish/threshold scalar: failed lane routing by broadcasting
+random/shuffled angle controls: failed
+```
+
+Interpretation: the useful primitive is not "soft top-k everywhere"; it is a
+directional activation with a clean hard or narrowly-soft output gate. Next
+candidate phase is D33: use angle-knob neurons inside the B64 C-router.
+
 ## 2026-05-02 - D21C tiny recurrent A-block core
 
 - D21C attached a tiny recurrent/state core behind the D21A/D21B A-block shell.

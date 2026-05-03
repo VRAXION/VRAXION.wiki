@@ -9,6 +9,7 @@
 - [Research Scoreboard](Research-Scoreboard)
 - [A Geometry Audit Revival](A-GeometryAuditRevival)
 - [A Hidden Natural Margin Polish](A-HiddenNaturalMarginPolish)
+- [A Hidden Natural Int8 Artifact](A-HiddenNatural-Int8-Artifact)
 
 ## Theoretical Framework
 

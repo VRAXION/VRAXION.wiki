@@ -29,6 +29,35 @@ Release-ready AI path:
 
 ## Day-by-Day Timeline
 
+## 2026-05-03 - A-HiddenNatural int8 artifact
+
+- The `A-HiddenNaturalMarginPolish` candidate was exported from float-search
+  JSON into a native fixed-point artifact:
+
+```text
+artifact: tools/a_hidden_natural_margin_int8_v1.json
+storage: int8_q6
+scale: 64
+weight: q / 64
+```
+
+- Integer verifier result:
+
+```text
+A_HIDDEN_NATURAL_INT8_ARTIFACT_PASS
+exact_byte_acc: 100%
+bit_acc: 100%
+byte_margin_min: +3.515625
+hidden_collisions: 0
+hidden_in_edges: 8
+hidden_out_edges: 30
+```
+
+Interpretation: the hidden-natural A candidate is no longer only a float JSON
+search result. It now has a compact integer representation suitable for the next
+AB compatibility check. `A-StableCopy16` remains the shipped/default A-block
+until that compatibility gate passes.
+
 ## 2026-05-03 - D21K A-space utilization diagnostic
 
 - D21K measured how current A-block candidates use the 16D A-space:

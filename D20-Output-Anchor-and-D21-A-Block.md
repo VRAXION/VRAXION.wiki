@@ -575,3 +575,46 @@ AB codec: 8-byte window <-> B64
 D24:      B64 exact stateless transforms
 D25:      B64 addressed key-value memory
 ```
+
+## D26 AB Utility Benchmark
+
+D26 tested whether A/B is useful to a core, or only a roundtrip codec.
+
+Compared surfaces:
+
+```text
+raw64        direct 8-byte signed bit lanes
+a128         D21/D22 A-window lanes
+b64          AB codec latent
+b64_composed D24 transform + D25 memory composed over B64
+```
+
+Result:
+
+```text
+D26_AB_HAS_COMPONENT_UTILITY
+eval_windows: 65,536
+slot_counts: 2 and 4
+distractor_lengths: 1/2/4/8/16/32
+control_repeats: 2
+```
+
+Memory + transform summary:
+
+```text
+raw64:        exact 100%, controls 0%, edges 192-320, state 256
+a128:         exact 100%, controls 0%, edges 384-640, state 512
+b64:          exact 100%, controls 0%, edges 192-320, state 256
+b64_composed: exact 100%, controls 0%, edges 192-320, state 256
+```
+
+Interpretation:
+
+```text
+B64 does not beat RAW64 on pure bit-level tasks.
+B64 does beat A128 on width/state/edge count.
+B64_composed cleanly connects D24 transform + D25 memory.
+```
+
+This is component/interface utility, not semantic-compression proof. The next
+step is stronger B64 composition such as `store X -> query reverse(X)`.

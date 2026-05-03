@@ -240,6 +240,21 @@ query_window_exact_acc: 100%
 reset/time/random/marker/query controls: 0%
 ```
 
+D26 then checked whether A/B is useful as a core interface:
+
+```text
+D26_AB_HAS_COMPONENT_UTILITY
+RAW64 vs A128 vs B64 vs B64_composed
+memory_transform exact: 100% on all surfaces
+controls: 0%
+
+B64 vs A128:
+  half the edge/state width for memory+transform
+
+B64 vs RAW64:
+  same raw bit capacity, but cleaner D24+D25 module composition
+```
+
 See [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
 ## At a Glance

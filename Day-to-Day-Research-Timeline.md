@@ -29,6 +29,50 @@ Release-ready AI path:
 
 ## Day-by-Day Timeline
 
+## 2026-05-03 - D21J hidden natural A-block search
+
+- D21J followed D21I with a stricter anti-copy objective:
+
+```text
+visible byte bits -> hidden link neurons -> A16
+no direct visible->A16 highway
+effective_copy_penalty must be low
+```
+
+- Result:
+
+```text
+D21J_HIDDEN_NATURAL_A_PASS
+
+best candidate:
+  arm: factor_d21g_h8
+  hidden_dim: 8
+  direct_edge_count: 0
+  hidden_in_edge_count: 8
+  hidden_out_edge_count: 29
+  effective_edge_count: 29
+  exact_byte_acc: 100%
+  byte_margin_min: +2.5
+  ascii_class_geometry: 0.7767
+  effective_copy_penalty: 0.0
+```
+
+Interpretation:
+
+```text
+Hidden neurons can carry a non-copy exact A manifold.
+H8 is enough to factor the D21G-style natural sparse A map.
+H16/H32 did not produce a clear extra benefit in this bounded run.
+```
+
+Practical decision:
+
+```text
+D21A = minimal shipped A-block
+D21I = hidden bit-gain lead
+D21J = hidden natural/non-copy A_v2 lead
+```
+
 ## 2026-05-03 - D21I A-block hidden sparse sweep
 
 - D21I tested whether the A-block improves when byte IO is fixed but extra

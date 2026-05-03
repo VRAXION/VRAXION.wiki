@@ -1,6 +1,6 @@
 # VRAXION Day-to-Day Research Timeline
 
-Last updated: 2026-05-02
+Last updated: 2026-05-03
 
 This is the compact public sync surface for the current D-series research
 thread. Finished gates are marked as done. Running experiments are marked as
@@ -28,6 +28,51 @@ Release-ready AI path:
 ```
 
 ## Day-by-Day Timeline
+
+## 2026-05-03 - D21H A-block champion compare
+
+- D21H compared the currently relevant byte-to-abstract A candidates:
+
+```text
+legacy_int4_c19_h24
+binary_c19_h16
+d21a_redundant_copy_2x
+d21g_natural_sparse
+```
+
+- Result:
+
+```text
+D21H_ABLOCK_CHAMPION_CURRENT_PIPELINE
+
+Production/default AB A-block:
+  d21a_redundant_copy_2x
+  exact_byte_acc: 100%
+  byte_margin_min: +4.0
+  edge_count: 16
+
+Research/natural lead:
+  d21g_natural_sparse
+  exact_byte_acc: 100%
+  byte_margin_min: +2.5
+  edge_count: 28
+  better ASCII geometry, but fractional/research-clean only
+
+Legacy extra-hidden byte codec:
+  legacy_int4_c19_h24
+  exact_byte_acc: 100%
+  byte_margin_min: +10.5368
+  edge_count: 416
+  strongest raw margin, but not the frozen reciprocal AB interface
+```
+
+Interpretation:
+
+```text
+A_v1 / shipped AB surface stays D21A redundant-copy.
+D21G stays the natural-geometry research branch.
+C19 stays a historical/reference byte codec, not the current A-block replacement.
+```
 
 ## 2026-05-03 - D25 B-latent marker memory
 

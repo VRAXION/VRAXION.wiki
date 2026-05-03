@@ -7,6 +7,7 @@
 - [Research Process & Archive](Timeline-Archive)
 - [Research Name Glossary](Research-Name-Glossary)
 - [Research Scoreboard](Research-Scoreboard)
+- [A Geometry Audit Revival](A-GeometryAuditRevival)
 
 ## Theoretical Framework
 

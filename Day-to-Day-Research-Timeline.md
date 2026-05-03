@@ -1054,6 +1054,30 @@ Interpretation: the useful primitive is not "soft top-k everywhere"; it is a
 directional activation with a clean hard or narrowly-soft output gate. Next
 candidate phase is D33: use angle-knob neurons inside the B64 C-router.
 
+## 2026-05-03 - D32C universal angle-knob stress test
+
+- D32C tested whether the angle-knob is a universal activation candidate, not
+  only a routing primitive.
+- Main + confirm verdict:
+
+```text
+D32C_ANGLE_KNOB_ROUTING_ONLY
+```
+
+- Group outcome:
+
+```text
+scalar:  C19/ReLU/Swish/threshold exact; angle did not become best
+logic:   hard-router and C19 beat angle on XOR/mux aggregate
+routing: angle_minimal/angle_bias exact with leak=0 and smaller than hard-router
+state:   scalar/hard-router beat angle on tiny state tasks
+```
+
+Interpretation: angle-knob remains a strong candidate for lane routing and
+C-router style dispatch, but not yet a universal C19/ReLU/Swish replacement.
+The next safe path is D33 B64 C-router with angle-knob lanes, not global
+activation replacement.
+
 ## 2026-05-02 - D21C tiny recurrent A-block core
 
 - D21C attached a tiny recurrent/state core behind the D21A/D21B A-block shell.

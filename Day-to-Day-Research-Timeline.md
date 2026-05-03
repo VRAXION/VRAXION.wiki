@@ -29,6 +29,42 @@ Release-ready AI path:
 
 ## Day-by-Day Timeline
 
+## 2026-05-03 - D21K A-space utilization diagnostic
+
+- D21K measured how current A-block candidates use the 16D A-space:
+
+```text
+active lanes
+lane energy balance
+rank / PCA spectrum
+pairwise spread
+ASCII class separation
+decode margin
+```
+
+- Result:
+
+```text
+candidate              exact margin geom  active rank pca95 PR    lane_gini class_sep
+---------------------- ----- ------ ----- ------ ---- ----- ----- --------- ---------
+d21a_current           100%  +4.000 0.669     16    8     8  8.00     0.000     1.126
+d21g_natural           100%  +2.500 0.764     15    8     8  6.83     0.348     1.249
+d21i_hidden_gain       100%  +4.000 0.731     16    8     8  6.81     0.148     1.156
+d21j_hidden_natural    100%  +2.500 0.777     16    8     8  6.67     0.318     1.319
+legacy_c19_h24         100% +10.537 0.905     16   16     8  7.21     0.173     1.243
+binary_c19_h16         100%  +0.002 0.905     16   16     8  6.99     0.258     1.152
+```
+
+Interpretation:
+
+```text
+D21A uses all 16 lanes evenly, but as redundant 8-bit copy geometry.
+D21I confirms the bit-gain finding: one lane gets much more energy.
+D21J uses all lanes and gives the best ASCII class separation in the A branch.
+The reciprocal A candidates still have intrinsic dimension 8, because input is
+8 bits. Extra A lanes are used for redundancy/weighting/geometry, not new info.
+```
+
 ## 2026-05-03 - D21J hidden natural A-block search
 
 - D21J followed D21I with a stricter anti-copy objective:

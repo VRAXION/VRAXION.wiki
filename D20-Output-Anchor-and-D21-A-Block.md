@@ -725,3 +725,56 @@ MEM        -> D25
 LANG       -> label only until a language worker exists
 UNKNOWN    -> reject / no-op
 ```
+
+## D29 Route-Selected Execution
+
+D29 connected the D28 route decision to the existing D worker probes:
+
+```text
+bytes -> A/B codec -> B64 -> C-router -> selected D worker -> output
+                              |
+                              '-- inactive lanes empty
+```
+
+Confirm result:
+
+```text
+D29_ROUTE_EXECUTION_PASS
+sample_count: 57,353
+
+route_acc:                 100%
+selected_output_acc:       100%
+inactive_lanes_empty_acc:  100%
+executable_worker_acc:     100%
+policy_acc:                100%
+unsupported_alu_ok:        true
+
+wrong_route_control:       0%
+random_route_controls:     about 19.8% to 20.4%
+```
+
+Integration smoke:
+
+```text
+REV ABC  -> TRANSFORM -> CBA
+ROT XYZ  -> TRANSFORM -> YZX
+1+2      -> ALU       -> 3
+99-4     -> ALU       -> 95
+STORE X  -> MEM       -> STORED:X
+QUERY X  -> MEM       -> X
+THE CAT  -> LANG      -> NO_LANG_WORKER
+THE+CAT  -> UNKNOWN   -> REJECT
+27*852   -> ALU       -> UNSUPPORTED_ALU_OP
+```
+
+D29 is the first complete ABCD switchboard proof over the current AB/B64 bus:
+
+```text
+A = byte codec
+B = B64 data bus
+C = content router / switchboard
+D = worker blocks: transform, memory, ALU
+```
+
+It is still a probe/reference system, not a learned general AI. The next step
+is D30 composed command episodes.

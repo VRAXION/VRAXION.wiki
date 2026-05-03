@@ -292,6 +292,25 @@ shuffled/random controls: about 20%
 This is still router-only. The next active step is D29 route-selected execution,
 where D28's route decision dispatches to D24 transform, D25 memory, or D27 ALU.
 
+D29 now closes that dispatch loop:
+
+```text
+D29_ROUTE_EXECUTION_PASS
+
+REV ABC  -> TRANSFORM -> CBA
+1+2      -> ALU       -> 3
+STORE X  -> MEM       -> STORED:X
+QUERY X  -> MEM       -> X
+THE CAT  -> LANG      -> NO_LANG_WORKER
+THE+CAT  -> UNKNOWN   -> REJECT
+
+route/output/empty-lane accuracy: 100%
+random-route controls: about 20%
+```
+
+This is the first complete ABCD switchboard proof on the current AB/B64 bus.
+The next step is D30 composed command episodes.
+
 See [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
 ## At a Glance

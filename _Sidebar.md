@@ -19,6 +19,7 @@
 ## Implementation
 
 - [Rust Implementation Surface](v5-Rust-Port-Benchmarks)
+- [Inventions & Candidate Primitives](VRAXION-Inventions)
 - [D9 Latent Genome Compiler](D9-Latent-Genome-Compiler)
 - [D10 HDS Basin & State Identity Finding](D10-HDS-Basin-State-Identity-Finding)
 - [D10 Release Readiness Gate](D10-Release-Readiness-Gate)

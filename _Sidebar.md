@@ -5,6 +5,7 @@
 - [Vraxion Home](Home)
 - [INSTNCT Architecture](INSTNCT-Architecture)
 - [Research Process & Archive](Timeline-Archive)
+- [Research Name Glossary](Research-Name-Glossary)
 
 ## Theoretical Framework
 

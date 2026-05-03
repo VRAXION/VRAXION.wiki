@@ -311,6 +311,28 @@ random-route controls: about 20%
 This is the first complete ABCD switchboard proof on the current AB/B64 bus.
 The next step is D30 composed command episodes.
 
+D30A then split the ALU into pruned op-lanes:
+
+```text
+D30A_PRUNED_OP_LANE_ALU_PASS
+
+1+2    -> ALU_ADD -> 3
+99-4   -> ALU_SUB -> 95
+7*8    -> ALU_MUL -> 56
+27*852 -> ALU_MUL -> 220
+5&3    -> ALU_AND -> 1
+5|3    -> ALU_OR  -> 7
+5^3    -> ALU_XOR -> 6
+
+all op-lanes exact: 100%
+inactive ALU lanes empty: 100%
+random-route controls: about 19.5%
+```
+
+This makes the ALU physically modular: ADD/SUB/MUL/AND/OR/XOR lanes can be kept
+or removed independently. D30A MUL is exact but table/reference based; compact
+MUL or decimal output is a later phase.
+
 See [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
 ## At a Glance

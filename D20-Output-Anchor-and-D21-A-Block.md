@@ -778,3 +778,55 @@ D = worker blocks: transform, memory, ALU
 
 It is still a probe/reference system, not a learned general AI. The next step
 is D30 composed command episodes.
+
+## D30A Pruned Op-Lane ALU Sandwich
+
+D30A split the D29 monolithic `ALU` lane into independently removable op-lanes:
+
+```text
+1+2    -> ALU_ADD -> 3
+99-4   -> ALU_SUB -> 95
+7*8    -> ALU_MUL -> 56
+5&3    -> ALU_AND -> 1
+5|3    -> ALU_OR  -> 7
+5^3    -> ALU_XOR -> 6
+```
+
+Confirm result:
+
+```text
+D30A_PRUNED_OP_LANE_ALU_PASS
+eval_pairs: 65,536
+
+ADD/SUB/MUL/AND/OR/XOR: 100%
+byte_margin_min:        +2.0
+inactive ALU lanes:     100% empty
+wrong-op max exact:     13.35%
+random-route controls:  about 19.47% to 19.73%
+```
+
+Integration examples:
+
+```text
+1+2    -> route_family ALU -> ALU_ADD -> 3
+99-4   -> route_family ALU -> ALU_SUB -> 95
+7*8    -> route_family ALU -> ALU_MUL -> 56
+27*852 -> route_family ALU -> ALU_MUL -> 220
+5&3    -> route_family ALU -> ALU_AND -> 1
+5|3    -> route_family ALU -> ALU_OR  -> 7
+5^3    -> route_family ALU -> ALU_XOR -> 6
+```
+
+The ALU is now a pruned sandwich:
+
+```text
+ALU_ADD [keep/remove]
+ALU_SUB [keep/remove]
+ALU_MUL [keep/remove]
+ALU_AND [keep/remove]
+ALU_OR  [keep/remove]
+ALU_XOR [keep/remove]
+```
+
+Caveat: D30A `MUL` is exact but table/reference based. Compact multiplication
+or full decimal output is D30B.

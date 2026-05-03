@@ -995,6 +995,40 @@ D = worker blocks: transform, memory, ALU
 
 See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
+## 2026-05-03 - D32 voltage-knob neuron microproof
+
+- D32 tested the user's neuron-level "gas stove knob" idea as a deterministic primitive proof.
+- Compared families:
+
+```text
+threshold_scalar
+c19_scalar
+hard_router
+voltage_knob_binary
+fixed_random_knob_control
+shuffled_label_control
+```
+
+- Main verdict:
+
+```text
+D32_VOLTAGE_KNOB_PRIMITIVE_PASS
+```
+
+- What passed:
+
+```text
+mux2_bit:       voltage knob exact, no inactive-lane leak
+lane_select_4:  voltage knob exact, no inactive-lane leak
+tiny_op_route:  voltage knob exact, no inactive-lane leak
+controls:       fixed-random/shuffled controls did not solve cleanly
+```
+
+Interpretation: this is not production integration yet. It is a component-level
+finding that a sparse voltage-divider neuron is worth testing next as a C-router
+primitive over B64 route lanes. The next phase is D33, not immediate A/B/C/D
+replacement.
+
 ## 2026-05-02 - D21C tiny recurrent A-block core
 
 - D21C attached a tiny recurrent/state core behind the D21A/D21B A-block shell.

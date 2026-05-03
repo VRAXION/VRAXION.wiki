@@ -12,6 +12,7 @@
 - [A Hidden Natural Int8 Artifact](A-HiddenNatural-Int8-Artifact)
 - [A-v2 Native Int8 Seed Sweep](A-v2-Native-Int8-Seed-Sweep)
 - [A-v2 H12 Int8 Geometry Polish](A-v2-H12-Int8-Geometry-Polish)
+- [A-v2 AB Compatibility Gate](A-v2-AB-Compatibility-Gate)
 
 ## Theoretical Framework
 

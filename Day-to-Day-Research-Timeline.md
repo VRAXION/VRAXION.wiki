@@ -29,6 +29,43 @@ Release-ready AI path:
 
 ## Day-by-Day Timeline
 
+## 2026-05-03 - A-v2 AB compatibility gate
+
+- Tested whether `A-v2-H12-GeometryPolish` can sit under the AB/B64 interface
+  without breaking the canonical byte-bit B64 bus.
+
+Confirmed result:
+
+```text
+A_V2_AB_COMPATIBILITY_PASS
+eval_windows: 65,536
+bridge: pinv_bit_bridge
+window_exact_acc: 100%
+byte_exact_acc: 100%
+bit_acc: 100%
+b_bit_semantic_acc: 100%
+byte_margin_min: +2.0
+b_collision_count: 0
+random_projection_control: fails
+```
+
+Key finding:
+
+```text
+select_first8_current_b fails for A-v2.
+pinv_bit_bridge passes and preserves B64 byte-bit semantics.
+```
+
+Tracked candidate artifact:
+
+```text
+tools/ab_window_codec_a_v2_candidate.json
+```
+
+Interpretation: A-v2 is no longer only a standalone byte-geometry candidate. It
+has a compatible AB bridge candidate. `ab_window_codec_v1.json` remains frozen
+until downstream worker regression passes.
+
 ## 2026-05-03 - A-v2 H12 native int8 geometry polish
 
 - Ran a narrow local polish around the H12 native int8 near-miss instead of a

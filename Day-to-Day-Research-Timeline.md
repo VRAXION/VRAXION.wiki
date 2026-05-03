@@ -70,6 +70,61 @@ transforms; D25 proves B64 addressed key-value memory.
 
 See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
+## 2026-05-03 - D28 content-based C-router
+
+- D28 added the first content-based router over the frozen AB/B64 surface.
+
+```text
+bytes -> A/B codec -> B64 -> C-router -> route label
+```
+
+- Route labels:
+
+```text
+LANG       THE CAT, HELLO
+ALU        27*852, 1+888, 99-4
+MEM        STORE X, QUERY A
+TRANSFORM  REV ABC, ROT XYZ
+UNKNOWN    ambiguous/noisy/unsupported input
+```
+
+- Confirm result:
+
+```text
+D28_CONTENT_ROUTER_PASS
+
+train route accuracy:       100%
+heldout route accuracy:     100%
+adversarial route accuracy: 100%
+all primary classes:        100%
+
+shuffled/random controls:   about 19.4% to 20.3%
+```
+
+- Integration smoke:
+
+```text
+1+888    -> ALU
+REV ABC  -> TRANSFORM
+STORE X  -> MEM
+THE CAT  -> LANG
+THE+CAT  -> UNKNOWN
+```
+
+Interpretation:
+
+```text
+A = byte codec
+B = B64 data bus
+C = content router/controller
+D = worker blocks: transform, memory, ALU
+```
+
+D28 proves route separability on the B64 bus. It is router-only; D29 should
+connect the route decision to D24/D25/D27 execution.
+
+See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+
 ## 2026-05-03 - D24 B-latent transform probe
 
 - D24 tested whether the AB codec's `64D` B latent can do work, not just

@@ -670,3 +670,58 @@ B = B64 data bus
 C = router/controller candidate
 D = worker blocks: D24 transform, D25 memory, D27 ALU
 ```
+
+## D28 Content-Based C-Router
+
+D28 added the first content router over the frozen AB/B64 surface:
+
+```text
+bytes -> A/B codec -> B64 -> C-router -> route label
+```
+
+Route labels:
+
+```text
+LANG       THE CAT, HELLO
+ALU        27*852, 1+888, 99-4
+MEM        STORE X, QUERY A
+TRANSFORM  REV ABC, ROT XYZ
+UNKNOWN    ambiguous/noisy/unsupported input
+```
+
+Confirm result:
+
+```text
+D28_CONTENT_ROUTER_PASS
+samples_per_class: 8,192
+heldout_per_class: 4,096
+control_repeats: 8
+
+train route accuracy:       100%
+heldout route accuracy:     100%
+adversarial route accuracy: 100%
+all primary classes:        100%
+
+shuffled/random controls:   about 19.4% to 20.3%
+```
+
+Integration smoke:
+
+```text
+1+888    -> ALU
+REV ABC  -> TRANSFORM
+STORE X  -> MEM
+THE CAT  -> LANG
+THE+CAT  -> UNKNOWN
+```
+
+D28 is router-only. It chooses a lane; it does not execute the worker yet. The
+next step is D29 route-selected execution:
+
+```text
+ALU        -> D27
+TRANSFORM  -> D24
+MEM        -> D25
+LANG       -> label only until a language worker exists
+UNKNOWN    -> reject / no-op
+```

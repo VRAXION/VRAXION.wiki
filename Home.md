@@ -274,6 +274,24 @@ C = router/controller candidate
 D = worker blocks: memory / transform / ALU
 ```
 
+D28 then added the first content-based C-router:
+
+```text
+D28_CONTENT_ROUTER_PASS
+
+THE CAT -> LANG
+1+888   -> ALU
+STORE X -> MEM
+REV ABC -> TRANSFORM
+THE+CAT -> UNKNOWN
+
+heldout/adversarial route accuracy: 100%
+shuffled/random controls: about 20%
+```
+
+This is still router-only. The next active step is D29 route-selected execution,
+where D28's route decision dispatches to D24 transform, D25 memory, or D27 ALU.
+
 See [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
 ## At a Glance

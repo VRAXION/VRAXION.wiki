@@ -29,6 +29,56 @@ Release-ready AI path:
 
 ## Day-by-Day Timeline
 
+## 2026-05-03 - D21I A-block hidden sparse sweep
+
+- D21I tested whether the A-block improves when byte IO is fixed but extra
+  hidden link-location neurons are allowed.
+
+```text
+io_only:
+  visible bits -> A16
+
+hidden_only:
+  visible bits -> hidden -> A16
+  no direct visible->A16 highway
+
+overlay_locked:
+  D21A highway + hidden residual paths
+```
+
+- Result:
+
+```text
+D21I_HIDDEN_BIT_GAIN_PASS
+
+best hidden candidate:
+  arm: hidden_only_h16
+  exact_byte_acc: 100%
+  byte_margin_min: +4.0
+  ascii_class_geometry: 0.7308
+  direct_edge_count: 0
+  hidden_in_edge_count: 9
+  hidden_out_edge_count: 17
+  structural_edge_count: 26
+
+baseline D21A:
+  exact_byte_acc: 100%
+  byte_margin_min: +4.0
+  ascii_class_geometry: 0.6686
+  direct_edge_count: 16
+```
+
+Interpretation:
+
+```text
+Extra hidden link locations can make an exact no-direct A-block.
+The best result improves ASCII geometry, but mostly by copy-like bit
+amplification, not by a fully natural non-copy manifold.
+```
+
+Practical decision: D21A remains the minimal shipped A-block. D21I H16 is the
+best hidden-architecture lead for the next A_v2 experiment.
+
 ## 2026-05-03 - D21H A-block champion compare
 
 - D21H compared the currently relevant byte-to-abstract A candidates:

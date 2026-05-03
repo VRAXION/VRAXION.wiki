@@ -6,6 +6,7 @@
 - [INSTNCT Architecture](INSTNCT-Architecture)
 - [Research Process & Archive](Timeline-Archive)
 - [Research Name Glossary](Research-Name-Glossary)
+- [Research Scoreboard](Research-Scoreboard)
 
 ## Theoretical Framework
 

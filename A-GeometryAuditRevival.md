@@ -11,10 +11,10 @@ Is A16 only a reversible byte code,
 or do related bytes land close together?
 ```
 
-Result:
+Result after margin polish:
 
 ```text
-A-HiddenNatural16 wins the natural byte-geometry audit.
+A-HiddenNaturalMarginPolish wins the natural byte-geometry audit.
 A-StableCopy16 remains shipped/default because its decode margin is safer.
 ```
 
@@ -23,7 +23,7 @@ A-StableCopy16 remains shipped/default because its decode margin is safer.
 ```text
 name                exact margin geom  rank pca95 avgCos copy audit
 ------------------- ----- ------ ----- ---- ----- ------ ---- ------
-A-HiddenNatural16   1.000  2.500 0.777  7.8     8  0.309 0.00  29.04
+A-HiddenNatural16   1.000  3.516 0.770  7.8     8  0.310 0.00  29.15
 A-NaturalSparse16   1.000  2.500 0.764  7.8     8  0.305 0.00  28.85
 A-HiddenBitGain16   1.000  4.000 0.731  7.9     8  0.313 0.94  27.17
 A-StableCopy16      1.000  4.000 0.669  8.0     8  0.270 1.00  26.49
@@ -46,11 +46,11 @@ A-StableCopy16:
   A -> 0x01, Q, a, E, C, @ ...
   mostly Hamming-bit identity behavior
 
-A-HiddenNatural16:
-  A -> C, E, @, 0xC1, a, G ...
-  a -> c, e, `, 0xE1, A, g ...
-  0 -> 2, 4, 1 ...
-  , -> (, ., - ...
+A-HiddenNaturalMarginPolish:
+  A -> @, E, C, 0x01, a ...
+  a -> `, c, e, !, A ...
+  0 -> 1, 2, 4 ...
+  , -> -, (, . ...
   closer to intended natural ASCII geometry
 ```
 
@@ -61,15 +61,15 @@ Ship/default:
   A-StableCopy16
 
 A_v2 research lead:
-  A-HiddenNatural16
+  A-HiddenNaturalMarginPolish
 
 Next A work:
-  margin polish on A-HiddenNatural16
+  AB compatibility testing with A-HiddenNaturalMarginPolish
 ```
 
 The key finding:
 
 ```text
-Hidden link locations can create better byte geometry,
-but the candidate still needs margin polish before replacing the stable copy block.
+Hidden link locations can create better byte geometry and now a much stronger
+margin, but the shipped AB artifact still needs compatibility testing before replacement.
 ```

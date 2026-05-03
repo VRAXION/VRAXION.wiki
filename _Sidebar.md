@@ -8,6 +8,7 @@
 - [Research Name Glossary](Research-Name-Glossary)
 - [Research Scoreboard](Research-Scoreboard)
 - [A Geometry Audit Revival](A-GeometryAuditRevival)
+- [A Hidden Natural Margin Polish](A-HiddenNaturalMarginPolish)
 
 ## Theoretical Framework
 

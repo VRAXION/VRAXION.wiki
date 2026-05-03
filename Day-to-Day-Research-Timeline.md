@@ -29,6 +29,39 @@ Release-ready AI path:
 
 ## Day-by-Day Timeline
 
+## 2026-05-03 - A-v2 H12 native int8 geometry polish
+
+- Ran a narrow local polish around the H12 native int8 near-miss instead of a
+  broader seed sweep.
+- Target:
+
+```text
+margin >= +4.000
+geometry >= 0.760
+copy_penalty <= 0.10
+direct visible->A edges = 0
+native int8_q6 only
+```
+
+- Confirmed result:
+
+```text
+A_V2_H12_INT8_GEOMETRY_POLISH_PASS
+artifact: tools/a_v2_hidden_natural_int8_candidate.json
+hidden_dim: 12
+exact_byte_acc: 100%
+byte_margin_min: +4.000
+ascii_class_geometry: 0.828519
+copy_penalty: 0.0
+hidden_in_edges: 16
+hidden_out_edges: 51
+```
+
+Interpretation: the previous tradeoff is resolved at A-block level. The new
+candidate keeps StableCopy-level margin while beating the previous hidden
+natural geometry candidates. `A-StableCopy16` remains shipped/default until the
+next AB compatibility gate passes.
+
 ## 2026-05-03 - A-v2 native int8 seed sweep
 
 - Implemented native `int8_q6` seed sweep for hidden-natural A candidates.

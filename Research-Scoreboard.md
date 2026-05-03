@@ -24,6 +24,7 @@ Current default:
 A-StableCopy16 is still the shipped A-block.
 A-HiddenNaturalMarginPolish is the A_v2 strong candidate, not yet the shipped A-block.
 A-HiddenNaturalMarginPolish now has a verified native int8_q6 artifact.
+A-v2 H12 int8 is the best margin-safe non-copy near-miss, not default.
 ```
 
 ## A-Block Candidates
@@ -34,6 +35,7 @@ A-HiddenNaturalMarginPolish now has a verified native int8_q6 artifact.
 | `A-HiddenBitGain16` | D21I | Hidden-only A, mostly one-bit gain | 100% | +4.0 | 0.731 | 26 hidden | Useful hidden lead, still copy-like |
 | `A-HiddenNatural16` | D21J | Hidden-only non-copy natural A | 100% | +2.5 | 0.777 | 37 hidden / 29 effective | superseded by polished candidate |
 | `A-HiddenNaturalMarginPolish` | A_v2 polish | Hidden-only non-copy A with stronger margin | 100% | +3.516 | 0.770 | 38 hidden / 30 effective | **A_v2 strong candidate; int8_q6 artifact pass** |
+| `A-v2-H12-Int8NearMiss` | A-v2 int8 sweep | Hidden-only non-copy native int8 A with StableCopy-level margin | 100% | +4.000 | 0.758 | 47 hidden / 34 out | margin-safe near-miss; geometry gate misses by ~0.002 |
 | `A-NaturalSparse16` | D21G | Direct natural sparse A | 100% | +2.5 | 0.764 | 28 effective | Research-only baseline for A_v2 |
 | `Legacy-C19-H24` | old L0 byte unit | Extra-hidden C19 byte codec | 100% | +10.537 | 0.905 | 416 | Strong reference, not current reciprocal A |
 | `Binary-C19-H16` | old binary C19 | Smaller C19 byte codec | 100% | +0.002 | 0.905 | 384 | Reference only |
@@ -56,6 +58,11 @@ storage: int8_q6
 weight: q / 64
 artifact: tools/a_hidden_natural_margin_int8_v1.json
 verdict: A_HIDDEN_NATURAL_INT8_ARTIFACT_PASS
+
+A-v2-H12-Int8NearMiss
+storage: int8_q6
+artifact: tools/a_v2_hidden_natural_int8_candidate.json
+verdict: A_V2_INT8_MARGIN_STRONG_GEOMETRY_NEAR_MISS
 ```
 
 ## A-Space Utilization

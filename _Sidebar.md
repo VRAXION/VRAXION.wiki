@@ -10,6 +10,7 @@
 - [A Geometry Audit Revival](A-GeometryAuditRevival)
 - [A Hidden Natural Margin Polish](A-HiddenNaturalMarginPolish)
 - [A Hidden Natural Int8 Artifact](A-HiddenNatural-Int8-Artifact)
+- [A-v2 Native Int8 Seed Sweep](A-v2-Native-Int8-Seed-Sweep)
 
 ## Theoretical Framework
 

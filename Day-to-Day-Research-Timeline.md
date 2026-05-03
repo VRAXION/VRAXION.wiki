@@ -29,6 +29,38 @@ Release-ready AI path:
 
 ## Day-by-Day Timeline
 
+## 2026-05-03 - A-v2 native int8 seed sweep
+
+- Implemented native `int8_q6` seed sweep for hidden-natural A candidates.
+- The full 32-seed plan was rescaled after smoke timing because the full
+  geometry evaluator was too slow for a same-session run.
+
+Executed probe:
+
+```text
+hidden_dim: 8, 12, 16
+seeds: 20260503..20260505
+arms: current_int8_polish, hidden_bridge_restart, random_hidden_restart
+steps: 160
+workers: 4
+```
+
+Confirmed result:
+
+```text
+A_V2_INT8_MARGIN_STRONG_GEOMETRY_NEAR_MISS
+artifact: tools/a_v2_hidden_natural_int8_candidate.json
+hidden_dim: 12
+exact_byte_acc: 100%
+byte_margin_min: +4.000
+ascii_class_geometry: 0.758
+copy_penalty: 0.0
+```
+
+Interpretation: the search found StableCopy-level margin in a non-copy native
+int8 A candidate, but missed the replacement geometry gate by about `0.002`.
+Next A step is narrow H12 polish, not more broad seed sweep.
+
 ## 2026-05-03 - A-HiddenNatural int8 artifact
 
 - The `A-HiddenNaturalMarginPolish` candidate was exported from float-search

@@ -255,6 +255,25 @@ B64 vs RAW64:
   same raw bit capacity, but cleaner D24+D25 module composition
 ```
 
+D27 then reattached the old ALU idea to the current B64 bus:
+
+```text
+D27_B64_ALU_ROUTER_PASS
+ops: copy_a / not_a / and / or / xor / add_mod / sub_mod / gt_mask / eq_mask
+eval_windows: 65,536
+primary ops exact: 100%
+random output controls: 0%
+```
+
+The current component map is:
+
+```text
+A = byte codec
+B = B64 data bus
+C = router/controller candidate
+D = worker blocks: memory / transform / ALU
+```
+
 See [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
 ## At a Glance

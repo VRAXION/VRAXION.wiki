@@ -732,6 +732,48 @@ This is interface/component utility, not yet semantic-compression proof.
 
 See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
+## 2026-05-03 - D27 B-latent ALU/router
+
+- D27 checked the old ALU/router idea against the current AB/B64 bus.
+
+- Old ALU artifacts found:
+
+```text
+docs/BYTE_OPCODE_V1_CONTRACT.md
+instnct-core/examples/byte_opcode_grower.rs
+instnct-core/alu_integer_log.txt
+instnct-core/holo_alu_log.txt
+```
+
+- D27 result:
+
+```text
+D27_B64_ALU_ROUTER_PASS
+eval_windows: 65,536
+control_repeats: 2
+
+ops:
+  copy_a, not_a, and, or, xor, add_mod, sub_mod, gt_mask, eq_mask
+
+primary ops:
+  exact 100%
+  byte_margin_min: +2.0
+
+random output controls:
+  exact 0%
+```
+
+Interpretation:
+
+```text
+A = byte codec
+B = B64 data bus
+C = router/controller candidate
+D = worker blocks: transform, memory, ALU
+```
+
+See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+
 ## 2026-05-02 - D21C tiny recurrent A-block core
 
 - D21C attached a tiny recurrent/state core behind the D21A/D21B A-block shell.

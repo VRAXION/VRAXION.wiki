@@ -618,3 +618,55 @@ B64_composed cleanly connects D24 transform + D25 memory.
 
 This is component/interface utility, not semantic-compression proof. The next
 step is stronger B64 composition such as `store X -> query reverse(X)`.
+
+## D27 B-Latent ALU Router
+
+D27 checked the old ALU/router idea against the current AB/B64 bus.
+
+Old ALU artifacts found:
+
+```text
+docs/BYTE_OPCODE_V1_CONTRACT.md
+instnct-core/examples/byte_opcode_grower.rs
+instnct-core/alu_integer_log.txt
+instnct-core/holo_alu_log.txt
+```
+
+Old results were real but not directly B64-wired:
+
+```text
+integer gate library:
+  4-bit adder/subtractor/comparator: 256/256
+  8-bit adder: 1000/1000 sampled
+
+holographic ALU selector:
+  ADD/SUB/AND/OR/XOR/CMP>: 1536/1536
+  selector accuracy: 100%
+```
+
+New D27 result:
+
+```text
+D27_B64_ALU_ROUTER_PASS
+eval_windows: 65,536
+control_repeats: 2
+
+ops:
+  copy_a, not_a, and, or, xor, add_mod, sub_mod, gt_mask, eq_mask
+
+all primary ops:
+  exact 100%
+  byte_margin_min: +2.0
+
+random output controls:
+  exact 0%
+```
+
+Updated block map:
+
+```text
+A = byte codec
+B = B64 data bus
+C = router/controller candidate
+D = worker blocks: D24 transform, D25 memory, D27 ALU
+```

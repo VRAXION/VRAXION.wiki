@@ -1,6 +1,6 @@
 # D10 HDS Basin & State Identity Finding
 
-Status date: 2026-05-01
+Status date: 2026-04-30
 
 This page records the current finding from the high-dimensional search-space
 mapping work around D9/D10.
@@ -11,16 +11,14 @@ mapping work around D9/D10.
 The HDS basin side quest is closed.
 
 Result:
-there is real local signal in the H384 landscape,
-and the new D10u top_01 candidate survived the promotion-grade
-state-identity gate.
+there is real signal in the H384 landscape,
+but it is local, narrow, seed-sensitive, and not release-ready.
 ```
 
 The HDS map is not a large universal mountain. It is closer to a set of
 thin local islands / needle-like ridges. One island produced a useful H384
-research checkpoint, beta.8, but hardened D10 controls showed that beta.8 is
-not a release candidate. D10u then searched with those controls in-loop and
-produced `top_01`, which passed the 16k / 30 fresh seed gate.
+research checkpoint, but hardened D10 controls showed that this checkpoint is
+not a release candidate.
 
 ## What We Know
 
@@ -41,7 +39,7 @@ produced `top_01`, which passed the 16k / 30 fresh seed gate.
     state_shuffle_shared can beat the real signal.
 
 [6] The path is not dead
-    D10u top_01 passed bounded, 4k, and promotion-grade 16k confirms.
+    D10u top_01 passed bounded and 4k state-identity confirms.
 ```
 
 ## Key Evidence
@@ -98,22 +96,9 @@ trusted_mo_ci_low: +0.131453
 state_shuffle_shared bound CI low: +0.134342
 ```
 
-Promotion-grade confirm on `top_01`:
-
-```text
-verdict: D10U_TOP01_16K_SHARDED_PASS
-eval_len: 16000
-eval_seeds: 970101..970130
-completed shards: 30 / 30
-failed shards: 0 / 30
-min trusted_mo_ci_low: +0.084493
-min real_mo_delta_ci_low: +0.178087
-blocking controls: none
-```
-
-This promotes `top_01` to a release-candidate research checkpoint. It does not
-make it the public mainline replacement and does not prove H512/H8192
-universality by itself.
+This reopens the release-candidate path, but does not unlock H512/H8192 yet.
+The next gate is promotion-grade confirmation at longer eval budgets and more
+fresh seeds.
 
 ## What This Means
 
@@ -154,13 +139,10 @@ while passing the D10r-v8 artifact gate?
     DONE: local islands, not universal mountain
 
 [5] state-anchored search
-    DONE: top_01 16k / 30-seed state-identity pass
+    DONE: top_01 4k state-identity pass
 
-[6] release-candidate package
-    CURRENT: stable artifact + checksum + reload smoke + docs
-
-[7] release-ready AI
-    BLOCKED until artifact package plus scaling/generalization evidence
+[6] release-ready AI
+    BLOCKED until top_01 passes promotion-grade confirm
 ```
 
 ## Canonical Repo References

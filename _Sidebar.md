@@ -4,7 +4,6 @@
 
 - [Vraxion Home](Home)
 - [INSTNCT Architecture](INSTNCT-Architecture)
-- [Day-to-Day Research Timeline](Day-to-Day-Research-Timeline)
 - [Research Process & Archive](Timeline-Archive)
 
 ## Theoretical Framework
@@ -23,7 +22,6 @@
 - [D9 Latent Genome Compiler](D9-Latent-Genome-Compiler)
 - [D10 HDS Basin & State Identity Finding](D10-HDS-Basin-State-Identity-Finding)
 - [D10 Release Readiness Gate](D10-Release-Readiness-Gate)
-- [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block)
 
 ## Public Links
 

@@ -333,6 +333,23 @@ This makes the ALU physically modular: ADD/SUB/MUL/AND/OR/XOR lanes can be kept
 or removed independently. D30A MUL is exact but table/reference based; compact
 MUL or decimal output is a later phase.
 
+D30B compacted the MUL lane:
+
+```text
+D30B_COMPACT_MUL_PASS
+
+D30A MUL table entries: 65,536
+D30B MUL table entries: 0
+estimated units: 65,552 -> 256
+compression: 256.06x
+
+7*8    -> ALU_MUL -> 56
+27*852 -> ALU_MUL -> 220
+```
+
+The current ALU output is still bytewise/mod256. Full decimal output is a later
+phase.
+
 See [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
 
 ## At a Glance

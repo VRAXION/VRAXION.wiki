@@ -14,11 +14,13 @@ Release-ready mainline cleanup:
 
 [1] Winning mainline
     DONE: E69 pushed to main
-    DONE: main = 8b00c352 Consolidate persistent pocket library in Rust
+    DONE: E70 pushed to main on top of E69
+    DONE: main = 9accc081 Add Rust curriculum runner preflight
 
 [2] Branch preservation before deletion
     DONE: 52 online non-main branch heads archived under archive/branches/2026-06-13/*
-    RUNNING: delete active branch refs after timeline/manifest verification
+    DONE: 52 active non-main branch refs deleted after archive verification
+    DONE: online active branch list now contains only main
 
 [3] Wiki cleanup
     DONE: Timeline-Archive.md and Day-to-Day-Research-Timeline.md located and protected
@@ -32,22 +34,25 @@ Release-ready mainline cleanup:
 
 ## Day-by-Day Timeline
 
-## 2026-06-13 - E69 Rust Pocket Library and GitHub consolidation
+## 2026-06-13 - E69/E70 Rust mainline and GitHub consolidation
 
 - Verified online source of truth:
 
 ```text
 repo: VRAXION/VRAXION
 branch: main
-commit: 8b00c352128b67fe6263258ac4a8ace7b4e082b6
-subject: Consolidate persistent pocket library in Rust
-date: 2026-06-13T19:34:34Z
+commit: 9accc081855c6bfd960b25e8b1d85b78031fa62f
+subject: Add Rust curriculum runner preflight
+date: 2026-06-13T19:46:20Z
+base: 8b00c352128b67fe6263258ac4a8ace7b4e082b6 Consolidate persistent pocket library in Rust
 ```
 
 - E69 moved the winning line to the Rust persistent Pocket Library store:
   registry, token/artifact/ledger handling, guarded load, alias rename survival,
   tamper/token/ABI/lifecycle/stale-token blockers, concurrent stale-write block,
   safe promotion, and reload snapshot.
+- E70 added the Rust curriculum runner preflight on top of the E69 Pocket
+  Library base.
 - Cleanup rule locked: delete branches/pages only after explicit archive refs
   and timeline/manifest capture.
 - Branch archive completed:
@@ -57,6 +62,8 @@ archive prefix: archive/branches/2026-06-13/*
 archived branch heads: 52
 merged into main: 39
 unmerged but explicitly archived: 13
+deleted active non-main branches: 52
+remaining active branches online: main
 ```
 
 - Wiki archive completed:
@@ -67,8 +74,8 @@ protected pages: Timeline-Archive.md, Day-to-Day-Research-Timeline.md,
                  Consolidation-Archive-2026-06-13.md
 ```
 
-Next cleanup action: delete archived non-main branch refs, then compress/delete
-stale wiki pages while keeping the timeline record intact.
+Next cleanup action: compress/delete stale wiki pages while keeping the
+timeline record intact.
 
 ## 2026-05-03 - A-v2 AB compatibility gate
 

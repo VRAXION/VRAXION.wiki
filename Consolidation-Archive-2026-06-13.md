@@ -1,6 +1,6 @@
 # VRAXION Consolidation Archive - 2026-06-13
 
-Status: in progress.
+Status: branch cleanup complete; wiki page cleanup in progress.
 
 This page records the non-destructive archive layer for the June 13, 2026 GitHub cleanup. The goal is to reduce the public repo and wiki to the current winning line while preserving historical branch heads and wiki content under explicit refs before deletion.
 
@@ -10,9 +10,10 @@ This page records the non-destructive archive layer for the June 13, 2026 GitHub
 |---|---|
 | Main repo | `VRAXION/VRAXION` |
 | Default branch | `main` |
-| Current winning commit | `8b00c352128b67fe6263258ac4a8ace7b4e082b6` |
-| Commit subject | `Consolidate persistent pocket library in Rust` |
-| Commit date | `2026-06-13T19:34:34Z` |
+| Current winning commit | `9accc081855c6bfd960b25e8b1d85b78031fa62f` |
+| Commit subject | `Add Rust curriculum runner preflight` |
+| Commit date | `2026-06-13T19:46:20Z` |
+| E69 base commit | `8b00c352128b67fe6263258ac4a8ace7b4e082b6` (`Consolidate persistent pocket library in Rust`) |
 | Wiki branch | `master` |
 | Wiki pre-cleanup tag | `archive/wiki/pre-consolidation-2026-06-13` |
 
@@ -35,6 +36,8 @@ archive/branches/2026-06-13/<original-branch-name>
 The archive tag points to the exact branch head commit. Annotated tag messages record original ref, SHA, commit date, merged/unmerged status, ahead/behind counts, and commit subject.
 
 Verified archive count: `52` branch-head tags.
+
+Post-delete verification: `git ls-remote --heads origin` and the GitHub branches API both returned only `main`. The archive tag count remained `52`.
 
 ## Branch Deletion Manifest
 
@@ -178,9 +181,19 @@ Theory-of-Thought.md
 VRAXION-Inventions.md
 ```
 
+## Completed Branch Cleanup
+
+The following active branch refs were deleted after archive-tag verification:
+
+```text
+deleted active non-main branch refs: 52
+remaining active branch refs: main
+remaining main head: 9accc081855c6bfd960b25e8b1d85b78031fa62f
+archive branch-head tags retained: 52
+```
+
 ## Next Actions
 
-1. Delete archived remote branch refs in a verified batch.
-2. Fetch/prune and confirm only `main` remains as an active branch in the main repo.
-3. Compress wiki archive/delete candidates into the protected timeline pages.
-4. Delete stale wiki pages after link checks and timeline capture.
+1. Compress wiki archive/delete candidates into the protected timeline pages.
+2. Delete stale wiki pages after link checks and timeline capture.
+3. Rewrite the retained public wiki surface around the current E70-on-E69 mainline.

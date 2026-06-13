@@ -16,21 +16,23 @@ The online source of truth is the GitHub `main` branch. The current Rust runtime
 
 ```text
 active_branch = main
-runtime_slice = fffc5a438078592c7ca97fd9a840fa5a7948b353
-runtime_subject = Add Rust curriculum resume preflight
-base = c9dcad0153d92ab3c3d2e4d89b4d1db259e94200 Add Rust curriculum queue preflight
-base-2 = 9accc081855c6bfd960b25e8b1d85b78031fa62f Add Rust curriculum runner preflight
-base-3 = 8b00c352128b67fe6263258ac4a8ace7b4e082b6 Consolidate persistent pocket library in Rust
+runtime_slice = 51cd82a11d8f1d2b98ee3e49538c7c26afdb767b
+runtime_subject = Add Rust final bake preflight
+base = fffc5a438078592c7ca97fd9a840fa5a7948b353 Add Rust curriculum resume preflight
+base-2 = c9dcad0153d92ab3c3d2e4d89b4d1db259e94200 Add Rust curriculum queue preflight
+base-3 = 9accc081855c6bfd960b25e8b1d85b78031fa62f Add Rust curriculum runner preflight
+base-4 = 8b00c352128b67fe6263258ac4a8ace7b4e082b6 Consolidate persistent pocket library in Rust
 ```
 
-Docs cleanup commits may sit above the runtime slice on `main`; the runtime identity remains the E72 commit above until a newer runtime slice is promoted.
+Docs cleanup commits may sit above the runtime slice on `main`; the runtime identity remains the E73 commit above until a newer runtime slice is promoted.
 
-The current winning line is E72 on top of E71, E70, and E69:
+The current winning line is E73 on top of E72, E71, E70, and E69:
 
 - **E69:** Rust persistent Pocket Library store: registry, tokens, artifacts, ledgers, guarded load, alias survival, tamper/token/ABI/lifecycle/stale-token blocks, concurrent stale-write block, safe promotion, and reload snapshot.
 - **E70:** Rust curriculum runner preflight on top of the persistent Pocket Library base.
 - **E71:** Rust curriculum queue preflight on top of the runner preflight layer.
 - **E72:** Rust curriculum resume preflight on top of the queue layer.
+- **E73:** Rust final-bake preflight that validates the locked mechanics from one consolidated binary.
 
 ## Public Status
 

@@ -7,8 +7,9 @@ This is the active Rust-facing wiki surface. It intentionally excludes old bench
 ```text
 repo = VRAXION/VRAXION
 active_branch = main
-runtime_slice = fffc5a438078592c7ca97fd9a840fa5a7948b353
-runtime_subject = Add Rust curriculum resume preflight
+runtime_slice = 51cd82a11d8f1d2b98ee3e49538c7c26afdb767b
+runtime_subject = Add Rust final bake preflight
+base_runtime_slice = fffc5a438078592c7ca97fd9a840fa5a7948b353 E72 Rust curriculum resume preflight
 ```
 
 ## Current Rust Mainline
@@ -19,17 +20,19 @@ runtime_subject = Add Rust curriculum resume preflight
 | E70 | `9accc081` | Curriculum runner preflight |
 | E71 | `c9dcad01` | Curriculum queue preflight |
 | E72 | `fffc5a43` | Curriculum resume preflight |
+| E73 | `51cd82a1` | Unified Rust final-bake preflight |
 
 ## Current Validation Surface
 
-The current validation story is the E69-E72 chain:
+The current validation story is the E69-E73 chain:
 
 - Persistent store: registry, token/artifact/ledger handling, guarded load, alias survival, safety blockers, safe promotion, reload snapshot.
 - Runner preflight: loads active set, runs curriculum path, writes audited progress/results.
 - Queue preflight: handles queued curriculum rows and queue-level progress.
 - Resume preflight: proves checkpoint/progress resume behavior rather than treating long runs as black boxes.
+- Final-bake preflight: validates the locked body/text/registry/manager+mutation/library/resume chain from one Rust binary.
 
-The resume layer matters because long runs must continuously write partial outcomes. A run that only reports at the end is not acceptable for the current operating model.
+The resume and final-bake layers matter because long runs must continuously write partial outcomes. A run that only reports at the end is not acceptable for the current operating model.
 
 ## Historical Material
 

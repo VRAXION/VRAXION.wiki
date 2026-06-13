@@ -1,6 +1,6 @@
 # VRAXION Consolidation Archive - 2026-06-13
 
-Status: branch cleanup complete; wiki page cleanup batch 4 complete.
+Status: branch cleanup complete; wiki public surface reduced; E73 runtime slice recorded.
 
 This page records the non-destructive archive layer for the June 13, 2026 GitHub cleanup. The goal is to reduce the public repo and wiki to the current winning line while preserving historical branch heads and wiki content under explicit refs before deletion.
 
@@ -10,9 +10,10 @@ This page records the non-destructive archive layer for the June 13, 2026 GitHub
 |---|---|
 | Main repo | `VRAXION/VRAXION` |
 | Default branch | `main` |
-| Current runtime slice commit | `fffc5a438078592c7ca97fd9a840fa5a7948b353` |
-| Runtime slice subject | `Add Rust curriculum resume preflight` |
-| Commit date | `2026-06-13T20:13:35Z` |
+| Current runtime slice commit | `51cd82a11d8f1d2b98ee3e49538c7c26afdb767b` |
+| Runtime slice subject | `Add Rust final bake preflight` |
+| Commit date | `2026-06-13T20:44:43+02:00` |
+| E72 base commit | `fffc5a438078592c7ca97fd9a840fa5a7948b353` (`Add Rust curriculum resume preflight`) |
 | E71 base commit | `c9dcad0153d92ab3c3d2e4d89b4d1db259e94200` (`Add Rust curriculum queue preflight`) |
 | E70 base commit | `9accc081855c6bfd960b25e8b1d85b78031fa62f` (`Add Rust curriculum runner preflight`) |
 | E69 base commit | `8b00c352128b67fe6263258ac4a8ace7b4e082b6` (`Consolidate persistent pocket library in Rust`) |
@@ -190,7 +191,7 @@ The following active branch refs were deleted after archive-tag verification:
 ```text
 deleted active non-main branch refs: 52
 remaining active branch refs: main
-current runtime slice: fffc5a438078592c7ca97fd9a840fa5a7948b353
+current runtime slice: 51cd82a11d8f1d2b98ee3e49538c7c26afdb767b
 archive branch-head tags retained: 52
 ```
 
@@ -257,5 +258,5 @@ rewritten day-to-day references: 16
 ## Next Actions
 
 1. Review whether timeline-referenced media should stay in the wiki root or move to repo docs.
-2. Audit main-repo docs and public release surfaces for stale beta/byte-pipeline claims.
-3. Verify final wiki/repo link surface after each rewrite.
+2. Audit remaining main-repo docs and public release surfaces for stale beta/byte-pipeline claims.
+3. Cut a new release only after the E73+ surface is verified and intentionally packaged.

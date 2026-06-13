@@ -11,7 +11,7 @@
 
 ## Implementation
 
-- Current runtime slice: E72 `fffc5a43`
+- Current runtime slice: E73 `51cd82a1`
 - Archived branch heads: `archive/branches/2026-06-13/*`
 - Wiki backup: `archive/wiki/pre-consolidation-2026-06-13`
 

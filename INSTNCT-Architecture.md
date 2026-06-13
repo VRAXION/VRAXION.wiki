@@ -10,8 +10,9 @@ The source of truth is GitHub `main`. The current Rust runtime slice on that bra
 
 ```text
 active_branch = main
-runtime_slice = fffc5a438078592c7ca97fd9a840fa5a7948b353
-runtime_subject = Add Rust curriculum resume preflight
+runtime_slice = 51cd82a11d8f1d2b98ee3e49538c7c26afdb767b
+runtime_subject = Add Rust final bake preflight
+base_runtime_slice = fffc5a438078592c7ca97fd9a840fa5a7948b353 E72 Rust curriculum resume preflight
 ```
 
 The current stack is:
@@ -21,6 +22,7 @@ E69  persistent Pocket Library store
 E70  curriculum runner preflight
 E71  curriculum queue preflight
 E72  curriculum resume preflight
+E73  final-bake preflight
 ```
 
 ## What Is Current
@@ -35,6 +37,7 @@ The sellable line is no longer the older beta/grower/byte-pipeline story. The ac
 - Curriculum runner preflight.
 - Curriculum queue preflight.
 - Curriculum resume preflight.
+- Unified final-bake preflight.
 
 ## Runtime Shape
 
@@ -44,6 +47,7 @@ Pocket Library store
   -> curriculum runner
   -> queued curriculum rows
   -> resumable checkpoint/progress stream
+  -> unified final-bake gate
   -> audited write-back only after successful promotion
 ```
 
@@ -54,7 +58,7 @@ The important boundary is governance: the system must be able to load a known-go
 | Claim type | Current status |
 |---|---|
 | Rust persistent Pocket Library | Current mainline |
-| Curriculum runner/queue/resume preflights | Current mainline |
+| Curriculum runner/queue/resume/final-bake preflights | Current mainline |
 | Older byte-unit / merger pipeline | Historical research, preserved in timeline |
 | Older beta release claims | Historical release trail, not the current sales surface |
 | Consciousness or open-domain assistant claims | Not claimed by this page |

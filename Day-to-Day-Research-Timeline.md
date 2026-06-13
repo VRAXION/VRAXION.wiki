@@ -10,14 +10,15 @@ running. Generated `output/` data is not tracked in Git.
 
 ```text
 Release-ready mainline cleanup:
-[======____] branch archive complete, deletion and wiki reduction running
+[========__] branch/archive/wiki reduction complete; residual repo-doc/media audit pending
 
 [1] Winning mainline
     DONE: E69 pushed to main
     DONE: E70 pushed to main on top of E69
     DONE: E71 pushed to main on top of E70
     DONE: E72 pushed to main on top of E71
-    DONE: runtime slice = fffc5a43 Add Rust curriculum resume preflight
+    DONE: E73 pushed to main on top of E72
+    DONE: runtime slice = 51cd82a1 Add Rust final bake preflight
 
 [2] Branch preservation before deletion
     DONE: 52 online non-main branch heads archived under archive/branches/2026-06-13/*
@@ -31,28 +32,30 @@ Release-ready mainline cleanup:
     DONE: Home rewritten and 12 stale wiki pages deleted in batch 2
     DONE: legacy Theory-of-Thought page deleted in batch 3 after link rewrite
     DONE: D20 detail links rewritten and D20 page deleted in batch 4
-    RUNNING: reduce non-timeline pages after unique content is compressed into retained surfaces
+    DONE: active wiki pages aligned to E73 runtime slice
+    PENDING: audit retained media and remaining repo docs for stale public claims
 
 [4] Commercial readiness target
-    Keep only E72/mainline code, current public docs, protected timeline/archive pages,
+    Keep only E73/mainline code, current public docs, protected timeline/archive pages,
     and explicit archive refs for historical material.
 ```
 
 ## Day-by-Day Timeline
 
-## 2026-06-13 - E69/E70/E71/E72 Rust mainline and GitHub consolidation
+## 2026-06-13 - E69/E70/E71/E72/E73 Rust mainline and GitHub consolidation
 
 - Verified online source of truth:
 
 ```text
 repo: VRAXION/VRAXION
 branch: main
-runtime_slice: fffc5a438078592c7ca97fd9a840fa5a7948b353
-runtime_subject: Add Rust curriculum resume preflight
-date: 2026-06-13T20:13:35Z
-base: c9dcad0153d92ab3c3d2e4d89b4d1db259e94200 Add Rust curriculum queue preflight
-base-2: 9accc081855c6bfd960b25e8b1d85b78031fa62f Add Rust curriculum runner preflight
-base-3: 8b00c352128b67fe6263258ac4a8ace7b4e082b6 Consolidate persistent pocket library in Rust
+runtime_slice: 51cd82a11d8f1d2b98ee3e49538c7c26afdb767b
+runtime_subject: Add Rust final bake preflight
+date: 2026-06-13T20:44:43+02:00
+base: fffc5a438078592c7ca97fd9a840fa5a7948b353 Add Rust curriculum resume preflight
+base-2: c9dcad0153d92ab3c3d2e4d89b4d1db259e94200 Add Rust curriculum queue preflight
+base-3: 9accc081855c6bfd960b25e8b1d85b78031fa62f Add Rust curriculum runner preflight
+base-4: 8b00c352128b67fe6263258ac4a8ace7b4e082b6 Consolidate persistent pocket library in Rust
 ```
 
 - E69 moved the winning line to the Rust persistent Pocket Library store:
@@ -63,6 +66,7 @@ base-3: 8b00c352128b67fe6263258ac4a8ace7b4e082b6 Consolidate persistent pocket l
   Library base.
 - E71 added the Rust curriculum queue preflight on top of the E70 runner layer.
 - E72 added the Rust curriculum resume preflight on top of the E71 queue layer.
+- E73 added the unified Rust final-bake preflight on top of the E72 resume layer.
 - Cleanup rule locked: delete branches/pages only after explicit archive refs
   and timeline/manifest capture.
 - Branch archive completed:

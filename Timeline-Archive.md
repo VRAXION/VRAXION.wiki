@@ -17,9 +17,9 @@ One list of live public surfaces for the project. Everywhere else in this record
 
 ## Current Frame
 
-- **Current runtime mainline (2026-06-13 / E72 on E71 on E70 on E69):** active branch is `main`; the current runtime slice is `fffc5a438078592c7ca97fd9a840fa5a7948b353` (`Add Rust curriculum resume preflight`). Docs cleanup commits may sit above it on `main`. It sits on E71 `c9dcad0153d92ab3c3d2e4d89b4d1db259e94200`, E70 `9accc081855c6bfd960b25e8b1d85b78031fa62f`, and E69 `8b00c352128b67fe6263258ac4a8ace7b4e082b6`, which consolidated the Rust persistent Pocket Library store.
-- The old `v5.0.0-beta` lane is historical release evidence, not the active sellable surface. Current public guidance should point to `main` until a new release tag is cut from the E72+ line.
-- The active architecture line is [INSTNCT Architecture](INSTNCT-Architecture), now narrowed to the Rust Pocket Library plus curriculum runner/queue/resume stack.
+- **Current runtime mainline (2026-06-13 / E73 on E72 on E71 on E70 on E69):** active branch is `main`; the current runtime slice is `51cd82a11d8f1d2b98ee3e49538c7c26afdb767b` (`Add Rust final bake preflight`). Docs cleanup commits may sit above it on `main`. It sits on E72 `fffc5a438078592c7ca97fd9a840fa5a7948b353`, E71 `c9dcad0153d92ab3c3d2e4d89b4d1db259e94200`, E70 `9accc081855c6bfd960b25e8b1d85b78031fa62f`, and E69 `8b00c352128b67fe6263258ac4a8ace7b4e082b6`, which consolidated the Rust persistent Pocket Library store.
+- The old `v5.0.0-beta` lane is historical release evidence, not the active sellable surface. Current public guidance should point to `main` until a new release tag is cut from the E73+ line.
+- The active architecture line is [INSTNCT Architecture](INSTNCT-Architecture), now narrowed to the Rust Pocket Library plus curriculum runner/queue/resume/final-bake stack.
 - The biggest unresolved pressure is no longer basic trainability. It is whether language evaluation, seed variance, and context-dependent task learning survive repeated adversarial reruns, and whether the byte-level L0+L1 pipeline generalizes beyond the current task suite.
 - **Earlier byte-level pipeline:** L0 Byte Unit + L1 Byte-Pair Merger remain historical validated research, not the current mainline sales surface.
 - **Earlier track (archived 2026-04-18):** The character-level abstract-core pipeline (L0 16-dim char LUT + L1 Beukers Conv, 83.6% masked char prediction) is a validated finding preserved in the timeline (2026-04-15/16 section). It is not the current pipeline; track transition recorded in the Milestone Rail below.
@@ -245,7 +245,7 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 <details>
 <summary>Jump to date</summary>
 
-- [2026-06-13 — E69/E70/E71/E72 Rust mainline and GitHub consolidation](#2026-06-13--e69e70e71e72-rust-mainline-and-github-consolidation)
+- [2026-06-13 — E69/E70/E71/E72/E73 Rust mainline and GitHub consolidation](#2026-06-13--e69e70e71e72e73-rust-mainline-and-github-consolidation)
 - [2026-05-04 — Recurrent core recovery under entangled interference (toy)](#2026-05-04--recurrent-core-recovery-under-entangled-interference-toy)
 - [2026-04-21/22 — Block C byte-pair champion deployed, ABC-Brain integration, fitness sweep, crystallize, ablation](#2026-04-2122--block-c-byte-pair-champion-deployed-abc-brain-integration-fitness-sweep-crystallize-ablation)
 - [2026-04-19 evening — L1 merger Huffman-packed champion: 3.36 KB / 100% lossless](#2026-04-19-evening--l1-merger-huffman-packed-champion-336-kb--100-lossless)
@@ -285,30 +285,33 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 
 ---
 
-### 2026-06-13 — E69/E70/E71/E72 Rust mainline and GitHub consolidation
+### 2026-06-13 — E69/E70/E71/E72/E73 Rust mainline and GitHub consolidation
 
 **What changed**
 
 - `main` was first verified online at E69 `8b00c352128b67fe6263258ac4a8ace7b4e082b6`, commit subject `Consolidate persistent pocket library in Rust`.
 - During cleanup, `main` advanced to E70 `9accc081855c6bfd960b25e8b1d85b78031fa62f`, commit subject `Add Rust curriculum runner preflight`.
 - It then advanced again to E71 `c9dcad0153d92ab3c3d2e4d89b4d1db259e94200`, commit subject `Add Rust curriculum queue preflight`.
-- It then advanced to E72 `fffc5a438078592c7ca97fd9a840fa5a7948b353`, commit subject `Add Rust curriculum resume preflight`; this is the current runtime slice within the online source of truth.
+- It then advanced to E72 `fffc5a438078592c7ca97fd9a840fa5a7948b353`, commit subject `Add Rust curriculum resume preflight`.
+- It then advanced to E73 `51cd82a11d8f1d2b98ee3e49538c7c26afdb767b`, commit subject `Add Rust final bake preflight`; this is the current runtime slice within the online source of truth.
 - E69 made the Rust persistent Pocket Library store the winning base: registry, token/artifact/ledger handling, guarded loads, alias rename survival, stale/tamper/ABI/lifecycle blockers, safe promotion, and reload snapshot.
 - E70 adds the Rust curriculum runner preflight layer on top of that base.
 - E71 adds the Rust curriculum queue preflight layer on top of the runner layer.
 - E72 adds the Rust curriculum resume preflight layer on top of the queue layer.
+- E73 adds one consolidated Rust final-bake preflight over the locked mechanics.
 - Online branch cleanup started with explicit archive refs first: `52` non-main branch heads were preserved under `archive/branches/2026-06-13/*`.
 - After archive verification, all `52` active non-main branch refs were deleted; online branch list now contains only `main`.
 - The wiki cleanup scope was extended to non-timeline wiki pages. Timeline pages are protected; the full wiki state was preserved under `archive/wiki/pre-consolidation-2026-06-13`.
 
 **Why it mattered**
 
-- The source of truth moved from scattered experimental branches to one sellable mainline target: E72 on `main`, with E71/E70/E69 as the queue, runner, and persistent Pocket Library base.
+- The source of truth moved from scattered experimental branches to one sellable mainline target: E73 on `main`, with E72/E71/E70/E69 as the resume, queue, runner, and persistent Pocket Library base.
 - Cleanup is now non-destructive by construction: branch deletion removes active branch clutter, not the archived commit heads.
 
 | Item | Status | Evidence |
 |---|---|---|
-| E72 runtime slice | Current runtime slice | `fffc5a438078592c7ca97fd9a840fa5a7948b353` |
+| E73 runtime slice | Current runtime slice | `51cd82a11d8f1d2b98ee3e49538c7c26afdb767b` |
+| E72 base | Confirmed | `fffc5a438078592c7ca97fd9a840fa5a7948b353` |
 | E71 base | Confirmed | `c9dcad0153d92ab3c3d2e4d89b4d1db259e94200` |
 | E70 base | Confirmed | `9accc081855c6bfd960b25e8b1d85b78031fa62f` |
 | E69 base | Confirmed | `8b00c352128b67fe6263258ac4a8ace7b4e082b6` |

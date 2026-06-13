@@ -13,13 +13,13 @@ One list of live public surfaces for the project. Everywhere else in this record
 - **All releases:** https://github.com/VRAXION/VRAXION/releases
 - **GitHub Pages site:** https://vraxion.github.io/VRAXION/
 - **Public wiki home:** https://github.com/VRAXION/VRAXION/wiki
-- **Key in-repo docs:** `README.md`, `BETA.md`, `CHANGELOG.md`, `VALIDATED_FINDINGS.md`, `docs/PUBLIC_BETA_TRAINING.md`, `docs/GROWER_RUN_CONTRACT.md`, `docs/BYTE_OPCODE_V1_CONTRACT.md`
+- **Key in-repo docs:** `README.md`, `BETA.md`, `CHANGELOG.md`, `VALIDATED_FINDINGS.md`, `docs/CURRENT_STATUS.md`, `docs/GETTING_STARTED.md`, `docs/VERSION.json`
 
 ## Current Frame
 
-- **Current runtime mainline (2026-06-13 / E73 on E72 on E71 on E70 on E69):** active branch is `main`; the current runtime slice is `51cd82a11d8f1d2b98ee3e49538c7c26afdb767b` (`Add Rust final bake preflight`). Docs cleanup commits may sit above it on `main`. It sits on E72 `fffc5a438078592c7ca97fd9a840fa5a7948b353`, E71 `c9dcad0153d92ab3c3d2e4d89b4d1db259e94200`, E70 `9accc081855c6bfd960b25e8b1d85b78031fa62f`, and E69 `8b00c352128b67fe6263258ac4a8ace7b4e082b6`, which consolidated the Rust persistent Pocket Library store.
-- The old `v5.0.0-beta` lane is historical release evidence, not the active sellable surface. Current public guidance should point to `main` until a new release tag is cut from the E73+ line.
-- The active architecture line is [INSTNCT Architecture](INSTNCT-Architecture), now narrowed to the Rust Pocket Library plus curriculum runner/queue/resume/final-bake stack.
+- **Current runtime mainline (2026-06-13 / E74 on E73 on E72 on E71 on E70 on E69):** active branch is `main`; the current runtime slice is `0879a2c004cf6a002bd5639d9cb7a759709a41aa` (`Extract Rust final bake API`). The cleanup head on `main` is `1459165ea4531123b5bfeb604bf48cbf9eafcc66` (`Reduce repo to Rust runtime surface`). E74 sits on E73 `51cd82a11d8f1d2b98ee3e49538c7c26afdb767b`, E72 `fffc5a438078592c7ca97fd9a840fa5a7948b353`, E71 `c9dcad0153d92ab3c3d2e4d89b4d1db259e94200`, E70 `9accc081855c6bfd960b25e8b1d85b78031fa62f`, and E69 `8b00c352128b67fe6263258ac4a8ace7b4e082b6`, which consolidated the Rust persistent Pocket Library store.
+- The old `v5.0.0-beta` lane is historical release evidence, not the active sellable surface. Current public guidance should point to `main` until a new release tag is cut from the E74+ line.
+- The active architecture line is [INSTNCT Architecture](INSTNCT-Architecture), now narrowed to the Rust Pocket Library plus curriculum runner/queue/resume/final-bake/API stack.
 - The biggest unresolved pressure is no longer basic trainability. It is whether language evaluation, seed variance, and context-dependent task learning survive repeated adversarial reruns, and whether the byte-level L0+L1 pipeline generalizes beyond the current task suite.
 - **Earlier byte-level pipeline:** L0 Byte Unit + L1 Byte-Pair Merger remain historical validated research, not the current mainline sales surface.
 - **Earlier track (archived 2026-04-18):** The character-level abstract-core pipeline (L0 16-dim char LUT + L1 Beukers Conv, 83.6% masked char prediction) is a validated finding preserved in the timeline (2026-04-15/16 section). It is not the current pipeline; track transition recorded in the Milestone Rail below.
@@ -232,7 +232,7 @@ This record absorbs durable findings into canon chronology and only leaves raw m
 
 - **2026-03-30 to 2026-04-01 (Inferred):** the public record suggests a transition period rather than a single headline discovery, with work shifting from Python-side architecture gains into Rust-port stabilization and benchmark-methodology hardening.
 - **Archive migration still incomplete:** several probe leaves, research-intake pages, workbench-era notes, and benchmark-era raw dumps still exist outside this record. They should only disappear once their unique ticket/config/source value is safely captured elsewhere.
-- **2026-06-13 branch/wiki consolidation:** all online non-main branch heads were first preserved under `archive/branches/2026-06-13/*`; the wiki was preserved under `archive/wiki/pre-consolidation-2026-06-13`. Branch/wiki refs may be removed only after their archive ref and timeline record are verified.
+- **2026-06-13 branch/wiki/repo consolidation:** all online non-main branch heads were first preserved under `archive/branches/2026-06-13/*`; the wiki was preserved under `archive/wiki/pre-consolidation-2026-06-13`; the E74 repo state before public-surface cleanup was preserved under `archive/repo/pre-e74-public-surface-cleanup-2026-06-13`. Branch/wiki/repo surfaces may be removed only after their archive ref and timeline record are verified.
 
 ## How to Read the Timeline Below
 
@@ -245,7 +245,7 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 <details>
 <summary>Jump to date</summary>
 
-- [2026-06-13 — E69/E70/E71/E72/E73 Rust mainline and GitHub consolidation](#2026-06-13--e69e70e71e72e73-rust-mainline-and-github-consolidation)
+- [2026-06-13 — E69/E70/E71/E72/E73/E74 Rust mainline and GitHub consolidation](#2026-06-13--e69e70e71e72e73e74-rust-mainline-and-github-consolidation)
 - [2026-05-04 — Recurrent core recovery under entangled interference (toy)](#2026-05-04--recurrent-core-recovery-under-entangled-interference-toy)
 - [2026-04-21/22 — Block C byte-pair champion deployed, ABC-Brain integration, fitness sweep, crystallize, ablation](#2026-04-2122--block-c-byte-pair-champion-deployed-abc-brain-integration-fitness-sweep-crystallize-ablation)
 - [2026-04-19 evening — L1 merger Huffman-packed champion: 3.36 KB / 100% lossless](#2026-04-19-evening--l1-merger-huffman-packed-champion-336-kb--100-lossless)
@@ -285,7 +285,7 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 
 ---
 
-### 2026-06-13 — E69/E70/E71/E72/E73 Rust mainline and GitHub consolidation
+### 2026-06-13 — E69/E70/E71/E72/E73/E74 Rust mainline and GitHub consolidation
 
 **What changed**
 
@@ -293,24 +293,28 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 - During cleanup, `main` advanced to E70 `9accc081855c6bfd960b25e8b1d85b78031fa62f`, commit subject `Add Rust curriculum runner preflight`.
 - It then advanced again to E71 `c9dcad0153d92ab3c3d2e4d89b4d1db259e94200`, commit subject `Add Rust curriculum queue preflight`.
 - It then advanced to E72 `fffc5a438078592c7ca97fd9a840fa5a7948b353`, commit subject `Add Rust curriculum resume preflight`.
-- It then advanced to E73 `51cd82a11d8f1d2b98ee3e49538c7c26afdb767b`, commit subject `Add Rust final bake preflight`; this is the current runtime slice within the online source of truth.
+- It then advanced to E73 `51cd82a11d8f1d2b98ee3e49538c7c26afdb767b`, commit subject `Add Rust final bake preflight`.
+- It then advanced to E74 `0879a2c004cf6a002bd5639d9cb7a759709a41aa`, commit subject `Extract Rust final bake API`; this is the current runtime slice within the online source of truth.
 - E69 made the Rust persistent Pocket Library store the winning base: registry, token/artifact/ledger handling, guarded loads, alias rename survival, stale/tamper/ABI/lifecycle blockers, safe promotion, and reload snapshot.
 - E70 adds the Rust curriculum runner preflight layer on top of that base.
 - E71 adds the Rust curriculum queue preflight layer on top of the runner layer.
 - E72 adds the Rust curriculum resume preflight layer on top of the queue layer.
 - E73 adds one consolidated Rust final-bake preflight over the locked mechanics.
+- E74 extracts the final-bake gate into a reusable Rust API while preserving the CLI preflight artifact contract.
 - Online branch cleanup started with explicit archive refs first: `52` non-main branch heads were preserved under `archive/branches/2026-06-13/*`.
 - After archive verification, all `52` active non-main branch refs were deleted; online branch list now contains only `main`.
 - The wiki cleanup scope was extended to non-timeline wiki pages. Timeline pages are protected; the full wiki state was preserved under `archive/wiki/pre-consolidation-2026-06-13`.
+- The repo cleanup was also non-destructive: the E74 pre-cleanup head was preserved under `archive/repo/pre-e74-public-surface-cleanup-2026-06-13`, then stale public surfaces were removed from active `main`.
 
 **Why it mattered**
 
-- The source of truth moved from scattered experimental branches to one sellable mainline target: E73 on `main`, with E72/E71/E70/E69 as the resume, queue, runner, and persistent Pocket Library base.
-- Cleanup is now non-destructive by construction: branch deletion removes active branch clutter, not the archived commit heads.
+- The source of truth moved from scattered experimental branches to one sellable mainline target: E74 on `main`, with E73/E72/E71/E70/E69 as the final-bake, resume, queue, runner, and persistent Pocket Library base.
+- Cleanup is now non-destructive by construction: branch/wiki/repo deletion removes active clutter, not the archived commit/page/file history.
 
 | Item | Status | Evidence |
 |---|---|---|
-| E73 runtime slice | Current runtime slice | `51cd82a11d8f1d2b98ee3e49538c7c26afdb767b` |
+| E74 runtime slice | Current runtime slice | `0879a2c004cf6a002bd5639d9cb7a759709a41aa` |
+| E73 runtime slice | Confirmed base | `51cd82a11d8f1d2b98ee3e49538c7c26afdb767b` |
 | E72 base | Confirmed | `fffc5a438078592c7ca97fd9a840fa5a7948b353` |
 | E71 base | Confirmed | `c9dcad0153d92ab3c3d2e4d89b4d1db259e94200` |
 | E70 base | Confirmed | `9accc081855c6bfd960b25e8b1d85b78031fa62f` |
@@ -318,6 +322,8 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 | Branch archive layer | Confirmed | `52` remote tags under `archive/branches/2026-06-13/*` |
 | Branch active cleanup | Confirmed | Only `main` remains in GitHub branch list |
 | Wiki archive layer | Confirmed | `archive/wiki/pre-consolidation-2026-06-13` |
+| Repo archive layer | Confirmed | `archive/repo/pre-e74-public-surface-cleanup-2026-06-13` |
+| Repo public-surface cleanup | Confirmed | `1459165ea4531123b5bfeb604bf48cbf9eafcc66`; tracked files `2968 -> 70` |
 | Cleanup manifest | Confirmed | [Consolidation Archive 2026-06-13](Consolidation-Archive-2026-06-13) |
 
 ### 2026-05-04 — Recurrent core recovery under entangled interference (toy)

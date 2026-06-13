@@ -10,9 +10,9 @@ The source of truth is GitHub `main`. The current Rust runtime slice on that bra
 
 ```text
 active_branch = main
-runtime_slice = 51cd82a11d8f1d2b98ee3e49538c7c26afdb767b
-runtime_subject = Add Rust final bake preflight
-base_runtime_slice = fffc5a438078592c7ca97fd9a840fa5a7948b353 E72 Rust curriculum resume preflight
+runtime_slice = 0879a2c004cf6a002bd5639d9cb7a759709a41aa
+runtime_subject = Extract Rust final bake API
+base_runtime_slice = 51cd82a11d8f1d2b98ee3e49538c7c26afdb767b E73 Rust final bake preflight
 ```
 
 The current stack is:
@@ -23,6 +23,7 @@ E70  curriculum runner preflight
 E71  curriculum queue preflight
 E72  curriculum resume preflight
 E73  final-bake preflight
+E74  reusable final-bake API extraction
 ```
 
 ## What Is Current
@@ -38,6 +39,7 @@ The sellable line is no longer the older beta/grower/byte-pipeline story. The ac
 - Curriculum queue preflight.
 - Curriculum resume preflight.
 - Unified final-bake preflight.
+- Reusable final-bake library API.
 
 ## Runtime Shape
 
@@ -48,6 +50,7 @@ Pocket Library store
   -> queued curriculum rows
   -> resumable checkpoint/progress stream
   -> unified final-bake gate
+  -> reusable final-bake API
   -> audited write-back only after successful promotion
 ```
 
@@ -59,6 +62,7 @@ The important boundary is governance: the system must be able to load a known-go
 |---|---|
 | Rust persistent Pocket Library | Current mainline |
 | Curriculum runner/queue/resume/final-bake preflights | Current mainline |
+| Reusable final-bake Rust API | Current mainline |
 | Older byte-unit / merger pipeline | Historical research, preserved in timeline |
 | Older beta release claims | Historical release trail, not the current sales surface |
 | Consciousness or open-domain assistant claims | Not claimed by this page |

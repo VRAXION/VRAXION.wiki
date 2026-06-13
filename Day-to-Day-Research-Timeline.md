@@ -10,7 +10,7 @@ running. Generated `output/` data is not tracked in Git.
 
 ```text
 Release-ready mainline cleanup:
-[========__] branch/archive/wiki reduction complete; residual repo-doc/media audit pending
+[==========] branch/archive/wiki/repo public surface reduced; final online verification pending
 
 [1] Winning mainline
     DONE: E69 pushed to main
@@ -18,7 +18,9 @@ Release-ready mainline cleanup:
     DONE: E71 pushed to main on top of E70
     DONE: E72 pushed to main on top of E71
     DONE: E73 pushed to main on top of E72
-    DONE: runtime slice = 51cd82a1 Add Rust final bake preflight
+    DONE: E74 pushed to main on top of E73
+    DONE: runtime slice = 0879a2c0 Extract Rust final bake API
+    DONE: cleanup head = 1459165e Reduce repo to Rust runtime surface
 
 [2] Branch preservation before deletion
     DONE: 52 online non-main branch heads archived under archive/branches/2026-06-13/*
@@ -32,15 +34,70 @@ Release-ready mainline cleanup:
     DONE: Home rewritten and 12 stale wiki pages deleted in batch 2
     DONE: legacy Theory-of-Thought page deleted in batch 3 after link rewrite
     DONE: D20 detail links rewritten and D20 page deleted in batch 4
-    DONE: active wiki pages aligned to E73 runtime slice
-    PENDING: audit retained media and remaining repo docs for stale public claims
+    DONE: active wiki pages aligned to E74 runtime slice
 
-[4] Commercial readiness target
-    Keep only E73/mainline code, current public docs, protected timeline/archive pages,
+[4] Repo public-surface cleanup
+    DONE: pre-cleanup repo snapshot archived under archive/repo/pre-e74-public-surface-cleanup-2026-06-13
+    DONE: tracked files reduced 2968 -> 70
+    DONE: stale instnct-core/Python/Rust SDK/tools/scripts/probes/data/output/docs residue removed
+    DONE: retained vraxion-runtime, current docs, E73/E74 evidence, legal, and Pages front door
+
+[5] Commercial readiness target
+    Keep only E74/mainline code, current public docs, protected timeline/archive pages,
     and explicit archive refs for historical material.
 ```
 
 ## Day-by-Day Timeline
+
+## 2026-06-13 - E74 Rust API extraction and repo public-surface cleanup
+
+- Online source of truth advanced after E73:
+
+```text
+repo: VRAXION/VRAXION
+branch: main
+runtime_slice: 0879a2c004cf6a002bd5639d9cb7a759709a41aa
+runtime_subject: Extract Rust final bake API
+cleanup_head: 1459165ea4531123b5bfeb604bf48cbf9eafcc66 Reduce repo to Rust runtime surface
+base: 51cd82a11d8f1d2b98ee3e49538c7c26afdb767b Add Rust final bake preflight
+```
+
+- E74 extracted the final-bake gate into `vraxion-runtime/src/final_bake.rs`
+  while preserving the `final_bake_preflight` CLI and its continuous progress,
+  result, and report artifacts.
+- Before deleting stale repo surfaces, the E74 online head was archived:
+
+```text
+archive/repo/pre-e74-public-surface-cleanup-2026-06-13
+```
+
+- Repo public-surface cleanup pushed to `main`:
+
+```text
+tracked files before cleanup: 2968
+tracked files after cleanup: 70
+removed: instnct-core, Python/, Rust/, tools/, scripts/, tracked output/data,
+         stale docs/wiki mirror, stale Pages blocks/playground, product/release drafts,
+         non-E73/E74 research residue
+retained: vraxion-runtime, current repo docs, E73/E74 research evidence,
+          legal docs, GitHub Pages front door
+```
+
+- Validation on the E74 cleanup head:
+
+```text
+cargo fmt --check -p vraxion-runtime                         pass
+cargo clippy -p vraxion-runtime --all-targets -- -D warnings pass
+cargo test --workspace                                       46/46 pass
+cargo run --release -p vraxion-runtime --bin final_bake_preflight -- 1000 target/ci/e74_final_bake_smoke
+  passed=true
+  resume_passed=true
+  final_checksum_match=true
+  bad_commit_rate=0.000000
+  unsafe_promotion_rate=0.000000
+  artifacts: progress.jsonl, final_bake_results.json, report.md
+git diff --check                                             pass
+```
 
 ## 2026-06-13 - E69/E70/E71/E72/E73 Rust mainline and GitHub consolidation
 

@@ -1,4 +1,4 @@
-<!-- Canonical source for the mirrored GitHub wiki sidebar. Sync with tools/sync_wiki_from_repo.py. -->
+<!-- Canonical source for the GitHub wiki sidebar. -->
 
 ## Core Surfaces
 
@@ -11,14 +11,12 @@
 
 ## Implementation
 
-- Current runtime slice: E73 `51cd82a1`
+- Current runtime slice: E74 `0879a2c0`
 - Archived branch heads: `archive/branches/2026-06-13/*`
+- Repo cleanup snapshot: `archive/repo/pre-e74-public-surface-cleanup-2026-06-13`
 - Wiki backup: `archive/wiki/pre-consolidation-2026-06-13`
 
 ## Public Links
 
 - [Vraxion Website](https://vraxion.github.io/VRAXION/)
-- [Website: INSTNCT](https://vraxion.github.io/VRAXION/instnct/)
-- [Website: Research](https://vraxion.github.io/VRAXION/research/)
-- [Website: Rust](https://vraxion.github.io/VRAXION/rust/)
 - [Vraxion Repository](https://github.com/VRAXION/VRAXION)

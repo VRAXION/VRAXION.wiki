@@ -52,6 +52,7 @@ Release-ready mainline cleanup:
 
 [5] Release and metadata cleanup
     DONE: GitHub latest release moved from old beta to v5.0.0-e75.0
+    DONE: old v5.0.0-beta.3 release marked prerelease instead of stable latest
     DONE: repo description aligned to E75 Rust runtime and royalty-use Community Source license
     DONE: repo topics reduced to current Rust/AI/self-wiring/INSTNCT surface
 
@@ -142,6 +143,7 @@ default CodeQL dynamic run remains the code scanning source.
 c7efddcd Record E75 release surface
   records v5.0.0-e75.0 as the current GitHub release in README/BETA/VERSION/status/getting-started/changelog
   GitHub latest release: v5.0.0-e75.0
+  old beta release v5.0.0-beta.3: prerelease, not latest
   repo metadata: description and topics aligned to E75 Rust runtime, self-wiring, INSTNCT, and Community Source licensing
 ```
 

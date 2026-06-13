@@ -376,6 +376,7 @@ Active metadata removed:
 description term removed: noncommercial
 topics removed: python, cuda, kernel, infinite, learning, machine, manifold, research, riemann, surface, time
 old latest release displaced: v5.0.0-beta.3
+old beta release metadata corrected: v5.0.0-beta.3 marked prerelease
 ```
 
 Validation after final repo cleanup:

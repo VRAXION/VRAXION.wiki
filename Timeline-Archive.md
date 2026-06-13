@@ -17,7 +17,7 @@ One list of live public surfaces for the project. Everywhere else in this record
 
 ## Current Frame
 
-- **Current runtime mainline (2026-06-13 / E75 on E74 on E73 on E72 on E71 on E70 on E69):** active branch is `main`; the current runtime slice is `3f519732949b73d5b55ae90a740381ca81143948` (`Add Rust final curriculum runner`). The current docs alignment head on `main` is `75bac550d0d0f08e6d88463d3c238a17a0095a18` (`Align public docs with E75 final curriculum runner`). E75 sits on E74 `0879a2c004cf6a002bd5639d9cb7a759709a41aa`, E73 `51cd82a11d8f1d2b98ee3e49538c7c26afdb767b`, E72 `fffc5a438078592c7ca97fd9a840fa5a7948b353`, E71 `c9dcad0153d92ab3c3d2e4d89b4d1db259e94200`, E70 `9accc081855c6bfd960b25e8b1d85b78031fa62f`, and E69 `8b00c352128b67fe6263258ac4a8ace7b4e082b6`, which consolidated the Rust persistent Pocket Library store.
+- **Current runtime mainline (2026-06-13 / E75 on E74 on E73 on E72 on E71 on E70 on E69):** active branch is `main`; the current runtime slice is `3f519732949b73d5b55ae90a740381ca81143948` (`Add Rust final curriculum runner`). The current main head is `03629e06ca181983293f4b3892bbd7efac21637d` (`Remove duplicate CodeQL workflow`), above docs alignment head `75bac550d0d0f08e6d88463d3c238a17a0095a18` (`Align public docs with E75 final curriculum runner`). E75 sits on E74 `0879a2c004cf6a002bd5639d9cb7a759709a41aa`, E73 `51cd82a11d8f1d2b98ee3e49538c7c26afdb767b`, E72 `fffc5a438078592c7ca97fd9a840fa5a7948b353`, E71 `c9dcad0153d92ab3c3d2e4d89b4d1db259e94200`, E70 `9accc081855c6bfd960b25e8b1d85b78031fa62f`, and E69 `8b00c352128b67fe6263258ac4a8ace7b4e082b6`, which consolidated the Rust persistent Pocket Library store.
 - The old `v5.0.0-beta` lane is historical release evidence, not the active sellable surface. Current public guidance should point to `main` until a new release tag is cut from the E75+ line.
 - The active architecture line is [INSTNCT Architecture](INSTNCT-Architecture), now narrowed to the Rust Pocket Library plus curriculum runner/queue/resume/final-bake/API/final-training stack.
 - The biggest unresolved pressure is no longer basic trainability. It is whether language evaluation, seed variance, and context-dependent task learning survive repeated adversarial reruns, and whether the byte-level L0+L1 pipeline generalizes beyond the current task suite.
@@ -316,7 +316,8 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 | Item | Status | Evidence |
 |---|---|---|
 | E75 runtime slice | Current runtime slice | `3f519732949b73d5b55ae90a740381ca81143948` |
-| E75 docs alignment | Current main head | `75bac550d0d0f08e6d88463d3c238a17a0095a18` |
+| Workflow cleanup | Current main head | `03629e06ca181983293f4b3892bbd7efac21637d` |
+| E75 docs alignment | Confirmed | `75bac550d0d0f08e6d88463d3c238a17a0095a18` |
 | E74 runtime slice | Confirmed base | `0879a2c004cf6a002bd5639d9cb7a759709a41aa` |
 | E73 runtime slice | Confirmed base | `51cd82a11d8f1d2b98ee3e49538c7c26afdb767b` |
 | E72 base | Confirmed | `fffc5a438078592c7ca97fd9a840fa5a7948b353` |

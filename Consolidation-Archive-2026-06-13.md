@@ -13,6 +13,7 @@ This page records the non-destructive archive layer for the June 13, 2026 GitHub
 | Current runtime slice commit | `3f519732949b73d5b55ae90a740381ca81143948` |
 | Runtime slice subject | `Add Rust final curriculum runner` |
 | Runtime commit date | `2026-06-13T23:14:49+02:00` |
+| Current main head | `03629e06ca181983293f4b3892bbd7efac21637d` (`Remove duplicate CodeQL workflow`) |
 | Current docs alignment head | `75bac550d0d0f08e6d88463d3c238a17a0095a18` (`Align public docs with E75 final curriculum runner`) |
 | Docs alignment commit date | `2026-06-13T23:21:35+02:00` |
 | Repo cleanup head | `1459165ea4531123b5bfeb604bf48cbf9eafcc66` (`Reduce repo to Rust runtime surface`) |
@@ -206,6 +207,7 @@ Updated runtime after E75 final curriculum runner:
 
 ```text
 current runtime slice: 3f519732949b73d5b55ae90a740381ca81143948
+current main head: 03629e06ca181983293f4b3892bbd7efac21637d
 current docs alignment head: 75bac550d0d0f08e6d88463d3c238a17a0095a18
 current cleanup head: 1459165ea4531123b5bfeb604bf48cbf9eafcc66
 ```

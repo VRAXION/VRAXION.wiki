@@ -23,6 +23,7 @@ Release-ready mainline cleanup:
     DONE: runtime slice = 3f519732 Add Rust final curriculum runner
     DONE: cleanup head = 1459165e Reduce repo to Rust runtime surface
     DONE: docs alignment head = 75bac550 Align public docs with E75 final curriculum runner
+    DONE: workflow cleanup head = 03629e06 Remove duplicate CodeQL workflow
 
 [2] Branch preservation before deletion
     DONE: 52 online non-main branch heads archived under archive/branches/2026-06-13/*
@@ -61,6 +62,7 @@ branch: main
 runtime_slice: 3f519732949b73d5b55ae90a740381ca81143948
 runtime_subject: Add Rust final curriculum runner
 docs_alignment_head: 75bac550d0d0f08e6d88463d3c238a17a0095a18 Align public docs with E75 final curriculum runner
+workflow_cleanup_head: 03629e06ca181983293f4b3892bbd7efac21637d Remove duplicate CodeQL workflow
 base: 0879a2c004cf6a002bd5639d9cb7a759709a41aa Extract Rust final bake API
 ```
 
@@ -106,6 +108,14 @@ cargo run --release -p vraxion-runtime --bin final_training_runner -- 1000 targe
   bad_commit_rate=0.000000
   unsafe_promotion_rate=0.000000
   checkpoint_written=true
+```
+
+- Follow-up workflow cleanup:
+
+```text
+removed .github/workflows/codeql.yml
+reason: GitHub default CodeQL setup is enabled; duplicate advanced CodeQL workflow could not upload SARIF.
+default CodeQL dynamic run remains the code scanning source.
 ```
 
 ## 2026-06-13 - E74 Rust API extraction and repo public-surface cleanup

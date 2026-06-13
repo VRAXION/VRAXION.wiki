@@ -26,6 +26,8 @@ Release-ready mainline cleanup:
     DONE: Timeline-Archive.md and Day-to-Day-Research-Timeline.md located and protected
     DONE: full wiki state archived under archive/wiki/pre-consolidation-2026-06-13
     DONE: sidebar minimized and 13 stale wiki pages deleted in batch 1
+    DONE: Home rewritten and 12 stale wiki pages deleted in batch 2
+    DONE: legacy Theory-of-Thought page deleted in batch 3 after link rewrite
     RUNNING: reduce non-timeline pages after unique content is compressed into retained surfaces
 
 [4] Commercial readiness target
@@ -74,6 +76,7 @@ wiki backup tag: archive/wiki/pre-consolidation-2026-06-13
 protected pages: Timeline-Archive.md, Day-to-Day-Research-Timeline.md,
                  Consolidation-Archive-2026-06-13.md
 wiki cleanup batch 1: 13 stale pages deleted after sidebar/link check
+wiki cleanup batch 2: Home rewritten; 12 stale pages deleted after link check
 ```
 
 Next cleanup action: compress/delete stale wiki pages while keeping the

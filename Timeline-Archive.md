@@ -218,7 +218,7 @@ This record absorbs durable findings into canon chronology and only leaves raw m
 | `Glossary`, `Hypotheses`, roadmap-style status pages | This record carries the live terms, active gates, and chronology. |
 | Earlier evidence hub | [Vraxion Home](Home), [INSTNCT Architecture](INSTNCT-Architecture), and this record split front-door, implementation, and chronology roles on purpose. |
 | `Diamond Code v3 Architecture` | [INSTNCT Architecture](INSTNCT-Architecture) for the current line; Older Timeline below for the retained LCX-era record. |
-| Original `Theory of Thought` ledger | [Theory of Thought](Theory-of-Thought) carries the active theory line. |
+| Original `Theory of Thought` ledger | Archived in `archive/wiki/pre-consolidation-2026-06-13`; surviving theory history is summarized in this timeline. |
 | June 2026 branch cleanup manifest | [Consolidation Archive 2026-06-13](Consolidation-Archive-2026-06-13) records archived branch heads and wiki page cleanup state. |
 
 **Retention rules**
@@ -354,7 +354,7 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 **Why it mattered:**
 
 - The ablation result is the most important finding: it names the core pathology (single-attractor collapse) and explains why accuracy plateaus. The brain is not failing to learn — it is learning one dominant pathway and starving all competitors.
-- Structured Chaos Theory v1.0 emerges from this session: three laws (Single Constraint, Anti-Monopoly, Opponent) formalize the conditions under which mutation-selection can avoid single-attractor collapse. See [Theory of Thought](Theory-of-Thought).
+- Structured Chaos Theory v1.0 emerges from this session: three laws (Single Constraint, Anti-Monopoly, Opponent) formalize the conditions under which mutation-selection can avoid single-attractor collapse. The original theory ledger is preserved in `archive/wiki/pre-consolidation-2026-06-13`.
 
 | Finding | Status | Evidence |
 |---|---|---|
@@ -1391,8 +1391,8 @@ Files: `tools/diag_byte_pair_merger_widen_sweep.py`, `tools/diag_byte_pair_merge
 
 | Seq | Finding | Status | Source |
 |---|---|---|---|
-| 1 | Resonator Chamber theory formalized with FlyWire validation. | Archived | [Theory of Thought](Theory-of-Thought) |
-| 2 | Public theory framing locked onto destructive interference as the fixed-point mechanism. This is the major theory milestone connecting the public architecture line to biological-scale evidence. | Archived | [Theory of Thought](Theory-of-Thought) |
+| 1 | Resonator Chamber theory formalized with FlyWire validation. | Archived | `archive/wiki/pre-consolidation-2026-06-13` |
+| 2 | Public theory framing locked onto destructive interference as the fixed-point mechanism. This is the major theory milestone connecting the public architecture line to biological-scale evidence. | Archived | `archive/wiki/pre-consolidation-2026-06-13` |
 
 ---
 

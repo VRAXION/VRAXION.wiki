@@ -1,6 +1,6 @@
 # VRAXION Consolidation Archive - 2026-06-13
 
-Status: branch cleanup complete; wiki page cleanup batch 1 complete.
+Status: branch cleanup complete; wiki page cleanup batch 3 complete.
 
 This page records the non-destructive archive layer for the June 13, 2026 GitHub cleanup. The goal is to reduce the public repo and wiki to the current winning line while preserving historical branch heads and wiki content under explicit refs before deletion.
 
@@ -213,8 +213,37 @@ Structured-Chaos-Theory.md
 VRAXION-Inventions.md
 ```
 
+## Completed Wiki Cleanup Batch 2
+
+After rewriting `Home.md` around the current E70-on-E69 mainline, the following stale pages became unreferenced from retained wiki surfaces and were removed. The full content remains preserved in `archive/wiki/pre-consolidation-2026-06-13`.
+
+```text
+deleted wiki pages in batch 2: 12
+Bounded-Release-Status.md
+Cognitive-Emergence-Speculative.md
+Constructed-Computation.md
+Current-Status.md
+D10-HDS-Basin-State-Identity-Finding.md
+D10-Release-Readiness-Gate.md
+Grounded-Modular-Self-Controller.md
+Interference-Dynamics.md
+Local-Constructability-Framework.md
+Mutation-Selection-Dynamics.md
+Next-Week-Handoff.md
+Open-Vocab-Capability-Track.md
+```
+
+## Completed Wiki Cleanup Batch 3
+
+The legacy `Theory-of-Thought.md` page still linked to pages removed in batch 2. The retained pages now point to `Timeline-Archive.md` and the wiki pre-cleanup tag for theory history, so the legacy page was removed.
+
+```text
+deleted wiki pages in batch 3: 1
+Theory-of-Thought.md
+```
+
 ## Next Actions
 
-1. Rewrite `Home.md`, `INSTNCT-Architecture.md`, and `v5-Rust-Port-Benchmarks.md` around the current E70-on-E69 mainline.
-2. Remove or rewrite stale links from retained pages.
+1. Rewrite `INSTNCT-Architecture.md` and `v5-Rust-Port-Benchmarks.md` around the current E70-on-E69 mainline.
+2. Remove or rewrite stale D20 links from the retained day-to-day timeline.
 3. Delete the next stale wiki batch after link checks and timeline capture.

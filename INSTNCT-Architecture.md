@@ -16,7 +16,7 @@ Vraxion is building **INSTNCT**: a gradient-free self-wiring architecture that c
 
 This page explains the current architecture line: the shipped structure, the strongest validated alternative, and the boundary between fixed interfaces and learnable internals. It is not the theory page, and it is not the chronology or proof trail. For the public website summary, see [Website: INSTNCT](https://vraxion.github.io/VRAXION/instnct/).
 
-For theory, see [Theory of Thought](Theory-of-Thought). For chronology, reversals, and research protocol, see [Research Process & Archive](Timeline-Archive).
+For chronology, reversals, theory history, and research protocol, see [Research Process & Archive](Timeline-Archive).
 
 ## At a Glance
 
@@ -243,6 +243,5 @@ This is still a tokenizer/controller probe, not a language worker.
 ## Read Next
 
 - [Vraxion Home](Home) — public front door and mission-level summary
-- [Theory of Thought](Theory-of-Thought) — theoretical framing behind destructive interference and fixed-point inference
 - [Research Process & Archive](Timeline-Archive) — protocol, chronology, reversals, and proof trail
 - [Rust Implementation Surface](v5-Rust-Port-Benchmarks) — Rust implementation lane, validation checkpoints, and archived experiments

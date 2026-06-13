@@ -573,5 +573,4 @@ The checkpoint format uses atomic temp-and-rename writes plus adversarial tests 
 
 - [Vraxion Home](Home) — mission-level front door
 - [INSTNCT Architecture](INSTNCT-Architecture) — current implementation line
-- [Theory of Thought](Theory-of-Thought) — theoretical framing
 - [Research Process & Archive](Timeline-Archive) — chronology and retained proof trail

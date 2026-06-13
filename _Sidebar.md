@@ -11,7 +11,7 @@
 
 ## Implementation
 
-- Current mainline: `main @ 9accc081`
+- Current mainline: `main @ c9dcad01`
 - Archived branch heads: `archive/branches/2026-06-13/*`
 - Wiki backup: `archive/wiki/pre-consolidation-2026-06-13`
 

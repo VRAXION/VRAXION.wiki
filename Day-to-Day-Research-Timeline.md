@@ -15,7 +15,8 @@ Release-ready mainline cleanup:
 [1] Winning mainline
     DONE: E69 pushed to main
     DONE: E70 pushed to main on top of E69
-    DONE: main = 9accc081 Add Rust curriculum runner preflight
+    DONE: E71 pushed to main on top of E70
+    DONE: main = c9dcad01 Add Rust curriculum queue preflight
 
 [2] Branch preservation before deletion
     DONE: 52 online non-main branch heads archived under archive/branches/2026-06-13/*
@@ -38,17 +39,18 @@ Release-ready mainline cleanup:
 
 ## Day-by-Day Timeline
 
-## 2026-06-13 - E69/E70 Rust mainline and GitHub consolidation
+## 2026-06-13 - E69/E70/E71 Rust mainline and GitHub consolidation
 
 - Verified online source of truth:
 
 ```text
 repo: VRAXION/VRAXION
 branch: main
-commit: 9accc081855c6bfd960b25e8b1d85b78031fa62f
-subject: Add Rust curriculum runner preflight
-date: 2026-06-13T19:46:20Z
-base: 8b00c352128b67fe6263258ac4a8ace7b4e082b6 Consolidate persistent pocket library in Rust
+commit: c9dcad0153d92ab3c3d2e4d89b4d1db259e94200
+subject: Add Rust curriculum queue preflight
+date: 2026-06-13T19:55:59Z
+base: 9accc081855c6bfd960b25e8b1d85b78031fa62f Add Rust curriculum runner preflight
+base-2: 8b00c352128b67fe6263258ac4a8ace7b4e082b6 Consolidate persistent pocket library in Rust
 ```
 
 - E69 moved the winning line to the Rust persistent Pocket Library store:
@@ -57,6 +59,7 @@ base: 8b00c352128b67fe6263258ac4a8ace7b4e082b6 Consolidate persistent pocket lib
   safe promotion, and reload snapshot.
 - E70 added the Rust curriculum runner preflight on top of the E69 Pocket
   Library base.
+- E71 added the Rust curriculum queue preflight on top of the E70 runner layer.
 - Cleanup rule locked: delete branches/pages only after explicit archive refs
   and timeline/manifest capture.
 - Branch archive completed:

@@ -15,15 +15,17 @@ Vraxion is building **INSTNCT**: a gradient-free, self-wiring architecture whose
 The online source of truth is the GitHub `main` branch:
 
 ```text
-main = 9accc081855c6bfd960b25e8b1d85b78031fa62f
-subject = Add Rust curriculum runner preflight
-base = 8b00c352128b67fe6263258ac4a8ace7b4e082b6 Consolidate persistent pocket library in Rust
+main = c9dcad0153d92ab3c3d2e4d89b4d1db259e94200
+subject = Add Rust curriculum queue preflight
+base = 9accc081855c6bfd960b25e8b1d85b78031fa62f Add Rust curriculum runner preflight
+base-2 = 8b00c352128b67fe6263258ac4a8ace7b4e082b6 Consolidate persistent pocket library in Rust
 ```
 
-The current winning line is E70 on top of E69:
+The current winning line is E71 on top of E70 and E69:
 
 - **E69:** Rust persistent Pocket Library store: registry, tokens, artifacts, ledgers, guarded load, alias survival, tamper/token/ABI/lifecycle/stale-token blocks, concurrent stale-write block, safe promotion, and reload snapshot.
 - **E70:** Rust curriculum runner preflight on top of the persistent Pocket Library base.
+- **E71:** Rust curriculum queue preflight on top of the runner preflight layer.
 
 ## Public Status
 

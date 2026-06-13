@@ -1,33 +1,74 @@
 # VRAXION Day-to-Day Research Timeline
 
-Last updated: 2026-05-03
+Last updated: 2026-06-13
 
-This is the compact public sync surface for the current D-series research
-thread. Finished gates are marked as done. Running experiments are marked as
+This is the compact public sync surface for the current research thread.
+Finished gates are marked as done. Running cleanup or experiments are marked as
 running. Generated `output/` data is not tracked in Git.
 
 ## Current Snapshot
 
 ```text
-Release-ready AI path:
-[========__] ~80%
+Release-ready mainline cleanup:
+[======____] branch archive complete, deletion and wiki reduction running
 
-[1] H384 trusted research checkpoint
-    DONE: D10u/D13 top_01 packaged, SHA256 recorded, 16k/30-seed gate passed
+[1] Winning mainline
+    DONE: E69 pushed to main
+    DONE: main = 8b00c352 Consolidate persistent pocket library in Rust
 
-[2] Component substrate
-    DONE: D21A-D21E A-block byte IO, context lane, recurrent and multi-slot memory
-    DONE: D22 8-byte A-window surface
-    DONE: D23 64D reciprocal B-window abstraction
+[2] Branch preservation before deletion
+    DONE: 52 online non-main branch heads archived under archive/branches/2026-06-13/*
+    RUNNING: delete active branch refs after timeline/manifest verification
 
-[3] High-H brute force
-    BLOCKED: D15B projection selectivity controls rejected H16384 raw signals
+[3] Wiki cleanup
+    DONE: Timeline-Archive.md and Day-to-Day-Research-Timeline.md located and protected
+    DONE: full wiki state archived under archive/wiki/pre-consolidation-2026-06-13
+    RUNNING: reduce non-timeline pages after unique content is compressed into retained surfaces
 
-[4] Next release unlock
-    D24 tiny transformations over the 64D B latent, then integrate with state/memory
+[4] Commercial readiness target
+    Keep only E69/mainline code, current public docs, protected timeline/archive pages,
+    and explicit archive refs for historical material.
 ```
 
 ## Day-by-Day Timeline
+
+## 2026-06-13 - E69 Rust Pocket Library and GitHub consolidation
+
+- Verified online source of truth:
+
+```text
+repo: VRAXION/VRAXION
+branch: main
+commit: 8b00c352128b67fe6263258ac4a8ace7b4e082b6
+subject: Consolidate persistent pocket library in Rust
+date: 2026-06-13T19:34:34Z
+```
+
+- E69 moved the winning line to the Rust persistent Pocket Library store:
+  registry, token/artifact/ledger handling, guarded load, alias rename survival,
+  tamper/token/ABI/lifecycle/stale-token blockers, concurrent stale-write block,
+  safe promotion, and reload snapshot.
+- Cleanup rule locked: delete branches/pages only after explicit archive refs
+  and timeline/manifest capture.
+- Branch archive completed:
+
+```text
+archive prefix: archive/branches/2026-06-13/*
+archived branch heads: 52
+merged into main: 39
+unmerged but explicitly archived: 13
+```
+
+- Wiki archive completed:
+
+```text
+wiki backup tag: archive/wiki/pre-consolidation-2026-06-13
+protected pages: Timeline-Archive.md, Day-to-Day-Research-Timeline.md,
+                 Consolidation-Archive-2026-06-13.md
+```
+
+Next cleanup action: delete archived non-main branch refs, then compress/delete
+stale wiki pages while keeping the timeline record intact.
 
 ## 2026-05-03 - A-v2 AB compatibility gate
 

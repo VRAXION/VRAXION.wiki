@@ -9,6 +9,7 @@
 - [Next Week Handoff](Next-Week-Handoff)
 - [INSTNCT Architecture](INSTNCT-Architecture)
 - [Research Process & Archive](Timeline-Archive)
+- [Consolidation Archive 2026-06-13](Consolidation-Archive-2026-06-13)
 - [Research Name Glossary](Research-Name-Glossary)
 - [Research Scoreboard](Research-Scoreboard)
 - [AnchorWeave / AnchorCell Setup](AnchorWeave-AnchorCell-Setup)

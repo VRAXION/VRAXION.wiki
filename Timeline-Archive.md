@@ -17,6 +17,7 @@ One list of live public surfaces for the project. Everywhere else in this record
 
 ## Current Frame
 
+- **Current mainline (2026-06-13 / E69):** `main` is `8b00c352128b67fe6263258ac4a8ace7b4e082b6` (`Consolidate persistent pocket library in Rust`). This is the source-of-truth winning line for the Rust persistent Pocket Library store: registry, tokens, artifacts, ledgers, guarded load, alias survival, tamper/token/ABI/lifecycle/stale-token blocks, concurrent stale-write block, safe promotion, and reload snapshot.
 - The current public release is `v5.0.0-beta.6` (Phase D6/D7/D8 research-line checkpoint + doc-drift patch on top of the beta.5 Rust grower / Phase D3/D3.1/D4 SAF lock); the active architecture line is [INSTNCT Architecture](INSTNCT-Architecture). See [Core Surfaces](#core-surfaces) for the release list.
 - The Rust `v5.0.0-beta` lane (`instnct-core`) is substantial enough to deserve rich chronology, but remains a beta implementation surface rather than the shipped default.
 - The biggest unresolved pressure is no longer basic trainability. It is whether language evaluation, seed variance, and context-dependent task learning survive repeated adversarial reruns, and whether the byte-level L0+L1 pipeline generalizes beyond the current task suite.
@@ -218,6 +219,7 @@ This record absorbs durable findings into canon chronology and only leaves raw m
 | Earlier evidence hub | [Vraxion Home](Home), [INSTNCT Architecture](INSTNCT-Architecture), and this record split front-door, implementation, and chronology roles on purpose. |
 | `Diamond Code v3 Architecture` | [INSTNCT Architecture](INSTNCT-Architecture) for the current line; Older Timeline below for the retained LCX-era record. |
 | Original `Theory of Thought` ledger | [Theory of Thought](Theory-of-Thought) carries the active theory line. |
+| June 2026 branch cleanup manifest | [Consolidation Archive 2026-06-13](Consolidation-Archive-2026-06-13) records archived branch heads and wiki page cleanup state. |
 
 **Retention rules**
 
@@ -230,6 +232,7 @@ This record absorbs durable findings into canon chronology and only leaves raw m
 
 - **2026-03-30 to 2026-04-01 (Inferred):** the public record suggests a transition period rather than a single headline discovery, with work shifting from Python-side architecture gains into Rust-port stabilization and benchmark-methodology hardening.
 - **Archive migration still incomplete:** several probe leaves, research-intake pages, workbench-era notes, and benchmark-era raw dumps still exist outside this record. They should only disappear once their unique ticket/config/source value is safely captured elsewhere.
+- **2026-06-13 branch/wiki consolidation:** all online non-main branch heads were first preserved under `archive/branches/2026-06-13/*`; the wiki was preserved under `archive/wiki/pre-consolidation-2026-06-13`. Branch/wiki refs may be removed only after their archive ref and timeline record are verified.
 
 ## How to Read the Timeline Below
 
@@ -242,6 +245,7 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 <details>
 <summary>Jump to date</summary>
 
+- [2026-06-13 — E69 Rust Pocket Library and GitHub consolidation](#2026-06-13--e69-rust-pocket-library-and-github-consolidation)
 - [2026-05-04 — Recurrent core recovery under entangled interference (toy)](#2026-05-04--recurrent-core-recovery-under-entangled-interference-toy)
 - [2026-04-21/22 — Block C byte-pair champion deployed, ABC-Brain integration, fitness sweep, crystallize, ablation](#2026-04-2122--block-c-byte-pair-champion-deployed-abc-brain-integration-fitness-sweep-crystallize-ablation)
 - [2026-04-19 evening — L1 merger Huffman-packed champion: 3.36 KB / 100% lossless](#2026-04-19-evening--l1-merger-huffman-packed-champion-336-kb--100-lossless)
@@ -280,6 +284,27 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 </details>
 
 ---
+
+### 2026-06-13 — E69 Rust Pocket Library and GitHub consolidation
+
+**What changed**
+
+- `main` was verified online at `8b00c352128b67fe6263258ac4a8ace7b4e082b6`, commit subject `Consolidate persistent pocket library in Rust`.
+- The Rust persistent Pocket Library store became the current winning line: registry, token/artifact/ledger handling, guarded loads, alias rename survival, stale/tamper/ABI/lifecycle blockers, safe promotion, and reload snapshot.
+- Online branch cleanup started with explicit archive refs first: `52` non-main branch heads were preserved under `archive/branches/2026-06-13/*`.
+- The wiki cleanup scope was extended to non-timeline wiki pages. Timeline pages are protected; the full wiki state was preserved under `archive/wiki/pre-consolidation-2026-06-13`.
+
+**Why it mattered**
+
+- The source of truth moved from scattered experimental branches to one sellable mainline target: E69 on `main`.
+- Cleanup is now non-destructive by construction: branch deletion removes active branch clutter, not the archived commit heads.
+
+| Item | Status | Evidence |
+|---|---|---|
+| E69 mainline | Current mainline | `main @ 8b00c352128b67fe6263258ac4a8ace7b4e082b6` |
+| Branch archive layer | Confirmed | `52` remote tags under `archive/branches/2026-06-13/*` |
+| Wiki archive layer | Confirmed | `archive/wiki/pre-consolidation-2026-06-13` |
+| Cleanup manifest | Confirmed | [Consolidation Archive 2026-06-13](Consolidation-Archive-2026-06-13) |
 
 ### 2026-05-04 — Recurrent core recovery under entangled interference (toy)
 

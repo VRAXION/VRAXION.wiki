@@ -28,6 +28,7 @@ Release-ready mainline cleanup:
     DONE: sidebar minimized and 13 stale wiki pages deleted in batch 1
     DONE: Home rewritten and 12 stale wiki pages deleted in batch 2
     DONE: legacy Theory-of-Thought page deleted in batch 3 after link rewrite
+    DONE: D20 detail links rewritten and D20 page deleted in batch 4
     RUNNING: reduce non-timeline pages after unique content is compressed into retained surfaces
 
 [4] Commercial readiness target
@@ -77,6 +78,8 @@ protected pages: Timeline-Archive.md, Day-to-Day-Research-Timeline.md,
                  Consolidation-Archive-2026-06-13.md
 wiki cleanup batch 1: 13 stale pages deleted after sidebar/link check
 wiki cleanup batch 2: Home rewritten; 12 stale pages deleted after link check
+wiki cleanup batch 3: Theory-of-Thought deleted after retained link rewrite
+wiki cleanup batch 4: D20 detail links rewritten; D20 page deleted
 ```
 
 Next cleanup action: compress/delete stale wiki pages while keeping the
@@ -427,7 +430,7 @@ controls:
 Interpretation: AB gives `8-byte window <-> B64`; D24 proves B64 stateless
 transforms; D25 proves B64 addressed key-value memory.
 
-See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+See: D20 output-anchor and D21 A-block legacy detail archived in `archive/wiki/pre-consolidation-2026-06-13`; this timeline keeps the compact result trail.
 
 ## 2026-05-03 - D28 content-based C-router
 
@@ -482,7 +485,7 @@ D = worker blocks: transform, memory, ALU
 D28 proves route separability on the B64 bus. It is router-only; D29 should
 connect the route decision to D24/D25/D27 execution.
 
-See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+See: D20 output-anchor and D21 A-block legacy detail archived in `archive/wiki/pre-consolidation-2026-06-13`; this timeline keeps the compact result trail.
 
 ## 2026-05-03 - D29 route-selected execution
 
@@ -537,7 +540,7 @@ D29 is the first complete ABCD switchboard proof over the current AB/B64 bus.
 It is still a probe/reference system, not a learned general AI. The next step
 is D30 composed command episodes.
 
-See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+See: D20 output-anchor and D21 A-block legacy detail archived in `archive/wiki/pre-consolidation-2026-06-13`; this timeline keeps the compact result trail.
 
 ## 2026-05-03 - D30A pruned op-lane ALU sandwich
 
@@ -591,7 +594,7 @@ MUL is exact but table/reference based in D30A.
 Compact multiplier or decimal output is D30B.
 ```
 
-See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+See: D20 output-anchor and D21 A-block legacy detail archived in `archive/wiki/pre-consolidation-2026-06-13`; this timeline keeps the compact result trail.
 
 ## 2026-05-03 - D30B compact MUL lane
 
@@ -648,7 +651,7 @@ Interpretation:
 ALU_MUL no longer needs a 65,536-entry table.
 ```
 
-See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+See: D20 output-anchor and D21 A-block legacy detail archived in `archive/wiki/pre-consolidation-2026-06-13`; this timeline keeps the compact result trail.
 
 ## 2026-05-03 - D24 B-latent transform probe
 
@@ -681,7 +684,7 @@ position_shuffle_control_acc: 0.0001220703125
 Interpretation: AB gives `8-byte window <-> B64`; D24 proves `B64 -> exact
 sparse transform -> B64`.
 
-See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+See: D20 output-anchor and D21 A-block legacy detail archived in `archive/wiki/pre-consolidation-2026-06-13`; this timeline keeps the compact result trail.
 
 ## 2026-05-02 - AB Window Codec V1 prepared
 
@@ -719,7 +722,7 @@ artifact_sha256: 537ccf8b58e817b6bf7cf4e703d86f3dadc98317888715ed8d292de38a0bd92
 Important detail: B inverse restores an A-decodable 128D surface, not the
 redundant D22 copy lanes.
 
-See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+See: D20 output-anchor and D21 A-block legacy detail archived in `archive/wiki/pre-consolidation-2026-06-13`; this timeline keeps the compact result trail.
 
 ## 2026-05-02 - D23 reciprocal B-block word/window abstraction
 
@@ -772,7 +775,7 @@ Interpretation: D23 proves a clean reciprocal next abstraction layer:
 128D A-window abstract <-> 64D B-window abstract
 ```
 
-See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+See: D20 output-anchor and D21 A-block legacy detail archived in `archive/wiki/pre-consolidation-2026-06-13`; this timeline keeps the compact result trail.
 
 ### 2026-04-29 - D9/D10 basin mapping foundation
 
@@ -1131,7 +1134,7 @@ Interpretation: the byte-to-abstract-to-byte A-block is solved at prototype
 level. The next useful work is adding a context lane without breaking
 zero-context reconstruction.
 
-See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+See: D20 output-anchor and D21 A-block legacy detail archived in `archive/wiki/pre-consolidation-2026-06-13`; this timeline keeps the compact result trail.
 
 ## 2026-05-02 - D22 byte-to-word embedder
 
@@ -1170,7 +1173,7 @@ Interpretation: A-block is one byte IO/memory cell; D22 is an 8-byte window
 embedder. Recommended width is `128D` for research and `64D` for compact exact
 deployment experiments.
 
-See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+See: D20 output-anchor and D21 A-block legacy detail archived in `archive/wiki/pre-consolidation-2026-06-13`; this timeline keeps the compact result trail.
 
 ## 2026-05-02 - D21E multi-slot memory A-block core
 
@@ -1222,7 +1225,7 @@ Interpretation: the A-block core can remember several named byte values, ignore
 distractors, and recall the value belonging to the queried name. This is
 component-level progress, not a release model or high-H unlock.
 
-See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+See: D20 output-anchor and D21 A-block legacy detail archived in `archive/wiki/pre-consolidation-2026-06-13`; this timeline keeps the compact result trail.
 
 ## 2026-05-02 - D21D marker-memory A-block core
 
@@ -1271,7 +1274,7 @@ Interpretation: the A-block core can store a marked payload, carry it through
 distractors, and recall it only on query. This is component-level progress, not
 a release model or high-H unlock.
 
-See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+See: D20 output-anchor and D21 A-block legacy detail archived in `archive/wiki/pre-consolidation-2026-06-13`; this timeline keeps the compact result trail.
 
 ## 2026-05-03 - D26 AB utility benchmark
 
@@ -1310,7 +1313,7 @@ B64_composed cleanly connects D24 transform + D25 memory.
 
 This is interface/component utility, not yet semantic-compression proof.
 
-See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+See: D20 output-anchor and D21 A-block legacy detail archived in `archive/wiki/pre-consolidation-2026-06-13`; this timeline keeps the compact result trail.
 
 ## 2026-05-03 - D27 B-latent ALU/router
 
@@ -1352,7 +1355,7 @@ C = router/controller candidate
 D = worker blocks: transform, memory, ALU
 ```
 
-See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+See: D20 output-anchor and D21 A-block legacy detail archived in `archive/wiki/pre-consolidation-2026-06-13`; this timeline keeps the compact result trail.
 
 ## 2026-05-03 - D32 voltage-knob neuron microproof
 
@@ -1477,7 +1480,7 @@ Interpretation: the A-block path now has a complete validated micro-loop:
 byte input -> fixed byte lane -> tiny recurrent state -> context lane -> output byte
 ```
 
-See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+See: D20 output-anchor and D21 A-block legacy detail archived in `archive/wiki/pre-consolidation-2026-06-13`; this timeline keeps the compact result trail.
 
 ## 2026-05-02 - D21B context-extended A-block
 
@@ -1513,4 +1516,4 @@ release checkpoint. The next step is D21C:
 A-block byte IO + context lane + tiny recurrent/core block
 ```
 
-See: [D20 Output Anchor and D21 A-Block](D20-Output-Anchor-and-D21-A-Block).
+See: D20 output-anchor and D21 A-block legacy detail archived in `archive/wiki/pre-consolidation-2026-06-13`; this timeline keeps the compact result trail.

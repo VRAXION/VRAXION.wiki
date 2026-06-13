@@ -1,6 +1,6 @@
 # VRAXION Consolidation Archive - 2026-06-13
 
-Status: branch cleanup complete; wiki page cleanup batch 3 complete.
+Status: branch cleanup complete; wiki page cleanup batch 4 complete.
 
 This page records the non-destructive archive layer for the June 13, 2026 GitHub cleanup. The goal is to reduce the public repo and wiki to the current winning line while preserving historical branch heads and wiki content under explicit refs before deletion.
 
@@ -242,8 +242,18 @@ deleted wiki pages in batch 3: 1
 Theory-of-Thought.md
 ```
 
+## Completed Wiki Cleanup Batch 4
+
+The D20/D21 detail page was referenced repeatedly from the day-to-day timeline. Those links were replaced with explicit archive text, keeping the compact result trail in the timeline and preserving the full legacy page in the wiki pre-cleanup tag.
+
+```text
+deleted wiki pages in batch 4: 1
+D20-Output-Anchor-and-D21-A-Block.md
+rewritten day-to-day references: 16
+```
+
 ## Next Actions
 
 1. Rewrite `INSTNCT-Architecture.md` and `v5-Rust-Port-Benchmarks.md` around the current E70-on-E69 mainline.
-2. Remove or rewrite stale D20 links from the retained day-to-day timeline.
-3. Delete the next stale wiki batch after link checks and timeline capture.
+2. Review whether timeline-referenced media should stay in the wiki root or move to repo docs.
+3. Verify final wiki link surface after each rewrite.

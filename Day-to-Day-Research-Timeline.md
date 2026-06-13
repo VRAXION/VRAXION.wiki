@@ -10,7 +10,7 @@ running. Generated `output/` data is not tracked in Git.
 
 ```text
 Release-ready mainline cleanup:
-[==========] branch/archive/wiki/repo public surface reduced; final online verification pending
+[==========] branch/archive/wiki/repo public surface reduced; E75 docs/wiki catch-up pending final verification
 
 [1] Winning mainline
     DONE: E69 pushed to main
@@ -19,8 +19,10 @@ Release-ready mainline cleanup:
     DONE: E72 pushed to main on top of E71
     DONE: E73 pushed to main on top of E72
     DONE: E74 pushed to main on top of E73
-    DONE: runtime slice = 0879a2c0 Extract Rust final bake API
+    DONE: E75 pushed to main on top of E74
+    DONE: runtime slice = 3f519732 Add Rust final curriculum runner
     DONE: cleanup head = 1459165e Reduce repo to Rust runtime surface
+    DONE: docs alignment head = 75bac550 Align public docs with E75 final curriculum runner
 
 [2] Branch preservation before deletion
     DONE: 52 online non-main branch heads archived under archive/branches/2026-06-13/*
@@ -34,20 +36,77 @@ Release-ready mainline cleanup:
     DONE: Home rewritten and 12 stale wiki pages deleted in batch 2
     DONE: legacy Theory-of-Thought page deleted in batch 3 after link rewrite
     DONE: D20 detail links rewritten and D20 page deleted in batch 4
-    DONE: active wiki pages aligned to E74 runtime slice
+    DONE: active wiki pages aligned to E75 runtime slice
 
 [4] Repo public-surface cleanup
     DONE: pre-cleanup repo snapshot archived under archive/repo/pre-e74-public-surface-cleanup-2026-06-13
     DONE: tracked files reduced 2968 -> 70
     DONE: stale instnct-core/Python/Rust SDK/tools/scripts/probes/data/output/docs residue removed
-    DONE: retained vraxion-runtime, current docs, E73/E74 evidence, legal, and Pages front door
+    DONE: retained vraxion-runtime, current docs, E73/E74/E75 evidence, legal, and Pages front door
 
 [5] Commercial readiness target
-    Keep only E74/mainline code, current public docs, protected timeline/archive pages,
+    Keep only E75/mainline code, current public docs, protected timeline/archive pages,
     and explicit archive refs for historical material.
 ```
 
 ## Day-by-Day Timeline
+
+## 2026-06-13 - E75 final curriculum runner and docs/wiki catch-up
+
+- Online source of truth advanced after E74:
+
+```text
+repo: VRAXION/VRAXION
+branch: main
+runtime_slice: 3f519732949b73d5b55ae90a740381ca81143948
+runtime_subject: Add Rust final curriculum runner
+docs_alignment_head: 75bac550d0d0f08e6d88463d3c238a17a0095a18 Align public docs with E75 final curriculum runner
+base: 0879a2c004cf6a002bd5639d9cb7a759709a41aa Extract Rust final bake API
+```
+
+- E75 adds the first final-training-facing Rust runner:
+
+```text
+vraxion-runtime/src/final_training.rs
+vraxion-runtime/src/bin/final_training_runner.rs
+docs/research/E75_RUST_FINAL_CURRICULUM_POCKET_GENERATION_RUNNER_*.md
+docs/research/artifact_samples/e75_rust_final_curriculum_pocket_generation_runner/
+```
+
+- Recorded E75 evidence:
+
+```text
+fresh run: 10000 queues
+resume extension: 12000 queues
+completed_lessons: 48000
+promoted_count: 48000
+generated_pocket_count: 16
+bad_commit_rate: 0.000000
+unsafe_promotion_rate: 0.000000
+preflight_gate_passed: true
+checkpoint_written: true
+```
+
+- Docs/CI validation on the E75 docs alignment head:
+
+```text
+cargo fmt --check -p vraxion-runtime                         pass
+cargo clippy -p vraxion-runtime --all-targets -- -D warnings pass
+cargo test --workspace                                       47/47 pass
+cargo run --release -p vraxion-runtime --bin final_bake_preflight -- 1000 target/ci/e75_final_bake_smoke
+  passed=true
+  resume_passed=true
+  final_checksum_match=true
+cargo run --release -p vraxion-runtime --bin final_training_runner -- 1000 target/ci/e75_final_training_smoke --preflight-rounds 100 --checkpoint-interval 100
+  passed=true
+  completed_queues=1000
+  completed_lessons=4000
+  promoted_count=4000
+  generated_pocket_count=16
+  bad_commit_rate=0.000000
+  unsafe_promotion_rate=0.000000
+  checkpoint_written=true
+```
 
 ## 2026-06-13 - E74 Rust API extraction and repo public-surface cleanup
 

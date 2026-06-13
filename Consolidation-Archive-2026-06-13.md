@@ -1,6 +1,6 @@
 # VRAXION Consolidation Archive - 2026-06-13
 
-Status: branch cleanup complete; wiki public surface reduced; repo public surface reduced; E74 runtime slice recorded.
+Status: branch cleanup complete; wiki public surface reduced; repo public surface reduced; E75 runtime slice recorded.
 
 This page records the non-destructive archive layer for the June 13, 2026 GitHub cleanup. The goal is to reduce the public repo and wiki to the current winning line while preserving historical branch heads and wiki content under explicit refs before deletion.
 
@@ -10,11 +10,14 @@ This page records the non-destructive archive layer for the June 13, 2026 GitHub
 |---|---|
 | Main repo | `VRAXION/VRAXION` |
 | Default branch | `main` |
-| Current runtime slice commit | `0879a2c004cf6a002bd5639d9cb7a759709a41aa` |
-| Runtime slice subject | `Extract Rust final bake API` |
-| Runtime commit date | `2026-06-13T22:59:33+02:00` |
+| Current runtime slice commit | `3f519732949b73d5b55ae90a740381ca81143948` |
+| Runtime slice subject | `Add Rust final curriculum runner` |
+| Runtime commit date | `2026-06-13T23:14:49+02:00` |
+| Current docs alignment head | `75bac550d0d0f08e6d88463d3c238a17a0095a18` (`Align public docs with E75 final curriculum runner`) |
+| Docs alignment commit date | `2026-06-13T23:21:35+02:00` |
 | Repo cleanup head | `1459165ea4531123b5bfeb604bf48cbf9eafcc66` (`Reduce repo to Rust runtime surface`) |
 | Repo cleanup commit date | `2026-06-13T23:10:53+02:00` |
+| E74 base commit | `0879a2c004cf6a002bd5639d9cb7a759709a41aa` (`Extract Rust final bake API`) |
 | E73 base commit | `51cd82a11d8f1d2b98ee3e49538c7c26afdb767b` (`Add Rust final bake preflight`) |
 | E72 base commit | `fffc5a438078592c7ca97fd9a840fa5a7948b353` (`Add Rust curriculum resume preflight`) |
 | E71 base commit | `c9dcad0153d92ab3c3d2e4d89b4d1db259e94200` (`Add Rust curriculum queue preflight`) |
@@ -199,10 +202,11 @@ runtime slice at branch cleanup: 51cd82a11d8f1d2b98ee3e49538c7c26afdb767b
 archive branch-head tags retained: 52
 ```
 
-Updated runtime after E74 API extraction:
+Updated runtime after E75 final curriculum runner:
 
 ```text
-current runtime slice: 0879a2c004cf6a002bd5639d9cb7a759709a41aa
+current runtime slice: 3f519732949b73d5b55ae90a740381ca81143948
+current docs alignment head: 75bac550d0d0f08e6d88463d3c238a17a0095a18
 current cleanup head: 1459165ea4531123b5bfeb604bf48cbf9eafcc66
 ```
 
@@ -305,7 +309,7 @@ Retained on active `main`:
 vraxion-runtime/
 README.md, BETA.md, CHANGELOG.md, VALIDATED_FINDINGS.md
 docs/CURRENT_STATUS.md, docs/GETTING_STARTED.md, docs/VERSION.json
-E73 and E74 final-bake evidence docs and artifact samples
+E73, E74, and E75 final-bake/final-training evidence docs and artifact samples
 legal docs
 GitHub Pages front door
 ```
@@ -325,8 +329,29 @@ cargo run --release -p vraxion-runtime --bin final_bake_preflight -- 1000 target
 git diff --check                                             pass
 ```
 
+Additional validation recorded for the E75 docs alignment head:
+
+```text
+cargo fmt --check -p vraxion-runtime                         pass
+cargo clippy -p vraxion-runtime --all-targets -- -D warnings pass
+cargo test --workspace                                       47/47 pass
+cargo run --release -p vraxion-runtime --bin final_bake_preflight -- 1000 target/ci/e75_final_bake_smoke
+  passed=true
+  resume_passed=true
+  final_checksum_match=true
+cargo run --release -p vraxion-runtime --bin final_training_runner -- 1000 target/ci/e75_final_training_smoke --preflight-rounds 100 --checkpoint-interval 100
+  passed=true
+  completed_queues=1000
+  completed_lessons=4000
+  promoted_count=4000
+  generated_pocket_count=16
+  bad_commit_rate=0.000000
+  unsafe_promotion_rate=0.000000
+  checkpoint_written=true
+```
+
 ## Next Actions
 
 1. Review whether timeline-referenced media should stay in the wiki root or move to repo docs.
-2. Verify GitHub Actions on the E74 cleanup head after push.
-3. Cut a new release only after the E74+ surface is verified and intentionally packaged.
+2. Verify GitHub Actions on the E75 docs alignment head after push.
+3. Cut a new release only after the E75+ surface is verified and intentionally packaged.

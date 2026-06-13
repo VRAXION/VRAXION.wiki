@@ -16,18 +16,19 @@ The online source of truth is the GitHub `main` branch. The current Rust runtime
 
 ```text
 active_branch = main
-runtime_slice = 0879a2c004cf6a002bd5639d9cb7a759709a41aa
-runtime_subject = Extract Rust final bake API
-base = 51cd82a11d8f1d2b98ee3e49538c7c26afdb767b Add Rust final bake preflight
-base-2 = fffc5a438078592c7ca97fd9a840fa5a7948b353 Add Rust curriculum resume preflight
-base-3 = c9dcad0153d92ab3c3d2e4d89b4d1db259e94200 Add Rust curriculum queue preflight
-base-4 = 9accc081855c6bfd960b25e8b1d85b78031fa62f Add Rust curriculum runner preflight
-base-5 = 8b00c352128b67fe6263258ac4a8ace7b4e082b6 Consolidate persistent pocket library in Rust
+runtime_slice = 3f519732949b73d5b55ae90a740381ca81143948
+runtime_subject = Add Rust final curriculum runner
+base = 0879a2c004cf6a002bd5639d9cb7a759709a41aa Extract Rust final bake API
+base-2 = 51cd82a11d8f1d2b98ee3e49538c7c26afdb767b Add Rust final bake preflight
+base-3 = fffc5a438078592c7ca97fd9a840fa5a7948b353 Add Rust curriculum resume preflight
+base-4 = c9dcad0153d92ab3c3d2e4d89b4d1db259e94200 Add Rust curriculum queue preflight
+base-5 = 9accc081855c6bfd960b25e8b1d85b78031fa62f Add Rust curriculum runner preflight
+base-6 = 8b00c352128b67fe6263258ac4a8ace7b4e082b6 Consolidate persistent pocket library in Rust
 ```
 
-Repo cleanup commits may sit above the runtime slice on `main`; the runtime identity is the E74 commit above until a newer runtime slice is promoted.
+Public docs commits may sit above the runtime slice on `main`; the runtime identity is the E75 commit above until a newer runtime slice is promoted.
 
-The current winning line is E74 on top of E73, E72, E71, E70, and E69:
+The current winning line is E75 on top of E74, E73, E72, E71, E70, and E69:
 
 - **E69:** Rust persistent Pocket Library store: registry, tokens, artifacts, ledgers, guarded load, alias survival, tamper/token/ABI/lifecycle/stale-token blocks, concurrent stale-write block, safe promotion, and reload snapshot.
 - **E70:** Rust curriculum runner preflight on top of the persistent Pocket Library base.
@@ -35,6 +36,7 @@ The current winning line is E74 on top of E73, E72, E71, E70, and E69:
 - **E72:** Rust curriculum resume preflight on top of the queue layer.
 - **E73:** Rust final-bake preflight that validates the locked mechanics from one consolidated binary.
 - **E74:** Rust final-bake API extraction that preserves the CLI preflight artifact contract while making the gate reusable from code.
+- **E75:** Rust final curriculum pocket-generation runner with preflight gating, progress/checkpoint writeout, resume, and Pocket Library growth.
 
 ## Public Status
 

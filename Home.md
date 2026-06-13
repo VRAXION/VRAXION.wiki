@@ -16,6 +16,8 @@ The online source of truth is the GitHub `main` branch. The current Rust runtime
 
 ```text
 active_branch = main
+current_release = v5.0.0-e75.0
+current_main_head = c7efddcdaf69737e761b57216cb58694f6799b6d
 runtime_slice = 3f519732949b73d5b55ae90a740381ca81143948
 runtime_subject = Add Rust final curriculum runner
 base = 0879a2c004cf6a002bd5639d9cb7a759709a41aa Extract Rust final bake API
@@ -42,12 +44,13 @@ The current winning line is E75 on top of E74, E73, E72, E71, E70, and E69:
 
 ```text
 Active branch: main
+Current GitHub release: v5.0.0-e75.0
 Historical branch heads: archived under archive/branches/2026-06-13/*
 Repo snapshot before public-surface cleanup: archive/repo/pre-e74-public-surface-cleanup-2026-06-13
 Wiki backup before cleanup: archive/wiki/pre-consolidation-2026-06-13
 ```
 
-The public surface is being consolidated around the current Rust mainline. Older wiki pages and branch refs are historical material, not active product guidance, unless they are explicitly carried forward by the timeline or current implementation pages.
+The public surface is consolidated around the current Rust mainline. Older wiki pages, releases, and branch refs are historical material, not active product guidance, unless they are explicitly carried forward by the timeline or current implementation pages.
 
 ## Read Next
 

@@ -4,13 +4,14 @@ Last updated: 2026-06-13
 
 This is the compact public sync surface for the current research thread.
 Finished gates are marked as done. Running cleanup or experiments are marked as
-running. Generated `output/` data is not tracked in Git.
+running. Generated run data belongs in explicit local or `target/` paths and is
+not tracked by default.
 
 ## Current Snapshot
 
 ```text
 Release-ready mainline cleanup:
-[==========] branch/archive/wiki/repo public surface reduced; E75 docs/wiki catch-up pending final verification
+[==========] branch/archive/wiki/repo/release/metadata surface reduced and verified for E75
 
 [1] Winning mainline
     DONE: E69 pushed to main
@@ -24,6 +25,9 @@ Release-ready mainline cleanup:
     DONE: cleanup head = 1459165e Reduce repo to Rust runtime surface
     DONE: docs alignment head = 75bac550 Align public docs with E75 final curriculum runner
     DONE: workflow cleanup head = 03629e06 Remove duplicate CodeQL workflow
+    DONE: ignore cleanup head = 41fc0af8 Prune legacy ignore rules
+    DONE: release surface head = c7efddcd Record E75 release surface
+    DONE: latest GitHub release = v5.0.0-e75.0
 
 [2] Branch preservation before deletion
     DONE: 52 online non-main branch heads archived under archive/branches/2026-06-13/*
@@ -44,8 +48,14 @@ Release-ready mainline cleanup:
     DONE: tracked files reduced 2968 -> 70
     DONE: stale instnct-core/Python/Rust SDK/tools/scripts/probes/data/output/docs residue removed
     DONE: retained vraxion-runtime, current docs, E73/E74/E75 evidence, legal, and Pages front door
+    DONE: legacy .gitignore rules for removed instnct/Python/Rust/output surfaces pruned
 
-[5] Commercial readiness target
+[5] Release and metadata cleanup
+    DONE: GitHub latest release moved from old beta to v5.0.0-e75.0
+    DONE: repo description aligned to E75 Rust runtime and royalty-use Community Source license
+    DONE: repo topics reduced to current Rust/AI/self-wiring/INSTNCT surface
+
+[6] Commercial readiness target
     Keep only E75/mainline code, current public docs, protected timeline/archive pages,
     and explicit archive refs for historical material.
 ```
@@ -59,10 +69,14 @@ Release-ready mainline cleanup:
 ```text
 repo: VRAXION/VRAXION
 branch: main
+current_release: v5.0.0-e75.0
+current_main_head: c7efddcdaf69737e761b57216cb58694f6799b6d Record E75 release surface
 runtime_slice: 3f519732949b73d5b55ae90a740381ca81143948
 runtime_subject: Add Rust final curriculum runner
 docs_alignment_head: 75bac550d0d0f08e6d88463d3c238a17a0095a18 Align public docs with E75 final curriculum runner
 workflow_cleanup_head: 03629e06ca181983293f4b3892bbd7efac21637d Remove duplicate CodeQL workflow
+ignore_cleanup_head: 41fc0af81d1aec27220a653fdfc8666f748a228f Prune legacy ignore rules
+release_surface_head: c7efddcdaf69737e761b57216cb58694f6799b6d Record E75 release surface
 base: 0879a2c004cf6a002bd5639d9cb7a759709a41aa Extract Rust final bake API
 ```
 
@@ -116,6 +130,19 @@ cargo run --release -p vraxion-runtime --bin final_training_runner -- 1000 targe
 removed .github/workflows/codeql.yml
 reason: GitHub default CodeQL setup is enabled; duplicate advanced CodeQL workflow could not upload SARIF.
 default CodeQL dynamic run remains the code scanning source.
+```
+
+- Final public-surface cleanup after the E75 docs alignment:
+
+```text
+41fc0af8 Prune legacy ignore rules
+  removed stale .gitignore rules for deleted instnct-core, Python, Rust, output, Linear, C-binary, and grower scratch surfaces
+  verification: stale surface rg scan empty; git diff --check pass; CI/Pages/CodeQL success
+
+c7efddcd Record E75 release surface
+  records v5.0.0-e75.0 as the current GitHub release in README/BETA/VERSION/status/getting-started/changelog
+  GitHub latest release: v5.0.0-e75.0
+  repo metadata: description and topics aligned to E75 Rust runtime, self-wiring, INSTNCT, and Community Source licensing
 ```
 
 ## 2026-06-13 - E74 Rust API extraction and repo public-surface cleanup

@@ -1,6 +1,6 @@
 # VRAXION Consolidation Archive - 2026-06-13
 
-Status: branch cleanup complete; wiki public surface reduced; repo public surface reduced; E75 runtime slice recorded.
+Status: branch cleanup complete; wiki public surface reduced; repo public surface reduced; release/metadata surface aligned to E75.
 
 This page records the non-destructive archive layer for the June 13, 2026 GitHub cleanup. The goal is to reduce the public repo and wiki to the current winning line while preserving historical branch heads and wiki content under explicit refs before deletion.
 
@@ -10,10 +10,13 @@ This page records the non-destructive archive layer for the June 13, 2026 GitHub
 |---|---|
 | Main repo | `VRAXION/VRAXION` |
 | Default branch | `main` |
+| Current GitHub release | `v5.0.0-e75.0` |
 | Current runtime slice commit | `3f519732949b73d5b55ae90a740381ca81143948` |
 | Runtime slice subject | `Add Rust final curriculum runner` |
 | Runtime commit date | `2026-06-13T23:14:49+02:00` |
-| Current main head | `03629e06ca181983293f4b3892bbd7efac21637d` (`Remove duplicate CodeQL workflow`) |
+| Current main head | `c7efddcdaf69737e761b57216cb58694f6799b6d` (`Record E75 release surface`) |
+| Legacy ignore cleanup head | `41fc0af81d1aec27220a653fdfc8666f748a228f` (`Prune legacy ignore rules`) |
+| Workflow cleanup head | `03629e06ca181983293f4b3892bbd7efac21637d` (`Remove duplicate CodeQL workflow`) |
 | Current docs alignment head | `75bac550d0d0f08e6d88463d3c238a17a0095a18` (`Align public docs with E75 final curriculum runner`) |
 | Docs alignment commit date | `2026-06-13T23:21:35+02:00` |
 | Repo cleanup head | `1459165ea4531123b5bfeb604bf48cbf9eafcc66` (`Reduce repo to Rust runtime surface`) |
@@ -207,7 +210,11 @@ Updated runtime after E75 final curriculum runner:
 
 ```text
 current runtime slice: 3f519732949b73d5b55ae90a740381ca81143948
-current main head: 03629e06ca181983293f4b3892bbd7efac21637d
+current main head: c7efddcdaf69737e761b57216cb58694f6799b6d
+current release: v5.0.0-e75.0
+current release surface head: c7efddcdaf69737e761b57216cb58694f6799b6d
+legacy ignore cleanup head: 41fc0af81d1aec27220a653fdfc8666f748a228f
+workflow cleanup head: 03629e06ca181983293f4b3892bbd7efac21637d
 current docs alignment head: 75bac550d0d0f08e6d88463d3c238a17a0095a18
 current cleanup head: 1459165ea4531123b5bfeb604bf48cbf9eafcc66
 ```
@@ -352,8 +359,34 @@ cargo run --release -p vraxion-runtime --bin final_training_runner -- 1000 targe
   checkpoint_written=true
 ```
 
-## Next Actions
+## Completed Release And Metadata Cleanup
 
-1. Review whether timeline-referenced media should stay in the wiki root or move to repo docs.
-2. Verify GitHub Actions on the E75 docs alignment head after push.
-3. Cut a new release only after the E75+ surface is verified and intentionally packaged.
+The active GitHub release and repository metadata were aligned after repo cleanup so the GitHub front door no longer points at stale beta/Python/CUDA-era surfaces.
+
+```text
+latest GitHub release: v5.0.0-e75.0
+release title: VRAXION v5.0.0-e75.0 - E75 Rust final curriculum runner
+repo description: VRAXION - INSTNCT: Rust self-wiring graph runtime with E75 final curriculum runner and royalty-use Community Source license
+repo topics: ai, rust, machine-learning, graph-neural-network, gradient-free, self-wiring, instnct, vraxion, community-source
+```
+
+Active metadata removed:
+
+```text
+description term removed: noncommercial
+topics removed: python, cuda, kernel, infinite, learning, machine, manifold, research, riemann, surface, time
+old latest release displaced: v5.0.0-beta.3
+```
+
+Validation after final repo cleanup:
+
+```text
+stale repo surface rg scan: empty
+git diff --check: pass
+GitHub Actions on 41fc0af8: CI success, Pages success, CodeQL success
+```
+
+## Future Optional Cleanup
+
+1. If a later docs/media pass wants a smaller wiki root, move timeline-referenced media only after links are normalized and the timeline still renders.
+2. Cut the next release only after a newer runtime slice passes the same evidence gate.

@@ -3,41 +3,17 @@
 ## Core Surfaces
 
 - [Vraxion Home](Home)
-- [Current Status](Current-Status)
-- [Bounded Release Status](Bounded-Release-Status)
-- [Open-Vocab Capability Track](Open-Vocab-Capability-Track)
-- [Next Week Handoff](Next-Week-Handoff)
 - [INSTNCT Architecture](INSTNCT-Architecture)
 - [Research Process & Archive](Timeline-Archive)
+- [Day-to-Day Research Timeline](Day-to-Day-Research-Timeline)
 - [Consolidation Archive 2026-06-13](Consolidation-Archive-2026-06-13)
-- [Research Name Glossary](Research-Name-Glossary)
-- [Research Scoreboard](Research-Scoreboard)
-- [AnchorWeave / AnchorCell Setup](AnchorWeave-AnchorCell-Setup)
-- [A Geometry Audit Revival](A-GeometryAuditRevival)
-- [A Hidden Natural Margin Polish](A-HiddenNaturalMarginPolish)
-- [A Hidden Natural Int8 Artifact](A-HiddenNatural-Int8-Artifact)
-- [A-v2 Native Int8 Seed Sweep](A-v2-Native-Int8-Seed-Sweep)
-- [A-v2 H12 Int8 Geometry Polish](A-v2-H12-Int8-Geometry-Polish)
-- [A-v2 AB Compatibility Gate](A-v2-AB-Compatibility-Gate)
-
-## Theoretical Framework
-
-- [Local Constructability Framework](Local-Constructability-Framework)
-  - [Interference Dynamics](Interference-Dynamics)
-  - [Mutation-Selection Dynamics](Mutation-Selection-Dynamics)
-  - [Constructed Computation](Constructed-Computation)
-  - [Speculative — Cognitive Emergence](Cognitive-Emergence-Speculative)
-- [Grounded Modular Self-Controller](Grounded-Modular-Self-Controller)
-- [Theory of Thought](Theory-of-Thought) *(superseded)*
-- [Structured Chaos Theory](Structured-Chaos-Theory) *(superseded)*
+- [Rust Implementation Surface](v5-Rust-Port-Benchmarks)
 
 ## Implementation
 
-- [Rust Implementation Surface](v5-Rust-Port-Benchmarks)
-- [Inventions & Candidate Primitives](VRAXION-Inventions)
-- [D9 Latent Genome Compiler](D9-Latent-Genome-Compiler)
-- [D10 HDS Basin & State Identity Finding](D10-HDS-Basin-State-Identity-Finding)
-- [D10 Release Readiness Gate](D10-Release-Readiness-Gate)
+- Current mainline: `main @ 9accc081`
+- Archived branch heads: `archive/branches/2026-06-13/*`
+- Wiki backup: `archive/wiki/pre-consolidation-2026-06-13`
 
 ## Public Links
 

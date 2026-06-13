@@ -1,6 +1,6 @@
 # VRAXION Consolidation Archive - 2026-06-13
 
-Status: branch cleanup complete; wiki page cleanup in progress.
+Status: branch cleanup complete; wiki page cleanup batch 1 complete.
 
 This page records the non-destructive archive layer for the June 13, 2026 GitHub cleanup. The goal is to reduce the public repo and wiki to the current winning line while preserving historical branch heads and wiki content under explicit refs before deletion.
 
@@ -192,8 +192,29 @@ remaining main head: 9accc081855c6bfd960b25e8b1d85b78031fa62f
 archive branch-head tags retained: 52
 ```
 
+## Completed Wiki Cleanup Batch 1
+
+The first wiki deletion batch removed stale pages that were either unreferenced or referenced only by the old sidebar. The full content remains preserved in `archive/wiki/pre-consolidation-2026-06-13`.
+
+```text
+deleted wiki pages in batch 1: 13
+A-GeometryAuditRevival.md
+A-HiddenNatural-Int8-Artifact.md
+A-HiddenNaturalMarginPolish.md
+A-v2-AB-Compatibility-Gate.md
+A-v2-H12-Int8-Geometry-Polish.md
+A-v2-Native-Int8-Seed-Sweep.md
+AnchorWeave-AnchorCell-Setup.md
+COMPRESSION_LOOP.md
+D9-Latent-Genome-Compiler.md
+Research-Name-Glossary.md
+Research-Scoreboard.md
+Structured-Chaos-Theory.md
+VRAXION-Inventions.md
+```
+
 ## Next Actions
 
-1. Compress wiki archive/delete candidates into the protected timeline pages.
-2. Delete stale wiki pages after link checks and timeline capture.
-3. Rewrite the retained public wiki surface around the current E70-on-E69 mainline.
+1. Rewrite `Home.md`, `INSTNCT-Architecture.md`, and `v5-Rust-Port-Benchmarks.md` around the current E70-on-E69 mainline.
+2. Remove or rewrite stale links from retained pages.
+3. Delete the next stale wiki batch after link checks and timeline capture.

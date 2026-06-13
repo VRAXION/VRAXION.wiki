@@ -10,9 +10,10 @@ This page records the non-destructive archive layer for the June 13, 2026 GitHub
 |---|---|
 | Main repo | `VRAXION/VRAXION` |
 | Default branch | `main` |
-| Current winning commit | `c9dcad0153d92ab3c3d2e4d89b4d1db259e94200` |
-| Commit subject | `Add Rust curriculum queue preflight` |
-| Commit date | `2026-06-13T19:55:59Z` |
+| Current winning commit | `fffc5a438078592c7ca97fd9a840fa5a7948b353` |
+| Commit subject | `Add Rust curriculum resume preflight` |
+| Commit date | `2026-06-13T20:13:35Z` |
+| E71 base commit | `c9dcad0153d92ab3c3d2e4d89b4d1db259e94200` (`Add Rust curriculum queue preflight`) |
 | E70 base commit | `9accc081855c6bfd960b25e8b1d85b78031fa62f` (`Add Rust curriculum runner preflight`) |
 | E69 base commit | `8b00c352128b67fe6263258ac4a8ace7b4e082b6` (`Consolidate persistent pocket library in Rust`) |
 | Wiki branch | `master` |
@@ -189,7 +190,7 @@ The following active branch refs were deleted after archive-tag verification:
 ```text
 deleted active non-main branch refs: 52
 remaining active branch refs: main
-remaining main head: c9dcad0153d92ab3c3d2e4d89b4d1db259e94200
+remaining main head: fffc5a438078592c7ca97fd9a840fa5a7948b353
 archive branch-head tags retained: 52
 ```
 
@@ -216,7 +217,7 @@ VRAXION-Inventions.md
 
 ## Completed Wiki Cleanup Batch 2
 
-After rewriting `Home.md` around the current E70-on-E69 mainline, the following stale pages became unreferenced from retained wiki surfaces and were removed. The full content remains preserved in `archive/wiki/pre-consolidation-2026-06-13`.
+After rewriting `Home.md` around the current Rust mainline, the following stale pages became unreferenced from retained wiki surfaces and were removed. The full content remains preserved in `archive/wiki/pre-consolidation-2026-06-13`.
 
 ```text
 deleted wiki pages in batch 2: 12
@@ -255,6 +256,6 @@ rewritten day-to-day references: 16
 
 ## Next Actions
 
-1. Rewrite `INSTNCT-Architecture.md` and `v5-Rust-Port-Benchmarks.md` around the current E71-on-E70-on-E69 mainline.
-2. Review whether timeline-referenced media should stay in the wiki root or move to repo docs.
-3. Verify final wiki link surface after each rewrite.
+1. Review whether timeline-referenced media should stay in the wiki root or move to repo docs.
+2. Audit main-repo docs and public release surfaces for stale beta/byte-pipeline claims.
+3. Verify final wiki/repo link surface after each rewrite.

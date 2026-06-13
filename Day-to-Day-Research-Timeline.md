@@ -17,7 +17,7 @@ Release-ready mainline cleanup:
     DONE: E70 pushed to main on top of E69
     DONE: E71 pushed to main on top of E70
     DONE: E72 pushed to main on top of E71
-    DONE: main = fffc5a43 Add Rust curriculum resume preflight
+    DONE: runtime slice = fffc5a43 Add Rust curriculum resume preflight
 
 [2] Branch preservation before deletion
     DONE: 52 online non-main branch heads archived under archive/branches/2026-06-13/*
@@ -47,8 +47,8 @@ Release-ready mainline cleanup:
 ```text
 repo: VRAXION/VRAXION
 branch: main
-commit: fffc5a438078592c7ca97fd9a840fa5a7948b353
-subject: Add Rust curriculum resume preflight
+runtime_slice: fffc5a438078592c7ca97fd9a840fa5a7948b353
+runtime_subject: Add Rust curriculum resume preflight
 date: 2026-06-13T20:13:35Z
 base: c9dcad0153d92ab3c3d2e4d89b4d1db259e94200 Add Rust curriculum queue preflight
 base-2: 9accc081855c6bfd960b25e8b1d85b78031fa62f Add Rust curriculum runner preflight

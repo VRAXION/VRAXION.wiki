@@ -6,9 +6,9 @@ This is the active Rust-facing wiki surface. It intentionally excludes old bench
 
 ```text
 repo = VRAXION/VRAXION
-branch = main
-head = fffc5a438078592c7ca97fd9a840fa5a7948b353
-subject = Add Rust curriculum resume preflight
+active_branch = main
+runtime_slice = fffc5a438078592c7ca97fd9a840fa5a7948b353
+runtime_subject = Add Rust curriculum resume preflight
 ```
 
 ## Current Rust Mainline

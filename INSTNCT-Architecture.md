@@ -6,11 +6,12 @@ INSTNCT is the current Vraxion architecture line: a Rust-first, gradient-free sy
 
 ## Current Mainline
 
-The source of truth is GitHub `main`:
+The source of truth is GitHub `main`. The current Rust runtime slice on that branch is:
 
 ```text
-main = fffc5a438078592c7ca97fd9a840fa5a7948b353
-subject = Add Rust curriculum resume preflight
+active_branch = main
+runtime_slice = fffc5a438078592c7ca97fd9a840fa5a7948b353
+runtime_subject = Add Rust curriculum resume preflight
 ```
 
 The current stack is:

@@ -10,8 +10,8 @@ This page records the non-destructive archive layer for the June 13, 2026 GitHub
 |---|---|
 | Main repo | `VRAXION/VRAXION` |
 | Default branch | `main` |
-| Current winning commit | `fffc5a438078592c7ca97fd9a840fa5a7948b353` |
-| Commit subject | `Add Rust curriculum resume preflight` |
+| Current runtime slice commit | `fffc5a438078592c7ca97fd9a840fa5a7948b353` |
+| Runtime slice subject | `Add Rust curriculum resume preflight` |
 | Commit date | `2026-06-13T20:13:35Z` |
 | E71 base commit | `c9dcad0153d92ab3c3d2e4d89b4d1db259e94200` (`Add Rust curriculum queue preflight`) |
 | E70 base commit | `9accc081855c6bfd960b25e8b1d85b78031fa62f` (`Add Rust curriculum runner preflight`) |
@@ -190,7 +190,7 @@ The following active branch refs were deleted after archive-tag verification:
 ```text
 deleted active non-main branch refs: 52
 remaining active branch refs: main
-remaining main head: fffc5a438078592c7ca97fd9a840fa5a7948b353
+current runtime slice: fffc5a438078592c7ca97fd9a840fa5a7948b353
 archive branch-head tags retained: 52
 ```
 

@@ -12,15 +12,18 @@ Vraxion is building **INSTNCT**: a gradient-free, self-wiring architecture whose
 
 ## Current Mainline
 
-The online source of truth is the GitHub `main` branch:
+The online source of truth is the GitHub `main` branch. The current Rust runtime slice on that branch is:
 
 ```text
-main = fffc5a438078592c7ca97fd9a840fa5a7948b353
-subject = Add Rust curriculum resume preflight
+active_branch = main
+runtime_slice = fffc5a438078592c7ca97fd9a840fa5a7948b353
+runtime_subject = Add Rust curriculum resume preflight
 base = c9dcad0153d92ab3c3d2e4d89b4d1db259e94200 Add Rust curriculum queue preflight
 base-2 = 9accc081855c6bfd960b25e8b1d85b78031fa62f Add Rust curriculum runner preflight
 base-3 = 8b00c352128b67fe6263258ac4a8ace7b4e082b6 Consolidate persistent pocket library in Rust
 ```
+
+Docs cleanup commits may sit above the runtime slice on `main`; the runtime identity remains the E72 commit above until a newer runtime slice is promoted.
 
 The current winning line is E72 on top of E71, E70, and E69:
 

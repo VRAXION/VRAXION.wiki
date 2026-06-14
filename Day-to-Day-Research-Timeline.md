@@ -1,6 +1,6 @@
 # VRAXION Day-to-Day Research Timeline
 
-Last updated: 2026-06-13
+Last updated: 2026-06-14
 
 This is the compact public sync surface for the current research thread.
 Finished gates are marked as done. Running cleanup or experiments are marked as
@@ -10,8 +10,8 @@ not tracked by default.
 ## Current Snapshot
 
 ```text
-Release-ready mainline cleanup:
-[==========] branch/archive/wiki/repo/release/metadata surface reduced and verified for E75
+Release-ready mainline cleanup and E78 public release alignment:
+[==========] branch/archive/wiki/repo/release/metadata surface reduced and verified for E78
 
 [1] Winning mainline
     DONE: E69 pushed to main
@@ -21,13 +21,17 @@ Release-ready mainline cleanup:
     DONE: E73 pushed to main on top of E72
     DONE: E74 pushed to main on top of E73
     DONE: E75 pushed to main on top of E74
-    DONE: runtime slice = 3f519732 Add Rust final curriculum runner
+    DONE: E76 pushed to main on top of E75
+    DONE: E77 pushed to main on top of E76
+    DONE: E78 pushed to main on top of E77
+    DONE: runtime slice = 5f335cec Add canonical final train entrypoint
     DONE: cleanup head = 1459165e Reduce repo to Rust runtime surface
     DONE: docs alignment head = 75bac550 Align public docs with E75 final curriculum runner
     DONE: workflow cleanup head = 03629e06 Remove duplicate CodeQL workflow
     DONE: ignore cleanup head = 41fc0af8 Prune legacy ignore rules
     DONE: release surface head = c7efddcd Record E75 release surface
-    DONE: latest GitHub release = v5.0.0-e75.0
+    DONE: E78 public docs/release alignment head = ecea84d7 Align public release surface to E78 final train
+    DONE: latest GitHub release = v5.0.0-e78.0
 
 [2] Branch preservation before deletion
     DONE: 52 online non-main branch heads archived under archive/branches/2026-06-13/*
@@ -41,7 +45,7 @@ Release-ready mainline cleanup:
     DONE: Home rewritten and 12 stale wiki pages deleted in batch 2
     DONE: legacy Theory-of-Thought page deleted in batch 3 after link rewrite
     DONE: D20 detail links rewritten and D20 page deleted in batch 4
-    DONE: active wiki pages aligned to E75 runtime slice
+    DONE: active wiki pages advanced to the E78 runtime slice after the June 13 cleanup record
 
 [4] Repo public-surface cleanup
     DONE: pre-cleanup repo snapshot archived under archive/repo/pre-e74-public-surface-cleanup-2026-06-13
@@ -53,15 +57,79 @@ Release-ready mainline cleanup:
 [5] Release and metadata cleanup
     DONE: GitHub latest release moved from old beta to v5.0.0-e75.0
     DONE: old v5.0.0-beta.3 release marked prerelease instead of stable latest
-    DONE: repo description aligned to E75 Rust runtime and royalty-use Community Source license
+    DONE: repo description advanced from E75 runtime wording to E78 canonical final_train wording
     DONE: repo topics reduced to current Rust/AI/self-wiring/INSTNCT surface
+    DONE: GitHub latest release moved from v5.0.0-e75.0 to v5.0.0-e78.0
+    DONE: repo description aligned to E78 canonical final_train entrypoint
 
 [6] Commercial readiness target
-    Keep only E75/mainline code, current public docs, protected timeline/archive pages,
+    Keep only E78/mainline code, current public docs, protected timeline/archive pages,
     and explicit archive refs for historical material.
+    Next gate: final training data/curriculum/inference readiness, not claimed by E78.
 ```
 
 ## Day-by-Day Timeline
+
+## 2026-06-14 - E78 canonical final_train entrypoint and public release alignment
+
+- Online source of truth advanced after E75:
+
+```text
+repo: VRAXION/VRAXION
+branch: main
+current_release: v5.0.0-e78.0
+current_main_head: ecea84d7eac1836ff554ffd2e024ca4e2072df0c Align public release surface to E78 final train
+runtime_slice: 5f335cec3502d6c932e2f40c5c5a3a389eb44b7e
+runtime_subject: Add canonical final train entrypoint
+base: 7e91aaaa8a5e1571f60d06baa0b00c56e096c5cc Add global Pocket Library merge supervisor
+base-2: 3b44cfe0a246ce19677c595143877af27c381c6e Add Rust final training supervisor
+base-3: 3f519732949b73d5b55ae90a740381ca81143948 Add Rust final curriculum runner
+```
+
+- E76/E77/E78 add the final-training-facing runtime surface:
+
+```text
+E76 final training supervisor: lane-level progress, heartbeat, partial summaries, guarded promotions
+E77 global Pocket Library merge supervisor: dedupe, redundant-clone block, global summaries
+E78 canonical final_train command: preflight + supervisor + global merge + artifact checks
+```
+
+- Public docs/release alignment completed:
+
+```text
+latest GitHub release: v5.0.0-e78.0
+repo description: E78 canonical final_train entrypoint + Community Source license
+README/BETA/VERSION/status/getting-started/changelog/Pages: aligned to E78
+CI smoke: final_bake_preflight + canonical final_train smoke
+wiki front-door pages: aligned to E78 current runtime/release boundary
+```
+
+- Local validation for the E78 release/docs head:
+
+```text
+cargo fmt --check -p vraxion-runtime                         pass
+cargo clippy -p vraxion-runtime --all-targets -- -D warnings pass
+cargo test -p vraxion-runtime                                50/50 pass
+cargo test --workspace                                       50/50 pass
+cargo run --release -p vraxion-runtime --bin final_bake_preflight -- 1000 target/ci/e78_final_bake_smoke
+  passed=true
+  resume_passed=true
+  final_checksum_match=true
+cargo run --release -p vraxion-runtime --bin final_train -- 3 8 target/ci/e78_final_train_smoke --preflight-rounds 4 --checkpoint-interval 4
+  passed=true
+  lanes=3
+  total_rounds=24
+  global_generated_pocket_count=16
+  duplicate_candidates_blocked=32
+  redundant_clone_block_rate=1.000000
+```
+
+- Claim boundary:
+
+```text
+E78 proves the canonical final-training entrypoint and audited lifecycle surface.
+It does not claim final production training data, trained weights, or open-ended inference readiness.
+```
 
 ## 2026-06-13 - E75 final curriculum runner and docs/wiki catch-up
 
@@ -144,7 +212,7 @@ c7efddcd Record E75 release surface
   records v5.0.0-e75.0 as the current GitHub release in README/BETA/VERSION/status/getting-started/changelog
   GitHub latest release: v5.0.0-e75.0
   old beta release v5.0.0-beta.3: prerelease, not latest
-  repo metadata: description and topics aligned to E75 Rust runtime, self-wiring, INSTNCT, and Community Source licensing
+  repo metadata at that time: E75 Rust runtime, self-wiring, INSTNCT, and Community Source licensing
 ```
 
 ## 2026-06-13 - E74 Rust API extraction and repo public-surface cleanup

@@ -16,21 +16,24 @@ The online source of truth is the GitHub `main` branch. The current Rust runtime
 
 ```text
 active_branch = main
-current_release = v5.0.0-e75.0
-current_main_head = c7efddcdaf69737e761b57216cb58694f6799b6d
-runtime_slice = 3f519732949b73d5b55ae90a740381ca81143948
-runtime_subject = Add Rust final curriculum runner
-base = 0879a2c004cf6a002bd5639d9cb7a759709a41aa Extract Rust final bake API
-base-2 = 51cd82a11d8f1d2b98ee3e49538c7c26afdb767b Add Rust final bake preflight
-base-3 = fffc5a438078592c7ca97fd9a840fa5a7948b353 Add Rust curriculum resume preflight
-base-4 = c9dcad0153d92ab3c3d2e4d89b4d1db259e94200 Add Rust curriculum queue preflight
-base-5 = 9accc081855c6bfd960b25e8b1d85b78031fa62f Add Rust curriculum runner preflight
-base-6 = 8b00c352128b67fe6263258ac4a8ace7b4e082b6 Consolidate persistent pocket library in Rust
+current_release = v5.0.0-e78.0
+current_main_head = ecea84d7eac1836ff554ffd2e024ca4e2072df0c
+runtime_slice = 5f335cec3502d6c932e2f40c5c5a3a389eb44b7e
+runtime_subject = Add canonical final train entrypoint
+base = 7e91aaaa8a5e1571f60d06baa0b00c56e096c5cc Add global Pocket Library merge supervisor
+base-2 = 3b44cfe0a246ce19677c595143877af27c381c6e Add Rust final training supervisor
+base-3 = 3f519732949b73d5b55ae90a740381ca81143948 Add Rust final curriculum runner
+base-4 = 0879a2c004cf6a002bd5639d9cb7a759709a41aa Extract Rust final bake API
+base-5 = 51cd82a11d8f1d2b98ee3e49538c7c26afdb767b Add Rust final bake preflight
+base-6 = fffc5a438078592c7ca97fd9a840fa5a7948b353 Add Rust curriculum resume preflight
+base-7 = c9dcad0153d92ab3c3d2e4d89b4d1db259e94200 Add Rust curriculum queue preflight
+base-8 = 9accc081855c6bfd960b25e8b1d85b78031fa62f Add Rust curriculum runner preflight
+base-9 = 8b00c352128b67fe6263258ac4a8ace7b4e082b6 Consolidate persistent pocket library in Rust
 ```
 
-Public docs commits may sit above the runtime slice on `main`; the runtime identity is the E75 commit above until a newer runtime slice is promoted.
+Public docs commits may sit above the runtime slice on `main`; the runtime identity is the E78 commit above until a newer runtime slice is promoted.
 
-The current winning line is E75 on top of E74, E73, E72, E71, E70, and E69:
+The current winning line is E78 on top of E77, E76, E75, E74, E73, E72, E71, E70, and E69:
 
 - **E69:** Rust persistent Pocket Library store: registry, tokens, artifacts, ledgers, guarded load, alias survival, tamper/token/ABI/lifecycle/stale-token blocks, concurrent stale-write block, safe promotion, and reload snapshot.
 - **E70:** Rust curriculum runner preflight on top of the persistent Pocket Library base.
@@ -39,18 +42,21 @@ The current winning line is E75 on top of E74, E73, E72, E71, E70, and E69:
 - **E73:** Rust final-bake preflight that validates the locked mechanics from one consolidated binary.
 - **E74:** Rust final-bake API extraction that preserves the CLI preflight artifact contract while making the gate reusable from code.
 - **E75:** Rust final curriculum pocket-generation runner with preflight gating, progress/checkpoint writeout, resume, and Pocket Library growth.
+- **E76:** Rust final training supervisor that runs lanes, writes heartbeat/progress/partial artifacts, and blocks unsafe promotions.
+- **E77:** Global Pocket Library merge supervisor that deduplicates lane outputs and records audited global library summaries.
+- **E78:** Canonical `final_train` entrypoint that wires supervisor, global merge, final-bake preflight, CI smoke, and release-facing artifact checks into one public command.
 
 ## Public Status
 
 ```text
 Active branch: main
-Current GitHub release: v5.0.0-e75.0
+Current GitHub release: v5.0.0-e78.0
 Historical branch heads: archived under archive/branches/2026-06-13/*
 Repo snapshot before public-surface cleanup: archive/repo/pre-e74-public-surface-cleanup-2026-06-13
 Wiki backup before cleanup: archive/wiki/pre-consolidation-2026-06-13
 ```
 
-The public surface is consolidated around the current Rust mainline. Older wiki pages, releases, and branch refs are historical material, not active product guidance, unless they are explicitly carried forward by the timeline or current implementation pages.
+The public surface is consolidated around the current Rust mainline and current latest release. Older wiki pages, releases, and branch refs are historical material, not active product guidance, unless they are explicitly carried forward by the timeline or current implementation pages.
 
 ## Read Next
 
@@ -64,4 +70,4 @@ The public surface is consolidated around the current Rust mainline. Older wiki 
 
 ## Claim Boundary
 
-Current mainline claims must match code on `main`. Historical probes, archived branches, and removed wiki pages are retained for auditability, but they are not default recommendations and should not be presented as the sellable model unless promoted back into `main` and the protected timeline.
+Current mainline claims must match code on `main`. Historical probes, archived branches, and removed wiki pages are retained for auditability, but they are not default recommendations and should not be presented as the sellable model unless promoted back into `main` and the protected timeline. E78 is a canonical final-training entrypoint and audited runtime surface; it is not a claim that final production training data, trained weights, or open-ended inference readiness are complete.

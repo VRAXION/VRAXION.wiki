@@ -1,6 +1,6 @@
 # VRAXION Consolidation Archive - 2026-06-13
 
-Status: branch cleanup complete; wiki public surface reduced; repo public surface reduced; release/metadata surface aligned to E75.
+Status: branch cleanup complete; wiki public surface reduced; repo public surface reduced; release/metadata surface aligned to E78.
 
 This page records the non-destructive archive layer for the June 13, 2026 GitHub cleanup. The goal is to reduce the public repo and wiki to the current winning line while preserving historical branch heads and wiki content under explicit refs before deletion.
 
@@ -10,14 +10,19 @@ This page records the non-destructive archive layer for the June 13, 2026 GitHub
 |---|---|
 | Main repo | `VRAXION/VRAXION` |
 | Default branch | `main` |
-| Current GitHub release | `v5.0.0-e75.0` |
-| Current runtime slice commit | `3f519732949b73d5b55ae90a740381ca81143948` |
-| Runtime slice subject | `Add Rust final curriculum runner` |
-| Runtime commit date | `2026-06-13T23:14:49+02:00` |
-| Current main head | `c7efddcdaf69737e761b57216cb58694f6799b6d` (`Record E75 release surface`) |
+| Current GitHub release | `v5.0.0-e78.0` |
+| Current runtime slice commit | `5f335cec3502d6c932e2f40c5c5a3a389eb44b7e` |
+| Runtime slice subject | `Add canonical final train entrypoint` |
+| Runtime commit date | `2026-06-14T02:17:41+02:00` |
+| Current main head | `ecea84d7eac1836ff554ffd2e024ca4e2072df0c` (`Align public release surface to E78 final train`) |
+| Current public docs/release alignment date | `2026-06-14T02:45:13+02:00` |
+| E77 global merge supervisor | `7e91aaaa8a5e1571f60d06baa0b00c56e096c5cc` (`Add global Pocket Library merge supervisor`) |
+| E76 final training supervisor | `3b44cfe0a246ce19677c595143877af27c381c6e` (`Add Rust final training supervisor`) |
+| E75 final curriculum runner | `3f519732949b73d5b55ae90a740381ca81143948` (`Add Rust final curriculum runner`) |
+| E75 release surface head | `c7efddcdaf69737e761b57216cb58694f6799b6d` (`Record E75 release surface`) |
 | Legacy ignore cleanup head | `41fc0af81d1aec27220a653fdfc8666f748a228f` (`Prune legacy ignore rules`) |
 | Workflow cleanup head | `03629e06ca181983293f4b3892bbd7efac21637d` (`Remove duplicate CodeQL workflow`) |
-| Current docs alignment head | `75bac550d0d0f08e6d88463d3c238a17a0095a18` (`Align public docs with E75 final curriculum runner`) |
+| E75 docs alignment head | `75bac550d0d0f08e6d88463d3c238a17a0095a18` (`Align public docs with E75 final curriculum runner`) |
 | Docs alignment commit date | `2026-06-13T23:21:35+02:00` |
 | Repo cleanup head | `1459165ea4531123b5bfeb604bf48cbf9eafcc66` (`Reduce repo to Rust runtime surface`) |
 | Repo cleanup commit date | `2026-06-13T23:10:53+02:00` |
@@ -30,6 +35,26 @@ This page records the non-destructive archive layer for the June 13, 2026 GitHub
 | Wiki branch | `master` |
 | Wiki pre-cleanup tag | `archive/wiki/pre-consolidation-2026-06-13` |
 | Repo pre-cleanup tag | `archive/repo/pre-e74-public-surface-cleanup-2026-06-13` |
+
+## Completed E78 Public Release Alignment
+
+After the June 13 cleanup, `main` advanced through E76, E77, and E78. The active public release surface was then aligned to E78:
+
+```text
+latest GitHub release: v5.0.0-e78.0
+release/docs head: ecea84d7eac1836ff554ffd2e024ca4e2072df0c
+runtime slice: 5f335cec3502d6c932e2f40c5c5a3a389eb44b7e
+runtime subject: Add canonical final train entrypoint
+repo description: E78 canonical final_train entrypoint + Community Source license
+```
+
+The E78 public surface adds the canonical final-training command and release-facing artifact contract:
+
+```text
+cargo run --release -p vraxion-runtime --bin final_train -- <lanes> <rounds-per-lane> <out-dir> --preflight-rounds <n> --checkpoint-interval <n>
+```
+
+Claim boundary: E78 proves the supervised runtime entrypoint, continuous writeout lifecycle, guarded promotions, and global merge path. It does not claim final production training data, trained weights, or open-ended inference readiness.
 
 ## Protected Timeline Pages
 
@@ -206,16 +231,19 @@ runtime slice at branch cleanup: 51cd82a11d8f1d2b98ee3e49538c7c26afdb767b
 archive branch-head tags retained: 52
 ```
 
-Updated runtime after E75 final curriculum runner:
+Updated runtime after E78 canonical final_train entrypoint:
 
 ```text
-current runtime slice: 3f519732949b73d5b55ae90a740381ca81143948
-current main head: c7efddcdaf69737e761b57216cb58694f6799b6d
-current release: v5.0.0-e75.0
-current release surface head: c7efddcdaf69737e761b57216cb58694f6799b6d
+current runtime slice: 5f335cec3502d6c932e2f40c5c5a3a389eb44b7e
+current main head: ecea84d7eac1836ff554ffd2e024ca4e2072df0c
+current release: v5.0.0-e78.0
+current release/docs surface head: ecea84d7eac1836ff554ffd2e024ca4e2072df0c
+E77 global merge supervisor: 7e91aaaa8a5e1571f60d06baa0b00c56e096c5cc
+E76 final training supervisor: 3b44cfe0a246ce19677c595143877af27c381c6e
+E75 final curriculum runner: 3f519732949b73d5b55ae90a740381ca81143948
 legacy ignore cleanup head: 41fc0af81d1aec27220a653fdfc8666f748a228f
 workflow cleanup head: 03629e06ca181983293f4b3892bbd7efac21637d
-current docs alignment head: 75bac550d0d0f08e6d88463d3c238a17a0095a18
+E75 docs alignment head: 75bac550d0d0f08e6d88463d3c238a17a0095a18
 current cleanup head: 1459165ea4531123b5bfeb604bf48cbf9eafcc66
 ```
 

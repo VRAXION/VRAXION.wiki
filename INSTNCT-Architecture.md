@@ -10,9 +10,9 @@ The source of truth is GitHub `main`. The current Rust runtime slice on that bra
 
 ```text
 active_branch = main
-runtime_slice = 3f519732949b73d5b55ae90a740381ca81143948
-runtime_subject = Add Rust final curriculum runner
-base_runtime_slice = 0879a2c004cf6a002bd5639d9cb7a759709a41aa E74 Rust final bake API extraction
+runtime_slice = 5f335cec3502d6c932e2f40c5c5a3a389eb44b7e
+runtime_subject = Add canonical final train entrypoint
+base_runtime_slice = 7e91aaaa8a5e1571f60d06baa0b00c56e096c5cc E77 global Pocket Library merge supervisor
 ```
 
 The current stack is:
@@ -25,6 +25,9 @@ E72  curriculum resume preflight
 E73  final-bake preflight
 E74  reusable final-bake API extraction
 E75  final curriculum pocket-generation runner
+E76  final training supervisor
+E77  global Pocket Library merge supervisor
+E78  canonical final_train entrypoint
 ```
 
 ## What Is Current
@@ -42,6 +45,9 @@ The sellable line is no longer the older beta/grower/byte-pipeline story. The ac
 - Unified final-bake preflight.
 - Reusable final-bake library API.
 - Final curriculum runner with progress, checkpoint, resume, and Pocket Library growth artifacts.
+- Final training supervisor with lane-level progress, heartbeat, partial summaries, and guarded promotion checks.
+- Global Pocket Library merge supervisor with duplicate blocking and audited global library summaries.
+- Canonical `final_train` command that wires preflight, supervised lanes, global merge, and release-facing artifact checks.
 
 ## Runtime Shape
 
@@ -54,6 +60,9 @@ Pocket Library store
   -> unified final-bake gate
   -> reusable final-bake API
   -> deterministic final curriculum runner
+  -> lane-level final training supervisor
+  -> global Pocket Library merge supervisor
+  -> canonical final_train entrypoint
   -> audited write-back only after successful promotion
 ```
 
@@ -67,6 +76,10 @@ The important boundary is governance: the system must be able to load a known-go
 | Curriculum runner/queue/resume/final-bake preflights | Current mainline |
 | Reusable final-bake Rust API | Current mainline |
 | Final curriculum pocket-generation runner | Current mainline |
+| Final training supervisor | Current mainline |
+| Global Pocket Library merge supervisor | Current mainline |
+| Canonical `final_train` entrypoint | Current mainline |
+| Final production training data / trained weights / open-ended inference | Not claimed by this page |
 | Older byte-unit / merger pipeline | Historical research, preserved in timeline |
 | Older beta release claims | Historical release trail, not the current sales surface |
 | Consciousness or open-domain assistant claims | Not claimed by this page |

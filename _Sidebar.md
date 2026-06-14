@@ -11,7 +11,7 @@
 
 ## Implementation
 
-- Current main evidence: E85 `56a9cf03`
+- Current evidence anchor: E113 `05415f5b`
 - Latest release: `v5.0.0-e79.0`
 - Latest released runtime slice: E79 `a908a838`
 - Archived branch heads: `archive/branches/2026-06-13/*`

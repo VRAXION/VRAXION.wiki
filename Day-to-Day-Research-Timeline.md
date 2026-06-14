@@ -10,8 +10,8 @@ not tracked by default.
 ## Current Snapshot
 
 ```text
-Release-ready mainline cleanup plus E85 current-main evidence alignment:
-[==========] branch/archive/wiki/repo/release/metadata surface reduced and verified; E85 main evidence recorded
+Release-ready mainline cleanup plus E113 evidence alignment:
+[==========] branch/archive/wiki/repo/release/metadata surface reduced and verified; E113 evidence anchor recorded
 
 [1] Winning mainline
     DONE: E69 pushed to main
@@ -40,7 +40,8 @@ Release-ready mainline cleanup plus E85 current-main evidence alignment:
     DONE: E83 pushed to main on top of E82
     DONE: E84 pushed to main on top of E83
     DONE: E85 pushed to main on top of E84
-    DONE: current main head = 56a9cf03 Add E85 calc scribe mixed stream integration
+    DONE: E86-E113 pushed to main as governed post-release Operator evidence
+    DONE: current evidence anchor = 05415f5b Add E113 FineWeb light stress recycle probe
     DONE: latest GitHub release = v5.0.0-e79.0
 
 [2] Branch preservation before deletion
@@ -56,7 +57,7 @@ Release-ready mainline cleanup plus E85 current-main evidence alignment:
     DONE: legacy Theory-of-Thought page deleted in batch 3 after link rewrite
     DONE: D20 detail links rewritten and D20 page deleted in batch 4
     DONE: active wiki pages advanced to the E79 runtime slice after the June 13 cleanup record
-    DONE: active wiki pages advanced again to E85 current-main evidence while keeping E79 as latest release
+    DONE: active wiki pages advanced again to E113 evidence while keeping E79 as latest release
 
 [4] Repo public-surface cleanup
     DONE: pre-cleanup repo snapshot archived under archive/repo/pre-e74-public-surface-cleanup-2026-06-13
@@ -74,15 +75,46 @@ Release-ready mainline cleanup plus E85 current-main evidence alignment:
     DONE: repo description aligned to E78 canonical final_train entrypoint
     DONE: GitHub latest release moved from v5.0.0-e78.0 to v5.0.0-e79.0
     DONE: repo description aligned to E79 training data/curriculum readiness gate
-    DONE: repo description aligned to E79 release + E85 current main evidence
+    DONE: repo description aligned to E79 release + E113 current evidence
 
 [6] Commercial readiness target
     Keep only E79+ mainline code/evidence, current public docs, protected timeline/archive pages,
     and explicit archive refs for historical material.
-    Next gate: decide whether E80-E85 becomes a release or stays post-release evidence.
+    Next gate: decide whether E80-E113 becomes a release or stays post-release evidence.
 ```
 
 ## Day-by-Day Timeline
+
+## 2026-06-14 - E109-E113 Operator rank and FineWeb stress evidence
+
+- Online source of truth advanced after the E79 release:
+
+```text
+repo: VRAXION/VRAXION
+branch: main
+latest_release: v5.0.0-e79.0
+current_evidence_anchor: 05415f5b06a43440742715ea93a5e2ec97632f21 Add E113 FineWeb light stress recycle probe
+latest_released_runtime_slice: a908a838a1119540ed88bc91e10cfcb0bdae92a8 Add training data curriculum readiness gate
+```
+
+- E109-E113 post-release evidence:
+
+```text
+E109 rank ladder: 14 Gold, 35 Silver, 87 Bronze, 0 DiamondCandidate, 0 RedFlag, 3 Deprecated
+E110 Silver-to-Gold: 35/35 promoted, 0 hard negatives
+E111 Bronze mutation/prune: 87/87 scoped Gold variant promotions, 0 hard negatives
+E112 Gold-to-CoreMemoryCandidate: 136/136 qualified, 0 hard negatives
+E113 FineWeb light stress: baseline hard negatives = 2624 across 88 operators
+E113 selected recycled variants: hard negatives = 0, neutral waste = 0
+```
+
+- Claim boundary:
+
+```text
+Allowed: scoped post-release Operator rank/probation evidence plus a light FineWeb-Edu stress/recycle result.
+Not claimed: PermaCore, TrueGolden, final training, public API readiness, hosted SaaS,
+open-domain assistant readiness, GSM8K solving, consciousness, or sentience.
+```
 
 ## 2026-06-14 - E80-E85 CALC-SCRIBE scoped validation evidence
 

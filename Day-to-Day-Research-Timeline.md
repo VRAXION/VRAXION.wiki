@@ -10,8 +10,8 @@ not tracked by default.
 ## Current Snapshot
 
 ```text
-Release-ready mainline cleanup and E78 public release alignment:
-[==========] branch/archive/wiki/repo/release/metadata surface reduced and verified for E78
+Release-ready mainline cleanup and E79 training-data readiness alignment:
+[==========] branch/archive/wiki/repo/release/metadata surface reduced and verified for E79
 
 [1] Winning mainline
     DONE: E69 pushed to main
@@ -24,14 +24,17 @@ Release-ready mainline cleanup and E78 public release alignment:
     DONE: E76 pushed to main on top of E75
     DONE: E77 pushed to main on top of E76
     DONE: E78 pushed to main on top of E77
-    DONE: runtime slice = 5f335cec Add canonical final train entrypoint
+    DONE: E79 pushed to main on top of E78
+    DONE: runtime slice = a908a838 Add training data curriculum readiness gate
     DONE: cleanup head = 1459165e Reduce repo to Rust runtime surface
     DONE: docs alignment head = 75bac550 Align public docs with E75 final curriculum runner
     DONE: workflow cleanup head = 03629e06 Remove duplicate CodeQL workflow
     DONE: ignore cleanup head = 41fc0af8 Prune legacy ignore rules
     DONE: release surface head = c7efddcd Record E75 release surface
     DONE: E78 public docs/release alignment head = ecea84d7 Align public release surface to E78 final train
-    DONE: latest GitHub release = v5.0.0-e78.0
+    DONE: E79 runtime head = a908a838 Add training data curriculum readiness gate
+    DONE: E79 public docs/release alignment head = 092233a6 Align public release surface to E79 readiness
+    DONE: latest GitHub release = v5.0.0-e79.0
 
 [2] Branch preservation before deletion
     DONE: 52 online non-main branch heads archived under archive/branches/2026-06-13/*
@@ -45,7 +48,7 @@ Release-ready mainline cleanup and E78 public release alignment:
     DONE: Home rewritten and 12 stale wiki pages deleted in batch 2
     DONE: legacy Theory-of-Thought page deleted in batch 3 after link rewrite
     DONE: D20 detail links rewritten and D20 page deleted in batch 4
-    DONE: active wiki pages advanced to the E78 runtime slice after the June 13 cleanup record
+    DONE: active wiki pages advanced to the E79 runtime slice after the June 13 cleanup record
 
 [4] Repo public-surface cleanup
     DONE: pre-cleanup repo snapshot archived under archive/repo/pre-e74-public-surface-cleanup-2026-06-13
@@ -61,14 +64,69 @@ Release-ready mainline cleanup and E78 public release alignment:
     DONE: repo topics reduced to current Rust/AI/self-wiring/INSTNCT surface
     DONE: GitHub latest release moved from v5.0.0-e75.0 to v5.0.0-e78.0
     DONE: repo description aligned to E78 canonical final_train entrypoint
+    DONE: GitHub latest release moved from v5.0.0-e78.0 to v5.0.0-e79.0
+    DONE: repo description aligned to E79 training data/curriculum readiness gate
 
 [6] Commercial readiness target
-    Keep only E78/mainline code, current public docs, protected timeline/archive pages,
+    Keep only E79/mainline code, current public docs, protected timeline/archive pages,
     and explicit archive refs for historical material.
-    Next gate: final training data/curriculum/inference readiness, not claimed by E78.
+    Next gate: dataset-backed pocket scoring and trained Pocket Library inference, not claimed by E79.
 ```
 
 ## Day-by-Day Timeline
+
+## 2026-06-14 - E79 training data/curriculum readiness gate
+
+- Online source of truth advanced after E78:
+
+```text
+repo: VRAXION/VRAXION
+branch: main
+current_release: v5.0.0-e79.0
+current_main_head: 092233a61f79d304aa49467eb76f9f3357403d5d Align public release surface to E79 readiness
+runtime_slice: a908a838a1119540ed88bc91e10cfcb0bdae92a8
+runtime_subject: Add training data curriculum readiness gate
+base: 5f335cec3502d6c932e2f40c5c5a3a389eb44b7e Add canonical final train entrypoint
+```
+
+- E79 adds the first machine-checkable dataset/curriculum readiness gate:
+
+```text
+standalone CLI: training_data_readiness
+integrated gate: final_train runs readiness before global supervisor work
+fail-fast behavior: incomplete contract blocks global supervisor output
+artifact root: training_data_readiness/
+```
+
+- Readiness contract coverage:
+
+```text
+lesson_count = 24
+split_count = 3
+family_count = 8
+capability_count = 8
+candidate_unique_count = 16
+score_contract_complete = true
+inference_contract_complete = true
+curriculum_digest = 4353337191945860645
+```
+
+- Public docs/release alignment completed:
+
+```text
+latest GitHub release: v5.0.0-e79.0
+repo description: E79 training data/curriculum readiness gate + Community Source license
+README/BETA/VERSION/status/getting-started/changelog/Pages: aligned to E79
+CI smoke: training_data_readiness + final_train with nested readiness artifacts
+wiki front-door pages: aligned to E79 current runtime/release boundary
+```
+
+- Claim boundary:
+
+```text
+E79 proves the readiness contract and fail-fast runtime gate.
+It does not claim final production dataset completion, trained weights, or open-ended inference readiness.
+```
 
 ## 2026-06-14 - E78 canonical final_train entrypoint and public release alignment
 

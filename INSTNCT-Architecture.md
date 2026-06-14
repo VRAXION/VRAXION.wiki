@@ -10,9 +10,9 @@ The source of truth is GitHub `main`. The current Rust runtime slice on that bra
 
 ```text
 active_branch = main
-runtime_slice = 5f335cec3502d6c932e2f40c5c5a3a389eb44b7e
-runtime_subject = Add canonical final train entrypoint
-base_runtime_slice = 7e91aaaa8a5e1571f60d06baa0b00c56e096c5cc E77 global Pocket Library merge supervisor
+runtime_slice = a908a838a1119540ed88bc91e10cfcb0bdae92a8
+runtime_subject = Add training data curriculum readiness gate
+base_runtime_slice = 5f335cec3502d6c932e2f40c5c5a3a389eb44b7e E78 canonical final_train entrypoint
 ```
 
 The current stack is:
@@ -28,6 +28,7 @@ E75  final curriculum pocket-generation runner
 E76  final training supervisor
 E77  global Pocket Library merge supervisor
 E78  canonical final_train entrypoint
+E79  training data/curriculum readiness gate
 ```
 
 ## What Is Current
@@ -48,6 +49,7 @@ The sellable line is no longer the older beta/grower/byte-pipeline story. The ac
 - Final training supervisor with lane-level progress, heartbeat, partial summaries, and guarded promotion checks.
 - Global Pocket Library merge supervisor with duplicate blocking and audited global library summaries.
 - Canonical `final_train` command that wires preflight, supervised lanes, global merge, and release-facing artifact checks.
+- Training-data/curriculum readiness gate that validates split/family/capability coverage, score policy, inference target coverage, curriculum digest, and candidate rotation before supervised training work.
 
 ## Runtime Shape
 
@@ -59,6 +61,7 @@ Pocket Library store
   -> resumable checkpoint/progress stream
   -> unified final-bake gate
   -> reusable final-bake API
+  -> training data/curriculum readiness gate
   -> deterministic final curriculum runner
   -> lane-level final training supervisor
   -> global Pocket Library merge supervisor
@@ -79,7 +82,8 @@ The important boundary is governance: the system must be able to load a known-go
 | Final training supervisor | Current mainline |
 | Global Pocket Library merge supervisor | Current mainline |
 | Canonical `final_train` entrypoint | Current mainline |
-| Final production training data / trained weights / open-ended inference | Not claimed by this page |
+| Training-data/curriculum readiness gate | Current mainline |
+| Final production dataset / trained weights / open-ended inference | Not claimed by this page |
 | Older byte-unit / merger pipeline | Historical research, preserved in timeline |
 | Older beta release claims | Historical release trail, not the current sales surface |
 | Consciousness or open-domain assistant claims | Not claimed by this page |

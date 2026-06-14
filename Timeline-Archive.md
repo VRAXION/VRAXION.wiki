@@ -17,10 +17,10 @@ One list of live public surfaces for the project. Everywhere else in this record
 
 ## Current Frame
 
-- **Current runtime mainline (2026-06-14 / E78 on E77 on E76 on E75 on E74 on E73 on E72 on E71 on E70 on E69):** active branch is `main`; the current GitHub release is `v5.0.0-e78.0`; the current runtime slice is `5f335cec3502d6c932e2f40c5c5a3a389eb44b7e` (`Add canonical final train entrypoint`). The current main head is `ecea84d7eac1836ff554ffd2e024ca4e2072df0c` (`Align public release surface to E78 final train`). E78 sits on E77 `7e91aaaa8a5e1571f60d06baa0b00c56e096c5cc`, E76 `3b44cfe0a246ce19677c595143877af27c381c6e`, E75 `3f519732949b73d5b55ae90a740381ca81143948`, E74 `0879a2c004cf6a002bd5639d9cb7a759709a41aa`, E73 `51cd82a11d8f1d2b98ee3e49538c7c26afdb767b`, E72 `fffc5a438078592c7ca97fd9a840fa5a7948b353`, E71 `c9dcad0153d92ab3c3d2e4d89b4d1db259e94200`, E70 `9accc081855c6bfd960b25e8b1d85b78031fa62f`, and E69 `8b00c352128b67fe6263258ac4a8ace7b4e082b6`, which consolidated the Rust persistent Pocket Library store.
-- The old `v5.0.0-beta` lane and the E75 release are historical release evidence, not the active sellable surface. Current public guidance should point to `main` and `v5.0.0-e78.0`.
-- The active architecture line is [INSTNCT Architecture](INSTNCT-Architecture), now narrowed to the Rust Pocket Library plus curriculum runner/queue/resume/final-bake/API/final-training/global-merge/final-train stack.
-- The biggest unresolved pressure is no longer basic runtime lifecycle safety. It is final training data/curriculum readiness, score contracts, seed variance, context-dependent task learning, and whether the resulting trained pocket set survives repeated adversarial reruns into inference.
+- **Current runtime mainline (2026-06-14 / E79 on E78 on E77 on E76 on E75 on E74 on E73 on E72 on E71 on E70 on E69):** active branch is `main`; the current GitHub release is `v5.0.0-e79.0`; the current runtime slice is `a908a838a1119540ed88bc91e10cfcb0bdae92a8` (`Add training data curriculum readiness gate`). The current main head is `092233a61f79d304aa49467eb76f9f3357403d5d` (`Align public release surface to E79 readiness`). E79 sits on E78 `5f335cec3502d6c932e2f40c5c5a3a389eb44b7e`, E77 `7e91aaaa8a5e1571f60d06baa0b00c56e096c5cc`, E76 `3b44cfe0a246ce19677c595143877af27c381c6e`, E75 `3f519732949b73d5b55ae90a740381ca81143948`, E74 `0879a2c004cf6a002bd5639d9cb7a759709a41aa`, E73 `51cd82a11d8f1d2b98ee3e49538c7c26afdb767b`, E72 `fffc5a438078592c7ca97fd9a840fa5a7948b353`, E71 `c9dcad0153d92ab3c3d2e4d89b4d1db259e94200`, E70 `9accc081855c6bfd960b25e8b1d85b78031fa62f`, and E69 `8b00c352128b67fe6263258ac4a8ace7b4e082b6`, which consolidated the Rust persistent Pocket Library store.
+- The old `v5.0.0-beta` lane and the E75/E78 releases are historical release evidence, not the active sellable surface. Current public guidance should point to `main` and `v5.0.0-e79.0`.
+- The active architecture line is [INSTNCT Architecture](INSTNCT-Architecture), now narrowed to the Rust Pocket Library plus curriculum runner/queue/resume/final-bake/API/final-training/global-merge/final-train/training-data-readiness stack.
+- The biggest unresolved pressure is no longer basic runtime lifecycle safety or the dataset/curriculum contract shape. It is dataset-backed pocket capability scoring, seed variance, context-dependent task learning, and whether the resulting trained pocket set survives repeated adversarial reruns into inference.
 - **Earlier byte-level pipeline:** L0 Byte Unit + L1 Byte-Pair Merger remain historical validated research, not the current mainline sales surface.
 - **Earlier track (archived 2026-04-18):** The character-level abstract-core pipeline (L0 16-dim char LUT + L1 Beukers Conv, 83.6% masked char prediction) is a validated finding preserved in the timeline (2026-04-15/16 section). It is not the current pipeline; track transition recorded in the Milestone Rail below.
 
@@ -95,7 +95,7 @@ Era-level summary of the research arc. Per-day detail lives in the timeline belo
 | Huffman-packed champion **(byte-level L1, current track)** | 2026-04-19 eve | Generator-based encoding (K=16/4 K-means atoms per component) + canonical Huffman on coef and gen-index streams separately. Beats fixed-width by ~14%. Standard compressors all WORSE at this data size. **New champion: 3440 B (3.36 KB), 100% lossless, 65536/65536 pairs.** Shannon floor: 2422 B (~42% gap remains). | [Timeline Archive](Timeline-Archive) |
 | ABC-Brain integration + ablation + Structured Chaos Theory | 2026-04-21/22 | Block C byte-pair champion (62 KB) deployed, ABC-Brain first wired (~25%), byte-pair 397-class 7.1% peak, 10-variant fitness sweep (smooth linear cosine champion), edge weights [1-3] FAIL, multi-channel FAIL, crystallize ported to Rust, **ablation reveals single-attractor collapse** (7 dominant neurons). Structured Chaos Theory v1.0 formulated (three laws). | [Timeline Archive](Timeline-Archive) |
 | Recurrent core recovery toy probe | 2026-05-04 | Label-only entangled sparse recurrent probe reaches 99.975% accuracy vs 63.95% zero-recurrent. Core probe rises +18.85pp, core-to-nuisance ratio rises 0.4608 -> 1.5534, and nuisance influence nearly vanishes under same-core nuisance swaps. **Context cancellation stays false; recurrent core recovery is the validated toy finding.** | [Timeline Archive](Timeline-Archive), [Finding report](https://github.com/VRAXION/VRAXION/blob/main/docs/runs/recurrent_core_recovery_2026-05-04.md) |
-| Rust final-training runtime consolidation | 2026-06-13/14 | E69-E78 establishes the Rust Pocket Library, curriculum runner, queue/resume/final-bake/API/final curriculum runner, final training supervisor, global merge supervisor, and canonical `final_train` entrypoint. Latest public release is `v5.0.0-e78.0`; final production dataset/trained weights/inference readiness remain the next gate. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
+| Rust final-training runtime consolidation | 2026-06-13/14 | E69-E79 establishes the Rust Pocket Library, curriculum runner, queue/resume/final-bake/API/final curriculum runner, final training supervisor, global merge supervisor, canonical `final_train` entrypoint, and training-data/curriculum readiness gate. Latest public release is `v5.0.0-e79.0`; final production dataset/trained weights/inference readiness remain outside the current claim. | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) |
 
 ```mermaid
 timeline
@@ -246,6 +246,7 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 <details>
 <summary>Jump to date</summary>
 
+- [2026-06-14 — E79 training data/curriculum readiness gate](#2026-06-14--e79-training-datacurriculum-readiness-gate)
 - [2026-06-14 — E78 canonical final_train entrypoint and public release alignment](#2026-06-14--e78-canonical-final_train-entrypoint-and-public-release-alignment)
 - [2026-06-13 — E69/E70/E71/E72/E73/E74/E75 Rust mainline and GitHub consolidation](#2026-06-13--e69e70e71e72e73e74e75-rust-mainline-and-github-consolidation)
 - [2026-05-04 — Recurrent core recovery under entangled interference (toy)](#2026-05-04--recurrent-core-recovery-under-entangled-interference-toy)
@@ -286,6 +287,31 @@ The timeline is ordered latest-first. Each day is a self-contained H3 section wi
 </details>
 
 ---
+
+### 2026-06-14 — E79 training data/curriculum readiness gate
+
+**What changed**
+
+- `main` advanced to E79 `a908a838a1119540ed88bc91e10cfcb0bdae92a8`, commit subject `Add training data curriculum readiness gate`.
+- Public repo docs, Pages, CI smoke naming, PR template, wiki current surfaces, repository metadata, and the latest GitHub release were aligned to `v5.0.0-e79.0` by `092233a61f79d304aa49467eb76f9f3357403d5d`.
+- E79 adds `training_data_readiness` as a standalone Rust CLI and as a fail-fast pre-global-supervisor gate inside `final_train`.
+
+**Why it mattered**
+
+- The project now has a machine-checkable data/curriculum contract before final training can start supervised global library work.
+- The gate validates split/family/capability coverage, score policy, inference target coverage, full candidate rotation, and a stable curriculum digest.
+- This does not claim final production dataset completion, trained weights, or open-ended inference readiness.
+
+| Item | Status | Evidence |
+|---|---|---|
+| E79 runtime slice | Current runtime slice | `a908a838a1119540ed88bc91e10cfcb0bdae92a8` |
+| E79 release/docs head | Current main head | `092233a61f79d304aa49467eb76f9f3357403d5d` |
+| GitHub latest release | Current release | `v5.0.0-e79.0` |
+| Readiness CLI | Current mainline | `training_data_readiness` |
+| Integrated gate | Current mainline | `final_train` runs readiness before global supervisor work |
+| Readiness metrics | Confirmed | `lesson_count=24`, `split_count=3`, `family_count=8`, `capability_count=8`, `candidate_unique_count=16`, `curriculum_digest=4353337191945860645` |
+| Local validation | Confirmed | `fmt`, `clippy`, `cargo test -p vraxion-runtime`, `cargo test --workspace`, standalone readiness smoke, integrated `final_train` smoke |
+| Claim boundary | Explicit | Final production dataset/trained weights/open-ended inference readiness not claimed by E79 |
 
 ### 2026-06-14 — E78 canonical final_train entrypoint and public release alignment
 

@@ -1,6 +1,6 @@
 # VRAXION Consolidation Archive - 2026-06-13
 
-Status: branch cleanup complete; wiki public surface reduced; repo public surface reduced; release/metadata surface aligned to E78.
+Status: branch cleanup complete; wiki public surface reduced; repo public surface reduced; release/metadata surface aligned to E79.
 
 This page records the non-destructive archive layer for the June 13, 2026 GitHub cleanup. The goal is to reduce the public repo and wiki to the current winning line while preserving historical branch heads and wiki content under explicit refs before deletion.
 
@@ -10,12 +10,13 @@ This page records the non-destructive archive layer for the June 13, 2026 GitHub
 |---|---|
 | Main repo | `VRAXION/VRAXION` |
 | Default branch | `main` |
-| Current GitHub release | `v5.0.0-e78.0` |
-| Current runtime slice commit | `5f335cec3502d6c932e2f40c5c5a3a389eb44b7e` |
-| Runtime slice subject | `Add canonical final train entrypoint` |
-| Runtime commit date | `2026-06-14T02:17:41+02:00` |
-| Current main head | `ecea84d7eac1836ff554ffd2e024ca4e2072df0c` (`Align public release surface to E78 final train`) |
-| Current public docs/release alignment date | `2026-06-14T02:45:13+02:00` |
+| Current GitHub release | `v5.0.0-e79.0` |
+| Current runtime slice commit | `a908a838a1119540ed88bc91e10cfcb0bdae92a8` |
+| Runtime slice subject | `Add training data curriculum readiness gate` |
+| Runtime commit date | `2026-06-14T03:07:58+02:00` |
+| Current main head | `092233a61f79d304aa49467eb76f9f3357403d5d` (`Align public release surface to E79 readiness`) |
+| Current public docs/release alignment date | `2026-06-14T03:12:19+02:00` |
+| E78 canonical final_train entrypoint | `5f335cec3502d6c932e2f40c5c5a3a389eb44b7e` (`Add canonical final train entrypoint`) |
 | E77 global merge supervisor | `7e91aaaa8a5e1571f60d06baa0b00c56e096c5cc` (`Add global Pocket Library merge supervisor`) |
 | E76 final training supervisor | `3b44cfe0a246ce19677c595143877af27c381c6e` (`Add Rust final training supervisor`) |
 | E75 final curriculum runner | `3f519732949b73d5b55ae90a740381ca81143948` (`Add Rust final curriculum runner`) |
@@ -35,6 +36,27 @@ This page records the non-destructive archive layer for the June 13, 2026 GitHub
 | Wiki branch | `master` |
 | Wiki pre-cleanup tag | `archive/wiki/pre-consolidation-2026-06-13` |
 | Repo pre-cleanup tag | `archive/repo/pre-e74-public-surface-cleanup-2026-06-13` |
+
+## Completed E79 Public Release Alignment
+
+After the E78 entrypoint landed, `main` advanced to E79 and the active public release surface was aligned to the training-data/curriculum readiness gate:
+
+```text
+latest GitHub release: v5.0.0-e79.0
+release/docs head: 092233a61f79d304aa49467eb76f9f3357403d5d
+runtime slice: a908a838a1119540ed88bc91e10cfcb0bdae92a8
+runtime subject: Add training data curriculum readiness gate
+repo description: E79 training data/curriculum readiness gate + Community Source license
+```
+
+The E79 public surface adds the standalone readiness command and the integrated `final_train` fail-fast gate:
+
+```text
+cargo run --release -p vraxion-runtime --bin training_data_readiness -- <lanes> <rounds-per-lane> <out-dir>
+cargo run --release -p vraxion-runtime --bin final_train -- <lanes> <rounds-per-lane> <out-dir> --preflight-rounds <n> --checkpoint-interval <n>
+```
+
+Claim boundary: E79 proves the dataset/curriculum readiness contract and fail-fast runtime gate. It does not claim final production dataset completion, trained weights, or open-ended inference readiness.
 
 ## Completed E78 Public Release Alignment
 
@@ -231,13 +253,14 @@ runtime slice at branch cleanup: 51cd82a11d8f1d2b98ee3e49538c7c26afdb767b
 archive branch-head tags retained: 52
 ```
 
-Updated runtime after E78 canonical final_train entrypoint:
+Updated runtime after E79 training data/curriculum readiness gate:
 
 ```text
-current runtime slice: 5f335cec3502d6c932e2f40c5c5a3a389eb44b7e
-current main head: ecea84d7eac1836ff554ffd2e024ca4e2072df0c
-current release: v5.0.0-e78.0
-current release/docs surface head: ecea84d7eac1836ff554ffd2e024ca4e2072df0c
+current runtime slice: a908a838a1119540ed88bc91e10cfcb0bdae92a8
+current main head: 092233a61f79d304aa49467eb76f9f3357403d5d
+current release: v5.0.0-e79.0
+current release/docs surface head: 092233a61f79d304aa49467eb76f9f3357403d5d
+E78 canonical final_train entrypoint: 5f335cec3502d6c932e2f40c5c5a3a389eb44b7e
 E77 global merge supervisor: 7e91aaaa8a5e1571f60d06baa0b00c56e096c5cc
 E76 final training supervisor: 3b44cfe0a246ce19677c595143877af27c381c6e
 E75 final curriculum runner: 3f519732949b73d5b55ae90a740381ca81143948

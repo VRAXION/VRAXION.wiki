@@ -11,7 +11,7 @@
 
 ## Implementation
 
-- Current runtime slice: E78 `5f335cec`
+- Current runtime slice: E79 `a908a838`
 - Archived branch heads: `archive/branches/2026-06-13/*`
 - Repo cleanup snapshot: `archive/repo/pre-e74-public-surface-cleanup-2026-06-13`
 - Wiki backup: `archive/wiki/pre-consolidation-2026-06-13`

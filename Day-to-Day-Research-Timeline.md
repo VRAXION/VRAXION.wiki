@@ -128,6 +128,13 @@ E79 proves the readiness contract and fail-fast runtime gate.
 It does not claim final production dataset completion, trained weights, or open-ended inference readiness.
 ```
 
+- Public-surface visual snapshot:
+
+![VRAXION INSTNCT E69-E79 roadmap](vraxion-instnct-e69-e79-roadmap-2026-06-14.png)
+
+This visual summarizes the E69-E79 Rust mainline, the continuous writeout model,
+the E79 readiness gate, and the explicit non-claims recorded for this date.
+
 ## 2026-06-14 - E78 canonical final_train entrypoint and public release alignment
 
 - Online source of truth advanced after E75:

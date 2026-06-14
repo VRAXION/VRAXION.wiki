@@ -7,12 +7,15 @@ This is the active Rust-facing wiki surface. It intentionally excludes old bench
 ```text
 repo = VRAXION/VRAXION
 active_branch = main
-runtime_slice = a908a838a1119540ed88bc91e10cfcb0bdae92a8
-runtime_subject = Add training data curriculum readiness gate
+current_main_head = 56a9cf0305c1bfddd0e9b763b5e0d80fc9ec3bca
+current_main_subject = Add E85 calc scribe mixed stream integration
+latest_release = v5.0.0-e79.0
+latest_released_runtime_slice = a908a838a1119540ed88bc91e10cfcb0bdae92a8
+latest_released_runtime_subject = Add training data curriculum readiness gate
 base_runtime_slice = 5f335cec3502d6c932e2f40c5c5a3a389eb44b7e E78 canonical final_train entrypoint
 ```
 
-## Current Rust Mainline
+## Current Rust Mainline And Evidence
 
 | Slice | Commit | Purpose |
 |---|---|---|
@@ -27,10 +30,16 @@ base_runtime_slice = 5f335cec3502d6c932e2f40c5c5a3a389eb44b7e E78 canonical fina
 | E77 | `7e91aaaa` | Global Pocket Library merge supervisor |
 | E78 | `5f335cec` | Canonical `final_train` entrypoint |
 | E79 | `a908a838` | Training data/curriculum readiness gate |
+| E80 | `6c4181cf` | Dataset-backed scoring evidence |
+| E81 | `b4335206` | CALC-SCRIBE v002 multiseed training |
+| E82 | `3914a64a` | CALC-SCRIBE v003 floor-division confirm |
+| E83 | `4370bacc` | CALC-SCRIBE v003 LocalGolden reload |
+| E84 | `0a06c153` | CALC-SCRIBE transfer/negative-scope probe |
+| E85 | `56a9cf03` | CALC-SCRIBE mixed-stream integration |
 
 ## Current Validation Surface
 
-The current validation story is the E69-E79 chain:
+The released validation story is the E69-E79 chain:
 
 - Persistent store: registry, token/artifact/ledger handling, guarded load, alias survival, safety blockers, safe promotion, reload snapshot.
 - Runner preflight: loads active set, runs curriculum path, writes audited progress/results.
@@ -44,9 +53,18 @@ The current validation story is the E69-E79 chain:
 - Canonical final-train entrypoint: exposes the E76/E77 stack as `cargo run --release -p vraxion-runtime --bin final_train -- ...` and is covered by CI smoke artifact checks.
 - Training-data/curriculum readiness: validates 24 curriculum lessons across train/validation/adversarial splits, 8 families, 8 capability signatures, score policy, inference target coverage, and full candidate rotation before `final_train` starts global supervisor work.
 
+E80-E85 add the current post-release evidence layer:
+
+- Dataset-backed pocket capability scoring and promotion evidence.
+- CALC-SCRIBE v002 and v003 visible marker training.
+- Floor-division failure closure.
+- LocalGolden promotion/reload evidence with governance blockers.
+- Transfer across explicit visible calc-trace marker formats.
+- Mixed-stream routing that calls CALC-SCRIBE only for visible trace inputs and no-calls natural text without trace framing.
+
 The resume and final-bake layers matter because long runs must continuously write partial outcomes. A run that only reports at the end is not acceptable for the current operating model.
 
-E79 does not claim final production dataset completion, trained weights, or open-ended inference readiness. It claims the readiness contract and fail-fast runtime gate needed before those later final-training inputs can be run safely.
+E85 does not claim final production dataset completion, trained weights, GSM8K solving, natural-language word-problem solving, Core memory, True Golden promotion, or open-ended inference readiness. It claims scoped visible calculation-trace validation with explicit negative controls.
 
 ## Historical Material
 

@@ -11,7 +11,9 @@
 
 ## Implementation
 
-- Current runtime slice: E79 `a908a838`
+- Current main evidence: E85 `56a9cf03`
+- Latest release: `v5.0.0-e79.0`
+- Latest released runtime slice: E79 `a908a838`
 - Archived branch heads: `archive/branches/2026-06-13/*`
 - Repo cleanup snapshot: `archive/repo/pre-e74-public-surface-cleanup-2026-06-13`
 - Wiki backup: `archive/wiki/pre-consolidation-2026-06-13`

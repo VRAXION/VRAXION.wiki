@@ -4,21 +4,21 @@
 
 - [Vraxion Home](Home)
 - [INSTNCT Architecture](INSTNCT-Architecture)
-- [Research Process & Archive](Timeline-Archive)
-- [Day-to-Day Research Timeline](Day-to-Day-Research-Timeline)
+- [Public Rust Surface](v5-Rust-Port-Benchmarks)
+- [Research Archive](Timeline-Archive)
+- [Day-to-Day Archive](Day-to-Day-Research-Timeline)
 - [Consolidation Archive 2026-06-13](Consolidation-Archive-2026-06-13)
-- [Rust Implementation Surface](v5-Rust-Port-Benchmarks)
 
-## Implementation
+## Public Status
 
-- Current evidence anchor: E113 `05415f5b`
-- Latest release: `v5.0.0-e79.0`
-- Latest released runtime slice: E79 `a908a838`
-- Archived branch heads: `archive/branches/2026-06-13/*`
-- Repo cleanup snapshot: `archive/repo/pre-e74-public-surface-cleanup-2026-06-13`
-- Wiki backup: `archive/wiki/pre-consolidation-2026-06-13`
+- Canonical public source: repository `README.md`
+- Wiki role: sanitized mirror and historical archive
+- Current code truth: tracked code on `main`
+- Frontier work: not published from this wiki
+- Raw runs/traces/data: not part of the public wiki
 
 ## Public Links
 
 - [Vraxion Website](https://vraxion.github.io/VRAXION/)
 - [Vraxion Repository](https://github.com/VRAXION/VRAXION)
+- [Releases](https://github.com/VRAXION/VRAXION/releases)

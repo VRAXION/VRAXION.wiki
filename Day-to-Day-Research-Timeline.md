@@ -1,13 +1,12 @@
 # VRAXION Day-to-Day Research Timeline
 
-Last updated: 2026-06-14
+Last updated as active log: 2026-06-14
 
-This is the compact public sync surface for the current research thread.
-Finished gates are marked as done. Running cleanup or experiments are marked as
-running. Generated run data belongs in explicit local or `target/` paths and is
-not tracked by default.
+Archive notice: this page is preserved as a historical day-to-day sync record. It is not the current live project tracker. For the current public source, use the repository `README.md` and tracked code on `main`.
 
-## Current Snapshot
+This was the compact public sync surface for the research thread at the time it was written. Finished gates are marked as done. Running cleanup or experiments are historical notes, not live status. Generated run data belongs in explicit local or `target/` paths and is not tracked by default.
+
+## Historical Snapshot
 
 ```text
 Release-ready mainline cleanup plus E113 evidence alignment:

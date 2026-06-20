@@ -1,10 +1,10 @@
 <!-- Canonical source for the GitHub wiki footer. -->
 
 ---
-Nav: [Vraxion Home](Home) | [INSTNCT Architecture](INSTNCT-Architecture) | [Rust Implementation Surface](v5-Rust-Port-Benchmarks) | [Research Process & Archive](Timeline-Archive) | [Day-to-Day](Day-to-Day-Research-Timeline) | [Consolidation](Consolidation-Archive-2026-06-13)
+Nav: [Home](Home) | [Architecture](INSTNCT-Architecture) | [Public Rust Surface](v5-Rust-Port-Benchmarks) | [Research Archive](Timeline-Archive) | [Day-to-Day Archive](Day-to-Day-Research-Timeline)
 
-Website: [Home](https://vraxion.github.io/VRAXION/)
+Canonical public source: [repository README.md](https://github.com/VRAXION/VRAXION/blob/main/README.md)
 
-Use [Pages](https://vraxion.github.io/VRAXION/) or the repo [README.md](https://github.com/VRAXION/VRAXION/blob/main/README.md) if the GitHub wiki render is incomplete.
+Website: [vraxion.github.io/VRAXION](https://vraxion.github.io/VRAXION/)
 
-Epistemic boundary: treat claims as hypothesis unless backed by reproducible artifacts.
+Epistemic boundary: treat claims as scoped hypotheses unless backed by reproducible artifacts in the public repository.

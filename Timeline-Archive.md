@@ -1,6 +1,6 @@
 # Vraxion Research Process & Archive
 
-This page is the canonical research record for Vraxion. It carries three things in one place: the run contract behind every public claim, a latest-first chronology of what changed, and the archive residue worth keeping after raw noise is stripped away. Read the top block as a standalone reference for how findings are graded and promoted; read the timeline below for the day-by-day trail that led to the current architecture line.
+This page is the historical research archive for Vraxion. It carries three things in one place: the run contract behind public claims, a latest-first chronology of what changed, and the archive residue worth keeping after raw noise is stripped away. Treat dated "current" entries below as snapshots from that date, not as live release guidance. The repository `README.md` is the canonical current public entrypoint.
 
 [Vraxion Home](Home) is the mission-first front door, [INSTNCT Architecture](INSTNCT-Architecture) is the implementation explainer, and [Rust Implementation Surface](v5-Rust-Port-Benchmarks) carries detailed Rust validation. All public URLs are collected once in [Core Surfaces](#core-surfaces); the rest of this record references them by name rather than repeating links inline.
 
@@ -15,14 +15,12 @@ One list of live public surfaces for the project. Everywhere else in this record
 - **Public wiki home:** https://github.com/VRAXION/VRAXION/wiki
 - **Key in-repo docs:** `README.md`, `BETA.md`, `CHANGELOG.md`, `VALIDATED_FINDINGS.md`, `docs/CURRENT_STATUS.md`, `docs/GETTING_STARTED.md`, `docs/VERSION.json`
 
-## Current Frame
+## Current Reading Frame
 
-- **Current mainline (2026-06-14 / E113 post-release evidence on the E79 released Rust runtime chain):** active branch is `main`; the latest GitHub release is `v5.0.0-e79.0`; the current evidence anchor is `05415f5b06a43440742715ea93a5e2ec97632f21` (`Add E113 FineWeb light stress recycle probe`). The latest released runtime slice is `a908a838a1119540ed88bc91e10cfcb0bdae92a8` (`Add training data curriculum readiness gate`). E113 sits on the E112 CoreMemoryCandidate probation evidence, the E109-E111 rank/probation waves, the E80-E108 Operator evidence chain, and the E79-E69 released Rust runtime chain.
-- The old `v5.0.0-beta` lane and the E75/E78 releases are historical release evidence, not the active sellable surface. Current public guidance should point to `main`; release-specific guidance should still point to `v5.0.0-e79.0` until a newer release is cut.
-- The active architecture line is [INSTNCT Architecture](INSTNCT-Architecture), now narrowed to the Rust Pocket Library plus curriculum runner/queue/resume/final-bake/API/final-training/global-merge/final-train/training-data-readiness stack, with post-release Operator rank/probation and FineWeb light-stress evidence.
-- The biggest unresolved pressure is no longer basic runtime lifecycle safety or the dataset/curriculum contract shape. It is whether scoped governed Operators should be promoted from probe evidence into a small runtime-facing inference surface without overclaiming final training, production API readiness, or open-domain reasoning.
-- **Earlier byte-level pipeline:** L0 Byte Unit + L1 Byte-Pair Merger remain historical validated research, not the current mainline sales surface.
-- **Earlier track (archived 2026-04-18):** The character-level abstract-core pipeline (L0 16-dim char LUT + L1 Beukers Conv, 83.6% masked char prediction) is a validated finding preserved in the timeline (2026-04-15/16 section). It is not the current pipeline; track transition recorded in the Milestone Rail below.
+- This page is an archive. Dated entries preserve what the project believed or tested at that time.
+- Current public guidance should come from repository `README.md`, tracked code on `main`, and published releases.
+- Historical release and experiment lines remain useful for auditability and prior-art context, but they are not automatically active defaults.
+- Private frontier work, raw run data, and review-only implementation candidates are intentionally not published from this wiki.
 
 ## Research Protocol
 
